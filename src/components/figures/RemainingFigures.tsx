@@ -6,6 +6,7 @@ import type { PageData, ProtocolPanel } from '@/lib/page-types'
 import { hasValue } from '@/schema'
 import { FactValue } from '../primitives/FactValue'
 import { Swatch } from '../primitives/Swatch'
+import { SourceText } from '../primitives/SourceText'
 import styles from './remaining.module.css'
 
 const inputName: Record<string, string> = { rgb: 'Camera', proprio: 'Robot state', language: 'Instruction', history: 'History', depth: 'Depth', tactile: 'Touch', force: 'Force', audio: 'Audio' }
@@ -18,10 +19,10 @@ export function IOFigure({ data }: { data: PageData }) {
   const count = hasValue(chunk) ? chunk.value : undefined
   const steps = count && count <= 64 ? count : undefined
   return <div className={styles.io}>
-    <div className={styles.inputs}>{m.io?.inputs.map((x, i) => <div className={styles.input} key={`${x.modality}-${i}`}><span>{inputName[x.modality] ?? x.modality}{hasValue(x.count) ? ` × ${x.count.value}` : ''}</span><small>{x.placement?.join(', ') ?? x.detail ?? ''}</small></div>)}</div>
+    <div className={styles.inputs}>{m.io?.inputs.map((x, i) => <div className={styles.input} key={`${x.modality}-${i}`}><span>{inputName[x.modality] ?? x.modality}{hasValue(x.count) ? ` × ${x.count.value}` : ''}</span><small><SourceText text={x.placement?.join(', ') ?? x.detail ?? ''} url={data.sources[0]?.url} /></small></div>)}</div>
     <div className={styles.flow} aria-hidden="true">→</div>
     <div className={styles.output}><div className={styles.outputHeader}><Swatch color={m.derived.color} /> <span>{m.facets.actionRep?.value?.primary?.replaceAll('-', ' ') ?? 'Action output'}</span></div>
-      {m.io?.outputs.map((out, i) => <p key={i}>{out.kind.replaceAll('-', ' ')}{hasValue(out.dims) ? ` · ${out.dims.value} dimensions` : ''}{out.detail ? ` · ${out.detail}` : ''}</p>)}
+      {m.io?.outputs.map((out, i) => <p key={i}>{out.kind.replaceAll('-', ' ')}{hasValue(out.dims) ? ` · ${out.dims.value} dimensions` : ''}{out.detail ? <> · <SourceText text={out.detail} url={data.sources[0]?.url} /></> : ''}</p>)}
       <div className={styles.track} style={{ '--track-fill': m.derived.color ? `var(--rep-${m.derived.color.family})` : 'var(--wash)', '--track-stroke': m.derived.color ? `var(--rep-${m.derived.color.family}-stroke)` : 'var(--rule)' } as React.CSSProperties} aria-label={count ? `${count} predicted actions` : 'Predicted action sequence, length not disclosed'}>{steps ? Array.from({ length: steps }, (_, i) => <span key={i} className={hasValue(execute) && i >= execute.value ? styles.unexecuted : ''} />) : <span className={styles.unknown}>length not disclosed</span>}</div>
       <div className={styles.axis}><FactValue fact={chunk}>{count ? `${count} actions` : undefined}</FactValue><FactValue fact={hz}>{hasValue(hz) ? `${hz.value} Hz` : undefined}</FactValue></div>
     </div>

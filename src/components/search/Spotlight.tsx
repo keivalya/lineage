@@ -11,7 +11,7 @@ import { Preview } from './Preview'
 import { rememberModel, rememberQuery } from './storage'
 import styles from './Spotlight.module.css'
 
-type Row = { label: string; sub?: string; url?: string; doc?: SearchDoc; chip?: Chip }
+type Row = { label: string; sub?: string; sourceUrl?: string; url?: string; doc?: SearchDoc; chip?: Chip }
 
 export default function Spotlight({ initialQuery, onClose }: { initialQuery: string; onClose: () => void }) {
   const router = useRouter()
@@ -43,7 +43,7 @@ export default function Spotlight({ initialQuery, onClose }: { initialQuery: str
   if (parsed.pending) completions.forEach((v) => { const chip = makeChip(parsed.pending!.key, v.value, engine!.data.facets); if (chip) rows.push({ label: v.label, sub: `${parsed.pending!.key}:`, chip }) })
   else {
     if (answer) {
-      if (answer.kind === 'fact') rows.push({ label: `${answer.model.name} · ${answer.label}: ${answer.fact.text}`, sub: answer.fact.source, url: answer.url, doc: answer.model })
+      if (answer.kind === 'fact') rows.push({ label: `${answer.model.name} · ${answer.label}: ${answer.fact.text}`, sub: answer.fact.source, sourceUrl: answer.fact.sourceUrl, url: answer.url, doc: answer.model })
       else if (answer.kind === 'compare') rows.push({ label: `${answer.a.name} vs ${answer.b.name}`, sub: answer.items.join(' · ') })
       else rows.push({ label: answer.title, sub: answer.models.map((m) => m.name).join(', '), url: answer.models[0]?.url })
     }
@@ -73,7 +73,7 @@ export default function Spotlight({ initialQuery, onClose }: { initialQuery: str
     <div className={styles.panel}>
       <div className={styles.inputWrap}><input ref={input} className={styles.input} role="combobox" aria-expanded="true" aria-controls="search-results" aria-activedescendant={selected ? `search-result-${active}` : undefined} placeholder="Search models, methods, facts…" value={query} onChange={(e) => { setQuery(e.target.value); setActive(0) }} onKeyDown={onKey} /><button className={styles.close} onClick={onClose} aria-label="Close search">Esc</button></div>
       <div className={styles.body}><div id="search-results" className={styles.results} role="listbox" aria-label="Search results">
-        {rows.map((row, i) => <div key={`${row.label}-${i}`} id={`search-result-${i}`} role="option" aria-selected={i === active} className={styles.row} onMouseEnter={() => setActive(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => navigate(row)}><span>{row.label}</span>{row.sub && <small>{row.sub}</small>}</div>)}
+        {rows.map((row, i) => <div key={`${row.label}-${i}`} id={`search-result-${i}`} role="option" aria-selected={i === active} className={styles.row} onMouseEnter={() => setActive(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => navigate(row)}><span>{row.label}</span>{row.sub && <small>{row.sourceUrl ? <a href={row.sourceUrl} onClick={(e) => e.stopPropagation()}>{row.sub}</a> : row.sub}</small>}</div>)}
         {!rows.length && <p className={styles.empty}>{error ? 'Search could not load.' : engine ? 'No matches.' : 'Loading search…'}</p>}
       </div><Preview doc={selected?.doc} /></div>
     </div>

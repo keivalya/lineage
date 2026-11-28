@@ -1,199 +1,142 @@
+/* Luminous lineage tree: canvas light underneath, crisp SVG labels and targets on top. */
+
 .fullscreen {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
+  background: #060d24;
 }
 
 .stage {
-  width: 100%;
-  height: 100%;
-  background: #03060e;
+  position: absolute;
+  inset: 0;
   touch-action: none;
   cursor: grab;
+  user-select: none;
 }
-
 .stage:active {
   cursor: grabbing;
 }
 
-.stage svg {
+.canvas,
+.overlay {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
 }
 
-.starfield {
-  pointer-events: none;
-}
-
-.twinkle {
-  animation: twinkle 4.5s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.22;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
-
-.ring {
-  fill: none;
-  stroke: #406499;
-  stroke-width: 0.85;
-  stroke-opacity: 0.2;
-  stroke-dasharray: 2 8;
-}
-
-.ringYear {
-  fill: #84a8d8;
-  fill-opacity: 0.45;
+.year {
+  fill: rgba(170, 200, 255, 0.55);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-}
-
-.trunkAura {
-  fill: none;
-  stroke: url(#trunk-grad);
-  stroke-width: 20;
-  stroke-linecap: round;
-  opacity: 0.28;
-  animation: trunkBreathe 6s ease-in-out infinite;
-}
-
-.trunkCore {
-  fill: none;
-  stroke: url(#trunk-grad);
-  stroke-width: 3.4;
-  stroke-linecap: round;
-  opacity: 0.88;
-}
-
-.trunkPulse {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-dasharray: 22 120;
-  opacity: 0.78;
-  animation: pulseUp 5.2s linear infinite;
-}
-
-.branch,
-.branchAura,
-.branchFlow {
-  pointer-events: none;
-  stroke-linecap: round;
-}
-
-.branchFlow {
-  stroke-dasharray: 9 30;
-  animation: pulseUp 2s linear infinite;
-}
-
-@keyframes trunkBreathe {
-  0%,
-  100% {
-    opacity: 0.22;
-  }
-  50% {
-    opacity: 0.38;
-  }
-}
-
-@keyframes pulseUp {
-  from {
-    stroke-dashoffset: 142;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
+  font-stretch: 90%;
+  letter-spacing: 0.08em;
 }
 
 .node {
   cursor: pointer;
   outline: none;
-  transition: opacity 0.18s ease;
+  transition: opacity 160ms ease-out;
 }
-
-.node .hit {
+.hit {
   fill: transparent;
 }
-
-.starHalo,
-.starFlare,
-.starCore {
-  pointer-events: none;
-}
-
-.starFlare {
-  fill: #d8eeff;
-}
-
-.starFlare[data-kind='foundation'] {
-  fill: #ffe8b0;
-}
-
-.starFlare[data-kind='wam'] {
-  fill: #f0c4ff;
-}
-
-.starFlare[data-kind='latent'],
-.starFlare[data-kind='policy'] {
-  fill: #b8fff0;
-}
-
-.node .mark {
-  fill: #9bd6ff;
-  stroke: none;
-}
-
-.node .mark[data-kind='foundation'] {
-  fill: #f7cf7c;
-}
-
-.node .mark[data-kind='wam'] {
-  fill: #df9eff;
-}
-
-.node .mark[data-kind='latent'],
-.node .mark[data-kind='policy'] {
-  fill: #7ef2dd;
-}
-
-.node text {
-  fill: #eaf2fc;
-  font-size: 12.5px;
-  font-weight: 500;
-  paint-order: stroke;
-  stroke: #040711;
-  stroke-width: 4.5px;
-  stroke-linejoin: round;
-  pointer-events: all;
-}
-
-.node:hover text,
-.activeNode text,
-.tracedNode text {
-  fill: #fff4d2;
-}
-
-.node:focus-visible .mark,
-.activeNode .mark {
+.ring {
+  fill: none;
   stroke: #ffffff;
+  stroke-width: 1.2;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.node:hover .ring,
+.node:focus-visible .ring,
+.selected .ring {
+  opacity: 0.9;
+}
+.node:focus-visible .ring {
   stroke-width: 2;
 }
 
-.dimNode {
-  opacity: 0.14;
+.label,
+.foundationLabel {
+  font-size: 12px;
+  font-weight: 520;
+  font-stretch: 86%;
+  paint-order: stroke;
+  stroke: rgba(4, 8, 22, 0.88);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.label {
+  fill: #eef5ff;
+}
+.foundationLabel {
+  fill: rgba(200, 222, 255, 0.78);
+  font-size: 11px;
+}
+.selected .label {
+  fill: #ffffff;
+  font-weight: 640;
+}
+.dim {
+  opacity: 0.35;
 }
 
-/* Floating glass inspection card — only mounted when a star is selected */
+.legend {
+  position: absolute;
+  right: var(--gutter);
+  top: 18px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 16px;
+  max-width: min(640px, 60vw);
+  color: rgba(214, 228, 250, 0.72);
+  font-size: var(--t-xs);
+  font-stretch: 90%;
+  pointer-events: none;
+}
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legendSwatch {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.zoom {
+  position: absolute;
+  right: var(--gutter);
+  top: 46px;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+}
+.zoom button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid rgba(150, 190, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(8, 16, 36, 0.6);
+  backdrop-filter: blur(8px);
+  color: #e6efff;
+  font-size: var(--t-s);
+  cursor: pointer;
+}
+.zoom button:hover {
+  border-color: rgba(200, 225, 255, 0.6);
+}
+
 .card {
   position: absolute;
   left: var(--gutter);
@@ -203,36 +146,34 @@
   max-height: 46dvh;
   overflow-y: auto;
   padding: 16px 18px;
-  background: rgba(8, 14, 28, 0.84);
-  backdrop-filter: blur(14px);
+  background: rgba(8, 14, 32, 0.82);
+  backdrop-filter: blur(14px) saturate(1.3);
   border: 1px solid rgba(142, 184, 240, 0.24);
+  border-radius: 12px;
   box-shadow: 0 20px 56px rgba(0, 0, 0, 0.6);
   font-size: 13.5px;
   display: grid;
   gap: 12px;
 }
-
 .cardHead {
   display: flex;
   justify-content: space-between;
   align-items: start;
   gap: 12px;
 }
-
 .cardHead strong {
   display: block;
   font-size: 17px;
   font-weight: 600;
   color: #f4f8ff;
 }
-
 .meta {
-  display: block;
+  display: flex;
+  gap: 12px;
   margin-top: 2px;
   font-size: 12.5px;
   color: var(--muted);
 }
-
 .close {
   border: 0;
   background: transparent;
@@ -242,24 +183,20 @@
   cursor: pointer;
   padding: 0 4px;
 }
-
 .close:hover {
   color: var(--ink);
 }
-
 .relationships {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
   color: var(--muted);
 }
-
 .relItem {
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
 }
-
 .nodeJump {
   border: 0;
   border-bottom: 1px solid rgba(142, 184, 240, 0.35);
@@ -269,16 +206,17 @@
   padding: 0;
   cursor: pointer;
 }
-
 .nodeJump:hover {
   border-bottom-color: #ffffff;
 }
-
+.sourceLink {
+  margin-left: 4px;
+  font-size: 12px;
+}
 .card a {
   color: #b7dcff;
   text-underline-offset: 3px;
 }
-
 .cardLinks {
   display: flex;
   gap: 18px;
@@ -287,34 +225,24 @@
 }
 
 @media (max-width: 720px) {
-  .stage {
-    overflow-x: auto;
-    touch-action: pan-x;
+  .legend {
+    display: none;
   }
-  .stage svg {
-    width: 1120px;
-    height: 100%;
-    max-width: none;
-  }
-  .node text {
-    font-size: 14px;
+  .zoom {
+    right: 16px;
+    top: 52px;
   }
   .card {
     left: 16px;
     right: 16px;
-    bottom: 14px;
+    bottom: 60px;
     width: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .node {
+  .node,
+  .ring {
     transition: none;
-  }
-  .twinkle,
-  .trunkAura,
-  .trunkPulse,
-  .branchFlow {
-    animation: none;
   }
 }

@@ -1,448 +1,351 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import type { TreeEdge, TreeGraph, TreeNode, Vec3 } from '@/lib/tree/graph'
-import { computeDegrees, placeLabels, projectNodes, projectPoint } from '@/lib/tree/labels'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
+import type { TreeEdge, TreeGraph, TreeNode } from '@/lib/tree/graph'
+import { computeDegrees, placeLabels, type ProjectedPoint } from '@/lib/tree/labels'
+import { KIND_RGB, renderTree, sizeSurfaces, type Surfaces, type View } from '@/lib/tree/render'
+import { layoutStrands, LAYOUT_H, LAYOUT_W } from '@/lib/tree/strands'
 import styles from './lineage-tree.module.css'
 
-const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value))
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
+const KIND_LABEL: Record<TreeNode['kind'], string> = {
+  foundation: 'foundation model',
+  vla: 'vla',
+  wam: 'world action model',
+  policy: 'generalist policy',
+  latent: 'latent-action model',
+}
 
-/** Deterministic deep-space background starfield (no runtime randomness / hydration mismatch). */
-const BG_STARS = Array.from({ length: 110 }, (_, i) => {
-  const s1 = Math.sin(i * 12.9898 + 78.233) * 43758.5453
-  const s2 = Math.sin(i * 93.9898 + 19.133) * 24634.6345
-  const s3 = Math.sin(i * 45.164 + 63.726) * 19283.4712
-  const fx = s1 - Math.floor(s1)
-  const fy = s2 - Math.floor(s2)
-  const fz = s3 - Math.floor(s3)
-  return {
-    x: +(fx * 1440).toFixed(1),
-    y: +(fy * 860).toFixed(1),
-    r: +(0.45 + fz * 1.25).toFixed(2),
-    o: +(0.18 + fz * 0.52).toFixed(2),
-    twinkle: i % 5 === 0,
-  }
-})
-
-/** Compute full transitive upstream ancestors and downstream descendants for many-to-many lineage tracing. */
-function traceLineage(
-  startId: string,
-  incoming: ReadonlyMap<string, TreeEdge[]>,
-  outgoing: ReadonlyMap<string, TreeEdge[]>,
-): { nodes: Set<string>; edges: Set<TreeEdge> } {
-  const nodes = new Set<string>([startId])
+/** Full ancestry and descent of one node, through every relation. */
+function traceLineage(start: string, incoming: ReadonlyMap<string, TreeEdge[]>, outgoing: ReadonlyMap<string, TreeEdge[]>) {
+  const nodes = new Set<string>([start])
   const edges = new Set<TreeEdge>()
-
-  const upQueue = [startId]
-  while (upQueue.length > 0) {
-    const cur = upQueue.shift()!
-    for (const edge of incoming.get(cur) ?? []) {
-      edges.add(edge)
-      if (!nodes.has(edge.from)) {
-        nodes.add(edge.from)
-        upQueue.push(edge.from)
+  for (const [map, dir] of [
+    [incoming, 'from'],
+    [outgoing, 'to'],
+  ] as const) {
+    const queue = [start]
+    while (queue.length) {
+      const cur = queue.shift()!
+      for (const e of map.get(cur) ?? []) {
+        edges.add(e)
+        const next = e[dir]
+        if (!nodes.has(next)) {
+          nodes.add(next)
+          queue.push(next)
+        }
       }
     }
   }
-
-  const downQueue = [startId]
-  while (downQueue.length > 0) {
-    const cur = downQueue.shift()!
-    for (const edge of outgoing.get(cur) ?? []) {
-      edges.add(edge)
-      if (!nodes.has(edge.to)) {
-        nodes.add(edge.to)
-        downQueue.push(edge.to)
-      }
-    }
-  }
-
   return { nodes, edges }
 }
 
-function polylinePath(pts: { x: number; y: number }[], closed = false): string {
-  if (pts.length === 0) return ''
-  let d = `M ${pts[0]!.x.toFixed(1)} ${pts[0]!.y.toFixed(1)}`
-  for (let i = 1; i < pts.length; i++) {
-    d += ` L ${pts[i]!.x.toFixed(1)} ${pts[i]!.y.toFixed(1)}`
-  }
-  return closed ? `${d} Z` : d
+interface Cam {
+  k: number
+  px: number
+  py: number
 }
 
-/** 4-point diffraction starlight flare path centered at (0, 0). */
-function starFlarePath(radius: number): string {
-  const r = radius.toFixed(1)
-  const k = (radius * 0.14).toFixed(1)
-  return `M 0 -${r} L ${k} -${k} L ${r} 0 L ${k} ${k} L 0 ${r} L -${k} ${k} L -${r} 0 L -${k} -${k} Z`
+function baseScale(w: number, h: number) {
+  const portrait = w / h < 1.1
+  return portrait ? (h / LAYOUT_H) * 0.94 : Math.min(w / LAYOUT_W, h / LAYOUT_H)
+}
+
+/** Initial camera: whole timeline on wide screens; on narrow ones, fill the height and start at the present. */
+function homeCam(w: number, h: number): Cam {
+  const s = baseScale(w, h)
+  const contentW = LAYOUT_W * s
+  if (contentW <= w) return { k: 1, px: 0, py: 0 }
+  return { k: 1, px: (w - contentW) / 2 - 8, py: 0 }
+}
+
+function viewFor(cam: Cam, w: number, h: number): View {
+  const scale = baseScale(w, h) * cam.k
+  return { scale, tx: (w - LAYOUT_W * scale) / 2 + cam.px, ty: (h - LAYOUT_H * scale) / 2 + cam.py }
 }
 
 export function LineageTree({ graph }: { graph: TreeGraph }) {
-  const [yaw, setYaw] = useState(-0.38)
-  const [pitch, setPitch] = useState(0.28)
-  const [zoom, setZoom] = useState(1.0)
+  const layout = useMemo(() => layoutStrands(graph), [graph])
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const surfaces = useRef<Surfaces | null>(null)
+  const [size, setSize] = useState({ w: 1440, h: 800 })
+  const [cam, setCam] = useState<Cam>({ k: 1, px: 0, py: 0 })
   const [selected, setSelected] = useState<string | null>(null)
   const [hovered, setHovered] = useState<string | null>(null)
-  const drag = useRef<{ x: number; y: number; yaw: number; pitch: number; moved: boolean } | null>(null)
-  const raf = useRef<number | null>(null)
+  const [focusIdx, setFocusIdx] = useState(0)
+  const [reduced, setReduced] = useState(false)
+  const quality = useRef(1)
+  const dirty = useRef(true)
+  const drag = useRef<{ id: number; x: number; y: number; px: number; py: number; moved: boolean } | null>(null)
+  const pinch = useRef(new Map<number, { x: number; y: number }>())
+  const nodeRefs = useRef(new Map<string, SVGGElement>())
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelected(null)
+  const { nodeById, incoming, outgoing, degrees, order } = useMemo(() => {
+    const byId = new Map(graph.nodes.map((n) => [n.id, n]))
+    const inc = new Map<string, TreeEdge[]>()
+    const out = new Map<string, TreeEdge[]>()
+    for (const e of graph.edges) {
+      inc.set(e.to, [...(inc.get(e.to) ?? []), e])
+      out.set(e.from, [...(out.get(e.from) ?? []), e])
     }
-    window.addEventListener('keydown', onKey)
+    const ord = [...graph.nodes].sort((a, b) => (layout.nodes.get(a.id)?.x ?? 0) - (layout.nodes.get(b.id)?.x ?? 0))
+    return { nodeById: byId, incoming: inc, outgoing: out, degrees: computeDegrees(graph), order: ord }
+  }, [graph, layout])
+
+  const focusId = selected ?? hovered
+  const traced = useMemo(() => (focusId ? traceLineage(focusId, incoming, outgoing) : null), [focusId, incoming, outgoing])
+  const view = viewFor(cam, size.w, size.h)
+
+  // Size to the element; reset the camera on first measure.
+  useEffect(() => {
+    const el = stage.current
+    if (!el) return
+    let first = true
+    const ro = new ResizeObserver(([entry]) => {
+      const w = Math.round(entry!.contentRect.width)
+      const h = Math.round(entry!.contentRect.height)
+      setSize({ w, h })
+      if (first) {
+        setCam(homeCam(w, h))
+        first = false
+      }
+      dirty.current = true
+    })
+    ro.observe(el)
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncMotion = () => setReduced(mq.matches)
+    syncMotion()
+    mq.addEventListener('change', syncMotion)
     return () => {
-      window.removeEventListener('keydown', onKey)
-      if (raf.current !== null) cancelAnimationFrame(raf.current)
+      ro.disconnect()
+      mq.removeEventListener('change', syncMotion)
     }
   }, [])
 
-  const { nodeById, incoming, outgoing, degrees } = useMemo(() => {
-    const byId = new Map<string, TreeNode>()
-    for (const node of graph.nodes) byId.set(node.id, node)
-    const inc = new Map<string, TreeEdge[]>()
-    const out = new Map<string, TreeEdge[]>()
-    for (const edge of graph.edges) {
-      inc.set(edge.to, [...(inc.get(edge.to) ?? []), edge])
-      out.set(edge.from, [...(out.get(edge.from) ?? []), edge])
+  // Anything that changes the picture marks it dirty.
+  useEffect(() => {
+    dirty.current = true
+  }, [cam, size, traced, selected, hovered])
+
+  // Render loop: the fibres shimmer slowly; static under reduced motion or when hidden.
+  useEffect(() => {
+    if (!canvas.current) return
+    if (!surfaces.current) {
+      const make = () => document.createElement('canvas')
+      surfaces.current = { main: canvas.current, glow: make(), near: make(), far: make() }
     }
-    return { nodeById: byId, incoming: inc, outgoing: out, degrees: computeDegrees(graph) }
-  }, [graph])
+    const surf = surfaces.current
+    let raf = 0
+    let last = 0
+    const start = performance.now()
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick)
+      const animate = !reduced && document.visibilityState === 'visible'
+      if (!dirty.current && (!animate || now - last < 33)) return
+      last = now
+      dirty.current = false
+      const dpr = Math.min(2, window.devicePixelRatio || 1)
+      sizeSurfaces(surf, size.w, size.h, dpr)
+      const t0 = performance.now()
+      renderTree(surf, layout, viewFor(cam, size.w, size.h), { time: animate ? (now - start) / 1000 : 0, traced, selected, hovered, quality: quality.current }, { ...size, dpr })
+      const dt = performance.now() - t0
+      if (dt > 26) quality.current = Math.max(0.4, quality.current - 0.1)
+      else if (dt < 12) quality.current = Math.min(1, quality.current + 0.02)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [layout, cam, size, traced, selected, hovered, reduced])
 
-  const focusId = selected ?? hovered
-  const traced = useMemo(() => {
-    if (!focusId) return null
-    return traceLineage(focusId, incoming, outgoing)
-  }, [focusId, incoming, outgoing])
-
-  const selectedNode = selected ? nodeById.get(selected) : undefined
-  const directIncoming = useMemo(() => (selected ? (incoming.get(selected) ?? []) : []), [incoming, selected])
-  const directOutgoing = useMemo(() => (selected ? (outgoing.get(selected) ?? []) : []), [outgoing, selected])
-
-  const cosY = Math.cos(yaw)
-  const sinY = Math.sin(yaw)
-  const cosP = Math.cos(pitch)
-  const sinP = Math.sin(pitch)
-
-  const projected = useMemo(() => projectNodes(graph.nodes, yaw, pitch, zoom), [graph.nodes, yaw, pitch, zoom])
-
-  const trunkPath = useMemo(() => {
-    const pts = graph.trunk.map((p) => projectPoint(p, cosY, sinY, cosP, sinP, zoom))
-    return polylinePath(pts)
-  }, [graph.trunk, cosY, sinY, cosP, sinP, zoom])
-
-  const projectedRings = useMemo(() => {
-    const segs = 32
-    return graph.rings.map((ring) => {
-      const pts: { x: number; y: number }[] = []
-      for (let i = 0; i < segs; i++) {
-        const a = (i / segs) * Math.PI * 2
-        const v: Vec3 = { x: ring.radius * Math.cos(a), y: ring.y, z: ring.radius * 0.85 * Math.sin(a) }
-        pts.push(projectPoint(v, cosY, sinY, cosP, sinP, zoom))
-      }
-      const labelPt = projectPoint({ x: ring.radius + 0.22, y: ring.y, z: 0 }, cosY, sinY, cosP, sinP, zoom)
-      return { year: ring.year, path: polylinePath(pts, true), labelPt }
+  const zoomAt = (sx: number, sy: number, factor: number) => {
+    setCam((c) => {
+      const k = clamp(c.k * factor, 1, 7)
+      const v = viewFor(c, size.w, size.h)
+      const lx = (sx - v.tx) / v.scale
+      const ly = (sy - v.ty) / v.scale
+      const nv = viewFor({ ...c, k }, size.w, size.h)
+      return { k, px: c.px + (sx - (lx * nv.scale + nv.tx)), py: c.py + (sy - (ly * nv.scale + nv.ty)) }
     })
-  }, [graph.rings, cosY, sinY, cosP, sinP, zoom])
-
-  const projectedEdges = useMemo(() => {
-    return graph.edges
-      .map((edge) => {
-        const from = projected.get(edge.from)!
-        const to = projected.get(edge.to)!
-        const c1 = projectPoint(edge.cp1, cosY, sinY, cosP, sinP, zoom)
-        const c2 = projectPoint(edge.cp2, cosY, sinY, cosP, sinP, zoom)
-        const depth = (from.depth + to.depth) * 0.5
-        const targetNode = nodeById.get(edge.to)
-        const sourceNode = nodeById.get(edge.from)
-        const weight = Math.max(sourceNode?.weight ?? 1, targetNode?.weight ?? 1)
-        const d = `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} C ${c1.x.toFixed(1)} ${c1.y.toFixed(1)}, ${c2.x.toFixed(1)} ${c2.y.toFixed(1)}, ${to.x.toFixed(1)} ${to.y.toFixed(1)}`
-        return { edge, d, depth, weight, targetKind: targetNode?.kind ?? 'vla' }
-      })
-      .sort((a, b) => b.depth - a.depth)
-  }, [graph.edges, projected, cosY, sinY, cosP, sinP, zoom, nodeById])
-
-  const ordered = useMemo(
-    () => [...graph.nodes].sort((a, b) => (projected.get(b.id)?.depth ?? 0) - (projected.get(a.id)?.depth ?? 0)),
-    [graph.nodes, projected],
-  )
-
-  const connectedSet = useMemo(() => traced?.nodes ?? new Set<string>(), [traced])
-
-  const labels = useMemo(
-    () =>
-      placeLabels(ordered, projected, {
-        selected,
-        connected: connectedSet,
-        degree: degrees,
-        viewportWidth: 1440,
-        viewportHeight: 860,
-      }),
-    [ordered, projected, selected, connectedSet, degrees],
-  )
-
-  const choose = (node: TreeNode) => setSelected(node.id)
-
-  const relationLabel = (rel: TreeEdge['relation']) => {
-    if (rel === 'backbone' || rel === 'built-on') return 'Built on'
-    if (rel === 'component') return 'Includes'
-    if (rel === 'inspired-by') return 'Inspired by'
-    return rel.replace('-', ' ')
   }
 
+  // Wheel zoom around the cursor (non-passive so the page doesn't scroll).
+  useEffect(() => {
+    const el = stage.current
+    if (!el) return
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const rect = el.getBoundingClientRect()
+      zoomAt(e.clientX - rect.left, e.clientY - rect.top, Math.exp(-e.deltaY * 0.0015))
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  })
+
+  // Screen positions and collision-free labels.
+  const projected = useMemo(() => {
+    const m = new Map<string, ProjectedPoint>()
+    for (const n of layout.nodes.values()) m.set(n.id, { x: n.x * view.scale + view.tx, y: n.y * view.scale + view.ty, depth: 0, scale: 1 })
+    return m
+  }, [layout, view.scale, view.tx, view.ty])
+  const labels = useMemo(
+    () => placeLabels(order, projected, { selected, connected: traced?.nodes ?? new Set(), degree: degrees, viewportWidth: size.w, viewportHeight: size.h }),
+    [order, projected, selected, traced, degrees, size],
+  )
+
+  const centerOn = (id: string) => {
+    const p = projected.get(id)
+    if (!p) return
+    if (p.x < 40 || p.x > size.w - 40 || p.y < 40 || p.y > size.h - 40) setCam((c) => ({ ...c, px: c.px + (size.w / 2 - p.x), py: c.py + (size.h / 2 - p.y) }))
+  }
+  const choose = (id: string) => {
+    setSelected(id)
+    centerOn(id)
+  }
+
+  const onNodeKey = (e: ReactKeyboardEvent<SVGGElement>, i: number) => {
+    const here = projected.get(order[i]!.id)!
+    let j: number | null = null
+    if (e.key === 'ArrowRight') j = Math.min(order.length - 1, i + 1)
+    if (e.key === 'ArrowLeft') j = Math.max(0, i - 1)
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      const dir = e.key === 'ArrowUp' ? -1 : 1
+      let best = Infinity
+      order.forEach((n, k) => {
+        const p = projected.get(n.id)!
+        const dy = (p.y - here.y) * dir
+        if (dy <= 4) return
+        const d = dy + Math.abs(p.x - here.x) * 2
+        if (d < best) {
+          best = d
+          j = k
+        }
+      })
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      choose(order[i]!.id)
+      return
+    }
+    if (j !== null) {
+      e.preventDefault()
+      setFocusIdx(j)
+      const id = order[j]!.id
+      nodeRefs.current.get(id)?.focus()
+      setHovered(id)
+      centerOn(id)
+    }
+  }
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.target instanceof Element && e.target.closest('[data-node], button, a, aside')) return
+    pinch.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, px: cam.px, py: cam.py, moved: false }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const pts = pinch.current
+    if (pts.has(e.pointerId)) {
+      const prev = pts.get(e.pointerId)!
+      if (pts.size === 2) {
+        const [a, b] = [...pts.entries()].map(([id, p]) => (id === e.pointerId ? { x: e.clientX, y: e.clientY } : p))
+        const before = [...pts.values()]
+        const d0 = Math.hypot(before[0]!.x - before[1]!.x, before[0]!.y - before[1]!.y)
+        const d1 = Math.hypot(a!.x - b!.x, a!.y - b!.y)
+        const rect = stage.current!.getBoundingClientRect()
+        if (d0 > 0) zoomAt((a!.x + b!.x) / 2 - rect.left, (a!.y + b!.y) / 2 - rect.top, d1 / d0)
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY })
+        return
+      }
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      void prev
+    }
+    const d = drag.current
+    if (!d || d.id !== e.pointerId) return
+    const dx = e.clientX - d.x
+    const dy = e.clientY - d.y
+    if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true
+    setCam((c) => ({ ...c, px: d.px + dx, py: d.py + dy }))
+  }
+  const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    pinch.current.delete(e.pointerId)
+    if (drag.current?.id === e.pointerId) {
+      if (!drag.current.moved) setSelected(null)
+      drag.current = null
+    }
+  }
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const selectedNode = selected ? nodeById.get(selected) : undefined
+  const directIn = selected ? (incoming.get(selected) ?? []) : []
+  const directOut = selected ? (outgoing.get(selected) ?? []) : []
+  const relationLabel = (rel: TreeEdge['relation']) =>
+    rel === 'backbone' || rel === 'built-on' ? 'Built on' : rel === 'component' ? 'Includes' : rel === 'inspired-by' ? 'Inspired by' : rel === 'successor' ? 'Successor of' : rel === 'variant' ? 'Variant of' : 'Related to'
+  const years = `${layout.minYear} to ${layout.maxYear}`
+  const modelCount = graph.nodes.filter((n) => n.kind !== 'foundation').length
+  const foundationCount = graph.nodes.length - modelCount
+
   return (
-    <section aria-label="Interactive model lineage tree" className={styles.fullscreen}>
-      <div
-        className={styles.stage}
-        onPointerDown={(event) => {
-          if (event.pointerType !== 'mouse' || (event.target instanceof Element && event.target.closest('[data-node]'))) return
-          drag.current = { x: event.clientX, y: event.clientY, yaw, pitch, moved: false }
-          event.currentTarget.setPointerCapture(event.pointerId)
-        }}
-        onPointerMove={(event) => {
-          if (!drag.current) return
-          const dx = event.clientX - drag.current.x
-          const dy = event.clientY - drag.current.y
-          if (Math.abs(dx) + Math.abs(dy) > 3) drag.current.moved = true
-          const nextYaw = drag.current.yaw + dx * 0.0055
-          const nextPitch = clamp(drag.current.pitch + dy * 0.004, -0.62, 0.62)
-          if (raf.current !== null) cancelAnimationFrame(raf.current)
-          raf.current = requestAnimationFrame(() => {
-            setYaw(nextYaw)
-            setPitch(nextPitch)
-            raf.current = null
-          })
-        }}
-        onPointerUp={() => {
-          if (drag.current && !drag.current.moved) setSelected(null)
-          drag.current = null
-        }}
-        onDoubleClick={() => {
-          setYaw(-0.38)
-          setPitch(0.28)
-          setZoom(1.0)
-        }}
-        onWheel={(event) => {
-          if (event.ctrlKey) return
-          setZoom((value) => clamp(value - event.deltaY * 0.0009, 0.6, 2.2))
-        }}
-      >
-        <svg
-          viewBox="0 0 1440 860"
-          preserveAspectRatio="xMidYMid meet"
+    <section aria-label="Lineage of robot models" className={styles.fullscreen}>
+      <div ref={stage} className={styles.stage} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onDoubleClick={() => setCam(homeCam(size.w, size.h))}>
+        <canvas
+          ref={canvas}
+          className={styles.canvas}
           role="img"
-          aria-label={`Three-dimensional lineage tree with ${graph.nodes.length} visible nodes`}
-        >
-          <defs>
-            <radialGradient id="space-bg" cx="50%" cy="54%" r="65%">
-              <stop offset="0%" stopColor="#102140" stopOpacity="0.95" />
-              <stop offset="46%" stopColor="#081022" stopOpacity="0.98" />
-              <stop offset="100%" stopColor="#03060e" stopOpacity="1" />
-            </radialGradient>
-            <linearGradient id="trunk-grad" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0%" stopColor="#f5d184" stopOpacity="0.9" />
-              <stop offset="44%" stopColor="#94daff" stopOpacity="0.96" />
-              <stop offset="78%" stopColor="#c4b5ff" stopOpacity="0.94" />
-              <stop offset="100%" stopColor="#eab0ff" stopOpacity="0.78" />
-            </linearGradient>
-            <radialGradient id="star-halo-foundation" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#fff8dc" stopOpacity="0.95" />
-              <stop offset="32%" stopColor="#f6cc78" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#f6cc78" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="star-halo-vla" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-              <stop offset="34%" stopColor="#8fd4ff" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#5aaeff" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="star-halo-wam" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#fff2ff" stopOpacity="0.95" />
-              <stop offset="34%" stopColor="#d896ff" stopOpacity="0.58" />
-              <stop offset="100%" stopColor="#b066ff" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="star-halo-policy" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#effffb" stopOpacity="0.95" />
-              <stop offset="34%" stopColor="#75e8d4" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#42c8b2" stopOpacity="0" />
-            </radialGradient>
-            <filter id="trunk-glow" x="-30%" y="-20%" width="160%" height="140%">
-              <feGaussianBlur stdDeviation="6.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-            <filter id="filament-glow" x="-25%" y="-25%" width="150%" height="150%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          <rect x="0" y="0" width="1440" height="860" fill="url(#space-bg)" />
-
-          {/* Ambient Deep-Space Starfield */}
-          <g className={styles.starfield} aria-hidden="true">
-            {BG_STARS.map((s, i) => (
-              <circle
-                key={i}
-                cx={s.x}
-                cy={s.y}
-                r={s.r}
-                fill="#d8e9ff"
-                opacity={s.o}
-                className={s.twinkle ? styles.twinkle : undefined}
-              />
-            ))}
-          </g>
-
-          {/* 3D Chronological Timeline Rings */}
-          <g className={styles.rings} aria-hidden="true">
-            {projectedRings.map((ring) => (
-              <g key={ring.year}>
-                <path d={ring.path} className={styles.ring} />
-                <text x={ring.labelPt.x.toFixed(1)} y={ring.labelPt.y.toFixed(1)} className={styles.ringYear}>
-                  {ring.year}
-                </text>
-              </g>
-            ))}
-          </g>
-
-          {/* Central Living Luminous Trunk */}
-          <g className={styles.trunkGroup} aria-hidden="true">
-            <path d={trunkPath} className={styles.trunkAura} filter="url(#trunk-glow)" />
-            <path d={trunkPath} className={styles.trunkCore} />
-            <path d={trunkPath} className={styles.trunkPulse} />
-          </g>
-
-          {/* 3D Curved Organic Branches & Many-to-Many Filaments */}
-          <g className={styles.branches}>
-            {projectedEdges.map(({ edge, d, depth, weight, targetKind }, index) => {
-              const isHighlighted = traced !== null && traced.edges.has(edge)
-              const isDim = traced !== null && !isHighlighted
-              const depthFade = clamp(1 - (depth + 3.5) / 14, 0.22, 0.96)
-              const baseWidth = clamp(0.8 + weight * 0.34, 0.9, 2.7) * (0.75 + depthFade * 0.35)
-              const isCross = edge.relation === 'inspired-by' || edge.relation === 'other'
-              const isRoot = edge.relation === 'backbone' || edge.relation === 'component'
-              const strokeColor = isHighlighted
-                ? '#fff5d6'
-                : isRoot
-                  ? '#e6c278'
-                  : isCross
-                    ? '#ca8cff'
-                    : targetKind === 'wam'
-                      ? '#d896ff'
-                      : targetKind === 'latent' || targetKind === 'policy'
-                        ? '#76e6d3'
-                        : '#91d0ff'
-
-              return (
-                <g key={`${edge.from}-${edge.to}-${edge.relation}-${index}`}>
-                  {(isHighlighted || (!isDim && weight >= 2.2)) && (
-                    <path
-                      d={d}
-                      fill="none"
-                      stroke={strokeColor}
-                      strokeWidth={isHighlighted ? baseWidth * 3.2 : baseWidth * 2.3}
-                      strokeOpacity={isHighlighted ? 0.42 : 0.16 * depthFade}
-                      filter="url(#filament-glow)"
-                      className={styles.branchAura}
-                    />
-                  )}
-                  <path
-                    d={d}
-                    fill="none"
-                    stroke={strokeColor}
-                    strokeWidth={isHighlighted ? Math.max(2.1, baseWidth * 1.35) : baseWidth}
-                    strokeOpacity={isHighlighted ? 0.96 : isDim ? 0.08 : (isCross ? 0.44 : 0.66) * depthFade}
-                    strokeDasharray={isCross ? '3 5' : edge.relation === 'variant' ? '2 4' : isRoot ? '5 4' : undefined}
-                    className={styles.branch}
-                  />
-                  {(isHighlighted || (!isDim && weight >= 2.8)) && (
-                    <path
-                      d={d}
-                      fill="none"
-                      stroke={isHighlighted ? '#ffffff' : strokeColor}
-                      strokeWidth={isHighlighted ? 1.7 : 1.15}
-                      strokeOpacity={isHighlighted ? 0.92 : 0.5 * depthFade}
-                      className={styles.branchFlow}
-                    />
-                  )}
-                </g>
-              )
-            })}
-          </g>
-
-          {/* Depth-Sorted Luminous Star Nodes (prominence -> brightness & starlight flare) */}
-          {ordered.map((node) => {
-            const point = projected.get(node.id)!
-            const label = labels.get(node.id)
-            const active = selected === node.id
-            const inTrace = traced !== null && traced.nodes.has(node.id)
-            const dim = traced !== null && !inTrace
-            const hiddenLabel = label ? !label.visible : node.kind === 'foundation'
-
-            // Influence / luminosity scales with node.weight (1.0 -> 5.0)
-            const prominence = clamp((node.weight - 1) / 3.5, 0, 1)
-            const coreR = clamp((2.6 + prominence * 3.8) * point.scale, 2.2, 7.6)
-            const haloR = coreR * (2.6 + prominence * 2.1)
-            const flareR = coreR * (2.8 + prominence * 2.6)
-            const haloId =
-              node.kind === 'foundation'
-                ? 'url(#star-halo-foundation)'
-                : node.kind === 'wam'
-                  ? 'url(#star-halo-wam)'
-                  : node.kind === 'policy' || node.kind === 'latent'
-                    ? 'url(#star-halo-policy)'
-                    : 'url(#star-halo-vla)'
-
+          aria-label={`Timeline of robot model lineages, ${years}: ${modelCount} robot models branching from a trunk of ${foundationCount} foundation models`}
+        />
+        <svg className={styles.overlay} width={size.w} height={size.h} viewBox={`0 0 ${size.w} ${size.h}`} role="group" aria-label="Models on the timeline; use arrow keys to move between them">
+          {layout.years.map((y) => {
+            const x = y.x * view.scale + view.tx
+            return x > -20 && x < size.w + 20 ? (
+              <text key={y.year} x={x} y={size.h - 18} className={styles.year} textAnchor="middle">
+                {y.year}
+              </text>
+            ) : null
+          })}
+          {order.map((n, i) => {
+            const p = projected.get(n.id)!
+            const label = labels.get(n.id)
+            const isSel = selected === n.id
+            const showLabel = (label?.visible ?? false) || isSel || hovered === n.id
+            const dim = traced !== null && !traced.nodes.has(n.id)
             return (
               <g
-                key={node.id}
-                data-node={node.id}
-                data-kind={node.kind}
-                data-label-hidden={hiddenLabel ? 'true' : undefined}
-                className={`${styles.node} ${active ? styles.activeNode : ''} ${inTrace ? styles.tracedNode : ''} ${dim ? styles.dimNode : ''}`}
-                transform={`translate(${point.x.toFixed(1)} ${point.y.toFixed(1)})`}
-                role="button"
-                tabIndex={0}
-                aria-label={`${node.name}, ${node.kind === 'foundation' ? 'foundation model' : node.kind}`}
-                aria-pressed={active}
-                onMouseEnter={() => setHovered(node.id)}
-                onMouseLeave={() => setHovered((cur) => (cur === node.id ? null : cur))}
-                onClick={() => choose(node)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault()
-                    choose(node)
-                  }
+                key={n.id}
+                ref={(el) => {
+                  if (el) nodeRefs.current.set(n.id, el)
+                  else nodeRefs.current.delete(n.id)
                 }}
+                data-node={n.id}
+                data-kind={n.kind}
+                transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}
+                className={`${styles.node} ${dim ? styles.dim : ''} ${isSel ? styles.selected : ''}`}
+                role="button"
+                tabIndex={i === focusIdx ? 0 : -1}
+                aria-label={`${n.name}, ${KIND_LABEL[n.kind]}${n.date ? `, ${n.date.slice(0, 7)}` : ''}`}
+                aria-pressed={isSel}
+                onMouseEnter={() => setHovered(n.id)}
+                onMouseLeave={() => setHovered((h) => (h === n.id ? null : h))}
+                onFocus={() => {
+                  setFocusIdx(i)
+                  setHovered(n.id)
+                }}
+                onBlur={() => setHovered((h) => (h === n.id ? null : h))}
+                onClick={() => choose(n.id)}
+                onKeyDown={(e) => onNodeKey(e, i)}
               >
-                <circle r="11" className={styles.hit} />
-                {/* Radial luminous starlight glow scaled by influence */}
-                <circle
-                  r={active ? haloR * 1.45 : haloR}
-                  fill={haloId}
-                  opacity={active ? 1 : inTrace ? 0.92 : clamp(0.45 + prominence * 0.55, 0.45, 1)}
-                  className={styles.starHalo}
-                />
-                {/* 4-point diffraction spikes on influential / active / traced stars */}
-                {(prominence >= 0.28 || active || inTrace) && (
-                  <path
-                    d={starFlarePath(active ? flareR * 1.35 : flareR)}
-                    className={styles.starFlare}
-                    data-kind={node.kind}
-                    opacity={active ? 0.95 : clamp(0.38 + prominence * 0.58, 0.38, 0.92)}
-                  />
-                )}
-                {/* Star body + white-hot incandescent center */}
-                <circle r={coreR} className={styles.mark} data-kind={node.kind} />
-                <circle r={Math.max(1.2, coreR * 0.48)} fill="#ffffff" className={styles.starCore} />
-                {(!hiddenLabel || active || hovered === node.id) && (
-                  <text x={label?.dx ?? 11} y={label?.dy ?? 4} textAnchor={label?.anchor ?? 'start'}>
-                    {node.name}
+                <circle r={13} className={styles.hit} />
+                <circle r={9} className={styles.ring} />
+                {showLabel && (
+                  <text x={label?.dx ?? 11} y={label?.dy ?? 4} textAnchor={label?.anchor ?? 'start'} className={n.kind === 'foundation' ? styles.foundationLabel : styles.label}>
+                    {n.name}
                   </text>
                 )}
               </g>
@@ -451,17 +354,39 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
         </svg>
       </div>
 
-      {/* Minimal floating glass details card — appears only when a star is selected */}
+      <div className={styles.legend} aria-hidden="true">
+        {(['vla', 'wam', 'policy', 'latent'] as const).map((k) => (
+          <span key={k} className={styles.legendItem}>
+            <span className={styles.legendSwatch} style={{ background: `rgb(${KIND_RGB[k].join(',')})` }} />
+            {KIND_LABEL[k] === 'vla' ? 'VLA' : KIND_LABEL[k]}
+          </span>
+        ))}
+        <span className={styles.legendItem}>
+          <span className={styles.legendSwatch} style={{ background: '#eef6ff' }} />
+          trunk: foundation models
+        </span>
+      </div>
+
+      <div className={styles.zoom}>
+        <button type="button" onClick={() => zoomAt(size.w / 2, size.h / 2, 1.5)} aria-label="Zoom in">
+          +
+        </button>
+        <button type="button" onClick={() => zoomAt(size.w / 2, size.h / 2, 1 / 1.5)} aria-label="Zoom out">
+          −
+        </button>
+        <button type="button" onClick={() => setCam(homeCam(size.w, size.h))}>
+          Reset
+        </button>
+      </div>
+
       {selectedNode && (
         <aside className={styles.card} aria-live="polite" aria-label={`Details for ${selectedNode.name}`}>
           <div className={styles.cardHead}>
             <div>
               <strong>{selectedNode.name}</strong>
               <span className={styles.meta}>
-                {selectedNode.kind === 'foundation'
-                  ? `Foundation${selectedNode.family ? ` · ${selectedNode.family}` : ''}`
-                  : selectedNode.kind.toUpperCase()}
-                {selectedNode.date ? ` · ${selectedNode.date.slice(0, 7)}` : ''}
+                <span>{selectedNode.kind === 'foundation' ? `Foundation model${selectedNode.family ? `, ${selectedNode.family}` : ''}` : KIND_LABEL[selectedNode.kind] === 'vla' ? 'VLA' : KIND_LABEL[selectedNode.kind]}</span>
+                {selectedNode.date && <span>{selectedNode.date.slice(0, 7)}</span>}
               </span>
             </div>
             <button type="button" className={styles.close} onClick={() => setSelected(null)} aria-label="Clear selection">
@@ -469,38 +394,34 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
             </button>
           </div>
           <div className={styles.relationships}>
-            {directIncoming.map((edge, index) => {
-              const parent = nodeById.get(edge.from)
+            {directIn.map((e, i) => {
+              const parent = nodeById.get(e.from)
               return (
-                <span key={`in-${index}`} className={styles.relItem}>
-                  {relationLabel(edge.relation)}{' '}
-                  <button type="button" className={styles.nodeJump} onClick={() => parent && choose(parent)}>
-                    {parent?.name ?? edge.from}
+                <span key={`in-${i}`} className={styles.relItem}>
+                  {relationLabel(e.relation)}{' '}
+                  <button type="button" className={styles.nodeJump} onClick={() => parent && choose(parent.id)}>
+                    {parent?.name ?? e.from}
                   </button>
-                  {edge.source && (
-                    <>
-                      {' '}
-                      ·{' '}
-                      <a href={edge.source} target="_blank" rel="noreferrer">
-                        source
-                      </a>
-                    </>
+                  {e.source && (
+                    <a href={e.source} target="_blank" rel="noreferrer" className={styles.sourceLink}>
+                      source
+                    </a>
                   )}
                 </span>
               )
             })}
-            {directOutgoing.slice(0, 8).map((edge, index) => {
-              const child = nodeById.get(edge.to)
+            {directOut.slice(0, 8).map((e, i) => {
+              const child = nodeById.get(e.to)
               return (
-                <span key={`out-${index}`} className={styles.relItem}>
-                  {edge.relation === 'inspired-by' ? 'Inspired' : 'Used by'}{' '}
-                  <button type="button" className={styles.nodeJump} onClick={() => child && choose(child)}>
-                    {child?.name ?? edge.to}
+                <span key={`out-${i}`} className={styles.relItem}>
+                  {e.relation === 'inspired-by' ? 'Inspired' : 'Used by'}{' '}
+                  <button type="button" className={styles.nodeJump} onClick={() => child && choose(child.id)}>
+                    {child?.name ?? e.to}
                   </button>
                 </span>
               )
             })}
-            {directOutgoing.length > 8 && <span className={styles.meta}>+{directOutgoing.length - 8} more descendants</span>}
+            {directOut.length > 8 && <span className={styles.meta}>and {directOut.length - 8} more</span>}
           </div>
           <div className={styles.cardLinks}>
             {selectedNode.href && <Link href={selectedNode.href}>Open model</Link>}

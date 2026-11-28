@@ -28,9 +28,19 @@ for (const m of models) {
   const l = await layoutModel(m)
   if (l) layouts[m.id] = l
 }
+const lineageLayouts: Record<string, ModelLayouts> = {}
+for (const lineage of catalog.lineages) {
+  const members = lineage.spine.map((id) => models.find((m) => m.id === id)).filter((m): m is (typeof models)[number] => !!m?.architecture)
+  if (!members.length) continue
+  const components = [...new Map(members.flatMap((m) => m.architecture!.components).map((c) => [c.id, c])).values()]
+  const edges = [...new Map(members.flatMap((m) => m.architecture!.edges).map((e) => [`${e.from}|${e.to}|${e.carries}`, e])).values()]
+  const synthetic = { ...members[0]!, architecture: { ...members[0]!.architecture!, components, edges, systems: [] } }
+  const layout = await layoutModel(synthetic)
+  if (layout) lineageLayouts[lineage.id] = layout
+}
 
 const { files: _files, ...rest } = catalog
-const site: SiteData = { ...rest, models, layouts, generatedAt: new Date().toISOString() }
+const site: SiteData = { ...rest, models, layouts, lineageLayouts, generatedAt: new Date().toISOString() }
 mkdirSync('generated', { recursive: true })
 writeFileSync(path.join('generated', 'site.json'), JSON.stringify(site))
 await writeSearchIndex(site, path.join('public', 'search'))

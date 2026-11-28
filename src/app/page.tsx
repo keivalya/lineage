@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div className={styles.page}>
       <h1 className={styles.h1}>Every vision-language-action, world-action and large behavior model, drawn from its papers.</h1>
-      <LineageRiver models={site.models} lanes={site.lanes} capabilities={site.capabilities} sources={site.sources} />
+      <LineageRiver models={site.models} lanes={site.lanes} capabilities={site.capabilities} sources={site.sources} layouts={site.layouts} />
       <section aria-label="All models, newest first" className={styles.index}>
         <ol className={styles.list}>
           {models.map((m) => (

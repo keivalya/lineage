@@ -20,5 +20,5 @@ export default async function EvolvePage({ params }: { params: Promise<{ lineage
   if (!l) notFound()
   const pages = l.spine.map((id) => buildPageData(site, id)).filter((x): x is NonNullable<typeof x> => !!x)
   const deltas = pages.map((p, i) => i ? diff(pages[i - 1]!.model, p.model).summary.map((x) => x.text).slice(0, 6) : [])
-  return <Suspense fallback={null}><EvolveView label={l.label} pages={pages} deltas={deltas} /></Suspense>
+  return <Suspense fallback={null}><EvolveView label={l.label} pages={pages} deltas={deltas} unionLayout={site.lineageLayouts?.[l.id] ?? null} /></Suspense>
 }

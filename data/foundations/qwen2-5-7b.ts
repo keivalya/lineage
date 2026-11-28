@@ -8,7 +8,8 @@ export default defineFoundation({
   date: reported('2024-09-19', src('qwen2024qwen25', '§1')),
   family: 'llm',
   params: reported(7_000_000_000, src('qwen2024qwen25', '§2'), { asReported: '7B' }),
-  summary: 'Open-weights multilingual language model series serving as the text backbone for Qwen2.5-VL and Molmo.',
+  summary: 'Open-weights multilingual language model series serving as the text backbone for Qwen2.5-VL and MolmoAct-7B-D.',
+  parents: [{ parent: 'qwen2-7b', relation: 'successor', sources: [src('qwen2024qwen25', '§1')] }],
   links: { paper: 'https://arxiv.org/abs/2412.15115' },
   lastVerified: '2026-11-28',
 })

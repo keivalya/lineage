@@ -9,7 +9,10 @@ export default defineFoundation({
   family: 'vlm',
   params: reported(1_340_000_000, src('nvidia2025isaacgr00t', '§2.1'), { asReported: '1.34B' }),
   summary: 'Compact NVIDIA vision-language model pairing SigLIP-2 with SmolLM2 as the System 2 backbone of GR00T N1.',
-  parents: [{ parent: 'smollm2', relation: 'component', sources: [src('nvidia2025isaacgr00t', '§2.1')] }],
+  parents: [
+    { parent: 'smollm2', relation: 'component', sources: [src('nvidia2025isaacgr00t', '§2.1')] },
+    { parent: 'siglip-2', relation: 'component', sources: [src('nvidia2025isaacgr00t', '§2.1')] },
+  ],
   links: { paper: 'https://arxiv.org/abs/2501.14818' },
   lastVerified: '2026-11-28',
 })

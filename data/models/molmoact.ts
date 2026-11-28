@@ -13,9 +13,13 @@ export default defineModel({
   facets: {
     class: { primary: 'vla', also: [] },
     actionRep: reported({ primary: 'discrete-bins', also: [] }, P('§3')),
-    backbone: reported({ family: 'vlm', name: 'Molmo-7B', ref: 'molmo-7b' }, P('§3')),
+    backbone: reported({ family: 'vlm', name: 'SigLIP 2 + Qwen2.5-7B (MolmoAct-7B-D)', ref: 'qwen2-5-7b' }, P('§3')),
   },
-  summary: 'Action reasoning model built on Molmo-7B that predicts depth-aware tokens and 2D spatial trajectory traces before acting.',
+  summary: 'Action reasoning model built on SigLIP 2 and Qwen2.5-7B that predicts depth-aware tokens and 2D spatial trajectory traces before acting.',
+  lineage: [
+    { parent: 'siglip-2', relation: 'built-on', delta: 'Encodes visual observations with ViT-So400M/14 SigLIP 2 in MolmoAct-7B-D.', sources: [P('§3'), src('tschannen2025siglip2', '§2')] },
+    { parent: 'molmo-7b', relation: 'inspired-by', delta: 'Extends the Molmo VLM architecture and PixMo spatial grounding to action reasoning.', sources: [P('§3')] },
+  ],
   architecture: {
     components: [],
     edges: [],

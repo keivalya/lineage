@@ -16,7 +16,11 @@ export default defineModel({
   },
   summary: 'Generative video-language-action model pretrained on 38M internet video clips before joint video and action trajectory fine-tuning.',
   delta: 'Scales GR-1 video pretraining to 38M web video clips and adds multi-task action trajectory generation.',
-  lineage: [{ parent: 'gr-1', relation: 'successor', delta: 'Scales video pretraining to 38M internet video clips for multi-task manipulation.', sources: [P('§1')] }],
+  lineage: [
+    { parent: 'gr-1', relation: 'successor', delta: 'Scales video pretraining to 38M internet video clips for multi-task manipulation.', sources: [P('§1')] },
+    { parent: 'clip-vit', relation: 'built-on', delta: 'Uses a frozen CLIP text encoder to encode language instructions.', sources: [P('§3.1')] },
+    { parent: 'vqgan', relation: 'built-on', delta: 'Tokenizes video frames into discrete visual tokens with a frozen VQGAN.', sources: [P('§3.1'), src('esser2021vqgan', '§3')] },
+  ],
   architecture: {
     components: [],
     edges: [],

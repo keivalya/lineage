@@ -487,6 +487,10 @@ export default defineModel({
         'Applies the π0 flow-matching action recipe in a diffusion transformer that cross-attends to middle-layer Eagle-2 features, with per-embodiment state and action encoders.',
       sources: [P('§2.1', 'As in Black et al. (2024), the Action Encoder MLP also encodes the diffusion timestep')],
     },
+    { parent: 'flow-matching-2022', relation: 'built-on', delta: 'Trains the System 1 action module with conditional flow matching.', sources: [P('§2'), src('lipman2022flow', '§3')] },
+    { parent: 'dit', relation: 'built-on', delta: 'Uses a Diffusion Transformer (DiT) to denoise robot action chunks.', sources: [P('§2')] },
+    { parent: 'act', relation: 'inspired-by', delta: 'Processes continuous motor commands as temporal action chunks.', sources: [P('§2.1')] },
+    { parent: 'lapa', relation: 'inspired-by', delta: 'Pretrains on human videos using VQ-VAE latent actions treated as a LAPA embodiment.', sources: [P('§2.2')] },
   ],
   links: {
     paper: 'https://arxiv.org/abs/2503.14734',

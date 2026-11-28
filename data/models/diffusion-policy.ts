@@ -18,6 +18,11 @@ export default defineModel({
     }),
   },
   summary: 'Represents visuomotor policies as conditional denoising diffusion processes over continuous action chunks for multimodal contact-rich tasks.',
+  lineage: [
+    { parent: 'ddpm', relation: 'built-on', delta: 'Adapts conditional denoising diffusion to continuous robot action sequences.', sources: [P('Section 2.1–2.3: Diffusion Policy Formulation'), src('ho2020denoising', 'Section 2: Background')] },
+    { parent: 'ddim', relation: 'built-on', delta: 'Uses DDIM sampling to accelerate real-world policy inference.', sources: [P('Section 3.4: Accelerating Inference for Real-time Control'), src('song2020ddim', 'Section 4.2: Accelerated generation processes')] },
+    { parent: 'improved-ddpm', relation: 'built-on', delta: 'Adopts the cosine noise schedule for denoising action sequences.', sources: [P('Section 3.3: Noise Schedule'), src('nichol2021improved', 'Section 3.2: Improving the Noise Schedule')] },
+  ],
   architecture: {
     components: [],
     edges: [],

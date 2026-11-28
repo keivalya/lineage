@@ -16,6 +16,10 @@ export default defineModel({
     backbone: reported({ family: 'scratch', name: 'CVAE Transformer' }, P('§3')),
   },
   summary: 'Action Chunking with Transformers predicting horizons of continuous bimanual actions with temporal ensembling for fine-grained manipulation.',
+  lineage: [
+    { parent: 'transformer-2017', relation: 'built-on', delta: 'Uses a Transformer encoder-decoder inside a CVAE to predict temporal action chunks.', sources: [P('§3')] },
+    { parent: 'resnet', relation: 'built-on', delta: 'Encodes multi-view RGB camera observations with ResNet-18 backbones.', sources: [P('§3')] },
+  ],
   architecture: {
     components: [],
     edges: [],

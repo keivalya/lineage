@@ -9,6 +9,7 @@ export default defineFoundation({
   family: 'video-generation',
   params: reported(2_000_000_000, src('nvidia2025cosmos', '§3'), { asReported: '2B' }),
   summary: 'NVIDIA video world foundation model predicting future visual states, used in Cosmos Policy and mimic-video.',
+  parents: [{ parent: 'dit', relation: 'built-on', sources: [src('nvidia2025cosmos', '§3')] }],
   links: { paper: 'https://arxiv.org/abs/2501.03575' },
   lastVerified: '2026-11-28',
 })

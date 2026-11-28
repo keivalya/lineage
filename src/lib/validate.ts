@@ -326,9 +326,9 @@ export function validateCatalog(raw: RawCatalog, opts: ValidateOptions): Validat
 
     // lineage
     m.lineage?.forEach((e, i) => {
-      ref(f, ['models', 'methods'], e.parent, `lineage.${i}.parent`)
+      ref(f, ['models', 'methods', 'foundations'], e.parent, `lineage.${i}.parent`)
       if (e.parent === m.id) err(f, 'a model cannot be its own parent', `lineage.${i}.parent`)
-      const parent = models.get(e.parent)
+      const parent = models.get(e.parent) ?? foundations.get(e.parent)
       if (parent?.date.value && m.date.value && compareDates(m.date.value, parent.date.value) < 0) {
         const msg = `dated before its parent "${e.parent}"`
         if (e.relation === 'successor' || e.relation === 'variant') err(f, msg, `lineage.${i}`)

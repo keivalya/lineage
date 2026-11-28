@@ -38,7 +38,7 @@
 .node {
   cursor: pointer;
   outline: none;
-  transition: opacity 160ms ease-out;
+  transition: opacity 180ms ease-out, transform 160ms ease-out;
 }
 .hit {
   fill: transparent;
@@ -58,6 +58,7 @@
 .node:focus-visible .ring {
   stroke-width: 2;
 }
+.node:active { transform: scale(1.12); }
 
 .label,
 .foundationLabel {

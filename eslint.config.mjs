@@ -16,6 +16,11 @@ export default defineConfig([
     },
   },
   {
+    // Tests build deliberately invalid fixtures, so loose types are allowed there.
+    files: ['tests/**'],
+    rules: { '@typescript-eslint/no-explicit-any': 'off' },
+  },
+  {
     // elkjs is large and only runs at build time.
     files: ['src/app/**', 'src/components/**'],
     rules: {

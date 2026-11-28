@@ -428,17 +428,20 @@ export class LineageScene {
   }
 
   // ── camera ──
+  private modernFocus = true
+  private introAwaitingFirstFrame = false
+
   private overview(aspect: number): CamState {
     if (aspect < 1.1) {
-      const [a, b] = this.layout.span
-      return { target: [(a + b) / 2, 0, 0], radius: Math.max(24, 14 / aspect), yaw: 0.15, pitch: 0.08 }
+      const [a, b] = this.layout.focusSpan
+      return { target: [(a + b) / 2 + 1, 0, 0], radius: Math.max(24, 14 / aspect), yaw: 0.15, pitch: 0.08 }
     }
-    const [a, b] = this.layout.span
-    return { target: [(a + b) / 2 + 1.1, 0.25, 0], radius: 12.8, yaw: 0.5, pitch: 0.13 }
+    const [a, b] = this.layout.focusSpan
+    return { target: [(a + b) / 2 + 2.5, 0.25, 0], radius: 12.8, yaw: 0.5, pitch: 0.13 }
   }
 
   private introStart(): CamState {
-    const x = this.layout.span[0] + 0.8
+    const x = this.layout.focusSpan[0] + 0.8
     return { target: trunkAt(x), radius: this.w / this.h < 1.1 ? 5 : 3.4, yaw: 1.15, pitch: 0.05 }
   }
 
@@ -475,6 +478,7 @@ export class LineageScene {
   }
 
   orbit(dx: number, dy: number) {
+    this.modernFocus = false
     this.interact()
     this.tween = null
     this.cam.yaw -= dx * 0.005
@@ -482,6 +486,7 @@ export class LineageScene {
   }
 
   pan(dx: number, dy: number) {
+    this.modernFocus = false
     this.interact()
     this.tween = null
     const k = this.cam.radius * 0.0011
@@ -496,6 +501,7 @@ export class LineageScene {
   }
 
   dolly(factor: number) {
+    this.modernFocus = false
     this.interact()
     this.tween = null
     this.cam.radius = clamp(this.cam.radius * factor, 2.4, 48)
@@ -508,6 +514,7 @@ export class LineageScene {
   }
 
   flyTo(id: string) {
+    this.modernFocus = false
     const n = this.layout.nodes.get(id)
     if (!n) return
     this.interact()
@@ -515,6 +522,7 @@ export class LineageScene {
   }
 
   reset() {
+    this.modernFocus = true
     this.interact()
     this.go(this.overview(this.w / this.h), 1.3)
   }
@@ -564,10 +572,12 @@ export class LineageScene {
     this.camera.updateProjectionMatrix()
     for (const m of [this.nodeMat, this.sparkMat]) m.uniforms.uPixelRatio!.value = pr
     if (first || orientationChanged) {
+      this.modernFocus = true
       const home = this.overview(this.w / this.h)
       if (first && this.opts.intro && !this.opts.reducedMotion) {
         this.cam = this.introStart()
         this.tween = { from: this.introStart(), to: home, start: performance.now(), dur: 4400 }
+        this.introAwaitingFirstFrame = true
       } else { this.cam = home; this.tween = null }
     }
     this.dirty = true
@@ -581,6 +591,8 @@ export class LineageScene {
     const animating = !this.opts.reducedMotion
     if (!animating && !this.dirty && !this.tween) return
 
+    const startingIntro = this.introAwaitingFirstFrame && this.introPlaying
+    if (startingIntro && this.tween) this.tween.start = now
     if (this.tween) {
       const k = ease(clamp((now - this.tween.start) / this.tween.dur, 0, 1))
       const { from, to } = this.tween
@@ -603,6 +615,10 @@ export class LineageScene {
 
     for (const m of [this.fibreMat, this.trunkMat, this.highlightMat, this.nodeMat, this.sparkMat]) m.uniforms.uTime!.value = t
     this.composer.render()
+    if (startingIntro) {
+      if (this.tween) this.tween.start = performance.now()
+      this.introAwaitingFirstFrame = false
+    }
     this.dirty = false
 
     // Project nodes and year ticks for the HTML overlay.
@@ -613,14 +629,14 @@ export class LineageScene {
       p.y = (1 - this.v.y) * 0.5 * this.h
       const c = this.camera.position
       p.depth = Math.hypot(c.x - n.pos[0], c.y - n.pos[1], c.z - n.pos[2])
-      p.visible = this.v.z < 1 && p.x > -40 && p.x < this.w + 40 && p.y > -40 && p.y < this.h + 40
+      p.visible = (!this.modernFocus || n.pos[0] >= this.layout.focusSpan[0]) && this.v.z < 1 && p.x > -40 && p.x < this.w + 40 && p.y > -40 && p.y < this.h + 40
     }
     this.layout.years.forEach((y, i) => {
       this.v.set(y.x, -3.55, 0).project(this.camera)
       const out = this.years[i]!
       out.x = (this.v.x + 1) * 0.5 * this.w
       out.y = (1 - this.v.y) * 0.5 * this.h
-      out.visible = this.v.z < 1 && out.x > 0 && out.x < this.w && out.y > 0 && out.y < this.h
+      out.visible = (!this.modernFocus || y.year >= 2019) && this.v.z < 1 && out.x > 0 && out.x < this.w && out.y > 0 && out.y < this.h
     })
     this.opts.onFrame(this.projected, this.years, this.w, this.h)
   }

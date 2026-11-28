@@ -11,10 +11,11 @@ const graph = buildTreeGraph(models, catalog.sources, catalog.foundations)
 const layout = layoutStrands(graph)
 
 describe('luminous timeline layout', () => {
-  it('places every node inside the canvas, deterministically', () => {
+  it('frames modern nodes and places earlier history to the left, deterministically', () => {
     expect(layout.nodes.size).toBe(graph.nodes.length)
     for (const n of layout.nodes.values()) {
-      expect(n.x).toBeGreaterThanOrEqual(0)
+      if ((yearFraction(graph.nodes.find(node => node.id === n.id)?.date) ?? 2019) >= 2019) expect(n.x).toBeGreaterThanOrEqual(0)
+      else expect(n.x).toBeLessThan(layout.focusStartX)
       expect(n.x).toBeLessThanOrEqual(LAYOUT_W)
       expect(n.y).toBeGreaterThanOrEqual(0)
       expect(n.y).toBeLessThanOrEqual(LAYOUT_H)

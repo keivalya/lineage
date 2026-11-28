@@ -9,7 +9,9 @@ export default defineFoundation({
   family: 'video-generation',
   params: reported(14_000_000_000, src('wan2025wan', '§3'), { asReported: '14B' }),
   summary: 'Open 14B image-to-video diffusion transformer with umT5-XXL conditioning, used as the backbone of DreamZero.',
-  parents: [{ parent: 'umt5-xxl', relation: 'component', sources: [src('wan2025wan', '§3.1')] }],
+  parents: [
+    { parent: "dit", relation: "inspired-by", sources: [src("wan2025wan", "Section 1: Introduction; core design inspired by Diffusion Transformers")] },
+{ parent: 'umt5-xxl', relation: 'component', sources: [src('wan2025wan', '§3.1')] }],
   links: { paper: 'https://arxiv.org/abs/2503.20314' },
   lastVerified: '2026-11-28',
 })

@@ -25,3 +25,13 @@ describe('foundation timeline continuity', () => {
     expect(unknown.date).toBeUndefined()
   })
 })
+
+it('keeps the modern landing range fixed when earlier history is added', () => {
+  const recent: TreeGraph = { nodes: [node('t5', '2019-10-23'), node('modern', '2025-01-01'), node('latest', '2026-11-01')], edges: [], trunk: [], rings: [] }
+  const extended: TreeGraph = { ...recent, nodes: [node('old', '1986-10-09'), node('older-context', '1997-11-15'), ...recent.nodes] }
+  const before = layoutStrands(recent), after = layoutStrands(extended)
+  expect(after.minYear).toBe(1986)
+  expect(after.focusStartX).toBe(before.focusStartX)
+  for (const model of recent.nodes) expect(after.nodes.get(model.id)!.x).toBe(before.nodes.get(model.id)!.x)
+  expect(after.nodes.get('old')!.x).toBeLessThan(0)
+})

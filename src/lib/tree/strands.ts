@@ -42,6 +42,7 @@ export interface StrandLayout {
   width: number
   height: number
   minYear: number
+  focusStartX: number
   maxYear: number
   years: { year: number; x: number }[]
   nodes: Map<string, StrandNode>
@@ -81,13 +82,16 @@ export function layoutStrands(graph: TreeGraph, W = LAYOUT_W, H = LAYOUT_H): Str
   const minYear = Math.floor(dated[0]!)
   const maxYear = dated[dated.length - 1]! + 0.25
   // Time axis: a blend of linear time and the smoothed density of releases, so crowded years get room.
+  const focusYear = 2019
+  const recent = dated.filter(date => date >= focusYear)
+  const densityDates = recent.length ? recent : dated
   const phi = (z: number) => 0.5 * (1 + Math.tanh(0.7978845608 * (z + 0.044715 * z * z * z)))
   const sigma = 0.45
-  const cdf = (yf: number) => dated.reduce((acc, d) => acc + phi((yf - d) / sigma), 0) / dated.length
-  const c0 = cdf(minYear)
+  const cdf = (yf: number) => densityDates.reduce((acc, d) => acc + phi((yf - d) / sigma), 0) / densityDates.length
+  const c0 = cdf(focusYear)
   const c1 = cdf(maxYear)
-  const unit = (yf: number) => 0.42 * ((yf - minYear) / (maxYear - minYear)) + 0.58 * ((cdf(yf) - c0) / (c1 - c0))
-  const xAt = (yf: number) => PAD_X + unit(yf) * (W - 2 * PAD_X)
+  const unit = (yf: number) => 0.42 * ((yf - focusYear) / (maxYear - focusYear)) + 0.58 * ((cdf(yf) - c0) / (c1 - c0))
+  const xAt = (yf: number) => yf < focusYear ? PAD_X + (yf - focusYear) * W * 0.045 : PAD_X + unit(yf) * (W - 2 * PAD_X)
   // Unknown release dates are placed just before their earliest dated use, never
   // assigned a fabricated date or piled into the oldest year on the timeline.
   const outgoing = new Map<string, string[]>()
@@ -245,7 +249,7 @@ export function layoutStrands(graph: TreeGraph, W = LAYOUT_W, H = LAYOUT_H): Str
   const years: { year: number; x: number }[] = []
   for (let y = Math.ceil(minYear); y <= maxYear; y++) years.push({ year: y, x: xAt(y) })
 
-  return { width: W, height: H, minYear, maxYear: Math.floor(dated[dated.length - 1]!), years, nodes, edges, trunk, trunkX: [trunk[0]!.x, trunk[trunk.length - 1]!.x], tips }
+  return { width: W, height: H, minYear, focusStartX: xAt(focusYear), maxYear: Math.floor(dated[dated.length - 1]!), years, nodes, edges, trunk, trunkX: [trunk[0]!.x, trunk[trunk.length - 1]!.x], tips }
 }
 
 export function bezierAt(e: { from: Pt; c1: Pt; c2: Pt; to: Pt }, t: number): Pt {

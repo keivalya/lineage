@@ -243,11 +243,27 @@ export function buildTreeGraph(models: ModelView[], sources: Source[], foundatio
     outgoing.set(e.from, [...(outgoing.get(e.from) ?? []), e])
   }
 
-  // Assign branch weights based on total outgoing degree so major trunk hubs shine thicker.
+  // Assign star prominence weight from transitive downstream influence + direct degree.
+  const descendantCount = (startId: string): number => {
+    const visited = new Set<string>()
+    const queue = [startId]
+    while (queue.length > 0) {
+      const cur = queue.shift()!
+      for (const edge of outgoing.get(cur) ?? []) {
+        if (!visited.has(edge.to)) {
+          visited.add(edge.to)
+          queue.push(edge.to)
+        }
+      }
+    }
+    return visited.size
+  }
+
   for (const node of [...activeFoundations, ...modelNodes]) {
+    const reach = descendantCount(node.id)
     const outDeg = outgoing.get(node.id)?.length ?? 0
     const inDeg = incoming.get(node.id)?.length ?? 0
-    node.weight = 1 + Math.min(3.5, outDeg * 0.45 + inDeg * 0.15)
+    node.weight = 1 + Math.min(4.0, Math.sqrt(reach) * 0.72 + outDeg * 0.25 + inDeg * 0.1)
   }
 
   // Root system (foundations) organized by paradigm sector around the trunk collar:

@@ -29,7 +29,7 @@ export interface LabelOptions {
   padding?: number
 }
 
-/** Project a single 3D point into the 1000x680 SVG stage. */
+/** Project a single 3D point into the widescreen 1440x860 full-viewport SVG stage. */
 export function projectPoint(
   point: Vec3,
   cosY: number,
@@ -42,10 +42,10 @@ export function projectPoint(
   const rz = point.x * sinY + point.z * cosY
   const ry = point.y * cosP - rz * sinP
   const depth = point.y * sinP + rz * cosP
-  const perspective = 10 / (10 + depth)
+  const perspective = 10.5 / (10.5 + depth)
   return {
-    x: 500 + rx * 92 * zoom * perspective,
-    y: 350 - ry * 86 * zoom * perspective,
+    x: 720 + rx * 145 * zoom * perspective,
+    y: 445 - ry * 124 * zoom * perspective,
     depth,
     scale: perspective,
   }
@@ -87,8 +87,8 @@ export function placeLabels(
   projected: ReadonlyMap<string, ProjectedPoint>,
   opts: LabelOptions,
 ): Map<string, LabelPlacement> {
-  const W = opts.viewportWidth ?? 1000
-  const H = opts.viewportHeight ?? 680
+  const W = opts.viewportWidth ?? 1440
+  const H = opts.viewportHeight ?? 860
   const charW = opts.charWidth ?? 6.8
   const labelH = opts.labelHeight ?? 14
   const pad = opts.padding ?? 3

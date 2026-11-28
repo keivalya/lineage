@@ -377,7 +377,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
             <div>
               <strong>{selectedNode.name}</strong>
               <span className={styles.meta}>
-                <span>{selectedNode.kind === 'foundation' ? `Foundation model${selectedNode.family ? `, ${selectedNode.family}` : ''}` : selectedNode.kind === 'vla' ? 'VLA' : KIND_LABEL[selectedNode.kind]}</span>
+                <span>{selectedNode.kind === 'foundation' ? `${selectedNode.historical ? 'Historical work' : 'Foundation model'}${selectedNode.family ? `, ${selectedNode.family}` : ''}` : selectedNode.kind === 'vla' ? 'VLA' : KIND_LABEL[selectedNode.kind]}</span>
                 {selectedNode.date && <span>{selectedNode.date.slice(0, 7)}</span>}
               </span>
             </div>
@@ -385,6 +385,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
               ×
             </button>
           </div>
+          {selectedNode.historical && <p className={styles.historySummary}>{selectedNode.summary}</p>}
           <Relationships key={selectedNode.id} incoming={directIn} outgoing={directOut} nodes={nodeById} choose={choose} />
           <div className={styles.cardLinks}>
             {selectedNode.href && <Link href={selectedNode.href}>Open model</Link>}

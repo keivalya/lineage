@@ -9,6 +9,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import type { TreeKind } from './graph'
+import { foundationGrowth, smoothstep } from './growth'
 import { bezier3, trunkAt, type SpaceEdge, type SpaceLayout, type V3 } from './space'
 
 export interface Projected {
@@ -208,7 +209,7 @@ function fibreGeometry(edges: SpaceEdge[], mode: Mode): THREE.BufferGeometry {
           pos.push(p[0], p[1], p[2])
           tan.push(t[0], t[1], t[2])
           par.push(j / segs, phase, a, len)
-          col.push(rgb[0], rgb[1], rgb[2], alpha)
+          col.push(rgb[0], rgb[1], rgb[2], alpha * (mode === 'base' ? smoothstep(0, 0.16, j / segs) * smoothstep(0, 0.16, 1 - j / segs) : 1))
         }
       }
     }
@@ -221,7 +222,7 @@ function fibreGeometry(edges: SpaceEdge[], mode: Mode): THREE.BufferGeometry {
   return g
 }
 
-function trunkGeometry(x0: number, x1: number): THREE.BufferGeometry {
+function trunkGeometry(x0: number, x1: number, releases: number[]): THREE.BufferGeometry {
   const pos: number[] = []
   const tan: number[] = []
   const par: number[] = []
@@ -230,6 +231,7 @@ function trunkGeometry(x0: number, x1: number): THREE.BufferGeometry {
   const len = x1 - x0
   const pts: V3[] = []
   for (let i = 0; i <= segs; i++) pts.push(trunkAt(x0 + (i / segs) * len))
+  const growth = pts.map(p => foundationGrowth(p[0], releases))
   const strands = 26
   for (let s = 0; s < strands; s++) {
     const core = s < 6
@@ -244,8 +246,11 @@ function trunkGeometry(x0: number, x1: number): THREE.BufferGeometry {
         const b = pts[Math.min(segs, j + 1)]!
         pos.push(p[0], p[1], p[2])
         tan.push(b[0] - a[0], b[1] - a[1], b[2] - a[2])
-        par.push(j / segs, phase, amp, len * 0.35)
-        col.push(rgb[0], rgb[1], rgb[2], (core ? 0.36 : 0.19) * fade)
+        const density = growth[j]!
+        const activation = core ? 1 : smoothstep((s - 6) / 24, (s - 6) / 24 + 0.22, density)
+        const width = 0.2 + 0.8 * Math.sqrt(density)
+        par.push(j / segs, phase, amp * width, len * 0.35)
+        col.push(rgb[0], rgb[1], rgb[2], (core ? 0.36 : 0.19) * fade * activation)
       }
     }
   }
@@ -341,7 +346,7 @@ export class LineageScene {
     this.fibreMat = fibreMaterial(1, 1, 1.6)
     this.trunkMat = fibreMaterial(0, 1, 1.1)
     this.highlightMat = fibreMaterial(1, 1, 2.2)
-    this.scene.add(new THREE.LineSegments(trunkGeometry(layout.trunk.x0, layout.trunk.x1), this.trunkMat))
+    this.scene.add(new THREE.LineSegments(trunkGeometry(layout.trunk.x0, layout.trunk.x1, [...layout.nodes.values()].map(n => n.pos[0])), this.trunkMat))
     this.scene.add(new THREE.LineSegments(fibreGeometry(layout.edges, 'base'), this.fibreMat))
 
     const pointMat = (frag: string) =>

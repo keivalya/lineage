@@ -4,6 +4,7 @@
  * (downsample the glow layer, then add it back). Deterministic for a given time.
  */
 import type { TreeEdge, TreeKind } from './graph'
+import { foundationGrowth } from './growth'
 import { bezierAt, trunkY, type Pt, type StrandLayout } from './strands'
 
 export interface View {
@@ -102,6 +103,7 @@ interface Bundle {
   jitter?: number
   /** wave phase travelled over the bundle's length: about one radian per 30 CSS px */
   waveLength: number
+  growth?: number[]
 }
 
 function drawBundle(ctx: CanvasRenderingContext2D, b: Bundle) {
@@ -118,7 +120,7 @@ function drawBundle(ctx: CanvasRenderingContext2D, b: Bundle) {
     for (let i = 0; i <= n; i++) {
       const pt = pts[i]!
       const t = i / n
-      const env = taper ? 0.25 + 0.75 * Math.pow(Math.sin(Math.PI * t), 0.6) : 1
+      const env = (taper ? 0.25 + 0.75 * Math.pow(Math.sin(Math.PI * t), 0.6) : 1) * (b.growth ? 0.2 + 0.8 * Math.sqrt(b.growth[i]!) : 1)
       const u = t * b.waveLength + time * speed
       const off = strandAmp * env * (wave(u, p) + (core ? 0 : jitter * Math.sin(u * 9 + p * 3)))
       const x = pt.x + pt.nx * off
@@ -231,8 +233,10 @@ export function renderTree(surf: Surfaces, layout: StrandLayout, view: View, sta
       const x = x0 + t * (x1 - x0)
       return { x, y: trunkY(x, layout.height) }
     }, 480, view)
+    const releases = [...layout.nodes.values()].map(n => n.x / 100)
     drawBundle(glow, {
       pts,
+      growth: pts.map(p => foundationGrowth((p.x - view.tx) / sc / 100, releases)),
       waveLength: ((x1 - x0) * sc) / 90,
       amp: 24 * Math.max(0.55, Math.min(1.6, sc * 1.4)),
       count: Math.round(26 * q),

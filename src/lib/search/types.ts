@@ -2,7 +2,7 @@
 import type { ActionRep, Control, ModelClass, StageKind, Status } from '@/schema'
 import type { ActionFamily } from '../derive'
 
-export type DocType = 'model' | 'lineage' | 'concept' | 'method' | 'dataset' | 'benchmark' | 'protocol' | 'org'
+export type DocType = 'model' | 'foundation' | 'lineage' | 'concept' | 'method' | 'dataset' | 'benchmark' | 'protocol' | 'org'
 
 export interface FactAnswer {
   /** Display text, e.g. "3.3B", "50 actions", "not disclosed". */

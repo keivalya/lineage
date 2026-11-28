@@ -75,7 +75,8 @@ export default function Spotlight({ initialQuery, onClose }: { initialQuery: str
       if (query.trim()) rememberQuery(query)
       if (row.doc?.type === 'model') rememberModel(row.doc.id)
       onClose()
-      router.push(row.url)
+      if (/^https?:\/\//.test(row.url)) window.location.assign(row.url)
+      else router.push(row.url)
     }
   }
   const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {

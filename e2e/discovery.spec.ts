@@ -87,3 +87,22 @@ test('every opening pulls back from the foundation line, including repeat visits
     }
   }
 })
+
+test('historical work exposes a sourced path into modern backbones', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const transformer = page.locator('[data-node="transformer-2017"]')
+  await transformer.focus()
+  await page.keyboard.press('Enter')
+  const card = page.getByRole('complementary', { name: 'Details for Transformer' })
+  await expect(card).toContainText('Historical work')
+  await expect(card.getByRole('link', { name: 'Primary source' })).toHaveAttribute('href', 'https://arxiv.org/abs/1706.03762')
+  await expect(card.getByRole('button', { name: 'Neural attention' })).toBeVisible()
+  await card.locator('summary').click()
+  await card.getByRole('button', { name: 'BERT', exact: true }).click()
+  await expect(page.getByRole('complementary', { name: 'Details for BERT' })).toContainText('2018-10')
+  await page.getByRole('button', { name: 'Search', exact: true }).click()
+  const input = page.getByRole('combobox', { name: 'Search models, methods, and facts' })
+  await input.fill('AlexNet')
+  await expect(page.getByRole('listbox').getByRole('option', { name: /AlexNet/ }).first()).toBeVisible()
+})

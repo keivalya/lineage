@@ -85,3 +85,5 @@
     right: 12px;
   }
 }
+
+.pill, .icon { min-width: 44px; min-height: 44px; }

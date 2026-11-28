@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { answerQuery } from '@/lib/search/intents'
 import { autocomplete, makeChip, matchesChips, parseQuery, suggestChips, type Chip } from '@/lib/search/query'
 import type { Engine } from '@/lib/search/engine'
-import type { SearchDoc } from '@/lib/search/types'
+import type { FacetKey, SearchDoc } from '@/lib/search/types'
 import { loadSearch } from './loader'
 import { Preview } from './Preview'
 import { rememberModel, rememberQuery } from './storage'
@@ -22,6 +22,13 @@ export default function Spotlight({ initialQuery, onClose }: { initialQuery: str
   const [error, setError] = useState(false)
   const [query, setQuery] = useState(initialQuery)
   const [active, setActive] = useState(0)
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [filters, setFilters] = useState<Partial<Record<FacetKey, string>>>({})
+  const [limit, setLimit] = useState(7)
+  const filterChips = useMemo(() => engine ? Object.entries(filters).flatMap(([key, value]) => {
+    const chip = makeChip(key as FacetKey, value, engine.data.facets)
+    return chip ? [chip] : []
+  }) : [], [filters, engine])
   useEffect(() => {
     previous.current = document.activeElement as HTMLElement
     const el = dialog.current
@@ -32,13 +39,14 @@ export default function Spotlight({ initialQuery, onClose }: { initialQuery: str
   }, [])
   const parsed = useMemo(() => parseQuery(query, engine?.data.facets ?? {}), [query, engine])
   const completions = engine && parsed.pending ? autocomplete(parsed.pending.key, parsed.pending.partial, engine.data.facets) : []
-  const answer = engine && !parsed.pending && !parsed.chips.length ? answerQuery(query, engine) : null
+  const answer = engine && !parsed.pending && !parsed.chips.length && !filterChips.length ? answerQuery(query, engine) : null
   const suggestions = engine && !parsed.pending ? suggestChips(parsed.text, engine.data.facets, parsed.chips) : []
   const results = useMemo(() => {
     if (!engine) return []
-    const hits = parsed.text ? engine.search(parsed.text, { limit: 30 }).map((x) => x.doc) : engine.data.docs.filter((d) => d.type === 'model')
-    return hits.filter((d) => !parsed.chips.length || (d.type === 'model' && matchesChips(d, parsed.chips))).slice(0, 7)
-  }, [engine, parsed])
+    const hits = parsed.text ? engine.search(parsed.text, { limit: engine.data.docs.length }).map((x) => x.doc) : engine.data.docs.filter((d) => d.type === 'model')
+    const chips = [...parsed.chips, ...filterChips]
+    return hits.filter((d) => !chips.length || (d.type === 'model' && matchesChips(d, chips)))
+  }, [engine, parsed, filterChips])
   const rows: Row[] = []
   if (parsed.pending) completions.forEach((v) => { const chip = makeChip(parsed.pending!.key, v.value, engine!.data.facets); if (chip) rows.push({ label: v.label, sub: `${parsed.pending!.key}:`, chip }) })
   else {
@@ -47,10 +55,14 @@ export default function Spotlight({ initialQuery, onClose }: { initialQuery: str
       else if (answer.kind === 'compare') rows.push({ label: `${answer.a.name} vs ${answer.b.name}`, sub: answer.items.join(' · '), url: `/compare/?m=${answer.a.id},${answer.b.id}` })
       else rows.push({ label: answer.title, sub: answer.models.map((m) => m.name).join(', '), url: answer.models[0]?.url })
     }
-    results.forEach((doc) => rows.push({ label: doc.name, sub: doc.sub, url: doc.url, doc }))
+    results.slice(0, limit).forEach((doc) => rows.push({ label: doc.name, sub: doc.sub, url: doc.url, doc }))
     suggestions.forEach((c) => rows.push({ label: `Filter by ${c.label}`, chip: c }))
   }
-  const selected = rows[Math.min(active, rows.length - 1)]
+  const selectedIndex = Math.max(0, Math.min(active, rows.length - 1))
+  const selected = rows[selectedIndex]
+  useEffect(() => {
+    document.getElementById(`search-result-${active}`)?.scrollIntoView({ block: 'nearest' })
+  }, [active])
   const navigate = (row?: Row) => {
     if (!row) return
     if (row.chip) {
@@ -71,10 +83,23 @@ export default function Spotlight({ initialQuery, onClose }: { initialQuery: str
   }
   return <dialog ref={dialog} className={styles.dialog} onClose={onClose} onClick={(e) => { if (e.target === dialog.current) onClose() }} aria-label="Search Lineage">
     <div className={styles.panel}>
-      <div className={styles.inputWrap}><input ref={input} className={styles.input} role="combobox" aria-expanded="true" aria-controls="search-results" aria-activedescendant={selected ? `search-result-${active}` : undefined} placeholder="Search models, methods, facts…" value={query} onChange={(e) => { setQuery(e.target.value); setActive(0) }} onKeyDown={onKey} /><button className={styles.close} onClick={onClose} aria-label="Close search">Esc</button></div>
-      <div className={styles.body}><div id="search-results" className={styles.results} role="listbox" aria-label="Search results">
-        {rows.map((row, i) => <div key={`${row.label}-${i}`} id={`search-result-${i}`} role="option" aria-selected={i === active} className={styles.row} onMouseEnter={() => setActive(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => navigate(row)}><span>{row.label}</span>{row.sub && <small>{row.sourceUrl ? <a href={row.sourceUrl} onClick={(e) => e.stopPropagation()}>{row.sub}</a> : row.sub}</small>}</div>)}
+      <div className={styles.inputWrap}><input ref={input} className={styles.input} role="combobox" aria-expanded="true" aria-controls="search-results" aria-label="Search models, methods, and facts" aria-autocomplete="list" aria-activedescendant={selected ? `search-result-${selectedIndex}` : undefined} placeholder="Search models, methods, facts…" value={query} onChange={(e) => { setQuery(e.target.value); setActive(0); setLimit(7) }} onKeyDown={onKey} /><button className={styles.close} onClick={onClose} aria-label="Close search" aria-keyshortcuts="Escape">Close</button></div>
+      <div className={styles.filterBar}>
+        <button type="button" aria-expanded={filtersOpen} aria-controls="search-filters" onClick={() => setFiltersOpen(!filtersOpen)}>Filters{filterChips.length ? ` (${filterChips.length})` : ''}</button>
+        {!!filterChips.length && <button type="button" onClick={() => { setFilters({}); setActive(0); setLimit(7) }}>Clear filters</button>}
+        <span role="status">{engine && !parsed.pending ? `${results.length} results` : ''}</span>
+      </div>
+      {filtersOpen && <div id="search-filters" className={styles.filters}>
+        {([['class', 'Model type'], ['org', 'Organization'], ['year', 'Year'], ['backbone', 'Backbone']] as const).map(([key, label]) => {
+          const values = key === 'year' ? [...new Set(engine?.data.docs.flatMap(d => d.type === 'model' && d.date ? [d.date.slice(0, 4)] : []) ?? [])].sort().reverse().map(value => ({ value, label: value })) : engine?.data.facets[key] ?? []
+          return <label key={key}>{label}<select aria-label={label} value={filters[key] ?? ''} onChange={e => { setFilters(f => ({ ...f, [key]: e.target.value })); setActive(0); setLimit(7) }}><option value="">All</option>{values.map(v => <option key={v.value} value={v.value}>{v.label}</option>)}</select></label>
+        })}
+      </div>}
+      <div className={styles.body}><div className={styles.results}><div id="search-results" role="listbox" aria-label="Search results">
+        {rows.map((row, i) => <div key={`${row.label}-${i}`} id={`search-result-${i}`} role="option" aria-selected={i === selectedIndex} className={styles.row} onMouseEnter={() => setActive(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => navigate(row)}><span>{row.label}</span>{row.sub && <small>{row.sourceUrl ? <a href={row.sourceUrl} onClick={(e) => e.stopPropagation()}>{row.sub}</a> : row.sub}</small>}</div>)}
         {!rows.length && <p className={styles.empty}>{error ? 'Search could not load.' : engine ? 'No matches.' : 'Loading search…'}</p>}
+        </div>
+        {!parsed.pending && results.length > limit && <div role="presentation"><button type="button" className={styles.more} onClick={() => setLimit(n => n + 14)}>Show more results</button></div>}
       </div><Preview doc={selected?.doc} /></div>
     </div>
   </dialog>

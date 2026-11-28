@@ -564,7 +564,7 @@ export class LineageScene {
 
   private frame() {
     if (this.disposed) return
-    if (typeof document !== 'undefined' && document.hidden) return
+    if (typeof document !== 'undefined' && (document.hidden || document.querySelector('dialog[open]'))) return
     const now = performance.now()
     const t = (now - this.start) / 1000
     const animating = !this.opts.reducedMotion

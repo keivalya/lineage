@@ -263,3 +263,13 @@
   .close { min-width: 44px; min-height: 44px; margin-top: -8px; margin-right: -8px; }
   .nodeJump, .cardLinks a { min-height: 44px; display: inline-flex; align-items: center; }
 }
+
+.relationships { display: grid; gap: 4px; }
+.relItem { flex-wrap: wrap; }
+.descendants summary { cursor: pointer; min-height: 44px; display: list-item; align-content: center; color: #d4e3f7; }
+.descendants summary span { color: #b8c9e4; }
+.node:focus-visible .ring { opacity: 1; stroke: #fff; stroke-width: 3px; }
+.node:focus-visible .label, .node:focus-visible .foundationLabel { fill: white; }
+.hint { color: #b8c9e4; }
+.sourceLink { display: inline-flex; align-items: center; min-height: 44px; }
+.close, .nodeJump, .cardLinks a { min-height: 44px; }

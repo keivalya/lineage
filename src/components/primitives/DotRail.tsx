@@ -32,7 +32,7 @@ export function DotRail() {
           className={styles.dot}
           aria-current={current === f.id}
           aria-label={f.label}
-          onClick={() => document.getElementById(f.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          onClick={() => document.getElementById(f.id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' })}
         >
           <span className={styles.dotLabel} aria-hidden="true">
             {f.label}

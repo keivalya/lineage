@@ -1,0 +1,145 @@
+.shell {
+  display: grid;
+  gap: var(--s-4);
+  font-size: var(--t-body);
+  line-height: 23px;
+}
+.compact {
+  gap: var(--s-3);
+  font-size: 14px;
+  line-height: 21px;
+}
+.text {
+  max-width: var(--text-col);
+}
+.stage {
+  position: relative;
+  width: 100%;
+}
+.stage svg {
+  display: block;
+  overflow: visible;
+}
+.illustrative {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: var(--t-2xs);
+  line-height: 14px;
+  font-stretch: 85%;
+  color: var(--muted);
+}
+.readout {
+  color: var(--muted);
+  font-size: var(--t-s);
+  font-stretch: 92%;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+}
+.slider {
+  display: grid;
+  grid-template-columns: auto minmax(96px, 200px) 3.5em;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-s);
+}
+.compact .slider {
+  grid-template-columns: auto minmax(80px, 1fr) 3em;
+  width: 100%;
+}
+.label {
+  color: var(--muted);
+  font-stretch: 92%;
+}
+.value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.slider input[type='range'] {
+  width: 100%;
+  accent-color: var(--ink);
+  margin: 0;
+}
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  font-size: var(--t-s);
+}
+.segment {
+  position: relative;
+  padding: 4px 12px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.segment + .segment {
+  border-left: 1px solid var(--rule);
+}
+.segment input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.segment:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.on {
+  background: var(--wash);
+  color: var(--ink);
+  font-weight: 560;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-s);
+  cursor: pointer;
+  position: relative;
+}
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 28px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+.track {
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--muted);
+  position: relative;
+  flex: none;
+}
+.track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 160ms var(--ease-out);
+}
+.toggle input:checked + .track {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.toggle input:checked + .track::after {
+  background: var(--ground);
+  transform: translateX(12px);
+}
+.toggle input:focus-visible + .track {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

@@ -1,0 +1,167 @@
+/* figure wrapper */
+.section {
+  margin-top: var(--s-9);
+  scroll-margin-top: var(--s-6);
+}
+.figure {
+  position: relative;
+  max-width: var(--figure-max);
+}
+.caption {
+  max-width: var(--text-col);
+  margin-top: var(--s-3);
+  color: var(--muted);
+  font-size: var(--t-body);
+  line-height: 23px;
+}
+@media (max-width: 767px) {
+  .section {
+    margin-top: var(--s-8);
+  }
+}
+
+/* tooltip */
+.anchor {
+  position: relative;
+  display: inline-block;
+}
+.trigger {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--hatch);
+  text-underline-offset: 4px;
+  border-radius: 2px;
+}
+.tip {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  top: calc(100% + 6px);
+  width: max-content;
+  max-width: min(360px, 80vw);
+  padding: var(--s-3);
+  background: var(--ground);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-popover);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  font-size: var(--t-s);
+  line-height: 18px;
+  font-stretch: 95%;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+  pointer-events: auto;
+}
+.overlay {
+  position: absolute;
+  z-index: 40;
+  width: max-content;
+  max-width: min(340px, 80vw);
+  padding: var(--s-3);
+  background: var(--ground);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-popover);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  font-size: var(--t-s);
+  line-height: 18px;
+  font-stretch: 95%;
+}
+.tipTitle {
+  font-weight: 560;
+  margin-bottom: 2px;
+}
+.tipRow {
+  color: var(--muted);
+}
+.tipRow + .tipRow {
+  margin-top: 4px;
+}
+.tipQuote {
+  font-style: normal;
+  color: var(--ink);
+}
+
+/* value marks */
+.derivedMark {
+  color: var(--muted);
+  margin-left: 2px;
+  font-size: 0.8em;
+}
+.undisclosed {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 3px;
+  color: var(--muted);
+  font-size: 0.78em;
+  font-weight: 450;
+  font-stretch: 90%;
+  background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--hatch) 45%, transparent) 4px 5px), var(--wash);
+}
+.na {
+  color: var(--muted);
+}
+
+/* dot rail */
+.rail {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 20;
+}
+.dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1.5px solid var(--hatch);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.dot[aria-current='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.dotLabel {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: var(--t-xs);
+  font-stretch: 90%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms;
+}
+.dot:hover .dotLabel,
+.dot:focus-visible .dotLabel {
+  opacity: 1;
+}
+@media (max-width: 1023px) {
+  .rail {
+    display: none;
+  }
+}
+
+/* hatch pattern parts */
+.hatchBg {
+  fill: var(--wash);
+}
+.hatchLine {
+  stroke: var(--hatch);
+  stroke-width: 1;
+}
+.hatchLineOnColor {
+  stroke: var(--ground);
+  stroke-width: 1.5;
+}

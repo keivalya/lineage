@@ -222,7 +222,7 @@ export function LineageTree2D({ graph }: { graph: TreeGraph }) {
         }
       })
     }
-    if (e.key === 'Enter' || e.key === ' ') {
+    if (e.key === 'Enter') {
       e.preventDefault()
       choose(order[i]!.id)
       return
@@ -278,6 +278,14 @@ export function LineageTree2D({ graph }: { graph: TreeGraph }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelected(null)
+      const control = e.target instanceof Element && e.target.closest('input, textarea, select, button, a, [contenteditable], dialog')
+      if (e.code === 'Space' && !control && !e.repeat) {
+        e.preventDefault()
+        setSelected(null)
+        setHovered(null)
+        const bounds = stage.current?.getBoundingClientRect()
+        if (bounds) setCam(homeCam(bounds.width, bounds.height))
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

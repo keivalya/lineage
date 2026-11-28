@@ -1,6 +1,6 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('bytedance2025gr3', locator)
+const P = (locator: string, quote?: string) => src('bytedance2025gr3', locator, quote)
 
 export default defineModel({
   id: 'gr-3',
@@ -17,6 +17,12 @@ export default defineModel({
   summary: 'Large-scale VLA combining Qwen2.5-VL-3B with a flow-matching action expert and web vision-language co-training for mobile bimanual tasks.',
   delta: 'Transitions the GR series from video-prediction transformers to a Qwen2.5-VL-3B backbone with a flow-matching action expert.',
   lineage: [{ parent: 'gr-2', relation: 'successor', delta: 'Adopts a Qwen2.5-VL-3B backbone with flow-matching action generation.', sources: [P('§1')] }],
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: reported(4e9, P('§2', 'In total, GR-3 contains 4B parameters'), { asReported: '4B' }),
+  },
   links: { paper: 'https://arxiv.org/abs/2507.15493' },
   lastVerified: '2026-11-28',
 })

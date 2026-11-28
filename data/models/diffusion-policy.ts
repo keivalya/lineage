@@ -1,6 +1,7 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('chi2023diffusionpolicy', locator)
+const P = (locator: string, quote?: string) => src('chi2023diffusionpolicy', locator, quote)
+const C = (locator: string, quote?: string) => src('chi2023diffusionpolicyrepo', locator, quote)
 
 export default defineModel({
   id: 'diffusion-policy',
@@ -12,9 +13,40 @@ export default defineModel({
   facets: {
     class: { primary: 'generalist-policy', also: [] },
     actionRep: reported({ primary: 'diffusion', also: [] }, P('§3')),
-    backbone: reported({ family: 'vision-encoder', name: 'CLIP ViT', ref: 'clip-vit' }, P('§3')),
+    backbone: reported({ family: 'scratch', name: 'ResNet-18 (no pretraining)' }, P('§3.2', 'We used a standard ResNet-18 (without pretraining) as the encoder'), {
+      note: 'The encoder is trained end-to-end with the policy (§3.2). A CLIP-pretrained ViT-B/16 appears only in the §5.4 vision-encoder ablation.',
+    }),
   },
   summary: 'Represents visuomotor policies as conditional denoising diffusion processes over continuous action chunks for multimodal contact-rich tasks.',
-  links: { paper: 'https://arxiv.org/abs/2303.04137' },
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: reported(89e6, P('App. A, Table 7: Real Pour, Spread, Mug Flip rows', '#D-Params: diffusion network number of parameters in millions'), {
+      asReported: '67M + 22M',
+      confidence: 'medium',
+      note: 'Sum of the CNN diffusion network (67M) and vision encoder (22M) used in the real-world tasks. The simulation rows of Table 7 list a 256M diffusion network with the same 22M encoder; Table 8 sizes the transformer variant.',
+    }),
+  },
+  inference: {
+    controlHz: reported(10, [
+      P('§6.1', 'Diffusion Policy predicts robot commands at 10 Hz'),
+      C('eval_real_robot.py: --frequency', 'default=10, type=float, help="Control frequency in Hz."'),
+    ], { note: 'UR5 setup. The robot linearly interpolates the 10 Hz commands to 125 Hz (§6.1, App. D).' }),
+    chunk: reported(16, [
+      P('App. A, Table 7: Tp', 'Tp: action prediction horizon'),
+      C('diffusion_policy/config/train_diffusion_unet_real_image_workspace.yaml: horizon', 'horizon: 16'),
+    ]),
+    executeSteps: reported(8, [
+      P('App. A, Table 7: Ta', 'Ta: action horizon'),
+      C('diffusion_policy/config/train_diffusion_unet_real_image_workspace.yaml: n_action_steps', 'n_action_steps: 8'),
+    ], { note: 'Ta = 8 for real Pour, Spread and Mug Flip; real Push-T uses 6, the default steps_per_inference in eval_real_robot.py.' }),
+  },
+  links: {
+    paper: 'https://arxiv.org/abs/2303.04137',
+    code: 'https://github.com/real-stanford/diffusion_policy',
+    weights: 'https://diffusion-policy.cs.columbia.edu/data/experiments/',
+    license: reported('MIT', C('LICENSE', 'MIT License')),
+  },
   lastVerified: '2026-11-28',
 })

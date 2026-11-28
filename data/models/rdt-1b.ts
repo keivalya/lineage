@@ -1,6 +1,8 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('liu2024rdt1b', locator)
+const P = (locator: string, quote?: string) => src('liu2024rdt1b', locator, quote)
+const M = (locator: string, quote?: string) => src('rdt2024rdt1bcard', locator, quote)
+const C = (locator: string, quote?: string) => src('thuml2024rdtrepo', locator, quote)
 
 export default defineModel({
   id: 'rdt-1b',
@@ -16,6 +18,37 @@ export default defineModel({
   },
   summary: '1.2B-parameter diffusion transformer pretrained on 46 multi-robot datasets in a unified action space for bimanual manipulation.',
   lineage: [{ parent: 'diffusion-policy', relation: 'inspired-by', delta: 'Scales visuomotor action diffusion to a 1.2B multi-robot DiT.', sources: [P('§2')] }],
-  links: { paper: 'https://arxiv.org/abs/2410.07864' },
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: reported(1.2e9, [P('§5.1', 'We scale the size of RDT up to 1.2B parameters'), P('App. H, Table 9')], {
+      asReported: '1.2B',
+      note: 'Counts the diffusion transformer; the frozen T5-XXL and SigLIP encoders (Table 8) load separately. The model card calls it a "1B-parameter" model; its pytorch_model.bin has no safetensors parameter count.',
+    }),
+  },
+  inference: {
+    controlHz: reported(25, [
+      C('scripts/agilex_inference.py: --ctrl_freq', "help='The control frequency of the robot', default=25"),
+      M('Uses: example', 'control_frequency=25'),
+    ], {
+      confidence: 'medium',
+      note: 'The paper does not state the Mobile ALOHA control rate. The official deployment script feeds 25 Hz to the model (configs/dataset_control_freq.json lists agilex at 25) but publishes actions with --publish_rate defaulting to 30.',
+    }),
+    chunk: reported(64, [
+      P('App. H', 'the action chunk size is Ta = 64'),
+      M('Uses', 'predicts the next 64 robot actions'),
+      C('configs/base.yaml: action_chunk_size', 'action_chunk_size: 64'),
+    ]),
+    executeSteps: reported(64, C('scripts/agilex_inference.py: inference loop', 'if t % chunk_size == 0:'), {
+      note: 'The deployment loop runs inference only when the previous 64-step chunk is used up.',
+    }),
+  },
+  links: {
+    paper: 'https://arxiv.org/abs/2410.07864',
+    code: 'https://github.com/thu-ml/RoboticsDiffusionTransformer',
+    weights: 'https://huggingface.co/robotics-diffusion-transformer/rdt-1b',
+    license: reported('MIT', [M('model card: license', 'license: mit'), C('LICENSE', 'MIT License')]),
+  },
   lastVerified: '2026-11-28',
 })

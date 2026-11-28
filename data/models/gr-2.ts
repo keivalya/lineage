@@ -1,6 +1,6 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('cheang2024gr2', locator)
+const P = (locator: string, quote?: string) => src('cheang2024gr2', locator, quote)
 
 export default defineModel({
   id: 'gr-2',
@@ -17,6 +17,21 @@ export default defineModel({
   summary: 'Generative video-language-action model pretrained on 38M internet video clips before joint video and action trajectory fine-tuning.',
   delta: 'Scales GR-1 video pretraining to 38M web video clips and adds multi-task action trajectory generation.',
   lineage: [{ parent: 'gr-1', relation: 'successor', delta: 'Scales video pretraining to 38M internet video clips for multi-task manipulation.', sources: [P('§1')] }],
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: reported(230e6, P('§3', 'the default GR-2 model contains 230M parameters, of which 95M are trainable'), {
+      asReported: '230M',
+      note: 'Default model. The scaling study (§3.5) pre-trains GR-2-S, -B, -L and -XL with 30M, 95M, 312M and 719M trainable parameters.',
+    }),
+  },
+  inference: {
+    controlHz: reported(200, P('§2.2', 'which are executed on the real robot at a frequency of 200 Hz'), {
+      confidence: 'medium',
+      note: 'Rate of the joint actions that the whole-body controller derives from the Cartesian trajectory GR-2 generates; the rate of GR-2’s own trajectory steps is not stated.',
+    }),
+  },
   links: { paper: 'https://arxiv.org/abs/2410.06158' },
   lastVerified: '2026-11-28',
 })

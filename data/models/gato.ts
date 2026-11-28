@@ -1,6 +1,6 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('reed2022gato', locator)
+const P = (locator: string, quote?: string) => src('reed2022gato', locator, quote)
 
 export default defineModel({
   id: 'gato',
@@ -12,9 +12,27 @@ export default defineModel({
   facets: {
     class: { primary: 'generalist-policy', also: [] },
     actionRep: reported({ primary: 'discrete-bins', also: [] }, P('§2')),
-    backbone: reported({ family: 'scratch', name: '1.2B decoder-only Transformer' }, P('§2.2')),
+    backbone: reported({ family: 'scratch', name: '1.2B decoder-only Transformer' }, P('§2.3')),
   },
   summary: 'Multi-modal, multi-task 1.2B generalist agent serializing images, text, and robot actions into a single sequence of discrete tokens.',
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: reported(1.18e9, [P('§5.1', 'a 79M model, a 364M model, and a 1.18B model (Gato)'), P('App. C.1, Table 5')], {
+      asReported: '1.18B',
+      note: '§2.3 rounds this to "a 1.2B parameter decoder-only transformer".',
+    }),
+  },
+  inference: {
+    controlHz: reported(20, P('App. G', 'The robot setup for RGB stacking has a 20Hz control rate'), {
+      note: 'Real Sawyer RGB-stacking setup; the 1.18B model overran the 0.05 s step by about 0.01 s on an RTX 3090 (App. G).',
+    }),
+    chunk: reported(1, P('App. G', 'sample all tokens corresponding to a robot action in a single model inference step'), {
+      confidence: 'medium',
+      note: 'For real-robot evaluation Gato samples one action per inference step, with the context shortened to one timestep (App. G).',
+    }),
+  },
   links: { paper: 'https://arxiv.org/abs/2205.06175' },
   lastVerified: '2026-11-28',
 })

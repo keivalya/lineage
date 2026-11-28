@@ -1,6 +1,7 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('zhao2023learning', locator)
+const P = (locator: string, quote?: string) => src('zhao2023learning', locator, quote)
+const C = (locator: string, quote?: string) => src('zhao2023actrepo', locator, quote)
 
 export default defineModel({
   id: 'act',
@@ -15,6 +16,23 @@ export default defineModel({
     backbone: reported({ family: 'scratch', name: 'CVAE Transformer' }, P('§3')),
   },
   summary: 'Action Chunking with Transformers predicting horizons of continuous bimanual actions with temporal ensembling for fine-grained manipulation.',
-  links: { paper: 'https://arxiv.org/abs/2304.13705' },
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: reported(80e6, P('§IV-C', 'The model has around 80M parameters'), { asReported: 'around 80M', qualifier: 'about' }),
+  },
+  inference: {
+    controlHz: reported(50, P('§V-B', 'which translates to 400-700 time steps given the control frequency of 50Hz')),
+    chunk: reported(100, [P('App. D, Table III', 'chunk size 100'), C('README: training command', '--chunk_size 100')]),
+    executeSteps: reported(1, [P('§IV-A', 'we query the policy at every timestep'), C('imitate_episodes.py: query_frequency', 'query_frequency = 1')], {
+      note: 'With temporal ensembling, which the paper uses by default. Without it, the policy executes all k actions of a chunk before querying again (§IV-A).',
+    }),
+  },
+  links: {
+    paper: 'https://arxiv.org/abs/2304.13705',
+    code: 'https://github.com/tonyzhaozh/act',
+    license: reported('MIT', C('LICENSE', 'MIT License')),
+  },
   lastVerified: '2026-11-28',
 })

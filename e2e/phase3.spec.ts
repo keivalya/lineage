@@ -1,18 +1,17 @@
 import { expect, test } from '@playwright/test'
 
-test('river reveals model previews and advances the year', async ({ page }) => {
+test('tree reveals sourced ancestry and responds to camera controls', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
-  await expect(page.getByRole('img', { name: /models in/ })).toBeVisible()
-  await page.getByRole('button', { name: /π0.5, 2025/ }).hover()
+  await expect(page.getByRole('img', { name: /Three-dimensional lineage tree/ })).toBeVisible()
+  await page.getByRole('button', { name: /π0.5, vla/ }).click()
   await expect(page.getByRole('link', { name: 'Open model' })).toHaveAttribute('href', /\/m\/pi05\//)
-  await expect(page.getByRole('img', { name: 'π0.5 architecture preview' })).toBeVisible()
-  await page.getByRole('button', { name: /π0.5, 2025/ }).click({ modifiers: ['Shift'] })
-  await page.getByRole('button', { name: /π0-FAST, 2025/ }).click({ modifiers: ['Shift'] })
-  await expect(page.getByRole('link', { name: 'Compare them' })).toHaveAttribute('href', /m=pi05,pi0-fast/)
-  await page.getByRole('button', { name: 'Play from first year' }).click()
-  await expect(page.getByRole('img', { name: /models in/ })).toHaveAttribute('aria-label', /models in/)
+  await expect(page.getByText(/Built on PaliGemma/)).toBeVisible()
+  await page.getByRole('button', { name: 'Zoom in' }).click()
+  await page.getByRole('button', { name: 'Reset view' }).click()
+  await page.getByRole('searchbox', { name: 'Find a model or foundation' }).fill('DreamZero')
+  await expect(page.getByRole('img', { name: /with 1 visible nodes/ })).toBeVisible()
   expect(errors).toEqual([])
 })
 

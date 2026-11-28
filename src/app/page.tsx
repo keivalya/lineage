@@ -2,17 +2,17 @@ import Link from 'next/link'
 import { formatDate } from '@/lib/format'
 import { getSite } from '@/lib/site-data'
 import styles from './home.module.css'
-import { LineageRiver } from '@/components/field/LineageRiver'
+import { LineageTree } from '@/components/field/LineageTree'
+import { buildTreeGraph } from '@/lib/tree/graph'
 
-/** Interim home until the river (Phase 3): the sentence and a plain chronological index. */
 export default function Home() {
   const site = getSite()
   const orgName = (id: string) => site.orgs.find((o) => o.id === id)?.name ?? id
   const models = [...site.models].sort((a, b) => (b.date.value ?? '').localeCompare(a.date.value ?? ''))
   return (
     <div className={styles.page}>
-      <h1 className={styles.h1}>Every vision-language-action, world-action and large behavior model, drawn from its papers.</h1>
-      <LineageRiver models={site.models} lanes={site.lanes} capabilities={site.capabilities} sources={site.sources} layouts={site.layouts} />
+      <h1 className={styles.h1}>Where robot models come from.</h1>
+      <LineageTree graph={buildTreeGraph(site.models, site.sources)} />
       <section aria-label="All models, newest first" className={styles.index}>
         <ol className={styles.list}>
           {models.map((m) => (

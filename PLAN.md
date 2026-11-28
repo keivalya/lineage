@@ -1,6 +1,6 @@
 # Lineage: plan
 
-Phase 0 deliverable. Written 2026-11-28. No app code exists yet.
+Written 2026-11-28. Revised for the 3D lineage tree after the field-view prototype.
 Companion files: `BRIEF.md` (the brief, verbatim), `DECISIONS.md` (one line per judgment call), `CLAUDE.md` (working rules), `research-logs/00-landscape-scan.md` (Nov 2025 to Nov 2026 scan that shaped the taxonomy).
 
 Contents
@@ -33,7 +33,7 @@ Contents
 - **Type: Roboto Flex**, self-hosted and subset. Among Google Fonts families it is the only one with both a wide width range (25–151) and Greek glyphs. Model names need π and τ, so this rules out Archivo, Mona Sans and Hubot Sans. Its default figures are tabular lining.
 - **Colour, measured:** seven Okabe–Ito hues, one per action family. The rarer variants use a donut mark instead of a new hue. The added, removed and changed palette (teal, raspberry, ochre) is never drawn on the same marks as category fills. Dataset types use an ink lightness ramp. Hatching means "not disclosed" and nothing else. Numbers are in §8.
 - **Figures are static SVG first.** The build renders every figure to HTML. Interactivity hydrates per figure when it scrolls into view. elkjs, KaTeX and the search index never load on first paint.
-- **Mobile river transposes:** time runs down the page, lanes run across.
+- **Home is a spatial lineage tree:** source-backed robot models and their named language, vision-language and video foundations form a directed graph. A three-dimensional projection is rotatable; an accessible list and controls remain usable on mobile.
 - **Branch per phase** (`phase-0-plan`, `phase-1-data`, …). You merge at each go-ahead.
 
 ---
@@ -46,7 +46,7 @@ Each definition becomes an explainer at `/c/<id>` and a hover popover. The text 
 
 | id | Definition | Explainer interaction |
 |---|---|---|
-| `lbm` | Large, multi-task, often multi-embodiment behaviour models; the umbrella for every policy class below. TRI also uses "Large Behavior Model" as the name of its own diffusion-policy family. | Toggle "umbrella" / "TRI family": the first lights every policy lane in a mini river; the second lights only the TRI lineage |
+| `lbm` | Large, multi-task, often multi-embodiment behaviour models; the umbrella for every policy class below. TRI also uses "Large Behavior Model" as the name of its own diffusion-policy family. | Toggle "umbrella" / "TRI family": the first highlights every policy class in a small tree; the second highlights only the TRI lineage |
 | `vla` | A policy that maps images, language and usually proprioception to actions, built on or co-trained with a pretrained vision-language model. | Drag a VLM block into a policy diagram; the action head snaps on |
 | `wam` | A model that predicts future world states (frames or latents) together with, or aligned to, actions; usually initialized from a video generator. | Four-way switch across the WAM patterns (below), each a small animated diagram; cross-referenced to the render-and-decode / latent-only / video-generation-free split used by the 2026 NUS survey |
 | `generalist-policy` | A multi-task, often cross-embodiment policy trained without a VLM backbone (Octo, RDT-1B, HPT, CrossFormer). | Same diagram as VLA with the VLM block replaced by a scratch transformer |
@@ -543,7 +543,7 @@ Confidence score for each fact = source kind × locator precision × status × c
 
 | Route | Page | The single visible h1 |
 |---|---|---|
-| `/` | sentence, river, frontier summary | the sentence (the wordmark is a link, not a heading) |
+| `/` | sentence, interactive 3D lineage tree, chronological index | the sentence (the wordmark is a link, not a heading) |
 | `/m/[id]` | model page | model name |
 | `/evolve/[lineage]` | generation stepper | lineage label, e.g. "π family" |
 | `/explore` | frontier, stream graph, design matrix, free canvas: one vertical sequence with shared filter chips | "Design space" |
@@ -621,36 +621,23 @@ Static export details:
 | D | `MixtureFigure { stages, datasets }` | One 100% strip per stage. Segments are ordered and shaded by the data-type ramp (§8), with labels inside or on leaders. Hover gives amount and unit. Embodiment pictograms sit under each strip. | shares unknown: equal-width hatched segments that keep their dataset labels |
 | E | `EvalFigure { modelId, parentId?, protocols: ProtocolResults[], realWorld: Eval[] }` | One dot plot per protocol this model reports. Every other result on the same protocol appears as small ink dots. This model is a large dot in its action colour; its parent is a ring. Wilson intervals are drawn where trials are known. Other protocols of the same benchmark sit in a dimmed row that can't be selected. Real-world results are sourced sentences, never on an axis. | no evals: the figure is omitted and the caption of the previous figure doesn't mention it |
 | F | `LineageNeighbourhood { focusId, graph: { nodes, edges(with delta) }, layout }` | Parents to the left, children to the right, siblings stacked. Each edge carries a truncated one-line delta and opens `/evolve/<lineage>?g=<child>`. | no relatives: a single node with a caption saying the model has no catalogued relatives |
-| G | `LineageRiver { nodes, edges, lanes, annotations, milestones, stream, colorBy, filters, window, showAdjacent, orientation: 'horizontal' \| 'vertical' }` | Described below the table. | undisclosed params: neutral radius plus hatch; unknown actionRep: hatch on wash |
+| G | `LineageTree { graph }` | Rotatable perspective projection of sourced model and foundation nodes, with search, class filter and linked relationship details. | Undocumented relationships are absent; no inferred edge. |
 | H | `EvolveView { lineage, steps: ModelView[], unionLayout, diffs: ModelDiff[], current }` | The architecture morph uses one elk layout of the union of all generations, so shared ids never move. Added nodes scale in, removed nodes scale out to a dashed outline, changed nodes pulse once. In this view categorical fills drop to neutral and only the diff palette plus glyphs (+ − ~) carry state. Training rail and mixture morph in sync. A delta list (from `summary`) sits beside the figure. Slope charts appear for shared protocols. | a generation with unknown architecture: hatched overlay and a sentence explaining |
 | I | `FrontierChart { protocol, results, x: 'date' \| 'params', trails: lineageId[], playing?, compact? }` | Score against date or params. A state-of-the-art step line, lineage trails and a Gapminder play mode. The caption states n plainly ("Only 4 models report this protocol."). | undisclosed params when x = params: dots sit in a hatched band at the left edge rather than being dropped |
 | J1 | `StreamGraph { facet, bins: 'quarter', mode: 'share' \| 'count' }` | Share of models per action family per quarter, labelled directly at the right edge | models with unknown values form their own hatched band |
-| J2 | `DesignMatrix { models, columns, sort: 'date' \| 'cluster', onCellSelect }` | Rows are models and columns are backbone family, action representation, chunked, control, WAM pattern, RL stage, memory and openness. Cells are glyphs, and only the action column is coloured. The cluster order is precomputed (Gower distance, average linkage). Selecting a cell sets `f` and filters the river and frontier. | hatched cell |
+| J2 | `DesignMatrix { models, columns, sort: 'date' \| 'cluster', onCellSelect }` | Rows are models and columns are backbone family, action representation, chunked, control, WAM pattern, RL stage, memory and openness. Cells are glyphs, and only the action column is coloured. The cluster order is precomputed (Gower distance, average linkage). Selecting a cell sets `f` and filters the tree and frontier. | hatched cell |
 | J3 | `ExploreCanvas { x, y, colorBy, size, filters }` | Free scatter over numeric facts (date, params, chunk, Hz, horizon seconds, denoise steps, latency) | undisclosed values go into hatched margin bands, never dropped silently |
 | K | `CompareView { models: ModelView[], layouts, diffs }` | Facts table with differing cells marked, architecture figures at one shared scale, training rails aligned by stage id, mixtures side by side | per figure, as above |
 | L | `Explainer { id, compact? }` + registry `{ id, Component, sentences: [string, string?], illustrative, params? }` | See 6.4 | n/a |
 
-**River (G) in detail:**
+**Lineage tree (G) in detail:**
 
-- **Axes.** x is time and lanes come from `data/lanes.ts`.
-  - Nodes are circles; area ∝ log params.
-  - Methods are hollow ink diamonds.
-  - Inside a lane, a precomputed beeswarm offset avoids collisions.
-- **Edges and labels.**
-  - Edges are ink hairlines, with the relation shown by dash pattern: successor solid, variant dotted, built-on dashed, distilled-from dash-dot, inspired-by faint and hidden by default.
-  - Labels use greedy placement and are always shown for lineage heads.
-- **Interaction.**
-  - Hovering a node gives one floating preview with an architecture thumbnail.
-  - Click opens the model; shift-click adds it to the compare tray.
-  - Keyboard: ←/→ move along a lane, ↑/↓ move across lanes, Enter opens, Space previews.
-  - d3-zoom handles zoom and pan, and a brush on the context strip sets `t`.
-- **Below the canvas,** in order:
-  - the sourced annotations;
-  - the milestone track, marked "earliest in this catalog" so it doesn't assert a global first;
-  - a 48px action-family stream strip that doubles as the legend;
-  - play, scrubber and model counter.
-- **Play** replays models in date order while the counter and the strip advance.
-- **On first visit** in a session, the river draws itself once.
+- **Scope.** Include publicly documented robotics policies: VLAs, WAMs and other generalist robot policies, plus the LLM, VLM and video-generation foundations explicitly named by their primary sources. The catalog is open-ended; the page reports its current count and never claims global completeness.
+- **Data contract.** A robot model is a released variant in `data/models/`. Its successor/variant/built-on links come from `lineage[]`; backbone links come from `facets.backbone` or a component's `initFrom`. Every displayed relationship must resolve to a source URL. A foundation with a distinct paper, date or variant should eventually be a first-class catalog entry rather than a name extracted from a robot page. Preserve multiple parents and distinguish a documented checkpoint inheritance from architectural resemblance.
+- **Graph.** The underlying structure is a directed acyclic graph, since one robot model can inherit from multiple foundations. Choose one primary parent only for spatial layout; render all documented edges. Foundation nodes sit at the roots, robot generations rise above them. Three-dimensional coordinates are a reading aid, never a factual axis. Date and relation type appear in the detail panel. Solid edges mark model lineage, dashed edges mark backbone use, dotted edges mark variants. Do not connect a component to a foundation merely because names resemble each other.
+- **Interaction.** Drag to rotate; zoom in/out and reset have visible buttons. Search and class filters work without pointer gestures. Select by pointer, Tab and Enter/Space. A selected node highlights its incident edges and exposes source links and the model page. A chronological text index follows the figure. Mobile keeps the same graph with larger hit targets and a readable index; reduced motion disables decorative transitions.
+- **Scale.** At 100+ nodes, precompute deterministic positions and label priorities during the build. At several hundred nodes, profile SVG and switch drawing to canvas/WebGL while retaining a separate accessible DOM list. Search can reveal a filtered neighborhood; never hide an unrepresented node permanently behind clustering. Measure interaction frame time, hydration cost and label collisions at the full target catalog size.
+- **Research expansion.** Create `DISCOVERY.md` from primary papers and model cards, record every candidate version, and mark reviewed, queued or excluded with a reason. Confirm release identity, date, source, relation and architecture before adding an edge. Add first-class foundation records and transitive LLM/VLM ancestry only after those sources have been checked. Run duplicate and orphan-edge validation on every build. The current 11 robot-model entries are a starting set, not the final inventory.
 
 ### 6.4 Concept explainers (at most two sentences each)
 
@@ -721,7 +708,7 @@ Keys:
 5. **Facet phrase:** when two or more free tokens all map to facet values, the answer reads "N models: open weights, flow matching" and opens `/explore?f=…`.
 6. **Count:** `how many <filters>`.
 7. **Lineage:** `π lineage` or `groot evolution` opens evolve.
-8. **Year:** a bare `2025` jumps the river to that year.
+8. **Year:** a bare `2025` filters the tree and chronological index to that year.
 
 **Commands:** compare…, evolve lineage…, jump to year…, toggle theme, use system theme, copy link, copy BibTeX (current model or concept), jump to figure ("π0.5 training" opens `/m/pi05#training`).
 
@@ -747,9 +734,9 @@ Keys:
 
 - **Colour and type.** White ground, `#111` ink and Inter for text. Archivo Expanded for the h1. Captions in italic serif.
 - **Model page.** The org and date line read "Physical Intelligence · 2025". The fact strip was five bordered rounded boxes. Thin rules separated the figures.
-- **River.** Org-coloured pill labels on the lanes. Edges coloured by the child's action representation. Every node labelled.
+- **Tree.** Restrained labels, no organization pills, and relationship strokes with distinct patterns. Selection reveals the relevant path and source.
 - **Search.** Always dark, with a blue selected row.
-- **Home.** A count line above the river ("N models from M labs since 2021").
+- **Home.** A count line above the tree ("N models from M labs since 2021").
 - **Smaller pieces.** Popovers as short paragraphs. Lucide icons.
 - **Colour encodings.** Okabe–Ito with one hue per action representation (nine). Pastel tints for dataset types. Green and red for added and removed.
 
@@ -762,7 +749,7 @@ Keys:
 | "org · date" | middle-dot meta string, on the avoid list | org and date as two separate right-aligned values |
 | Fact strip as bordered boxes | identical rounded cards | baseline-aligned label/value pairs, no borders, values in tabular figures |
 | Coloured org pills on lanes | spends colour on non-data and collides with the action palette | plain text lane labels at a narrow width |
-| Edges coloured by action rep | double encoding; turns the river into a rainbow metro map | ink hairlines; relation type by dash pattern |
+| Edges coloured by action rep | double encoding; turns the tree into a rainbow metro map | ink hairlines; relation type by dash pattern |
 | Every node labelled | unreadable at hundreds of nodes | greedy labelling, lineage heads first, full labels on zoom |
 | Italic serif captions | a second family and a broadsheet feel | same family, width 100, muted ink |
 | Rules between figures | broadsheet hairline layout | whitespace only (96px desktop, 64px mobile) |
@@ -773,7 +760,7 @@ Keys:
 | Nine action hues | measured: the two pale variants collapse under colour-vision deficiency (ΔE_OK 4.5 deuteranopia, 3.1 dark) | seven hues, one per family; rare variants use a donut mark |
 | Pastel dataset tints | measured min ΔE_OK 0.4–3.0: indistinguishable | ink lightness ramp ordered by how close the data is to the target robot |
 | Green and red diff | the classic colour-vision failure | teal, raspberry and ochre, with redundant glyphs and stroke styles |
-| `←` back glyph (brief wireframe) | an arrow glyph doing link duty | the wordmark returns to the last river state, kept in sessionStorage |
+| `←` back glyph (brief wireframe) | an arrow glyph doing link duty | the wordmark returns to the last tree state, kept in sessionStorage |
 
 Where pass 2 departs from the brief's direction, and why:
 
@@ -788,7 +775,7 @@ Where pass 2 departs from the brief's direction, and why:
 2. One axis of alignment: everything starts at the same left edge.
 3. Order and whitespace replace headings.
 4. Every mark answers "where is this from?" within one hover.
-5. Motion only answers the user, except the river's one entrance.
+5. Motion only answers the user, .
 6. Undisclosed is a designed state, never an empty one.
 
 **Theme tokens** (contrast measured against the ground of the same theme):
@@ -889,7 +876,7 @@ Spacing: 4, 8, 12, 16, 24, 32, 48, 72, 96. Radius: 2px for controls, 8px for pop
   - 16px gutters;
   - the architecture figure uses a top-to-bottom layout (a second elk run at build);
   - the fact strip is two columns, and the dot rail is hidden;
-  - the river transposes;
+  - the tree remains rotatable and the chronological index is readable at 375px;
   - no horizontal page scroll, though individual figures may pan inside themselves.
 - **Vertical rhythm:**
 
@@ -903,7 +890,7 @@ Spacing: 4, 8, 12, 16, 24, 32, 48, 72, 96. Radius: 2px for controls, 8px for pop
 
 **Motion**
 
-- **One orchestrated moment:** the river draws itself in date order on the first home visit of a session, about 2.4s. Any key or click skips it.
+- **Motion:** interaction responds immediately; there is no entrance animation. Respect reduced motion.
 - **Everything else answers input:**
   - evolve morphs (spring stiffness 260, damping 30, at most 450ms);
   - the denoise scrubber (direct manipulation, no tween);
@@ -924,338 +911,48 @@ All numbers below are placeholders.
 **Home, desktop**
 
 ```
-Lineage                                                                [⌘K Search]   ◐
+Lineage                                            [Search] [Theme]
+Where robot models come from.                         ← one h1
 
-Every vision-language-action, world-action and large behavior model,
-drawn from its papers.                                                     ← h1 (sentence)
+11 robot models / named foundations      Drag to rotate
+[Search this tree] [All nodes ▾]                 [+] [−] [Reset view]
+┌─────────────────────────────────────────────────────────────┐
+│    foundation nodes ○──────╮    depth from perspective       │
+│                ╲           ● robot family                  │
+│                 ╲────●──────● successor                    │
+│      other root ○────●      · dotted variant              │
+│                      ●      dashed backbone               │
+└─────────────────────────────────────────────────────────────┘
+Selected model   relation + linked primary source   Open model
 
-             2021      2022        2023         2024          2025          2026
-Google       ●────────────●───────────────────────●──────●────────●─◎──●
-DeepMind
-Physical                                         ●──●──◇──●──◇──●────◇──●──●
-Intelligence
-NVIDIA                                                 ●──●───●────●──●────◉
-Open and          ●       ●   ●──●──●──●───●──●──◎──●──●──●──●──●──●
-academic
-Industry                     ●────────●──────────●───●──●───●──●──●
-World action        ●    ●──●──────────●──────◉───◉──◉──◉──◉───◉──◉
-             ▏VLM backbones      ▏flow-matching experts  ▏RL post-training     ← sourced notes
-             ┄┄┄┄┄○┄┄┄┄┄┄┄┄○┄┄┄┄┄○┄┄┄┄┄┄┄○┄┄┄┄○┄┄┄┄┄┄○┄┄┄  earliest in this catalog
-             ▁▁▂▂▃▃▄▄▅▅▆▆▇▇██  share by action family, labelled at right edge
-▶  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━   2026-11   N models
-Colour shows how actions are produced ▾    ▨ not disclosed    size: log params
-☐ Show adjacent world models
-
-LIBERO, 4-suite average ▾                                        x: date ▾
-100 ┤                                       ●━━━●━━━━━━━●
- 90 ┤                       ●━━━━━━━━━━━━━━┛
- 80 ┤            ●━━━━━━━━━━┛
-    └──────────────────────────────────────────────────────
-N models report this protocol; the line steps up each time a result beats every earlier one.
+Chronological model index, newest first
 ```
 
-**River, mobile (transposed)**
+**Home, mobile**
 
 ```
-Lineage            ⌘K  ◐
-Every vision-language-…
-        GDM  π  NV Open Ind WAM
-2022    ●            ●
-         │           │
-2023    ●       ●    ●─●
-         │           │
-2024    ●   ●   ●    ●  ●   ●
-2025    ●   ●◇  ●●   ●● ●   ◉
-2026    ◎   ●●  ●◉   ●  ●   ◉◉
-▶ ━━━━━━━●━━━━  N models
+Lineage                                Search  Theme
+Where robot models come from.
+11 robot models / named foundations
+[Search this tree]
+[All nodes ▾] [+] [−] [Reset]
+┌──────────────────────────────┐
+│ Rotatable tree; tap nodes    │
+│ to see linked relationships  │
+└──────────────────────────────┘
+Selected relationship and source
+Chronological index, one column
 ```
 
-**Model page, desktop**
-
-```
-Lineage                                                                [⌘K Search]   ◐
-                                                                                         ·
-π0.5                                                          Physical Intelligence      ·
-                                                                         2025-04         ●  dot rail
-One sentence: what it is.                                                                ·
-One sentence: what changed from π0, which links to that model.                           ·
-                                                                                         ·
-params        action head          chunk           control          weights
-x.x B ◦       ● flow matching      H = x.x s       x Hz             open, license
-
-[architecture, x0 → 1200px]                                   illustrative?  ▶ Play  Shapes
-  ⌷ cam ×N ─┐   ┌─ vlm ─────────────────────────┐
-  ⌷ text  ──┼──▶│ [vision encoder] ─▶ [language model] │══ kv ══▶ (● action expert ↻ N) ─▶ chunk
-  ⌷ state ──┘   └───────────────────────────────┘
-Caption: one sentence generated from data.
-
-[inputs ▸ outputs]   cameras by placement │ ┈┈ noise ━━━━ clean ┈┈  0 s ─────── x.x s
-Caption.
-
-[architecture minimap]
-[ pretrain ▸▸▸▸▸ ][ post-train ▸▸ ][ ▨ rl undisclosed ]
-Caption.
-
-[mixture]  pretrain  ███▇▇▆▆▅▅▄▄▃▂  segment labels
-           post-train ████▇▇▆
-Caption.
-
-[evaluation]  LIBERO 4-suite ·· ●(this) ◯(parent) ·  ·   ·
-              dimmed: other protocols
-Caption.
-
-[lineage neighbourhood]   π0 ──delta──▶ π0.5 ──delta──▶ π0.5 KI
-Caption.
-
-[1] Author, Author, Author. Title. Venue, year. Used for N facts.       Copy BibTeX
-[2] …
-```
-
-**Model page, mobile**
-
-```
-Lineage            ⌘K  ◐
-π0.5
-Physical Intelligence
-2025-04
-What it is.
-What changed from π0.
-params         action head
-x.x B ◦        ● flow matching
-chunk          control
-H = x.x s      x Hz
-weights
-open
-[architecture, top → bottom]
-   cam  text  state
-     ╲   │   ╱
-     [ vlm ]
-        │ kv
-   (● action expert)
-        │
-      chunk
-Caption.
-…
-```
-
-**Evolve**
-
-```
-Lineage                                                                [⌘K Search]   ◐
-
-π family
-π0 ── π0-FAST ── Hi Robot ── π0.5 ── π0.5 KI ── π*0.6 ── …            ← generation scrubber (← →)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━━━━━━━━━━━━━━━
-
-[architecture morph, union layout]                       + action expert (flow matching)
-   [vlm]══▶(+ action expert)                              ~ action head: tokens → flow
-   [- action tokenizer ┄┄]                                + stage: post-train
-                                                          ~ chunk: H → H′
-[training rail morph]                                     LIBERO 4-suite   a ●──● b
-[mixture morph]                                           SimplerEnv VM    a ●──● b
-Caption.
-```
-
-**Explore**
-
-```
-Lineage                                                                [⌘K Search]   ◐
-
-Design space
-[ head:flow-matching × ] [ open:weights × ]  + add filter                 N of M models
-
-[frontier]  protocol ▾  x: date ▾  ▶
-Caption.
-
-[stream graph]  facet: action family ▾   share ▾
-Caption.
-
-[design matrix]  sort: date ▾ / cluster
-            backbone  action  chunk  control  WAM  RL  memory  open
-π0          vlm       ●       ■      ·        ·    ·   ·       ▮▮▮▮
-…
-Caption.
-
-[free canvas]  x: params ▾  y: control Hz ▾  colour: action family ▾
-▨ band: not disclosed
-Caption.
-```
-
-**Compare**
-
-```
-Lineage                                                                [⌘K Search]   ◐
-
-π0 and GR00T N1
-                  π0                   GR00T N1             + add (⌘⏎ from search)
-params            x.x B                x.x B ◦
-action head       ● flow matching      ● flow matching
-control           x Hz                 ▲ S2 x Hz, S1 y Hz          ← differing cell marked
-chunk             H                    H′
-[architecture at one shared scale, side by side; stacked on mobile]
-[training rails aligned by stage id]
-[mixtures side by side]
-Caption.
-```
-
-**Spotlight palette**
-
-```
-              ┌────────────────────────────────────────────────────────────────────┐
-              │ ⌕  [org:physical-intelligence ×] flow▏                    ~680px    │
-              │    Filter: head is flow matching   ⇥                                │
-              ├──────────────────────────────────┬─────────────────────────────────┤
-              │ Top hit                          │  [architecture thumbnail]        │
-              │ ▌π0.5    Physical Intelligence   │  π0.5                            │
-              │ Models                           │  Physical Intelligence           │
-              │   π0                             │  2025-04        x.x B params     │
-              │   π0-FAST                        │  ● flow matching   open weights  │
-              │ Concepts                         │  ╭─╮_╭──╮_  lineage sparkline    │
-              │   Flow matching                  │                                  │
-              │ Commands                         │                                  │
-              │   Compare π0.5 with…             │                                  │
-              ├──────────────────────────────────┴─────────────────────────────────┤
-              │ ↑↓ move   ⏎ open   ⌘⏎ add to compare   ⌘C copy link   ⇥ next group  │
-              └────────────────────────────────────────────────────────────────────┘
-```
-
-The panel sits about 20vh from the top and is translucent (backdrop blur and saturate). Its height springs as results arrive. Under 720px the preview pane is hidden and the panel spans the viewport minus 16px gutters.
-
-**Concept page or popover**
-
-```
-Flow matching                                   ← h1 on /c/, absent in popover
-One or two sentences, at most.
-[interactive: noise → data paths, step slider 1 ──●── 50]           illustrative
-Models using it: ● π0  ● π0.5  ● GR00T N1 …  (from data)
-```
-
----
-
-## 10. Stack, build pipeline, budgets, testing
-
-Versions checked with `npm view` on 2026-11-28; exact versions are pinned in `package.json`.
-
-| Package | Version | Note |
-|---|---|---|
-| next | 16.4.6 | App Router, `output: 'export'` |
-| react, react-dom | 19.3.1 | |
-| typescript | 6.0.3 | 7.0.2 is out, but typescript-eslint 8.74 caps TypeScript below 6.1 |
-| zod | 4.6.7 | JSON Schema is generated from it for editor hints |
-| elkjs | 0.12.2 | build time only; never imported by client code (enforced by a lint rule plus a bundle check) |
-| motion | 14.14.0 | `LazyMotion` + `m`, loaded only inside islands |
-| cmdk | 1.1.1 | |
-| minisearch | 7.2.0 | |
-| d3-scale, d3-shape, d3-array, d3-zoom, d3-brush, d3-selection | 4.0.3, 3.2.1, 3.2.5, 3.0.1, 3.0.1, 3.0.1 | d3-selection only as the zoom and brush dependency; React owns the DOM |
-| katex | 0.19.1 | concept routes only |
-| satori + @resvg/resvg-js | 0.63.2 + 2.6.2 | OG images by script. Satori can't use variable fonts, so a static Roboto Flex instance is generated with fontTools |
-| vitest | 5.1.2 | |
-| @playwright/test + @axe-core/playwright | 1.65.1 + 4.14.1 | |
-| tsx | 4.23.15 | runs build scripts |
-| pnpm | 12.23.0 | not installed locally; Node 25 doesn't ship corepack |
-| Node | 24 LTS in CI (`.nvmrc`), local 25.8 works | Node 26 is also LTS; 24 chosen for wider tool support. Revisit in Phase 5 |
-
-**Build pipeline**
-
-```
-pnpm validate   → zod + integrity + tiers + tolerances        (fails on error)
-pnpm gen        → derive → layouts (elk: per model RIGHT and DOWN, per-lineage union,
-                  neighbourhoods, river beeswarm) → search index → per-model JSON
-                  → OG images → generated/ (gitignored)
-pnpm build      → gen + next build (static export to out/)
-```
-
-**Budgets and how they are kept**
-
-- **Home JS under 200KB gzipped.**
-  - React and Next are about 100KB.
-  - The river is server-rendered SVG plus a small island: d3-zoom, d3-brush and scales, about 30KB.
-  - Spotlight, Motion and the frontier load on demand.
-  - Measured with `next build` output plus a size-limit check in CI.
-- **LCP under 1.5s.** The LCP element is the h1 or the river SVG, both static HTML. The font is preloaded and subset.
-- **60fps.** No React re-render per animation frame: Motion values and CSS transforms do the moving. The river switches to canvas only if profiling shows dropped frames above a few hundred nodes.
-- **Lighthouse 95+** is checked in Phase 5 CI on desktop presets.
-
-**Testing**
-
-| Tool | Covers |
-|---|---|
-| Vitest | Schemas on good and bad fixtures, every validation rule, derive, the diff engine (4.3), search normalization and the 30-query ranking fixture, palette contrast and CVD distances, format (precision and qualifiers) |
-| Playwright | Keyboard flows (open search with ⌘K and `/`, chips, ⌘⏎ compare tray, river keyboard navigation, evolve with arrow keys), URL-state round trips, no console errors. Screenshots for every phase at 1440×900 and 375×812, light and dark. |
-| axe | Every route in both themes |
-
-**CI** (GitHub Actions) on every push: install with a frozen lockfile, then validate, test, build, Playwright (chromium) and a bundle-size check. Deploying from `main` is added in Phase 5, once the deploy target is decided.
-
----
-
-## 11. Repo layout and commands
-
-```
-/data
-  models/ methods/ datasets/ benchmarks/ orgs/ concepts/ sources/ embodiments/
-  lineages/ annotations/ changelog/
-  lanes.ts capabilities.ts
-/src
-  app/                 routes (§5)
-  schema/              zod schemas, inferred types, define helpers
-  lib/                 derive, diff, validate rules, format, search (normalize, parse, intents), layout
-  components/
-    chrome/            Wordmark, SearchPill, ThemeToggle, DotRail, SkipLink
-    search/            Spotlight, QueryInput, Chips, Results, Preview
-    figures/           Architecture, IO, TrainingRail, Mixture, Eval, Neighbourhood, River,
-                       Evolve, Frontier, StreamGraph, DesignMatrix, ExploreCanvas, Compare
-    explainers/        one folder per concept
-    primitives/        Figure, FactValue, SourceTip, HatchDefs, Legend, Pictogram, ConceptTerm
-  styles/              tokens.css, fonts.css, global.css
-/scripts               validate.ts gen.ts layouts.ts search-index.ts og.ts review.ts fonts.py
-/tests                 vitest (unit and fixtures)
-/e2e                   playwright specs and screenshot suite
-/research-logs         one log per lineage plus 00-landscape-scan.md
-/generated             build output of gen (gitignored)
-PLAN.md BRIEF.md DECISIONS.md CLAUDE.md VERIFY.md DISCOVERY.md REVIEW.md
-```
-
-Commands: `pnpm dev`, `pnpm validate`, `pnpm test`, `pnpm gen`, `pnpm build`, `pnpm e2e`, `pnpm shots` (screenshots), `pnpm review` (REVIEW.md), `pnpm lint`.
-
----
-
-## 12. Phase plan
-
-**Phase 1: data foundation**
-
-1. Scaffold: pnpm, Next 16 (empty app shell only), TypeScript 6 strict, ESLint, Vitest, `.nvmrc`, CI running validate, test and build.
-2. Schemas, define helpers, JSON Schema export, and validation with good and bad fixtures.
-3. Registries:
-   - orgs and embodiments;
-   - datasets used by the eight models (OXE, DROID, BridgeData V2, LIBERO data, and the org-private robot sets as `access: private`);
-   - benchmarks with protocols: LIBERO (suites, 4-suite average, LIBERO-Plus, LIBERO-PRO), SimplerEnv (Google robot visual matching, Google robot variant aggregation, WidowX visual matching), CALVIN (ABC→D, ABCD→D, D→D), RoboTwin 2.0 (clean, randomized), RLBench, RoboCasa, and real-world author-reported.
-4. Derive and diff with their tests.
-5. Research subagents, one per lineage, running in parallel. Each writes data files, `research-logs/<lineage>.md` and VERIFY.md entries, following BRIEF §6:
-
-   | Lineage | Models |
-   |---|---|
-   | Google DeepMind | RT-2, plus RT-1 as its Tier C parent |
-   | open generalists | Octo, OpenVLA |
-   | Physical Intelligence | π0, π0-FAST, π0.5 |
-   | NVIDIA | GR00T N1, DreamZero |
-
-   Each agent also adds the methods its models need (FAST, knowledge insulation where cited).
-6. I review every fact marked low or medium confidence against its source, merge, and run validate.
-7. Phase 1 has no UI to screenshot. The stop report shows validation output, the test summary and one rendered diff (π0 → π0.5) as text.
-
-**Phase 2: shell, search, model page.**
-
-- Tokens, fonts (`scripts/fonts.py`), theme and chrome.
-- Spotlight with index, chips, intents and the ranking fixture.
 - Figures A–F for the eight models, plus the four popovers.
 - Screenshots at 4 viewports and themes for every model page.
 
-**Phase 3: field views.** River with play, annotations, milestones and stream strip; evolve for π and GR00T (N1 → N1.5 → N1.6 → N1.7 → GR00T 2 per the scan, which crosses from VLA to WAM inside one lineage); explore (frontier, stream, matrix, canvas); compare.
+**Phase 3: field views.** Source-backed 3D lineage tree with selection, search and camera controls; evolve for π and GR00T (N1 → N1.5 → N1.6 → N1.7 → GR00T 2 per the scan, which crosses from VLA to WAM inside one lineage); explore (frontier, stream, matrix, canvas); compare.
 
 **Phase 4: scale the catalog.**
 
-- DISCOVERY.md first (seeded by the scan log).
-- Subagents per lineage: Google DeepMind, PI, NVIDIA, open and academic, industry, WAMs, RL methods, adjacent world models, and datasets with benchmarks.
+- DISCOVERY.md first (seeded by the scan log), including robotics models and every cited LLM/VLM/video ancestor. Track candidate variants and exclusion reasons.
+- Research by lineage: Google DeepMind, PI, NVIDIA, open and academic, industry, WAMs, RL methods, adjacent world models, and datasets with benchmarks. Verify each ancestor and relationship against primary sources.
 - Tier targets: 25+ A, 50+ B, the rest C. Then REVIEW.md.
 
 **Phase 5: polish and ship.** Motion pass, accessibility audit, budgets, OG images, sitemap, `/sources`, `/changelog`, deploy, and the README section "Add a model in 5 minutes".
@@ -1268,13 +965,13 @@ Commands: `pnpm dev`, `pnpm validate`, `pnpm test`, `pnpm gen`, `pnpm build`, `p
 |---|---|
 | Facts after the knowledge cutoff (mid-2026) are unknown | scan log as leads only; research protocol; VERIFY.md; nothing goes into data without a locator |
 | Research agents fill gaps from memory | locator required; optional quote; confidence field; my review of every low or medium fact; REVIEW.md |
-| Closed models leave pages mostly hatched | undisclosed is a designed state; Tier C keeps them on the river without empty pages |
+| Closed models leave pages mostly hatched | undisclosed is a designed state; Tier C keeps them in the tree without empty pages |
 | Benchmark protocols drift (per-suite fine-tuning, SimplerEnv versions, harness settings that move scores by tens of points per the scan) | protocol registry with `definition`, `harness` and `pitfalls`; comparisons only within protocol, setting and metric; Wilson intervals where trials are known |
 | Parameter counting is ambiguous (embeddings, frozen encoders, "~3B") | leaf and compound components, `asReported`, a tolerance tied to the reported precision, notes |
 | Morph layouts jump between generations | union layout per lineage; component-id drift warnings |
 | Bundle budget | elkjs, KaTeX and the search index excluded from first load; islands per figure; size check in CI |
 | Font weight (Greek plus four axes) | subset and measure in Phase 2; drop opsz first; metric-matched fallback |
-| River density, and mobile at 375px | greedy labels, zoom, a transposed mobile layout, canvas fallback for that one view |
+| Tree density, and mobile at 375px | zoom, searchable nodes, a readable chronological index and a profiled canvas fallback at scale |
 | Accessibility of chips and the combobox | APG combobox pattern, live-region announcements, Playwright plus a manual VoiceOver pass in Phase 5 |
 | Static export limits (no middleware or redirects; search-param pages render on the client; basePath on GitHub Pages) | designed in §5; decided with the deploy target |
 | Satori lacks variable fonts | static instances generated by the font script |
@@ -1289,7 +986,7 @@ Commands: `pnpm dev`, `pnpm validate`, `pnpm test`, `pnpm gen`, `pnpm build`, `p
 Items from BRIEF §12's "ask me first" list are marked ★.
 
 1. ★ **Final name and domain.** "Lineage" works as a wordmark but is a common word, so a matching domain may be hard to get. The name lives in one token and one file, so renaming later is cheap.
-2. ★ **Adjacent world models on the river.** Plan: hidden by default, with a toggle (`wm=1`).
+2. ★ **Adjacent world models in the tree.** Plan: hidden by default, with a toggle (`wm=1`).
 3. ★ **Analytics.** Plan: none.
 4. ★ **No sub-headings.** No deviation planned. On the home page the h1 is the sentence; the wordmark is a link, not a heading.
 5. **Deploy target.** GitHub Pages from `keivalya/lineage` (free, but needs `basePath` unless you use a custom domain) or Vercel?

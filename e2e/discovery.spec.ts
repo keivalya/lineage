@@ -67,3 +67,23 @@ test('Spotlight opens smoothly and dismisses with Escape or the backdrop', async
   await page.mouse.click(2, 2)
   await expect(dialog).toHaveCount(0)
 })
+
+test('every opening pulls back from the foundation line, including repeat visits', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const position = () => page.locator('[data-node="pi05"]').getAttribute('transform')
+  const coordinates = (value: string | null) => (value?.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number)
+  for (let visit = 0; visit < 2; visit++) {
+    await expect.poll(position).not.toBeNull()
+    const initial = coordinates(await position())
+    await expect.poll(async () => {
+      const current = coordinates(await position())
+      return Math.hypot(current[0]! - initial[0]!, current[1]! - initial[1]!)
+    }, { timeout: 6000 }).toBeGreaterThan(100)
+    if (visit === 0) {
+      // A previous visit must never suppress the next entrance.
+      await page.evaluate(() => sessionStorage.setItem('lineage-intro', '1'))
+      await page.reload()
+    }
+  }
+})

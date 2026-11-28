@@ -86,7 +86,7 @@ export function layoutStrands(graph: TreeGraph, W = LAYOUT_W, H = LAYOUT_H): Str
   const cdf = (yf: number) => dated.reduce((acc, d) => acc + phi((yf - d) / sigma), 0) / dated.length
   const c0 = cdf(minYear)
   const c1 = cdf(maxYear)
-  const unit = (yf: number) => 0.18 * ((yf - minYear) / (maxYear - minYear)) + 0.82 * ((cdf(yf) - c0) / (c1 - c0))
+  const unit = (yf: number) => 0.42 * ((yf - minYear) / (maxYear - minYear)) + 0.58 * ((cdf(yf) - c0) / (c1 - c0))
   const xAt = (yf: number) => PAD_X + unit(yf) * (W - 2 * PAD_X)
   const xOf = (n: TreeNode) => xAt(yearFraction(n.date) ?? minYear + 0.5)
 

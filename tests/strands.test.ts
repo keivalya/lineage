@@ -38,7 +38,7 @@ describe('luminous timeline layout', () => {
       const offset = n.y - trunkY(n.x)
       if (n.kind === 'foundation') {
         expect(n.side).toBe(0)
-        expect(Math.abs(offset)).toBeLessThan(30)
+        expect(Math.abs(offset)).toBeLessThan(graph.nodes.find(node => node.id === n.id)?.historical ? 85 : 30)
       } else {
         expect(Math.abs(n.side)).toBe(1)
         expect(Math.sign(offset)).toBe(n.side)

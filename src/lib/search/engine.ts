@@ -81,6 +81,7 @@ export function buildIndex(docs: SearchDoc[]): MiniSearch<IndexedDoc> {
 
 const TYPE_PRIOR: Record<SearchDoc['type'], number> = {
   model: 1,
+  foundation: 0.75,
   lineage: 0.85,
   concept: 0.95,
   method: 0.95,

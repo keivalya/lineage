@@ -88,7 +88,24 @@ export function layoutStrands(graph: TreeGraph, W = LAYOUT_W, H = LAYOUT_H): Str
   const c1 = cdf(maxYear)
   const unit = (yf: number) => 0.42 * ((yf - minYear) / (maxYear - minYear)) + 0.58 * ((cdf(yf) - c0) / (c1 - c0))
   const xAt = (yf: number) => PAD_X + unit(yf) * (W - 2 * PAD_X)
-  const xOf = (n: TreeNode) => xAt(yearFraction(n.date) ?? minYear + 0.5)
+  // Unknown release dates are placed just before their earliest dated use, never
+  // assigned a fabricated date or piled into the oldest year on the timeline.
+  const outgoing = new Map<string, string[]>()
+  for (const edge of graph.edges) outgoing.set(edge.from, [...(outgoing.get(edge.from) ?? []), edge.to])
+  const firstUse = (id: string): number => {
+    const queue = [...(outgoing.get(id) ?? [])], seen = new Set([id])
+    let earliest = Infinity
+    while (queue.length) {
+      const next = queue.shift()!
+      if (seen.has(next)) continue
+      seen.add(next)
+      const date = yearFraction(byId.get(next)?.date)
+      if (date !== null) earliest = Math.min(earliest, date)
+      else queue.push(...(outgoing.get(next) ?? []))
+    }
+    return Number.isFinite(earliest) ? Math.max(minYear, earliest - 0.15) : maxYear - 0.25
+  }
+  const xOf = (n: TreeNode) => xAt(yearFraction(n.date) ?? firstUse(n.id))
 
   const nodes = new Map<string, StrandNode>()
 
@@ -98,7 +115,8 @@ export function layoutStrands(graph: TreeGraph, W = LAYOUT_W, H = LAYOUT_H): Str
     .forEach((n, i) => {
       const x = xOf(n)
       const jitter = ((i * 37) % 11) - 5
-      nodes.set(n.id, { id: n.id, x, y: trunkY(x, H) + (FAMILY_OFFSET[n.family ?? ''] ?? 0) + jitter, kind: n.kind, side: 0, family: 'trunk', weight: n.weight })
+      const offset = n.historical ? (i % 2 ? 1 : -1) * (42 + (i % 3) * 18) : (FAMILY_OFFSET[n.family ?? ''] ?? 0) + jitter
+      nodes.set(n.id, { id: n.id, x, y: trunkY(x, H) + offset, kind: n.kind, side: 0, family: 'trunk', weight: n.weight })
     })
 
   // Robot-model families: connected by successor, variant, built-on relations.

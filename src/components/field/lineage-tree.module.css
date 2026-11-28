@@ -244,3 +244,4 @@
 .hint { color: #b8c9e4; }
 .sourceLink { display: inline-flex; align-items: center; min-height: 44px; }
 .close, .nodeJump, .cardLinks a { min-height: 44px; }
+.historySummary { margin: 0; color: #c5d4e8; line-height: 1.55; }

@@ -10,6 +10,8 @@ export type TreeNode = {
   name: string
   kind: TreeKind
   family?: string
+  historical?: boolean
+  summary?: string
   date?: string
   href?: string
   source?: string
@@ -123,6 +125,8 @@ export function buildTreeGraph(models: ModelView[], sources: Source[], foundatio
       name: cleanName(f.name),
       kind: 'foundation',
       family: f.family,
+      historical: f.historical,
+      summary: f.summary,
       date: f.date.value,
       source: f.links.paper ?? f.links.project ?? urlFor(f.date.sources[0]?.id),
       weight: 1,
@@ -263,7 +267,7 @@ export function buildTreeGraph(models: ModelView[], sources: Source[], foundatio
     const reach = descendantCount(node.id)
     const outDeg = outgoing.get(node.id)?.length ?? 0
     const inDeg = incoming.get(node.id)?.length ?? 0
-    node.weight = 1 + Math.min(4.0, Math.sqrt(reach) * 0.72 + outDeg * 0.25 + inDeg * 0.1)
+    node.weight = node.historical ? 1.1 : 1 + Math.min(4.0, Math.sqrt(reach) * 0.72 + outDeg * 0.25 + inDeg * 0.1)
   }
 
   // Root system (foundations) organized by paradigm sector around the trunk collar:

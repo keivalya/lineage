@@ -9,6 +9,10 @@ export default defineFoundation({
   family: 'llm',
   params: reported(220_000_000, src('raffel2020t5', '§3.2'), { asReported: '220M' }),
   summary: 'Encoder-decoder text transformer commonly used as a frozen language encoder in early generalist robot policies.',
+  parents: [
+    { parent: "transformer-2017", relation: "built-on", sources: [src("raffel2020t5", "Section 2.1: Model")] },
+    { parent: "bert", relation: "inspired-by", sources: [src("raffel2020t5", "Section 3.3.2: Simplifying the BERT Objective")] },
+  ],
   links: { paper: 'https://arxiv.org/abs/1910.10683' },
   lastVerified: '2026-11-28',
 })

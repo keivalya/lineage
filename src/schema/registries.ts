@@ -211,7 +211,7 @@ export const Method = z
 export const FoundationParent = z
   .object({
     parent: Id,
-    relation: z.enum(['component', 'successor', 'variant', 'built-on']),
+    relation: z.enum(['component', 'successor', 'variant', 'built-on', 'inspired-by']),
     sources: z.array(SourceRef).min(1),
   })
   .strict()
@@ -223,7 +223,8 @@ export const Foundation = z
     aliases: z.array(z.string().min(1)),
     org: z.array(Id).min(1),
     date: factOf(IsoDate),
-    family: BackboneFamily,
+    family: BackboneFamily.or(z.literal('architecture')),
+    historical: z.boolean().optional(),
     params: factOf(z.number().positive()).optional(),
     summary: plainText(30),
     parents: z.array(FoundationParent).optional(),

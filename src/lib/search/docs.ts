@@ -254,6 +254,10 @@ export function buildFacets(site: SiteData): FacetCatalog {
 export function buildSearchData(site: SiteData): SearchData {
   const sources = new Map(site.sources.map((s) => [s.id, s]))
   const docs: SearchDoc[] = site.models.map((m) => modelDoc(m, site, sources))
+  for (const foundation of site.foundations.filter(f => f.historical)) {
+    const url = foundation.links.paper ?? foundation.links.project
+    if (url) docs.push({ key: `foundation:${foundation.id}`, id: foundation.id, type: 'foundation', name: foundation.name, aliases: foundation.aliases, summary: foundation.summary, sub: `Historical work · ${foundation.date.value ?? 'date not documented'}`, url })
+  }
   const modelsIn = (pred: (m: ModelView) => boolean) => site.models.filter(pred).length
 
   for (const l of site.lineages) {

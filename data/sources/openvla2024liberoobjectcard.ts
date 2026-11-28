@@ -9,10 +9,4 @@ export default defineSource({
   url: 'https://huggingface.co/openvla/openvla-7b-finetuned-libero-object',
   archive: 'https://web.archive.org/web/2026/https://huggingface.co/openvla/openvla-7b-finetuned-libero-object',
   accessed: '2026-11-28',
-  bibtex: `@misc{openvla2024liberoobjectcard,
-  title={OpenVLA 7B fine-tuned on LIBERO-Object model card},
-  author={{OpenVLA team}},
-  year={2024},
-  howpublished={\\url{https://huggingface.co/openvla/openvla-7b-finetuned-libero-object}}
-}`,
 })

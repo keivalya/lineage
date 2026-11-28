@@ -61,7 +61,7 @@ You may reference any of these ids in `lineage`, even if another agent is still 
 
 ## Conventions
 
-- **Source ids are BibTeX keys:** `<firstauthorlastname><year><firstword>`, lowercase ASCII, e.g. `brohan2023rt2`, `kim2024openvla`, `black2024pi0`. Org-authored pages use `<orgshort><year><slug>`, e.g. `pi2024pi0blog`. The BibTeX entry must use the same key. For arXiv, start from `https://arxiv.org/bibtex/<id>` and rename the key. List every author; no "et al.". Set `accessed` to today's date (run `date`). Give blogs an `archive` link (`https://web.archive.org/web/2026/<url>`) when one exists.
+- **Source ids are stable reference identifiers:** `<firstauthorlastname><year><firstword>`, lowercase ASCII, e.g. `brohan2023rt2`, `kim2024openvla`, `black2024pi0`. Org-authored pages use `<orgshort><year><slug>`, e.g. `pi2024pi0blog`. Do not store BibTeX entries or citation/popularity counts. Verify paper metadata against the primary paper page. List every author; no "et al.". Set `accessed` to today's date (run `date`). Give blogs an `archive` link (`https://web.archive.org/web/2026/<url>`) when one exists.
 - **Component ids are stable across a lineage:**
 
   | Id | Use for |

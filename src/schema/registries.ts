@@ -37,7 +37,6 @@ export const Source = z
     /** web.archive.org snapshot for blogs and model cards. */
     archive: Url.optional(),
     accessed: FullDate,
-    bibtex: z.string().min(1),
   })
   .strict()
   .superRefine((s, ctx) => {
@@ -46,9 +45,6 @@ export const Source = z
     }
     if (s.kind === 'social' && (!s.orgs || s.orgs.length === 0)) {
       ctx.addIssue({ code: 'custom', message: 'social sources count only when an org posted them; set orgs', path: ['orgs'] })
-    }
-    if (!new RegExp(`^\\s*@\\w+\\s*\\{\\s*${s.id}\\s*,`).test(s.bibtex)) {
-      ctx.addIssue({ code: 'custom', message: `the BibTeX key must equal the source id (${s.id})`, path: ['bibtex'] })
     }
   })
 

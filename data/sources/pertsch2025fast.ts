@@ -20,6 +20,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2501.09747',
   arxiv: '2501.09747',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{pertsch2025fast,\n  title={FAST: Efficient Action Tokenization for Vision-Language-Action Models},\n  author={Karl Pertsch and Kyle Stachowicz and Brian Ichter and Danny Driess and Suraj Nair and Quan Vuong and Oier Mees and Chelsea Finn and Sergey Levine},\n  year={2025},\n  eprint={2501.09747},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO},\n  url={https://arxiv.org/abs/2501.09747}\n}',
 })

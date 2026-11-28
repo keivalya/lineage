@@ -40,6 +40,8 @@ export interface SpaceLayout {
   years: { year: number; x: number }[]
   /** world x of the newest and oldest dated releases */
   span: [number, number]
+  /** Default landing range; earlier context remains available by panning. */
+  focusSpan: [number, number]
 }
 
 /** Layout units → world units. */
@@ -123,6 +125,7 @@ export function layoutSpace(flat: StrandLayout): SpaceLayout {
     trunk: { x0: worldX(flat.trunkX[0]), x1: worldX(flat.trunkX[1]) },
     years: flat.years.map((y) => ({ year: y.year, x: worldX(y.x) })),
     span: [Math.min(...dated), Math.max(...dated)],
+    focusSpan: [worldX(flat.focusStartX), Math.max(...dated)],
   }
 }
 

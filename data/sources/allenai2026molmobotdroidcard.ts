@@ -10,5 +10,4 @@ export default defineSource({
   venue: 'Hugging Face',
   url: 'https://huggingface.co/allenai/MolmoBot-DROID',
   accessed: '2026-11-28',
-  bibtex: "@misc{allenai2026molmobotdroidcard,\n  title={MolmoBot-DROID model card (allenai/MolmoBot-DROID)},\n  author={{Ai2}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/allenai/MolmoBot-DROID}}\n}",
 })

@@ -14,6 +14,4 @@ export default defineSource({
   venue: 'GitHub',
   url: 'https://github.com/Physical-Intelligence/openpi',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{pi2025openpi,\n  title={openpi},\n  author={{Physical Intelligence}},\n  howpublished={GitHub repository},\n  year={2025},\n  url={https://github.com/Physical-Intelligence/openpi}\n}',
 })

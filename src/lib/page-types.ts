@@ -12,9 +12,6 @@ export interface SourceInfo {
   venue?: string
   url: string
   kind: SourceKind
-  bibtex: string
-  /** facts on this page that cite it */
-  uses: number
 }
 
 export interface Peer {

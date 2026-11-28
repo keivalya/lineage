@@ -9,6 +9,4 @@ export default defineSource({
   url: 'https://huggingface.co/VIMA/VIMA',
   archive: 'https://web.archive.org/web/2026/https://huggingface.co/VIMA/VIMA',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{vima2022vimacard,\n  title={VIMA Model Card},\n  author={{VIMA}},\n  year={2022},\n  howpublished={\\url{https://huggingface.co/VIMA/VIMA}},\n  note={Revision e255cff. Accessed 2026-11-28}\n}',
 })

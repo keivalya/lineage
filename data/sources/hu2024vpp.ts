@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2412.14803',
   arxiv: '2412.14803',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{hu2024vpp,\n  title={Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations},\n  author={Yucheng Hu and Yanjiang Guo and Pengchao Wang and Xiaoyu Chen and Yen-Jen Wang and Jianke Zhang and Koushil Sreenath and Chaochao Lu and Jianyu Chen},\n  year={2024},\n  eprint={2412.14803},\n  archivePrefix={arXiv}\n}',
 })

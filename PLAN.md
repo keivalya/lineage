@@ -133,7 +133,7 @@ Together these exercise bins, compressed tokens, diffusion, flow matching, `also
 - **Component and stage ids are stable across a lineage**: `vision-encoder`, `language-model`, `vlm`, `action-expert`, `pretrain`, `post-train`. The diff engine and the morphs depend on this.
 - **Numbers are raw**: params as an integer count, shares as 0–1, benchmark values in the protocol's unit. Formatting lives only in `src/lib/format.ts`.
 - **Dates** are `YYYY-MM-DD`, or `YYYY-MM` at month precision. A model's `date` is its earliest public artifact (arXiv v1, blog post or release), with a source.
-- **Source ids are BibTeX keys**, for example `black2024pi0`.
+- **Source ids are stable reference identifiers**, for example `black2024pi0`.
 - **Text limits:** `summary` ≤ 30 words, annotation ≤ 12 words, quote ≤ 15 words. Strings contain no markdown and no headings.
 
 ### 3.2 Types
@@ -176,7 +176,6 @@ type Source = {
   arxiv?: string; doi?: string
   archive?: string           // web.archive.org snapshot for blogs and model cards
   accessed: string
-  bibtex: string
 }
 
 // ── registries ───────────────────────────────────────────────────────
@@ -550,7 +549,7 @@ Confidence score for each fact = source kind × locator precision × status × c
 | `/compare?m=a,b` | 2–4 models aligned | "π0 and GR00T N1" (names from the URL) |
 | `/c/[id]` | concept explainer or method page | concept or method name |
 | `/d/[id]` | **added**: dataset page (size, types, which models train on it over time) | dataset name |
-| `/sources` | bibliography with BibTeX copy and a legend for value marks | "Sources" |
+| `/sources` | source links and a legend for value marks | "Sources" |
 | `/changelog` | additions and corrections | "Changelog" |
 | `/404` | what happened, plus the search input | "Not found" |
 
@@ -710,7 +709,7 @@ Keys:
 7. **Lineage:** `π lineage` or `groot evolution` opens evolve.
 8. **Year:** a bare `2025` filters the tree and chronological index to that year.
 
-**Commands:** compare…, evolve lineage…, jump to year…, toggle theme, use system theme, copy link, copy BibTeX (current model or concept), jump to figure ("π0.5 training" opens `/m/pi05#training`).
+**Commands:** compare…, evolve lineage…, jump to year…, toggle theme, use system theme, copy link, jump to figure ("π0.5 training" opens `/m/pi05#training`).
 
 **Keys:**
 
@@ -744,7 +743,7 @@ Keys:
 
 | Pass 1 choice | Problem | Pass 2 change |
 |---|---|---|
-| White + `#111` + Inter | the generic SaaS default; Inter has no width axis, so the brief's "one family with a width axis" fails | Fog ground, blue-black ink, Roboto Flex for everything except the search panel and BibTeX |
+| White + `#111` + Inter | the generic SaaS default; Inter has no width axis, so the brief's "one family with a width axis" fails | Fog ground, blue-black ink, Roboto Flex for everything except the search panel |
 | Archivo Expanded for h1 | Google Fonts metadata shows no Greek subset, so "π0.5" would fall back to another face | Roboto Flex (width 25–151, Greek subset; checked by reading the font file: π, τ, ≈, ≤, ≥, − present) |
 | "org · date" | middle-dot meta string, on the avoid list | org and date as two separate right-aligned values |
 | Fact strip as bordered boxes | identical rounded cards | baseline-aligned label/value pairs, no borders, values in tabular figures |
@@ -765,7 +764,7 @@ Keys:
 Where pass 2 departs from the brief's direction, and why:
 
 - **"One ink"** is kept, as a blue-black (`#18202C`) rather than black. It stays cool and quiet without becoming an accent.
-- **Monospace** appears only in BibTeX blocks, where the content is code (system mono stack, no extra font).
+- Source lists show paper titles, authors, dates and direct links. Do not store or display BibTeX or scholarly citation counts.
 
 ### 8.3 Pass 2: final design
 
@@ -845,7 +844,7 @@ The weakest pairs (bins/video, regression/video) never rely on colour alone. The
 - **Size.** Measured: 444KB as TTF with these axes; WOFF2 is expected to be well under half that. The target is ≤120KB WOFF2. If it misses, drop opsz first, then narrow wght.
 - **Loading:** preloaded, `font-display: swap`, with a metric-matched fallback (`size-adjust`) to avoid layout shift.
 - **Dark theme** uses GRAD −25, so light-on-dark text doesn't look heavier. Grade changes weight without reflow.
-- **Search palette** uses the system UI stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui`). **BibTeX** uses `ui-monospace`.
+- **Search palette** uses the system UI stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui`).
 
 | Role | Size / leading | wdth | wght | Notes |
 |---|---|---|---|---|
@@ -993,3 +992,8 @@ Items from BRIEF §12's "ask me first" list are marked ★.
 6. **New routes.** OK to add `/d/[id]` dataset pages, and to host method pages at `/c/[id]`?
 7. **pnpm.** It isn't installed. May I run `npm i -g pnpm@12.23.0` at the start of Phase 1?
 8. **Git workflow.** One branch per phase; I commit locally and don't push. Should I push each phase branch and open a PR for you to merge?
+
+
+## Source display policy
+
+Show verifiable bibliographic facts and direct primary-source links. Do not collect or display scholarly citation counts, internal reference-use counts, popularity metrics, or BibTeX. Any time-sensitive research claim must be explicitly dated and supported by its source; do not present untracked live metrics.

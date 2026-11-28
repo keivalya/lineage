@@ -32,5 +32,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2601.10611',
   arxiv: '2601.10611',
   accessed: '2026-11-28',
-  bibtex: "@misc{clark2026molmo2,\n  title={Molmo2: Open Weights and Data for Vision-Language Models with Video Understanding and Grounding},\n  author={Christopher Clark and Jieyu Zhang and Zixian Ma and Jae Sung Park and Mohammadreza Salehi and Rohun Tripathi and Sangho Lee and Zhongzheng Ren and Chris Dongjoo Kim and Yinuo Yang and Vincent Shao and Yue Yang and Weikai Huang and Ziqi Gao and Taira Anderson and Jianrui Zhang and Jitesh Jain and George Stoica and Winson Han and Ali Farhadi and Ranjay Krishna},\n  year={2026},\n  eprint={2601.10611},\n  archivePrefix={arXiv}\n}",
 })

@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2006.11239',
   arxiv: '2006.11239',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{ho2020denoising,\n  title={Denoising Diffusion Probabilistic Models},\n  author={Jonathan Ho and Ajay Jain and Pieter Abbeel},\n  year={2020},\n  eprint={2006.11239},\n  archivePrefix={arXiv},\n  primaryClass={cs.LG},\n  url={https://arxiv.org/abs/2006.11239}\n}',
 })

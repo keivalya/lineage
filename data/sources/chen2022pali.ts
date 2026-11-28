@@ -40,6 +40,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2209.06794',
   arxiv: '2209.06794',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{chen2022pali,\n  title={PaLI: A Jointly-Scaled Multilingual Language-Image Model},\n  author={Xi Chen and Xiao Wang and Soravit Changpinyo and AJ Piergiovanni and Piotr Padlewski and Daniel Salz and Sebastian Goodman and Adam Grycner and Basil Mustafa and Lucas Beyer and Alexander Kolesnikov and Joan Puigcerver and Nan Ding and Keran Rong and Hassan Akbari and Gaurav Mishra and Linting Xue and Ashish Thapliyal and James Bradbury and Weicheng Kuo and Mojtaba Seyedhosseini and Chao Jia and Burcu Karagol Ayan and Carlos Riquelme and Andreas Steiner and Anelia Angelova and Xiaohua Zhai and Neil Houlsby and Radu Soricut},\n  year={2023},\n  eprint={2209.06794},\n  archivePrefix={arXiv},\n  primaryClass={cs.CV},\n  url={https://arxiv.org/abs/2209.06794}\n}',
 })

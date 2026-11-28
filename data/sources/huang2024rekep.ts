@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2409.01652',
   arxiv: '2409.01652',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{huang2024rekep,\n  title={ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation},\n  author={Wenlong Huang and Chen Wang and Yunzhu Li and Ruohan Zhang and Li Fei-Fei},\n  year={2024},\n  eprint={2409.01652},\n  archivePrefix={arXiv}\n}',
 })

@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2505.06111',
   arxiv: '2505.06111',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{bu2025univla,\n  title={UniVLA: Learning to Act Anywhere with Task-centric Latent Actions},\n  author={Qingwen Bu and Yanting Yang and Jisong Cai and Shenyuan Gao and Guanghui Ren and Maoqing Yao and Ping Luo and Hongyang Li},\n  year={2025},\n  eprint={2505.06111},\n  archivePrefix={arXiv}\n}',
 })

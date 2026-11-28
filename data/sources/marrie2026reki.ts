@@ -10,5 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2610.22178',
   arxiv: '2610.22178',
   accessed: '2026-11-28',
-  bibtex: "@misc{marrie2026reki,\n  title={REKI: Registering Knowledge in VLAs},\n  author={Juliette Marrie and Paul Pacaud and Adrien Ramanana Rahary and Shizhe Chen and Moritz Böhle},\n  year={2026},\n  eprint={2610.22178},\n  archivePrefix={arXiv}\n}",
 })

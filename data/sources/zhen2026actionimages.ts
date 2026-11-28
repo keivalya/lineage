@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2604.06168',
   arxiv: '2604.06168',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{zhen2026actionimages,\n  title={Action Images: End-to-End Policy Learning via Multiview Video Generation},\n  author={Haoyu Zhen and Zixian Gao and Qiao Sun and Yilin Zhao and Yilun Du and Chuang Gan},\n  year={2026},\n  eprint={2604.06168},\n  archivePrefix={arXiv}\n}',
 })

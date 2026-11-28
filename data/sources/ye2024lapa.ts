@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2410.11758',
   arxiv: '2410.11758',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{ye2024lapa,\n  title={Latent Action Pretraining from Videos},\n  author={Seonghyeon Ye and Joel Jang and Byeongguk Jeon and Sejune Joo and Jianwei Yang and Baolin Peng and Ajay Mandlekar and Reuben Tan and Yu-Wei Chao and Bill Yuchen Lin and Lars Liden and Kimin Lee and Jianfeng Gao and Luke Zettlemoyer and Dieter Fox and Minjoon Seo},\n  year={2024},\n  eprint={2410.11758},\n  archivePrefix={arXiv}\n}',
 })

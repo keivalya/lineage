@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2506.21539',
   arxiv: '2506.21539',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{cen2025worldvla,\n  title={WorldVLA: Towards Autoregressive Action World Model},\n  author={Jun Cen and Chaohui Yu and Hangjie Yuan and Yuming Jiang and Siteng Huang and Jiayan Guo and Xin Li and Yibing Song and Hao Luo and Fan Wang and Deli Zhao and Hao Chen},\n  year={2025},\n  eprint={2506.21539},\n  archivePrefix={arXiv}\n}',
 })

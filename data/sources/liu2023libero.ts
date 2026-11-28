@@ -18,5 +18,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2306.03310',
   arxiv: '2306.03310',
   accessed: '2026-11-28',
-  bibtex: "@misc{liu2023libero,\n      title={LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning},\n      author={Bo Liu and Yifeng Zhu and Chongkai Gao and Yihao Feng and Qiang Liu and Yuke Zhu and Peter Stone},\n      year={2023},\n      eprint={2306.03310},\n      archivePrefix={arXiv},\n      primaryClass={cs.AI},\n      url={https://arxiv.org/abs/2306.03310},\n}",
 })

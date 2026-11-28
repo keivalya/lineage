@@ -76,13 +76,12 @@ describe('entities and references', () => {
       model(f).milestones = [{ date: '2025-01', capability: 'flying', claim: 'Flies.', sources: [{ id: 'doe2025example', locator: '§1' }] }]
     }), /unknown capability/)).toBe(true)
   })
-  it('checks BibTeX keys and social sources', () => {
-    expect(hasError(run((f) => { f.sources[0]!.bibtex = '@article{other, title={x}}' }), /BibTeX key/)).toBe(true)
+  it('checks social sources', () => {
     expect(hasError(run((f) => { f.sources[0]!.kind = 'social' }), /org posted/)).toBe(true)
   })
   it('warns about unused sources', () => {
     const r = run((f) => {
-      f.sources.push({ ...f.sources[1]!, id: 'unused2024x', bibtex: '@misc{unused2024x, title={x}}' })
+      f.sources.push({ ...f.sources[1]!, id: 'unused2024x' })
     })
     expect(warnings(r).some((w) => /not referenced/.test(w.message))).toBe(true)
   })

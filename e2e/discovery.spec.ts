@@ -88,10 +88,17 @@ test('every opening pulls back from the foundation line, including repeat visits
   }
 })
 
-test('historical work exposes a sourced path into modern backbones', async ({ page }) => {
+test('historical work exposes a sourced path into modern backbones', async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const transformer = page.locator('[data-node="transformer-2017"]')
+  await page.keyboard.down('Shift')
+  await page.mouse.move(30, 80)
+  await page.mouse.down()
+  await page.mouse.move(isMobile ? 30 : 280, isMobile ? 330 : 80, { steps: 3 })
+  await page.mouse.up()
+  await page.keyboard.up('Shift')
+  await expect(transformer).toHaveCSS('visibility', 'visible')
   await transformer.focus()
   await page.keyboard.press('Enter')
   const card = page.getByRole('complementary', { name: 'Details for Transformer' })
@@ -105,4 +112,48 @@ test('historical work exposes a sourced path into modern backbones', async ({ pa
   const input = page.getByRole('combobox', { name: 'Search models, methods, and facts' })
   await input.fill('AlexNet')
   await expect(page.getByRole('listbox').getByRole('option', { name: /AlexNet/ }).first()).toBeVisible()
+})
+
+test('landing focuses on modern releases while older work remains reachable', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const old = page.locator('[data-node="backprop-1986"]')
+  await expect(old).toHaveCSS('visibility', 'hidden')
+  const modern = page.locator('[data-node="pi05"]')
+  await expect(modern).toHaveCSS('visibility', 'visible')
+  const years = await page.locator('svg text').evaluateAll(elements => elements.filter(el => /^\d{4}$/.test(el.textContent ?? '') && getComputedStyle(el).display !== 'none').map(el => Number(el.textContent)))
+  expect(Math.min(...years)).toBe(2019)
+  // Explore earlier history through the same panning gesture available to users.
+  await page.keyboard.down('Shift')
+  for (let i = 0; i < 14 && await old.evaluate(el => getComputedStyle(el).visibility !== 'visible'); i++) {
+    await page.mouse.move(30, 80)
+    await page.mouse.down()
+    await page.mouse.move(isMobile ? 30 : 280, isMobile ? 330 : 80, { steps: 3 })
+    await page.mouse.up()
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())))
+  }
+  await page.keyboard.up('Shift')
+  await expect(old).toHaveCSS('visibility', 'visible')
+  await old.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('complementary', { name: 'Details for Backpropagation' })).toBeVisible()
+  await page.getByRole('button', { name: 'Clear selection' }).click()
+  await old.evaluate(el => (el as SVGElement).blur())
+  await page.keyboard.press('Space')
+  await expect(old).toHaveCSS('visibility', 'hidden')
+  await expect(modern).toHaveCSS('visibility', 'visible')
+})
+
+test('source lists keep paper links without citation counts or exports', async ({ page }) => {
+  for (const id of ['mini-vla', 'pico-wam']) {
+    await page.goto(`/m/${id}/`)
+    const sources = page.locator('#sources')
+    await expect(sources).toBeAttached()
+    expect(await sources.getByRole('link').count()).toBeGreaterThan(0)
+    await expect(sources.getByText(/cited \d+|BibTeX/i)).toHaveCount(0)
+    await expect(sources.getByRole('button')).toHaveCount(0)
+  }
+  const response = await page.request.get('/search/docs.json')
+  const data = await response.json()
+  expect(JSON.stringify(data)).not.toMatch(/"bibtex"|"citationCount"|"citation_count"/)
 })

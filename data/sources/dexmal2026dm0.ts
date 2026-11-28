@@ -60,6 +60,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2602.14974',
   arxiv: '2602.14974',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{dexmal2026dm0,\n  title={DM0: An Embodied-Native Vision-Language-Action Model towards Physical AI},\n  author={En Yu and Haoran Lv and Jianjian Sun and Kangheng Lin and Ruitao Zhang and Yukang Shi and Yuyang Chen and Ze Chen and Ziheng Zhang and Fan Jia and Kaixin Liu and Meng Zhang and Ruitao Hao and Saike Huang and Songhan Xie and Yu Liu and Zhao Wu and Bin Xie and Pengwei Zhang and Qi Yang and Xianchi Deng and Yunfei Wei and Enwen Zhang and Hongyang Peng and Jie Zhao and Kai Liu and Wei Sun and Yajun Wei and Yi Yang and Yunqiao Zhang and Ziwei Yan and Haitao Yang and Hao Liu and Haoqiang Fan and Haowei Zhang and Junwen Huang and Yang Chen and Yunchao Ma and Yunhuan Yang and Zhengyuan Du and Ziming Liu and Jiahui Niu and Yucheng Zhao and Daxin Jiang and Wenbin Tang and Xiangyu Zhang and Zheng Ge and Erjin Zhou and Tiancai Wang},\n  year={2026},\n  eprint={2602.14974},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO},\n  url={https://arxiv.org/abs/2602.14974}\n}',
 })

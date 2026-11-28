@@ -12,6 +12,4 @@ export default defineSource({
   url: 'https://huggingface.co/nvidia/GR00T-N1-2B',
   archive: 'https://web.archive.org/web/20250320170452/https://huggingface.co/nvidia/GR00T-N1-2B',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{nvidia2025gr00tn12b,\n  title={GR00T-N1-2B},\n  author={NVIDIA},\n  year={2025},\n  howpublished={\\url{https://huggingface.co/nvidia/GR00T-N1-2B}},\n  note={Hugging Face model card, accessed 2026-11-28}\n}',
 })

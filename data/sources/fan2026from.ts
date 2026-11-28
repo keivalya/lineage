@@ -28,5 +28,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2611.06918',
   arxiv: '2611.06918',
   accessed: '2026-11-28',
-  bibtex: "@misc{fan2026from,\n  title={From Pixels to Actions--Towards Native Vision-Language-Action Policies},\n  author={Weichen Fan and Haiwen Diao and Penghao Wu and Siyuan Hu and Ziqi Huang and Tianqi Liu and Mingze Sun and Ziyi Wang and Zhongang Cai and Hanming Deng and Quan Wang and Lei Yang and Lewei Lu and Fangzhou Hong and Zhaoxi Chen and Dahua Lin and Ziwei Liu},\n  year={2026},\n  eprint={2611.06918},\n  archivePrefix={arXiv}\n}",
 })

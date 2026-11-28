@@ -11,7 +11,7 @@ export const FIGURES = [
   { id: 'mixture', label: 'data mixture', words: ['data', 'mixture', 'datasets', 'data mixture', 'training data'] },
   { id: 'evaluation', label: 'evaluation', words: ['evaluation', 'evals', 'eval', 'benchmarks', 'results', 'performance', 'scores'] },
   { id: 'lineage', label: 'lineage', words: ['lineage', 'family', 'parents', 'successors', 'children', 'ancestors'] },
-  { id: 'sources', label: 'sources', words: ['sources', 'references', 'bibliography', 'citations', 'papers', 'bibtex'] },
+  { id: 'sources', label: 'sources', words: ['sources', 'references', 'bibliography', 'citations', 'papers'] },
 ] as const
 
 export interface FigureJump {

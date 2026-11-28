@@ -10,5 +10,4 @@ export default defineSource({
   venue: 'Hugging Face',
   url: 'https://huggingface.co/weepiess2383/NEO-VLA',
   accessed: '2026-11-28',
-  bibtex: "@misc{fan2026neovlacard,\n  title={NEO-VLA model card (weepiess2383/NEO-VLA)},\n  author={{Weichen Fan}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/weepiess2383/NEO-VLA}}\n}",
 })

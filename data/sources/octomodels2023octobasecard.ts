@@ -9,10 +9,4 @@ export default defineSource({
   url: 'https://huggingface.co/rail-berkeley/octo-base',
   archive: 'https://web.archive.org/web/2026/https://huggingface.co/rail-berkeley/octo-base',
   accessed: '2026-11-28',
-  bibtex: `@misc{octomodels2023octobasecard,
-  title={Octo Base model card (rail-berkeley/octo-base)},
-  author={{Octo Model Team}},
-  year={2023},
-  howpublished={\\url{https://huggingface.co/rail-berkeley/octo-base}}
-}`,
 })

@@ -10,6 +10,8 @@ export default defineFoundation({
   params: reported(1_300_000_000, src('wan2025wan', '§3'), { asReported: '1.3B' }),
   summary: 'Compact 1.3B Wan2.1 video diffusion backbone used as the frozen world model in Light-WAM.',
   parents: [
+    { parent: "dit", relation: "inspired-by", sources: [src("wan2025wan", "Section 1: Introduction; core design inspired by Diffusion Transformers")] },
+
     { parent: 'wan2-1-i2v-14b', relation: 'variant', sources: [src('wan2025wan', '§3')] },
     { parent: 'umt5-xxl', relation: 'component', sources: [src('wan2025wan', '§3.1')] },
   ],

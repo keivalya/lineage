@@ -26,7 +26,6 @@ export const exampleSource = defineSource({
   url: 'https://arxiv.org/abs/2501.00001',
   arxiv: '2501.00001',
   accessed: '2026-11-28',
-  bibtex: '@article{doe2025example,\n  title={Example VLA},\n  author={Doe, Jane and Roe, John},\n  journal={arXiv preprint arXiv:2501.00001},\n  year={2025}\n}',
 })
 
 export const benchSource = defineSource({
@@ -37,7 +36,6 @@ export const benchSource = defineSource({
   date: '2024-06',
   url: 'https://arxiv.org/abs/2406.00001',
   accessed: '2026-11-28',
-  bibtex: '@article{roe2024bench, title={A Synthetic Benchmark}, author={Roe, John}, year={2024}}',
 })
 
 export const exampleOrg = defineOrg({

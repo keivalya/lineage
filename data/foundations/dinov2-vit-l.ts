@@ -9,6 +9,9 @@ export default defineFoundation({
   family: 'vision-encoder',
   params: reported(304_000_000, src('oquab2023dinov2', 'Table 1'), { asReported: '304M' }),
   summary: 'Self-supervised Vision Transformer trained on curated web images for dense spatial visual features.',
+  parents: [
+    { parent: "dino", relation: "built-on", sources: [src("oquab2023dinov2", "Section 4: Discriminative Self-supervised Pre-training; image-level objective")] },
+  ],
   links: { paper: 'https://arxiv.org/abs/2304.07193' },
   lastVerified: '2026-11-28',
 })

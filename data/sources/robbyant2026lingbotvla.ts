@@ -36,6 +36,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2601.18692',
   arxiv: '2601.18692',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{robbyant2026lingbotvla,\n  title={A Pragmatic VLA Foundation Model},\n  author={Wei Wu and Fan Lu and Yunnan Wang and Shuai Yang and Shi Liu and Fangjing Wang and Qian Zhu and He Sun and Yong Wang and Shuailei Ma and Yiyu Ren and Kejia Zhang and Hui Yu and Jingmei Zhao and Shuai Zhou and Zhenqi Qiu and Houlong Xiong and Ziyu Wang and Zechen Wang and Ran Cheng and Yong-Lu Li and Yongtao Huang and Xing Zhu and Yujun Shen and Kecheng Zheng},\n  year={2026},\n  eprint={2601.18692},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO},\n  url={https://arxiv.org/abs/2601.18692}\n}',
 })

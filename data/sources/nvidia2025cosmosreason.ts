@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2503.15558',
   arxiv: '2503.15558',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{nvidia2025cosmosreason,\n  title={Cosmos-Reason1: From Physical Common Sense To Embodied Reasoning},\n  author={NVIDIA},\n  year={2025},\n  eprint={2503.15558},\n  archivePrefix={arXiv}\n}',
 })

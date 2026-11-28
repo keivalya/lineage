@@ -10,5 +10,4 @@ export default defineSource({
   venue: 'Runway news',
   url: 'https://runway.com/news/praxis-1-is-now-available',
   accessed: '2026-11-28',
-  bibtex: "@misc{runway2026praxis1release,\n  title={Runway Praxis-1 Is Now Available: Open-Weight Robotics Model},\n  author={{Runway}},\n  year={2026},\n  howpublished={\\url{https://runway.com/news/praxis-1-is-now-available}}\n}",
 })

@@ -1,6 +1,7 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('liang2025discretediffusionvla', locator)
+const P = (locator: string, quote?: string) => src('liang2025discretediffusionvla', locator, quote)
+const C = (locator: string, quote?: string) => src('liang2025discretediffusionvlacode', locator, quote)
 
 export default defineModel({
   id: 'discrete-diffusion-vla',
@@ -16,6 +17,22 @@ export default defineModel({
   },
   summary: 'Replaces left-to-right action token decoding with iterative masked discrete diffusion over quantized action chunks inside a unified VLM.',
   lineage: [{ parent: 'openvla', relation: 'built-on', delta: 'Swaps autoregressive action decoding for parallel masked discrete diffusion.', sources: [P('§3')] }],
-  links: { paper: 'https://arxiv.org/abs/2508.20072' },
+  inference: {
+    chunk: reported(8, [
+      P('App. B', 'We choose action chunk size H as 8 for both LIBERO and SimplerEnv-Fractal'),
+      C('prismatic/vla/constants.py: LIBERO_CONSTANTS.NUM_ACTIONS_CHUNK', '"NUM_ACTIONS_CHUNK": 8'),
+    ], { note: 'SimplerEnv-Bridge uses 3 (App. B); the real AgileX robot uses 12 (§4.6).' }),
+    controlHz: reported(9.69, P('§4.6', 'The control frequency of 9.69 Hz on a single RTX 4090'), {
+      confidence: 'medium',
+      note: 'Real AgileX Cobot Magic setup with 12-step chunks. Table 9 lists the same number as Latency (Hz), so it may be an inference rate rather than the rate actions reach the robot.',
+    }),
+  },
+  links: {
+    paper: 'https://arxiv.org/abs/2508.20072',
+    code: 'https://github.com/Liang-ZX/DiscreteDiffusionVLA',
+    license: reported('All rights reserved', C('LICENSE', 'All Rights Reserved'), {
+      note: 'Custom LICENSE on the libero branch restricts use to invited collaborators and forbids redistribution.',
+    }),
+  },
   lastVerified: '2026-11-28',
 })

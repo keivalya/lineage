@@ -96,13 +96,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
     let disposed = false
     let scene: LineageScene | null = null
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let intro = false
-    try {
-      intro = !sessionStorage.getItem('lineage-intro')
-      sessionStorage.setItem('lineage-intro', '1')
-    } catch {
-      intro = false
-    }
+    const intro = true
 
     const onFrame = (projected: Map<string, Projected>, years: { year: number; x: number; y: number; visible: boolean }[], w: number, h: number) => {
       frames.current++
@@ -342,7 +336,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
                 tabIndex={i === focusIdx ? 0 : -1}
                 aria-label={`${n.name}, ${KIND_LABEL[n.kind]}${n.date ? `, ${n.date.slice(0, 7)}` : ''}`}
                 aria-pressed={isSel}
-                onMouseEnter={() => setHovered(n.id)}
+                onMouseEnter={() => { if (!sceneRef.current?.introPlaying) setHovered(n.id) }}
                 onMouseLeave={() => setHovered((h) => (h === n.id ? null : h))}
                 onFocus={() => {
                   setFocusIdx(i)

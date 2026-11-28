@@ -48,16 +48,12 @@ interface Cam {
 }
 
 function baseScale(w: number, h: number) {
-  const portrait = w / h < 1.1
-  return portrait ? (h / LAYOUT_H) * 0.94 : Math.min(w / LAYOUT_W, h / LAYOUT_H)
+  return Math.min(w / LAYOUT_W, h / LAYOUT_H) * 0.92
 }
 
-/** Initial camera: whole timeline on wide screens; on narrow ones, fill the height and start at the present. */
-function homeCam(w: number, h: number): Cam {
-  const s = baseScale(w, h)
-  const contentW = LAYOUT_W * s
-  if (contentW <= w) return { k: 1, px: 0, py: 0 }
-  return { k: 1, px: (w - contentW) / 2 - 8, py: 0 }
+/** Start with every generation visible, including in the canvas fallback. */
+function homeCam(_w: number, _h: number): Cam {
+  return { k: 1, px: 0, py: 0 }
 }
 
 function viewFor(cam: Cam, w: number, h: number): View {
@@ -302,6 +298,11 @@ export function LineageTree2D({ graph }: { graph: TreeGraph }) {
 
   return (
     <section aria-label="Lineage of robot models" className={styles.fullscreen}>
+      <div className={styles.viewControls} role="group" aria-label="Tree view controls">
+        <button type="button" aria-label="Zoom in" onClick={() => setCam(c => ({ ...c, k: clamp(c.k * 1.33, 1, 12) }))}>+</button>
+        <button type="button" aria-label="Zoom out" onClick={() => setCam(c => ({ ...c, k: clamp(c.k * 0.75, 1, 12) }))}>−</button>
+        <button type="button" onClick={() => { setSelected(null); setHovered(null); setCam(homeCam(size.w, size.h)) }}>Overview</button>
+      </div>
       <div ref={stage} className={styles.stage} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onDoubleClick={() => setCam(homeCam(size.w, size.h))}>
         <canvas
           ref={canvas}

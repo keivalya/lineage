@@ -140,7 +140,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
         el.setAttribute('x', String(l?.dx ?? 12))
         el.setAttribute('y', String(l?.dy ?? 4))
         el.setAttribute('text-anchor', l?.anchor ?? 'start')
-        el.style.opacity = n.id === sel || n.id === hov ? '1' : clamp(1.3 - (p!.depth - 5) / 16, 0.38, 1).toFixed(2)
+        el.style.opacity = n.id === sel || n.id === hov ? '1' : clamp(1.3 - (p!.depth - 5) / 16, w < 720 ? 0.8 : 0.38, 1).toFixed(2)
       }
     }
 
@@ -240,10 +240,10 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
   }
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.target instanceof Element && e.target.closest('[data-node], button, a, aside')) return
+    if (e.target instanceof Element && e.target.closest('button, a, aside') || (e.pointerType !== 'touch' && e.target instanceof Element && e.target.closest('[data-node]'))) return
     touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, pan: e.shiftKey || e.button === 2 }
-    e.currentTarget.setPointerCapture(e.pointerId)
+    if (e.pointerType !== 'touch') e.currentTarget.setPointerCapture(e.pointerId)
   }
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -264,6 +264,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
     if (t.has(e.pointerId)) t.set(e.pointerId, { x: e.clientX, y: e.clientY })
     const d = drag.current
     if (!d || d.id !== e.pointerId) return
+    if (e.pointerType === 'touch' && !d.moved && Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) > 3) e.currentTarget.setPointerCapture(e.pointerId)
     const dx = e.clientX - d.x
     const dy = e.clientY - d.y
     if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true
@@ -366,9 +367,15 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
           })}
         </svg>
       </div>
+      <div className={styles.viewControls} role="group" aria-label="Tree view controls">
+        <button type="button" aria-label="Zoom in" onClick={() => sceneRef.current?.dolly(0.75)}>+</button>
+        <button type="button" aria-label="Zoom out" onClick={() => sceneRef.current?.dolly(1.33)}>−</button>
+        <button type="button" onClick={() => { setSelected(null); setHovered(null); sceneRef.current?.reset() }}>Overview</button>
+      </div>
       {!selectedNode && (
         <p className={styles.hint} aria-hidden="true">
-          Drag to orbit, shift-drag to pan, scroll to zoom, Space to reset
+          <span className={styles.desktopHint}>Drag to orbit, shift-drag to pan, scroll to zoom, Space to reset</span>
+          <span className={styles.touchHint}>Drag to pan · Pinch to zoom · Tap a model</span>
         </p>
       )}
 

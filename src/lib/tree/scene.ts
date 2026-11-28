@@ -428,7 +428,7 @@ export class LineageScene {
     const mid = (a + b) / 2
     return aspect >= 1.1
       ? { target: [mid + 1.1, 0.25, 0], radius: 12.8, yaw: 0.5, pitch: 0.13 }
-      : { target: [b - 2.2, 0.1, 0], radius: 11.5, yaw: 0.95, pitch: 0.12 }
+      : { target: [mid, 0, 0], radius: Math.max(24, 14 / aspect), yaw: 0.15, pitch: 0.08 }
   }
 
   private introStart(): CamState {
@@ -487,7 +487,7 @@ export class LineageScene {
   dolly(factor: number) {
     this.interact()
     this.tween = null
-    this.cam.radius = clamp(this.cam.radius * factor, 2.4, 28)
+    this.cam.radius = clamp(this.cam.radius * factor, 2.4, 48)
   }
 
   setPointer(nx: number, ny: number) {
@@ -538,6 +538,7 @@ export class LineageScene {
 
   resize(w: number, h: number, dpr: number) {
     const first = this.w === 1
+    const orientationChanged = (this.w / this.h < 1.1) !== (w / h < 1.1)
     this.w = Math.max(1, w)
     this.h = Math.max(1, h)
     const pr = Math.min(dpr, 1.75)
@@ -546,15 +547,17 @@ export class LineageScene {
     this.composer.setPixelRatio(pr)
     this.composer.setSize(this.w, this.h)
     this.bloom.resolution.set(this.w / 2, this.h / 2)
+    // Portrait places time from top to bottom; SVG names remain upright.
+    this.camera.up.set(this.w / this.h < 1.1 ? -1 : 0, this.w / this.h < 1.1 ? 0 : 1, 0)
     this.camera.aspect = this.w / this.h
     this.camera.updateProjectionMatrix()
     for (const m of [this.nodeMat, this.sparkMat]) m.uniforms.uPixelRatio!.value = pr
-    if (first) {
+    if (first || orientationChanged) {
       const home = this.overview(this.w / this.h)
-      if (this.opts.intro && !this.opts.reducedMotion) {
+      if (first && this.w / this.h >= 1.1 && this.opts.intro && !this.opts.reducedMotion) {
         this.cam = this.introStart()
         this.tween = { from: this.introStart(), to: home, start: performance.now() + 250, dur: 6500 }
-      } else this.cam = home
+      } else { this.cam = home; this.tween = null }
     }
     this.dirty = true
   }

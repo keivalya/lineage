@@ -224,3 +224,42 @@
 .card { animation: detail-enter 180ms ease-out both; }
 @keyframes detail-enter { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+
+.viewControls {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  z-index: 7;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(142, 184, 240, .24);
+  border-radius: 16px;
+  background: rgba(8, 14, 32, .9);
+  backdrop-filter: blur(14px);
+}
+.viewControls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #eef5ff;
+  padding: 0 12px;
+  font: inherit;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+.viewControls button:hover { background: rgba(142, 184, 240, .16); }
+.viewControls button:active { background: rgba(142, 184, 240, .28); }
+.viewControls button:focus-visible { outline: 2px solid #b7dcff; outline-offset: -2px; }
+.touchHint { display: none; }
+@media (max-width: 720px) {
+  .viewControls { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .hint { display: block; left: 16px; bottom: 80px; color: #b8c9e4; font-size: 12px; }
+  .desktopHint { display: none; }
+  .touchHint { display: inline; }
+  .card { bottom: calc(80px + env(safe-area-inset-bottom)); max-height: 38dvh; border-radius: 18px; }
+  .close { min-width: 44px; min-height: 44px; margin-top: -8px; margin-right: -8px; }
+  .nodeJump, .cardLinks a { min-height: 44px; display: inline-flex; align-items: center; }
+}

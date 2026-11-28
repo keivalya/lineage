@@ -1,0 +1,38 @@
+# Decisions
+
+One line per judgment call. Newest at the bottom. Format: date | decision | reason.
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-11-28 | Save the brief verbatim as `BRIEF.md` | Later phases and fresh sessions need the full spec, not a summary |
+| 2026-11-28 | One git branch per phase (`phase-0-plan`, …); commit locally, never push without asking | Each phase ends with a review gate; a branch per phase makes that gate a merge |
+| 2026-11-28 | Taxonomy: add actionRep `discrete-diffusion` | Masked/discrete diffusion over action tokens appears in 2025–26 papers and is neither binned AR nor continuous diffusion |
+| 2026-11-28 | Taxonomy: add `wamPattern` facet (aux-video-objective, predictive-features, joint-generation, video-plan-idm) with `actionEncoding` and `planSpace` details | The brief's four WAM sub-patterns need to be filterable; Action Images, Cosmos Policy, mimic-video and VPP 2 need the details |
+| 2026-11-28 | Taxonomy: control `multi-system` replaces `dual-system`; rates live in `architecture.systems`; "dual-system" stays as a label and search alias | Helix 02 (per the scan) runs three systems at three rates |
+| 2026-11-28 | Taxonomy: add facets `memory`, `planning`, `inputs`, `adjacentRole`; reasoning `visual-subgoal`; input modalities `force` and `metadata`; backbone family `unified-multimodal` | Each covers a pattern found in the scan (MEM, τ0-WM, Helix 02, π0.7, WorldVLA-style backbones, evaluator vs data-generator world models) |
+| 2026-11-28 | `class` and `actionRep` stored as `{ primary, also[] }` | Models straddle categories (π0.5 trains FAST tokens then deploys flow matching); colour needs one value, filters need all |
+| 2026-11-28 | Deterministic class rules (PLAN §2.3) | Two researchers should classify the same model the same way |
+| 2026-11-28 | One model entry per released variant when action head or size class differs | RDT2 ships VQ, flow-matching and one-step variants |
+| 2026-11-28 | Derive facets that can be computed (stages, openness, embodiment, inputs, planning) instead of storing them | Stored copies drift from the underlying data |
+| 2026-11-28 | `SourceRef.locator` is required; optional `quote` ≤ 15 words | The research protocol requires locators; quotes make REVIEW.md checks fast |
+| 2026-11-28 | Facts gain `asReported`, `qualifier`, `inputs`, `confidence` | Preserve the source's precision ("~3B"), render ≈/≥/≤, explain derived values, rank facts for REVIEW.md |
+| 2026-11-28 | Methods (FAST, Recap, RTC, KI, SimpleVLA-RL, …) are their own entity; pages at `/c/[id]` | They attach to many models and need their own entries; they share the explainer machinery with concepts |
+| 2026-11-28 | Add `/d/[id]` dataset pages; benchmarks, orgs and lineages resolve to explore, river and evolve URL states | Search groups need a destination for every result; this adds one route instead of three |
+| 2026-11-28 | Real-world results stored as evals on benchmark `real-world`, protocol `author-reported`, `comparable: false` | Keeps one eval shape; the protocol flag keeps them off shared axes |
+| 2026-11-28 | Milestone track shows the earliest sourced claim per capability "in this catalog" | Avoids asserting a global "first" that no single source can prove |
+| 2026-11-28 | Captions generated from data with per-model overrides | Consistent, sourced captions across 80+ pages |
+| 2026-11-28 | Data files in TypeScript (`defineModel`) with four helpers, validated by Zod | Autocomplete while writing, hard validation at build, far less boilerplate than JSON facts |
+| 2026-11-28 | TypeScript 6.0.3, not 7.0.2 | typescript-eslint 8.74 peer range is `<6.1.0` |
+| 2026-11-28 | CSS Modules plus custom-property tokens, no Tailwind | SVG-heavy, token-driven design; utilities add little to SVG and clutter markup |
+| 2026-11-28 | Roboto Flex, self-hosted and subset (wght 300–750, wdth 62–151, GRAD −50–0, opsz 8–144) | Only Google Fonts family with a wide width range and Greek (π, τ); default figures are tabular lining; GRAD fixes dark-mode weight without reflow |
+| 2026-11-28 | Seven Okabe–Ito hues for action families; donut marks for rare variants | Nine hues measured ΔE_OK 3–5 under simulated CVD; seven measure ≥ 5.7 |
+| 2026-11-28 | Dataset types on an ink lightness ramp ordered by closeness to the target robot | Pastel tints measured ΔE_OK 0.4–3.0; a ramp is CVD-safe and keeps colour for action families |
+| 2026-11-28 | Diff palette teal / raspberry / ochre with + − ~ glyphs and solid/dashed/double strokes; category fills go neutral in evolve and compare | Green/red fails CVD; separating the palettes avoids two meanings on one mark |
+| 2026-11-28 | Figures render as static SVG at build and hydrate per figure on visibility | LCP and the 200KB home budget with a graphics-heavy site |
+| 2026-11-28 | elkjs at build time only: RIGHT and DOWN layouts per model, a union layout per lineage | elkjs is large; union layouts keep shared ids fixed during morphs; DOWN layouts serve mobile |
+| 2026-11-28 | OG images via Satori plus resvg in a build script, not Next metadata routes | Fewer static-export edge cases; Satori needs a static font instance, generated by the font script |
+| 2026-11-28 | Mobile river transposes (time runs down) | Lanes fit across 375px; page scroll becomes time scroll; no horizontal page scroll |
+| 2026-11-28 | Wordmark returns to the last river state; no separate ← glyph | Avoids arrow glyphs as links; keeps chrome to wordmark, search pill and theme toggle |
+| 2026-11-28 | Home h1 is the one-line sentence; the wordmark is a link | Exactly one visible heading per page |
+| 2026-11-28 | `/explore` is one vertical sequence of figures with shared filter chips | Matches the model page grammar; no tabs or section titles needed |
+| 2026-11-28 | Node 24 LTS in CI via `.nvmrc`; pnpm 12.23.0 | Local Node 25.8 lacks corepack; 24 has the widest tool support |

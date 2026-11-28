@@ -61,3 +61,5 @@ One line per judgment call. Newest at the bottom. Format: date | decision | reas
 | 2026-11-28 | Compute one union architecture layout for each lineage at build time | Shared component ids keep the same coordinates as the generation changes; added, changed and removed states use the diff palette |
 | 2026-11-28 | Frontier results share protocol, metric, setting and condition values before they share an axis | A common benchmark name alone does not make two reported scores comparable |
 | 2026-11-28 | Comparison diagrams use the largest selected layout as a shared view box | Component sizes stay comparable across models with different architecture widths |
+| 2026-11-28 | Replace the home river with a rotatable 3D lineage graph and a chronological text index | The owner wants a denser view of robot model evolution and its documented LLM, VLM and video ancestors; multiple parents remain visible and every edge links to a source |
+| 2026-11-28 | State the current catalog count rather than claiming complete coverage | The existing 11 robot-model entries are a starting set; a source-reviewed discovery pass will add documented variants and ancestors |

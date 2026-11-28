@@ -6,7 +6,7 @@ import '@/styles/global.css'
 
 export const metadata: Metadata = {
   title: { default: 'Lineage', template: '%s | Lineage' },
-  description: 'Every vision-language-action, world-action and large behavior model, drawn from its papers.',
+  description: 'A sourced map of robot models, their foundations and their evolution.',
 }
 
 export const viewport: Viewport = {

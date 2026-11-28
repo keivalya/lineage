@@ -1,16 +1,11 @@
 .page {
   padding: var(--s-7) var(--gutter) var(--s-9);
 }
-.h1 {
-  max-width: 40ch;
-  font-size: var(--t-home);
-  line-height: 34px;
-  font-stretch: 108%;
-  font-weight: 440;
-  margin-bottom: var(--s-8);
-}
+.h1 {max-width: 40ch;font-size: clamp(31px, 4vw, 54px);line-height: 1.1;font-stretch: 105%;font-weight: 520;margin-bottom: 32px;letter-spacing:-.035em}
 .index {
-  max-width: 720px;
+  max-width: 900px;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
 }
 .list {
   list-style: none;

@@ -79,3 +79,10 @@ Follow-up: `xiao2023florence2`, `microsoft2024florence2largecard`, `qwen2025qwen
 - `pnpm validate --only <14 model ids>,<18 source ids>`: 0 errors, 1 warning (the univla card archive).
 - `pnpm exec tsc --noEmit`: passes.
 - Follow-up: `pnpm validate --only` on every touched model, source and foundation: 0 errors, 0 warnings; full `pnpm validate`: 0 errors; tsc passes.
+
+## Follow-up: parameter counts read from checkpoint headers (2026-11-28)
+
+For open models whose sources state no total, the official Hugging Face checkpoints were checked by reading only the safetensors headers (byte ranges, no weight download) and summing tensor shapes.
+- WorldVLA (Alibaba-DAMO-Academy/WorldVLA @ 5952d61): base_model and every LIBERO checkpoint hold 7,013,158,912 BF16 parameters. Recorded, medium confidence.
+- Genie Envisioner (GE_base_fast/slow: 1,948,569,728 each) and NEO-VLA (stage2_backbone: 2,644,950,016) cover only the video or vision backbone; the action parts ship separately, so no total is recorded.
+- VPP 2, mimic-video, τ0-WM, MolmoBot, VLANeXt and Action Images ship only .pt/.bin/.ckpt files; AIRoA-0 lists no weight files. Not countable without downloading full checkpoints.

@@ -1,11 +1,18 @@
 import { expect, test } from '@playwright/test'
 
-test('tree reveals sourced ancestry on full-screen star canvas', async ({ page }) => {
+test('tree reveals sourced ancestry on full-screen star canvas', async ({ page, isMobile }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
-  await expect(page.getByRole('img', { name: /Three-dimensional lineage tree/ })).toBeVisible()
-  await page.getByRole('button', { name: /π0.5, vla/ }).click()
+  await expect(page.getByRole('img', { name: /Timeline of robot model lineages/ })).toBeVisible()
+  const node = page.getByRole('button', { name: /π0.5, vla/ })
+  if (isMobile) {
+    // Off-screen on a phone at first: keyboard selection pans the timeline to it.
+    await node.focus()
+    await page.keyboard.press('Enter')
+  } else {
+    await node.click()
+  }
   await expect(page.getByRole('link', { name: 'Open model' })).toHaveAttribute('href', /\/m\/pi05\//)
   await expect(page.getByText(/Built on PaliGemma/)).toBeVisible()
   await page.getByRole('button', { name: 'Clear selection' }).click()

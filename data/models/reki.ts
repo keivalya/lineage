@@ -13,7 +13,7 @@ export default defineModel({
   facets: {
     class: { primary: 'vla', also: [] },
     actionRep: reported({ primary: 'flow-matching', also: [] }, P('§3.1', 'the action expert generates the chunk by flow matching')),
-    backbone: reported({ family: 'vlm', name: 'Qwen3.5-2B' }, P('§5.2', 'REKI pairs the Qwen3.5-2B vision–language backbone with an action expert')),
+    backbone: reported({ family: 'vlm', name: 'Qwen3.5-2B', ref: 'qwen3-5-2b' }, P('§5.2', 'REKI pairs the Qwen3.5-2B vision–language backbone with an action expert')),
   },
   summary:
     'Public-data 2.4B VLA pairing Qwen3.5-2B with a flow-matching action expert whose persistent register tokens give the policy a cheap memory of recent frames.',

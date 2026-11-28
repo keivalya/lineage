@@ -18,7 +18,10 @@ export default defineModel({
   },
   summary: 'Optimized fine-tuning recipe on OpenVLA adding parallel decoding, action chunking, proprioception, and L1 continuous regression.',
   delta: 'Replaces autoregressive discrete token decoding in OpenVLA with parallel continuous action-chunk regression.',
-  lineage: [{ parent: 'openvla', relation: 'built-on', delta: 'Replaces autoregressive action bins with parallel decoding and continuous L1 action chunks.', sources: [P('§3')] }],
+  lineage: [
+    { parent: 'openvla', relation: 'built-on', delta: 'Replaces autoregressive action bins with parallel decoding and continuous L1 action chunks.', sources: [P('§3')] },
+    { parent: 'lora', relation: 'built-on', delta: 'Fine-tunes the Prismatic-7B VLA backbone using LoRA adapters.', sources: [P('§3'), src('hu2021lora', '§4')] },
+  ],
   architecture: {
     components: [],
     edges: [],

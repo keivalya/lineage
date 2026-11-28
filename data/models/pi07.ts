@@ -34,7 +34,11 @@ export default defineModel({
       note: 'At test time the robot executes 15 or 25 steps of each chunk, depending on the experiment (§VII).',
     }),
   },
-  lineage: [{ parent: 'pi-star-06', relation: 'successor', delta: 'Adds multi-scale video memory, metadata prompting, and subgoal conditioning.', sources: [P('§1')] }],
+  lineage: [
+    { parent: 'pi-star-06', relation: 'successor', delta: 'Adds multi-scale video memory, metadata prompting, and subgoal conditioning.', sources: [P('§1')] },
+    { parent: 'mem', relation: 'built-on', delta: 'Incorporates the MEM multi-scale video-history and language memory architecture.', sources: [P('§3')] },
+    { parent: 'bagel', relation: 'built-on', delta: 'Uses a BAGEL-based world model to generate visual subgoal images for conditioning.', sources: [P('§3'), src('deng2025bagel', '§2')] },
+  ],
   links: { paper: 'https://arxiv.org/abs/2604.15483' },
   lastVerified: '2026-11-28',
 })

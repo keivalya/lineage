@@ -17,6 +17,7 @@ export default defineModel({
   },
   summary: 'Action Chunking with Transformers predicting horizons of continuous bimanual actions with temporal ensembling for fine-grained manipulation.',
   lineage: [
+    { parent: 'vae', relation: 'built-on', delta: 'Formulates multimodal action-chunk prediction as a conditional variational autoencoder (CVAE).', sources: [P('§3'), src('kingma2013vae', '§2')] },
     { parent: 'transformer-2017', relation: 'built-on', delta: 'Uses a Transformer encoder-decoder inside a CVAE to predict temporal action chunks.', sources: [P('§3')] },
     { parent: 'resnet', relation: 'built-on', delta: 'Encodes multi-view RGB camera observations with ResNet-18 backbones.', sources: [P('§3')] },
   ],

@@ -30,7 +30,7 @@ export default defineModel({
       },
     ),
     backbone: reported(
-      { family: 'vlm', name: 'NVIDIA Eagle-2 VLM' },
+      { family: 'vlm', name: 'NVIDIA Eagle-2 VLM', ref: 'eagle-2' },
       P('§2', 'We use the NVIDIA Eagle-2 VLM (Li et al., 2025) as the vision-language backbone.'),
     ),
     control: reported(

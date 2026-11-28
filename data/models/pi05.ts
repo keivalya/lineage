@@ -57,7 +57,7 @@ export default defineModel({
       P('§IV-B', 'we use flow-matching [50] to predict continuous actions in the final model'),
       P('§IV', 'During pre-training, all tasks, including tasks with robot actions, are represented with discrete tokens'),
     ]),
-    backbone: reported({ family: 'vlm', name: 'PaliGemma 3B' }, P('App. A-E', 'adopts the PaliGemma VLM [5] as the backbone')),
+    backbone: reported({ family: 'vlm', name: 'PaliGemma 3B', ref: 'paligemma-3b' }, P('App. A-E', 'adopts the PaliGemma VLM [5] as the backbone')),
     control: reported('single-system', P('§IV-A', 'with both distributions represented by the same model'), {
       confidence: 'medium',
       note: 'One network does subtask and action inference. §I says each inference step does both, but §II says the high-level inference "runs at a lower frequency"; no rate is given.',

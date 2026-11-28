@@ -34,7 +34,7 @@ export default defineModel({
       },
     ),
     backbone: reported(
-      { family: 'video-generation', name: 'Wan2.1-I2V-14B-480P' },
+      { family: 'video-generation', name: 'Wan2.1-I2V-14B-480P', ref: 'wan2-1-i2v-14b' },
       P('§4.1', 'We use Wan2.1-I2V-14B-480P (Team Wan, 2025), a 14B image-to-video diffusion model'),
     ),
     control: reported('single-system', P('§6', 'Current DreamZero architecture functions primarily as a System 1 model.')),

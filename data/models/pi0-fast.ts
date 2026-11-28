@@ -50,7 +50,7 @@ export default defineModel({
     actionRep: reported({ primary: 'compressed-tokens', also: [] }, F('§VI-E', 'with FAST and uses autoregressive decoding'), {
       note: 'Actions are DCT-compressed, quantized and BPE-encoded into tokens that the language model predicts autoregressively.',
     }),
-    backbone: reported({ family: 'vlm', name: 'PaliGemma 3B' }, F('§VI-A', 'a VLA based on PaliGemma-3B')),
+    backbone: reported({ family: 'vlm', name: 'PaliGemma 3B', ref: 'paligemma-3b' }, F('§VI-A', 'a VLA based on PaliGemma-3B')),
     control: reported('single-system', F('§VI-E', 'use the full 2B parameter language model backbone for autoregressive decoding')),
     reasoning: reported([], F('App. -C', 'We additionally condition on a natural language task instruction')),
     memory: reported([], F('App. -C', 'policies are conditioned on two or three inputs images'), {

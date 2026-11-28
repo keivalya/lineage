@@ -12,6 +12,7 @@ import {
   Concept,
   Dataset,
   Embodiment,
+  Foundation,
   Lane,
   Lineage,
   Method,
@@ -48,6 +49,7 @@ export interface ValidationResult {
 
 const SCHEMAS: Record<EntityKind, z.ZodType> = {
   models: Model,
+  foundations: Foundation,
   methods: Method,
   sources: Source,
   orgs: Org,
@@ -110,7 +112,7 @@ export function validateCatalog(raw: RawCatalog, opts: ValidateOptions): Validat
   const staleDays = opts.staleDays ?? 180
 
   const catalog: Catalog = {
-    models: [], methods: [], sources: [], orgs: [], embodiments: [], datasets: [], benchmarks: [],
+    models: [], foundations: [], methods: [], sources: [], orgs: [], embodiments: [], datasets: [], benchmarks: [],
     concepts: [], lineages: [], annotations: [], lanes: [], capabilities: [], changelog: [], files: new Map(),
   }
 
@@ -163,6 +165,7 @@ export function validateCatalog(raw: RawCatalog, opts: ValidateOptions): Validat
   // 2. Alias collisions after normalization.
   const named: { id: string; kind: string; names: string[] }[] = [
     ...catalog.models.map((m) => ({ id: m.id, kind: 'models', names: [m.name, ...m.aliases] })),
+    ...catalog.foundations.map((f) => ({ id: f.id, kind: 'foundations', names: [f.name, ...f.aliases] })),
     ...catalog.methods.map((m) => ({ id: m.id, kind: 'methods', names: [m.name, ...m.aliases] })),
     ...catalog.datasets.map((d) => ({ id: d.id, kind: 'datasets', names: [d.name, ...d.aliases] })),
     ...catalog.benchmarks.map((b) => ({ id: b.id, kind: 'benchmarks', names: [b.name, ...b.aliases] })),
@@ -241,6 +244,34 @@ export function validateCatalog(raw: RawCatalog, opts: ValidateOptions): Validat
   for (const c of catalog.concepts) {
     c.related.forEach((r, i) => ref(fileOf(c.id), ['concepts', 'methods'], r, `related.${i}`))
   }
+  const foundations = byId(catalog.foundations)
+  for (const fnd of catalog.foundations) {
+    const f = fileOf(fnd.id)
+    fnd.org.forEach((o, i) => ref(f, ['orgs'], o, `org.${i}`))
+    if (fnd.date.value && compareDates(fnd.date.value, opts.today) > 0) err(f, 'release date is in the future', 'date')
+    if (daysBetween(fnd.lastVerified, opts.today) > staleDays) warn(f, `lastVerified is older than ${staleDays} days`)
+    fnd.parents?.forEach((p, i) => {
+      ref(f, ['foundations'], p.parent, `parents.${i}.parent`)
+      if (p.parent === fnd.id) err(f, 'a foundation cannot be its own parent', `parents.${i}.parent`)
+      const parent = foundations.get(p.parent)
+      if (parent?.date.value && fnd.date.value && compareDates(fnd.date.value, parent.date.value) < 0) {
+        warn(f, `dated before its parent "${p.parent}"`, `parents.${i}`)
+      }
+    })
+  }
+  const fParentsOf = new Map(catalog.foundations.map((fnd) => [fnd.id, (fnd.parents ?? []).map((p) => p.parent)]))
+  const fState = new Map<string, 'visiting' | 'done'>()
+  const fVisit = (id: string, trail: string[]): void => {
+    if (fState.get(id) === 'done') return
+    if (fState.get(id) === 'visiting') {
+      err(fileOf(id), `foundation parent cycle: ${[...trail, id].join(' → ')}`)
+      return
+    }
+    fState.set(id, 'visiting')
+    for (const p of fParentsOf.get(id) ?? []) fVisit(p, [...trail, id])
+    fState.set(id, 'done')
+  }
+  for (const fnd of catalog.foundations) fVisit(fnd.id, [])
   for (const m of catalog.methods) {
     const f = fileOf(m.id)
     m.org.forEach((o, i) => ref(f, ['orgs'], o, `org.${i}`))
@@ -287,7 +318,7 @@ export function validateCatalog(raw: RawCatalog, opts: ValidateOptions): Validat
     if (m.lane && !lanes.has(m.lane)) err(f, `unknown lane "${m.lane}"`, 'lane')
     if (m.date.value && compareDates(m.date.value, opts.today) > 0) err(f, 'release date is in the future', 'date')
     if (daysBetween(m.lastVerified, opts.today) > staleDays) warn(f, `lastVerified is older than ${staleDays} days`)
-    ref(f, ['models', 'methods'], m.facets.backbone?.value?.ref, 'facets.backbone.value.ref')
+    ref(f, ['foundations', 'models', 'methods'], m.facets.backbone?.value?.ref, 'facets.backbone.value.ref')
     m.embodiments?.value?.forEach((e, i) => ref(f, ['embodiments'], e, `embodiments.value.${i}`))
     m.milestones?.forEach((ms, i) => {
       if (!capabilities.has(ms.capability)) err(f, `unknown capability "${ms.capability}"`, `milestones.${i}.capability`)
@@ -329,7 +360,7 @@ export function validateCatalog(raw: RawCatalog, opts: ValidateOptions): Validat
           }
         }
         ref(f, ['methods'], c.method, `${p}.method`)
-        ref(f, ['models', 'methods'], c.initFrom?.value?.ref, `${p}.initFrom.value.ref`)
+        ref(f, ['foundations', 'models', 'methods'], c.initFrom?.value?.ref, `${p}.initFrom.value.ref`)
       })
       const ioIn = new Set(m.io?.inputs.map((x) => x.modality) ?? [])
       const ioOut = new Set(m.io?.outputs.map((x) => x.kind) ?? [])

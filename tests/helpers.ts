@@ -9,6 +9,7 @@ export const clone = <T>(x: T): T => structuredClone(x)
 export function exampleFixture() {
   return clone({
     models: [ex.exampleModel] as Record<string, any>[],
+    foundations: [] as Record<string, any>[],
     methods: [] as Record<string, any>[],
     sources: [ex.exampleSource, ex.benchSource] as Record<string, any>[],
     orgs: [ex.exampleOrg] as Record<string, any>[],

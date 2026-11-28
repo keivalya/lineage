@@ -13,7 +13,7 @@ export default defineModel({
   facets: {
     class: { primary: 'vla', also: [] },
     actionRep: reported({ primary: 'discrete-bins', also: [] }, P('§3.2', 'we simply overwrite the 256 least frequently used tokens')),
-    backbone: reported({ family: 'vlm', name: 'PaLM-E 12B' }, P('§4', 'RT-2-PaLM-E is built from 12B PaLM-E')),
+    backbone: reported({ family: 'vlm', name: 'PaLM-E 12B', ref: 'palm-e-12b' }, P('§4', 'RT-2-PaLM-E is built from 12B PaLM-E')),
   },
   summary:
     'RT-2 variant co-fine-tuned from the 12B PaLM-E model, encoding actions by overwriting 256 rarely used tokens; a chain-of-thought fine-tune writes a plan before acting.',

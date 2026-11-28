@@ -6,6 +6,7 @@ import type {
   Concept,
   Dataset,
   Embodiment,
+  Foundation,
   Lane,
   Lineage,
   Method,
@@ -17,6 +18,7 @@ import type {
 /** Per-entity folders under /data. One file per entity, file name = id. */
 export const ENTITY_DIRS = [
   'models',
+  'foundations',
   'methods',
   'sources',
   'orgs',
@@ -46,6 +48,7 @@ export interface RawCatalog {
 
 export interface Catalog {
   models: Model[]
+  foundations: Foundation[]
   methods: Method[]
   sources: Source[]
   orgs: Org[]

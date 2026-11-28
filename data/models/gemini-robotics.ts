@@ -1,0 +1,22 @@
+import { defineModel, reported, src, undisclosed } from '@/schema/define'
+
+const P = (locator: string) => src('gdm2025geminirobotics', locator)
+
+export default defineModel({
+  id: 'gemini-robotics',
+  name: 'Gemini Robotics',
+  aliases: ['Gemini Robotics 1', 'Gemini-Robotics'],
+  org: ['google-deepmind'],
+  date: reported('2025-03-25', P('arXiv v1')),
+  tier: 'C',
+  facets: {
+    class: { primary: 'vla', also: [] },
+    actionRep: undisclosed({ checked: [P('§2')] }),
+    backbone: reported({ family: 'unified-multimodal', name: 'Gemini 2.0', ref: 'gemini-2-0' }, P('§2')),
+  },
+  summary: 'Google DeepMind vision-language-action model built on Gemini 2.0 for dexterous bimanual manipulation and rapid adaptation.',
+  delta: 'Replaces PaLI-X with Gemini 2.0 and pairs embodied reasoning with low-latency continuous action decoding.',
+  lineage: [{ parent: 'rt-2', relation: 'successor', delta: 'Moves Google DeepMind VLA lineage from PaLI-X to Gemini 2.0.', sources: [P('§1')] }],
+  links: { paper: 'https://arxiv.org/abs/2503.20020' },
+  lastVerified: '2026-11-28',
+})

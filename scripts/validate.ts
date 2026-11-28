@@ -33,6 +33,7 @@ for (const [file, list] of [...byFile].sort(([a], [b]) => a.localeCompare(b))) {
 
 const counts = [
   `${catalog.models.length} models`,
+  `${catalog.foundations.length} foundations`,
   `${catalog.methods.length} methods`,
   `${catalog.datasets.length} datasets`,
   `${catalog.benchmarks.length} benchmarks`,

@@ -13,6 +13,7 @@ import type {
   Concept,
   Dataset,
   Embodiment,
+  Foundation,
   Lane,
   Lineage,
   Method,
@@ -24,6 +25,7 @@ type In<S extends z.ZodType> = z.input<S>
 
 // ── entity definers (identity functions that give autocomplete) ─────
 export const defineModel = (m: In<typeof Model>) => m
+export const defineFoundation = (f: In<typeof Foundation>) => f
 export const defineMethod = (m: In<typeof Method>) => m
 export const defineSource = (s: In<typeof Source>) => s
 export const defineOrg = (o: In<typeof Org>) => o

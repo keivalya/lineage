@@ -7,6 +7,7 @@ import type {
   Concept,
   Dataset,
   Embodiment,
+  Foundation,
   Lane,
   Lineage,
   Method,
@@ -19,6 +20,7 @@ import type { ModelLayouts } from './layout/types'
 export interface SiteData {
   generatedAt: string
   models: ModelView[]
+  foundations: Foundation[]
   methods: Method[]
   sources: Source[]
   orgs: Org[]

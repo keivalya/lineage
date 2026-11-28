@@ -10,21 +10,12 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f5f7' },
-    { media: '(prefers-color-scheme: dark)', color: '#0e1218' },
-  ],
+  themeColor: '#0e1218',
 }
-
-// Applies a stored theme override before first paint, so there is no flash.
-const themeScript = `try{var t=localStorage.getItem('lineage-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en">
       <body>
         <a className="skip-link" href="#content">
           Skip to content

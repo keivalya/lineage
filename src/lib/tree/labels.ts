@@ -1,4 +1,4 @@
-import type { TreeGraph, TreeNode } from './graph'
+import type { TreeGraph, TreeNode, Vec3 } from './graph'
 
 export interface ProjectedPoint {
   x: number
@@ -29,7 +29,29 @@ export interface LabelOptions {
   padding?: number
 }
 
-/** Project 3D tree coordinates into the 1000x630 SVG stage. */
+/** Project a single 3D point into the 1000x680 SVG stage. */
+export function projectPoint(
+  point: Vec3,
+  cosY: number,
+  sinY: number,
+  cosP: number,
+  sinP: number,
+  zoom: number,
+): ProjectedPoint {
+  const rx = point.x * cosY - point.z * sinY
+  const rz = point.x * sinY + point.z * cosY
+  const ry = point.y * cosP - rz * sinP
+  const depth = point.y * sinP + rz * cosP
+  const perspective = 10 / (10 + depth)
+  return {
+    x: 500 + rx * 92 * zoom * perspective,
+    y: 350 - ry * 86 * zoom * perspective,
+    depth,
+    scale: perspective,
+  }
+}
+
+/** Project 3D tree coordinates into the 1000x680 SVG stage. */
 export function projectNodes(
   nodes: readonly TreeNode[],
   yaw: number,
@@ -43,17 +65,7 @@ export function projectNodes(
   const map = new Map<string, ProjectedPoint>()
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i]!
-    const rx = node.x * cosY - node.z * sinY
-    const rz = node.x * sinY + node.z * cosY
-    const ry = node.y * cosP - rz * sinP
-    const depth = node.y * sinP + rz * cosP
-    const perspective = 9 / (9 + depth)
-    map.set(node.id, {
-      x: 500 + rx * 92 * zoom * perspective,
-      y: 320 - ry * 82 * zoom * perspective,
-      depth,
-      scale: perspective,
-    })
+    map.set(node.id, projectPoint(node, cosY, sinY, cosP, sinP, zoom))
   }
   return map
 }
@@ -66,8 +78,8 @@ const CANDIDATES: readonly { dx: number; dy: number; anchor: 'start' | 'end' | '
 ]
 
 /**
- * Deterministic, collision-free 2D screen-space label placement for catalog-scale trees.
- * Higher-priority nodes (selected -> connected -> closer robot models -> high-degree hubs)
+ * Deterministic, collision-free 2D screen-space label placement for catalog-scale 3D trees.
+ * Higher-priority nodes (selected -> connected lineage -> closer robot models -> high-degree hubs)
  * claim non-overlapping label boxes first; remaining labels yield cleanly and appear on hover/select.
  */
 export function placeLabels(
@@ -76,12 +88,11 @@ export function placeLabels(
   opts: LabelOptions,
 ): Map<string, LabelPlacement> {
   const W = opts.viewportWidth ?? 1000
-  const H = opts.viewportHeight ?? 630
-  const charW = opts.charWidth ?? 7.2
-  const labelH = opts.labelHeight ?? 15
+  const H = opts.viewportHeight ?? 680
+  const charW = opts.charWidth ?? 6.8
+  const labelH = opts.labelHeight ?? 14
   const pad = opts.padding ?? 3
 
-  // Priority score: lower number = placed first.
   const priorityOf = (node: TreeNode, depth: number): number => {
     if (node.id === opts.selected) return -10_000
     if (opts.selected && opts.connected.has(node.id)) return -5_000 + depth
@@ -90,8 +101,7 @@ export function placeLabels(
     if (node.kind === 'foundation') {
       return opts.showAllFoundations ? 500 + depth - deg * 0.4 : 10_000 + depth
     }
-    // Closer robot models (smaller depth) and higher-degree lineage hubs place first.
-    return depth * 10 - deg * 3
+    return depth * 10 - deg * 3.5
   }
 
   const ranked = visibleNodes
@@ -101,7 +111,6 @@ export function placeLabels(
     })
     .sort((a, b) => a.priority - b.priority || a.node.id.localeCompare(b.node.id))
 
-  // Flat numeric array of placed boxes [x0, y0, x1, y1, ...] for minimal GC overhead.
   const placed: number[] = []
   const result = new Map<string, LabelPlacement>()
 
@@ -116,10 +125,22 @@ export function placeLabels(
     return [x0 - pad, y0 - pad, x0 + w + pad, y0 + labelH + pad]
   }
 
-  const collides = (b: [number, number, number, number]): boolean => {
-    if (b[0] < 4 || b[2] > W - 4 || b[1] < 10 || b[3] > H - 6) return true
+  const nodeDots: { id: string; x: number; y: number }[] = visibleNodes.map((n) => {
+    const pt = projected.get(n.id)!
+    return { id: n.id, x: pt.x, y: pt.y }
+  })
+
+  const collides = (b: [number, number, number, number], selfId: string): boolean => {
+    if (b[0] < 6 || b[2] > W - 6 || b[1] < 12 || b[3] > H - 8) return true
     for (let i = 0; i < placed.length; i += 4) {
       if (b[0] < placed[i + 2]! && b[2] > placed[i]! && b[1] < placed[i + 3]! && b[3] > placed[i + 1]!) {
+        return true
+      }
+    }
+    for (let i = 0; i < nodeDots.length; i++) {
+      const dot = nodeDots[i]!
+      if (dot.id === selfId) continue
+      if (b[0] < dot.x + 9 && b[2] > dot.x - 9 && b[1] < dot.y + 9 && b[3] > dot.y - 9) {
         return true
       }
     }
@@ -136,7 +157,7 @@ export function placeLabels(
       node.kind !== 'foundation' ||
       Boolean(opts.showAllFoundations)
 
-    const w = Math.max(30, node.name.length * charW + 6)
+    const w = Math.max(28, node.name.length * charW + 6)
     if (!eligible) {
       result.set(node.id, { nodeId: node.id, visible: false, dx: 11, dy: 4, anchor: 'start', box: boxFor(pt.x, pt.y, w, CANDIDATES[0]!) })
       continue
@@ -147,7 +168,7 @@ export function placeLabels(
     for (let c = 0; c < CANDIDATES.length; c++) {
       const cand = CANDIDATES[c]!
       const box = boxFor(pt.x, pt.y, w, cand)
-      if (!collides(box)) {
+      if (!collides(box, node.id)) {
         chosen = cand
         chosenBox = box
         break

@@ -112,4 +112,4 @@ const doubledEdges = [
   ...graph.edges,
   ...graph.edges.map((e) => ({ ...e, from: `${e.from}-v2`, to: `${e.to}-v2` })),
 ]
-profileGraph('2x Catalog Stress Scale', { nodes: doubledNodes, edges: doubledEdges })
+profileGraph('2x Catalog Stress Scale', { nodes: doubledNodes, edges: doubledEdges, trunk: graph.trunk, rings: graph.rings })

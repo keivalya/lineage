@@ -15,6 +15,7 @@ export default defineModel({
     backbone: reported({ family: 'video-generation', name: 'Wan2.2-5B', ref: 'wan2-2-5b' }, P('§3')),
   },
   summary: 'Causal world-action model performing autoregressive flow matching over interleaved Wan2.2 video latents and action chunks.',
+  lineage: [{ parent: 'lingbot-vla', relation: 'inspired-by', delta: 'Extends Robbyant generalist control from VLM flow matching to causal video-action world modeling.', sources: [P('§1')] }],
   links: { paper: 'https://arxiv.org/abs/2601.21998' },
   lastVerified: '2026-11-28',
 })

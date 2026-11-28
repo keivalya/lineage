@@ -15,6 +15,7 @@ export default defineModel({
     backbone: reported({ family: 'video-generation', name: 'Cosmos-Predict2-2B', ref: 'cosmos-predict2-2b' }, P('§3')),
   },
   summary: 'Video world model fine-tuned from Cosmos-Predict2-2B so actions, future visual states, and values are latent frames.',
+  lineage: [{ parent: 'unipi', relation: 'inspired-by', delta: 'Unifies video generation, action prediction, and value estimation in latent frames.', sources: [P('§2')] }],
   links: { paper: 'https://arxiv.org/abs/2601.16163' },
   lastVerified: '2026-11-28',
 })

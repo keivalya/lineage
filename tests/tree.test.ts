@@ -31,13 +31,17 @@ describe('lineage tree', () => {
     }
   })
 
-  it('preserves first-class foundation ancestry and model succession', () => {
+  it('preserves first-class foundation ancestry, 3D organic tree geometry, and cross-lineage correlations', () => {
+    expect(graph.nodes.length).toBeGreaterThanOrEqual(95)
+    expect(graph.trunk.length).toBeGreaterThanOrEqual(10)
+    expect(graph.rings.map((r) => r.year)).toEqual([2022, 2023, 2024, 2025, 2026])
     expect(graph.nodes.some((node) => node.id === 'gemma-2b' && node.name === 'Gemma 2B')).toBe(true)
     expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'gemma-2b', to: 'paligemma-3b', relation: 'component' }))
     expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'pi0', to: 'pi05', relation: 'successor' }))
     expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'paligemma-3b', to: 'pi05', relation: 'backbone' }))
     expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'gemma-3-4b', to: 'pi07', relation: 'backbone' }))
     expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'cosmos-predict2-2b', to: 'gr00t-2', relation: 'backbone' }))
+    expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'diffusion-policy', to: 'rdt-1b', relation: 'inspired-by' }))
   })
 
   it('places visible labels without bounding-box overlap across camera angles', () => {

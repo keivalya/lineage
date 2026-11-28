@@ -38,6 +38,13 @@ describe('facts', () => {
   it('rejects unknown source ids', () => {
     expect(hasError(run((f) => { model(f).date.sources[0].id = 'nobody2020nothing' }), /unknown source/)).toBe(true)
   })
+  it('does not treat a difference as a sum', () => {
+    const r = run((f) => {
+      const share = model(f).training[0].mixture[1].share
+      Object.assign(share, { status: 'derived', value: 0.1, formula: '1 − example-teleop share', inputs: ['training.pretrain.mixture.example-teleop.share'], sources: [] })
+    })
+    expect(hasError(r, /does not equal the sum/)).toBe(false)
+  })
   it('checks that derived inputs resolve and sums add up', () => {
     expect(hasError(run((f) => { model(f).architecture.totalParams.inputs[0] = 'architecture.components.nope.params' }), /does not resolve/)).toBe(true)
     expect(hasError(run((f) => { model(f).architecture.totalParams.value = 9e9 }), /does not equal the sum/)).toBe(true)

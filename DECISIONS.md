@@ -48,3 +48,5 @@ One line per judgment call. Newest at the bottom. Format: date | decision | reas
 | 2026-11-28 | Reported numeric facts need a locator; quotes optional but requested from research agents | Locators are the brief's rule; quotes make REVIEW.md checks one click |
 | 2026-11-28 | No JSON Schema export for now | Data files are TypeScript, so the editor already gets types and autocomplete; revisit if JSON data appears |
 | 2026-11-28 | Stage kinds defined in research-logs/CONTRACT.md: the first and largest policy-training phase is `pretrain` even when it starts from a pretrained VLM, with the paper's own name in `label` | RT-2's "co-fine-tuning" and π0's "pre-training" must line up in the rail and the diff |
+| 2026-11-28 | A component listed in neither `trainable` nor `frozen` means "not stated by the source"; the training rail draws it with a hatched outline | RT-2 does not say whether ViT-22B was frozen; three states (trained, frozen, unknown) avoid a guess |
+| 2026-11-28 | Derived-value sum check runs only on plain sums (no spaced minus, /, *, ×, ÷ in the formula) | "1 − robot share" is a difference and must not be checked as a sum |

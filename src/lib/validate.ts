@@ -401,7 +401,8 @@ export function validateCatalog(raw: RawCatalog, opts: ValidateOptions): Validat
         const target = resolvePath(m, inp)
         if (!isFact(target)) err(f, `derived input "${inp}" does not resolve to a fact`, p)
       }
-      const isSum = typeof value.value === 'number' && value.formula && !/[/*×÷]/.test(value.formula)
+      // Only plain sums are checked: a spaced minus, or any of / * × ÷, means another operation.
+      const isSum = typeof value.value === 'number' && value.formula && !/\s[-−]\s|[/*×÷]/.test(value.formula)
       if (isSum) {
         const vals = (value.inputs ?? []).map((inp) => resolvePath(m, inp)).filter(isFact)
         if (vals.length === value.inputs?.length && vals.every((v) => hasValue(v) && typeof v.value === 'number')) {

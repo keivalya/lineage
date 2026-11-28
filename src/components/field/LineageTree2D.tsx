@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import type { TreeEdge, TreeGraph, TreeNode } from '@/lib/tree/graph'
 import { computeDegrees, placeLabels, type ProjectedPoint } from '@/lib/tree/labels'
-import { KIND_RGB, renderTree, sizeSurfaces, type Surfaces, type View } from '@/lib/tree/render'
+import { renderTree, sizeSurfaces, type Surfaces, type View } from '@/lib/tree/render'
 import { layoutStrands, LAYOUT_H, LAYOUT_W } from '@/lib/tree/strands'
 import styles from './lineage-tree.module.css'
 
@@ -352,31 +352,6 @@ export function LineageTree2D({ graph }: { graph: TreeGraph }) {
             )
           })}
         </svg>
-      </div>
-
-      <div className={styles.legend} aria-hidden="true">
-        {(['vla', 'wam', 'policy', 'latent'] as const).map((k) => (
-          <span key={k} className={styles.legendItem}>
-            <span className={styles.legendSwatch} style={{ background: `rgb(${KIND_RGB[k].join(',')})` }} />
-            {KIND_LABEL[k] === 'vla' ? 'VLA' : KIND_LABEL[k]}
-          </span>
-        ))}
-        <span className={styles.legendItem}>
-          <span className={styles.legendSwatch} style={{ background: '#eef6ff' }} />
-          trunk: foundation models
-        </span>
-      </div>
-
-      <div className={styles.zoom}>
-        <button type="button" onClick={() => zoomAt(size.w / 2, size.h / 2, 1.5)} aria-label="Zoom in">
-          +
-        </button>
-        <button type="button" onClick={() => zoomAt(size.w / 2, size.h / 2, 1 / 1.5)} aria-label="Zoom out">
-          −
-        </button>
-        <button type="button" onClick={() => setCam(homeCam(size.w, size.h))}>
-          Reset
-        </button>
       </div>
 
       {selectedNode && (

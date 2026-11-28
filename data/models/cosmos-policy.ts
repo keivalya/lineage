@@ -37,7 +37,10 @@ export default defineModel({
       note: 'ALOHA. LIBERO also executes its full 16-step chunk; RoboCasa executes 16 of 32 steps (App. A.2.2, A.2.3).',
     }),
   },
-  lineage: [{ parent: 'unipi', relation: 'inspired-by', delta: 'Unifies video generation, action prediction, and value estimation in latent frames.', sources: [P('§2')] }],
+  lineage: [
+    { parent: 'edm', relation: 'built-on', delta: 'Uses EDM diffusion preconditioning and noise schedules inherited from Cosmos-Predict2.', sources: [P('§3'), src('karras2022edm', '§5: Preconditioning')] },
+    { parent: 'unipi', relation: 'inspired-by', delta: 'Unifies video generation, action prediction, and value estimation in latent frames.', sources: [P('§2')] },
+  ],
   links: {
     paper: 'https://arxiv.org/abs/2601.16163',
     code: 'https://github.com/NVlabs/cosmos-policy',

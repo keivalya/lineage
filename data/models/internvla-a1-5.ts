@@ -13,7 +13,7 @@ export default defineModel({
   facets: {
     class: { primary: 'vla', also: [] },
     actionRep: reported({ primary: 'flow-matching', also: [] }, P('§2', 'decoded via a flow matching head to predict continuous action chunks')),
-    backbone: reported({ family: 'vlm', name: 'Qwen3.5-2B' }, P('§2', 'We adopt Qwen-3.5 2B (Qwen Team, 2026) as the VLM backbone')),
+    backbone: reported({ family: 'vlm', name: 'Qwen3.5-2B', ref: 'qwen3-5-2b' }, P('§2', 'We adopt Qwen-3.5 2B (Qwen Team, 2026) as the VLM backbone')),
   },
   summary:
     'Qwen3.5-2B VLA with a 460M unified expert that generates flow-matching action chunks and learnable foresight tokens supervised by a frozen video generator.',

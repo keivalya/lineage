@@ -18,7 +18,10 @@ export default defineModel({
   summary: 'Action reasoning model built on SigLIP 2 and Qwen2.5-7B that predicts depth-aware tokens and 2D spatial trajectory traces before acting.',
   lineage: [
     { parent: 'siglip-2', relation: 'built-on', delta: 'Encodes visual observations with ViT-So400M/14 SigLIP 2 in MolmoAct-7B-D.', sources: [P('§3'), src('tschannen2025siglip2', '§2')] },
+    { parent: 'olmo-2', relation: 'built-on', delta: 'Uses OLMo 2 7B as the fully open language backbone in the MolmoAct-7B-O variant.', sources: [P('§3'), src('olmo2024olmo2', '§2')] },
     { parent: 'molmo-7b', relation: 'inspired-by', delta: 'Extends the Molmo VLM architecture and PixMo spatial grounding to action reasoning.', sources: [P('§3')] },
+    { parent: 'ecot', relation: 'inspired-by', delta: 'Advances embodied reasoning before acting from text-only CoT to depth tokens and 2D trajectory traces.', sources: [P('§2')] },
+    { parent: 'tracevla', relation: 'inspired-by', delta: 'Predicts future 2D trajectory traces autoregressively as an intermediate action-reasoning representation.', sources: [P('§2')] },
   ],
   architecture: {
     components: [],

@@ -16,7 +16,11 @@ export default defineModel({
     backbone: reported({ family: 'vision-encoder', name: 'MAE ViT', ref: 'mae-vit' }, P('§3.1')),
   },
   summary: 'GPT-style transformer pretrained on large-scale video prediction and fine-tuned to predict future frames and robot actions.',
-  lineage: [{ parent: 'clip-vit', relation: 'built-on', delta: 'Uses a frozen CLIP text encoder to condition video and action prediction on language.', sources: [P('§3.1')] }],
+  lineage: [
+    { parent: 'clip-vit', relation: 'built-on', delta: 'Uses a frozen CLIP text encoder to condition video and action prediction on language.', sources: [P('§3.1')] },
+    { parent: 'gpt-2', relation: 'built-on', delta: 'Uses a GPT-style causal Transformer backbone for joint video and action prediction.', sources: [P('§3.2')] },
+    { parent: 'decision-transformer', relation: 'inspired-by', delta: 'Extends causal sequence-modeling control with large-scale video pretraining.', sources: [P('§2')] },
+  ],
   architecture: {
     components: [],
     edges: [],

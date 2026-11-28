@@ -18,6 +18,7 @@ export default defineModel({
   lineage: [
     { parent: 'code-as-policies', relation: 'successor', delta: 'Scales code-as-policy to multi-turn stateful REPL feedback, visual differencing, and GRPO RL.', sources: [P('§1')] },
     { parent: 'maestro', relation: 'inspired-by', delta: 'Standardizes agentic robot-use harnesses across Robosuite, LIBERO-PRO, and BEHAVIOR.', sources: [P('§2')] },
+    { parent: 'grpo', relation: 'built-on', delta: 'Uses GRPO reinforcement learning in CaP-RL to post-train Qwen2.5-Coder-7B-Instruct.', sources: [P('§5'), src('shao2024deepseekmath', '§4.1')] },
   ],
   architecture: {
     components: [],

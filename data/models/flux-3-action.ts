@@ -18,7 +18,7 @@ export default defineModel({
       B('Fig. 3', 'FLUX 3 Action jointly predicts future video and robot actions.'),
     ),
     actionRep: reported({ primary: 'joint-video-action', also: [] }, B('Fig. 3', 'FLUX 3 Action jointly predicts future video and robot actions.')),
-    backbone: reported({ family: 'unified-multimodal', name: 'FLUX 3' }, B('introduction', 'derived from our multimodal FLUX 3 backbone')),
+    backbone: reported({ family: 'unified-multimodal', name: 'FLUX 3', ref: 'flux-3' }, B('introduction', 'derived from our multimodal FLUX 3 backbone')),
   },
   summary:
     'Open-weight 7B world action model adapted from the multimodal FLUX 3 backbone that jointly predicts future video and 32-step robot action chunks at 15 Hz.',

@@ -21,6 +21,9 @@ export default defineModel({
   },
   summary:
     'A 35M-parameter transformer that maps a six-image history and a language instruction to discretized arm and base actions at 3 Hz, trained on about 130k demonstrations.',
+  lineage: [
+    { parent: 'bc-z', relation: 'inspired-by', delta: 'Scales Google multi-task language-conditioned robotic imitation from FiLM ResNet BC-Z to a 35M Robotics Transformer.', sources: [P('§2')] },
+  ],
   architecture: {
     components: [],
     edges: [],

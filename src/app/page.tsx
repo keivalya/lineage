@@ -7,7 +7,7 @@ export default function Home() {
   const site = getSite()
   return (
     <div className={styles.page}>
-      <h1 className={styles.h1}>Robotics models and their foundations.</h1>
+      <h1 className={styles.h1}>robot learning timeline</h1>
       <LineageTree graph={buildTreeGraph(site.models, site.sources, site.foundations)} />
     </div>
   )

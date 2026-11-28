@@ -7,6 +7,7 @@ import { computeDegrees, placeLabels, type ProjectedPoint } from '@/lib/tree/lab
 import { renderTree, sizeSurfaces, type Surfaces, type View } from '@/lib/tree/render'
 import { layoutStrands, LAYOUT_H, LAYOUT_W } from '@/lib/tree/strands'
 import styles from './lineage-tree.module.css'
+import { Relationships } from './Relationships'
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
 const KIND_LABEL: Record<TreeNode['kind'], string> = {
@@ -138,7 +139,7 @@ export function LineageTree2D({ graph }: { graph: TreeGraph }) {
     const start = performance.now()
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick)
-      const animate = !reduced && document.visibilityState === 'visible'
+      const animate = !reduced && document.visibilityState === 'visible' && !document.querySelector('dialog[open]')
       if (!dirty.current && (!animate || now - last < 33)) return
       last = now
       dirty.current = false
@@ -273,7 +274,7 @@ export function LineageTree2D({ graph }: { graph: TreeGraph }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null)
+      if (e.key === 'Escape' && !(e.target instanceof Element && e.target.closest('dialog'))) setSelected(null)
       const control = e.target instanceof Element && e.target.closest('input, textarea, select, button, a, [contenteditable], dialog')
       if (e.code === 'Space' && !control && !e.repeat) {
         e.preventDefault()
@@ -290,8 +291,6 @@ export function LineageTree2D({ graph }: { graph: TreeGraph }) {
   const selectedNode = selected ? nodeById.get(selected) : undefined
   const directIn = selected ? (incoming.get(selected) ?? []) : []
   const directOut = selected ? (outgoing.get(selected) ?? []) : []
-  const relationLabel = (rel: TreeEdge['relation']) =>
-    rel === 'backbone' || rel === 'built-on' ? 'Built on' : rel === 'component' ? 'Includes' : rel === 'inspired-by' ? 'Inspired by' : rel === 'successor' ? 'Successor of' : rel === 'variant' ? 'Variant of' : 'Related to'
   const years = `${layout.minYear} to ${layout.maxYear}`
   const modelCount = graph.nodes.filter((n) => n.kind !== 'foundation').length
   const foundationCount = graph.nodes.length - modelCount
@@ -377,36 +376,7 @@ export function LineageTree2D({ graph }: { graph: TreeGraph }) {
               ×
             </button>
           </div>
-          <div className={styles.relationships}>
-            {directIn.map((e, i) => {
-              const parent = nodeById.get(e.from)
-              return (
-                <span key={`in-${i}`} className={styles.relItem}>
-                  {relationLabel(e.relation)}{' '}
-                  <button type="button" className={styles.nodeJump} onClick={() => parent && choose(parent.id)}>
-                    {parent?.name ?? e.from}
-                  </button>
-                  {e.source && (
-                    <a href={e.source} target="_blank" rel="noreferrer" className={styles.sourceLink}>
-                      source
-                    </a>
-                  )}
-                </span>
-              )
-            })}
-            {directOut.slice(0, 8).map((e, i) => {
-              const child = nodeById.get(e.to)
-              return (
-                <span key={`out-${i}`} className={styles.relItem}>
-                  {e.relation === 'inspired-by' ? 'Inspired' : 'Used by'}{' '}
-                  <button type="button" className={styles.nodeJump} onClick={() => child && choose(child.id)}>
-                    {child?.name ?? e.to}
-                  </button>
-                </span>
-              )
-            })}
-            {directOut.length > 8 && <span className={styles.meta}>and {directOut.length - 8} more</span>}
-          </div>
+          <Relationships key={selectedNode.id} incoming={directIn} outgoing={directOut} nodes={nodeById} choose={choose} />
           <div className={styles.cardLinks}>
             {selectedNode.href && <Link href={selectedNode.href}>Open model</Link>}
             {selectedNode.source && (

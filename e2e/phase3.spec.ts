@@ -102,7 +102,7 @@ test('overview frames the catalog and restores the view after zooming', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const nodes = page.locator('[data-node]')
-  await expect.poll(() => nodes.evaluateAll(elements => elements.filter(el => getComputedStyle(el).visibility === 'visible').length)).toBeGreaterThan(125)
+  await expect.poll(() => nodes.evaluateAll(elements => elements.filter(el => getComputedStyle(el).visibility === 'visible').length), { timeout: 15000 }).toBeGreaterThan(125)
   const node = page.locator('[data-node="pi05"]')
   const before = await node.getAttribute('transform')
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click()

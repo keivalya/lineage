@@ -44,6 +44,12 @@ export default async function ModelPage({ params }: { params: Promise<{ id: stri
           </span>
         </p>
       )}
+      <nav className={styles.shortcuts} aria-label="Model sections">
+        {data.layouts && <a href="#architecture">Architecture</a>}
+        <a href="#lineage">Lineage</a>
+        <a href="#sources">Sources ({data.sources.length})</a>
+        {(m.links.paper ?? m.links.project) && <a href={m.links.paper ?? m.links.project} target="_blank" rel="noreferrer">{m.links.paper ? 'Read paper' : 'Project website'} ↗</a>}
+      </nav>
       <ModelFigures data={data} />
     </article>
   )

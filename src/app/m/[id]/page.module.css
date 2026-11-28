@@ -61,3 +61,6 @@
     line-height: 26px;
   }
 }
+
+.shortcuts { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 24px 0; border-bottom: 1px solid var(--rule); }
+.shortcuts a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; text-underline-offset: 4px; }

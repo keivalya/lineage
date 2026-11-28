@@ -102,6 +102,7 @@ export function Preview({ doc }: { doc: SearchDoc | undefined }) {
   const m = doc as ModelDoc
   const rows: [string, React.ReactNode][] = [
     ['Released', shortDate(m.date) ?? 'not disclosed'],
+    ['Backbone', m.backboneName ?? m.backboneFamily ?? 'not disclosed'],
     ['Parameters', m.paramsStatus === 'undisclosed' || !m.paramsText ? <span className={styles.undisclosed}>not disclosed</span> : m.paramsText],
     [
       'Action head',

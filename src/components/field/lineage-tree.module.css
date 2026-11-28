@@ -85,58 +85,6 @@
   opacity: 0.35;
 }
 
-.legend {
-  position: absolute;
-  right: var(--gutter);
-  top: 18px;
-  z-index: 4;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px 16px;
-  max-width: min(640px, 60vw);
-  color: rgba(214, 228, 250, 0.72);
-  font-size: var(--t-xs);
-  font-stretch: 90%;
-  pointer-events: none;
-}
-.legendItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.legendSwatch {
-  display: inline-block;
-  width: 14px;
-  height: 3px;
-  border-radius: 2px;
-  box-shadow: 0 0 6px currentColor;
-}
-
-.zoom {
-  position: absolute;
-  right: var(--gutter);
-  top: 46px;
-  z-index: 5;
-  display: flex;
-  gap: 6px;
-}
-.zoom button {
-  min-width: 32px;
-  height: 32px;
-  padding: 0 10px;
-  border: 1px solid rgba(150, 190, 255, 0.28);
-  border-radius: 999px;
-  background: rgba(8, 16, 36, 0.6);
-  backdrop-filter: blur(8px);
-  color: #e6efff;
-  font-size: var(--t-s);
-  cursor: pointer;
-}
-.zoom button:hover {
-  border-color: rgba(200, 225, 255, 0.6);
-}
-
 .card {
   position: absolute;
   left: var(--gutter);
@@ -225,13 +173,6 @@
 }
 
 @media (max-width: 720px) {
-  .legend {
-    display: none;
-  }
-  .zoom {
-    right: 16px;
-    top: 52px;
-  }
   .card {
     left: 16px;
     right: 16px;

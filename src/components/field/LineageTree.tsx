@@ -18,13 +18,6 @@ const KIND_LABEL: Record<TreeNode['kind'], string> = {
   policy: 'generalist policy',
   latent: 'latent-action model',
 }
-const KIND_RGB: Record<TreeNode['kind'], string> = {
-  foundation: '178,214,255',
-  vla: '92,212,255',
-  wam: '255,98,214',
-  policy: '172,142,255',
-  latent: '104,242,212',
-}
 
 function traceLineage(start: string, incoming: ReadonlyMap<string, TreeEdge[]>, outgoing: ReadonlyMap<string, TreeEdge[]>) {
   const nodes = new Set<string>([start])
@@ -363,31 +356,6 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
             )
           })}
         </svg>
-      </div>
-
-      <div className={styles.legend} aria-hidden="true">
-        {(['vla', 'wam', 'policy', 'latent'] as const).map((k) => (
-          <span key={k} className={styles.legendItem}>
-            <span className={styles.legendSwatch} style={{ background: `rgb(${KIND_RGB[k]})`, color: `rgb(${KIND_RGB[k]})` }} />
-            {k === 'vla' ? 'VLA' : KIND_LABEL[k]}
-          </span>
-        ))}
-        <span className={styles.legendItem}>
-          <span className={styles.legendSwatch} style={{ background: '#eef6ff', color: '#eef6ff' }} />
-          trunk: foundation models
-        </span>
-      </div>
-
-      <div className={styles.zoom}>
-        <button type="button" onClick={() => sceneRef.current?.dolly(0.75)} aria-label="Move closer">
-          +
-        </button>
-        <button type="button" onClick={() => sceneRef.current?.dolly(1.33)} aria-label="Move back">
-          −
-        </button>
-        <button type="button" onClick={() => sceneRef.current?.reset()}>
-          Reset
-        </button>
       </div>
       {!selectedNode && (
         <p className={styles.hint} aria-hidden="true">

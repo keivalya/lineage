@@ -1,6 +1,6 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('pi2026pi07', locator)
+const P = (locator: string, quote?: string) => src('pi2026pi07', locator, quote)
 
 export default defineModel({
   id: 'pi07',
@@ -16,6 +16,24 @@ export default defineModel({
   },
   summary: 'Steerable generalist VLA combining a Gemma 3 4B VLM, 860M flow-matching action expert, video-history memory, and metadata prompting.',
   delta: 'Adds multi-scale embodied memory, episode metadata conditioning, and visual subgoal guidance on top of the Gemma 3 4B flow architecture.',
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: reported(5e9, P('§IV', 'The model has about 5B total parameters.'), {
+      asReported: 'about 5B',
+      qualifier: 'about',
+      note: 'A Gemma 3 4B VLM backbone (including a 400M vision encoder) plus an 860M flow-matching action expert (§IV).',
+    }),
+  },
+  inference: {
+    controlHz: reported(50, P('§VIII', 'all other robots run at 50 Hz'), {
+      note: 'Mobile bimanual, static bimanual (BiPi) and single-arm robots; the UR5e cross-embodiment robots run at 20 Hz.',
+    }),
+    chunk: reported(50, P('§VI-B', 'representing an action chunk of 50 steps'), {
+      note: 'At test time the robot executes 15 or 25 steps of each chunk, depending on the experiment (§VII).',
+    }),
+  },
   lineage: [{ parent: 'pi-star-06', relation: 'successor', delta: 'Adds multi-scale video memory, metadata prompting, and subgoal conditioning.', sources: [P('§1')] }],
   links: { paper: 'https://arxiv.org/abs/2604.15483' },
   lastVerified: '2026-11-28',

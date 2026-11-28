@@ -40,7 +40,7 @@ describe('lineage tree', () => {
     expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'pi0', to: 'pi05', relation: 'successor' }))
     expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'paligemma-3b', to: 'pi05', relation: 'backbone' }))
     expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'gemma-3-4b', to: 'pi07', relation: 'backbone' }))
-    expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'cosmos-predict2-2b', to: 'gr00t-2', relation: 'backbone' }))
+    expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'cosmos-predict2-5-2b', to: 'gr00t-2', relation: 'backbone' }))
     expect(graph.edges).toContainEqual(expect.objectContaining({ from: 'diffusion-policy', to: 'rdt-1b', relation: 'inspired-by' }))
   })
 

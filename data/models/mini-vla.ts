@@ -40,7 +40,10 @@ export default defineModel({
       { from: 'action-head', to: 'out:action-chunk', carries: 'action-chunk' },
     ],
     systems: [],
-    totalParams: undisclosed({ checked: [R('README'), R('models/encoders.py')], note: 'The README sizes the core model in lines of code (~150), not parameters.' }),
+    totalParams: undisclosed({
+      checked: [R('README'), R('models/encoders.py'), R('models/diffusion_head.py'), R('scripts/train.py')],
+      note: 'The README sizes the core model in lines of code (~150), not parameters; no file in the repository states or prints a parameter count.',
+    }),
   },
   io: {
     inputs: [
@@ -48,7 +51,22 @@ export default defineModel({
       { modality: 'language', detail: 'Task instruction, e.g. “push the object to the goal”' },
       { modality: 'proprio', detail: 'Robot state vector' },
     ],
-    outputs: [{ kind: 'action-chunk', detail: 'Continuous actions for the Meta-World arm' }],
+    outputs: [
+      {
+        kind: 'action-chunk',
+        horizon: reported(1, R('scripts/test.py: model.act', '# (1, action_dim)')),
+        detail: 'Continuous actions for the Meta-World arm',
+      },
+    ],
+  },
+  inference: {
+    chunk: reported(1, [R('scripts/test.py: model.act', '# (1, action_dim)'), R('models/diffusion_head.py: sample', 'returns: (B, action_dim) sampled actions x_0')], {
+      confidence: 'medium',
+      note: 'Read from the code: the diffusion head samples one action per call, with no time axis.',
+    }),
+    executeSteps: reported(1, R('scripts/test.py: rollout loop', 'img, state, reward, done, info = env.step(action_np)'), {
+      note: 'Each sampled action goes straight to env.step, and the policy is queried again at the next step.',
+    }),
   },
   training: [
     {

@@ -1,6 +1,6 @@
 import { defineModel, reported, src, undisclosed } from '@/schema/define'
 
-const P = (locator: string) => src('gdm2025geminirobotics', locator)
+const P = (locator: string, quote?: string) => src('gdm2025geminirobotics', locator, quote)
 
 export default defineModel({
   id: 'gemini-robotics',
@@ -16,6 +16,12 @@ export default defineModel({
   },
   summary: 'Google DeepMind vision-language-action model built on Gemini 2.0 for dexterous bimanual manipulation and rapid adaptation.',
   delta: 'Replaces PaLI-X with Gemini 2.0 and pairs embodied reasoning with low-latency continuous action decoding.',
+  inference: {
+    controlHz: reported(50, P('§3.1', 'the effective control frequency is 50Hz'), {
+      asReported: '50Hz',
+      note: 'Effective rate from executing several actions per chunk; end-to-end latency from observations to action chunks is about 250 ms (§3.1). Chunk length is not stated.',
+    }),
+  },
   lineage: [{ parent: 'rt-2', relation: 'successor', delta: 'Moves Google DeepMind VLA lineage from PaLI-X to Gemini 2.0.', sources: [P('§1')] }],
   links: { paper: 'https://arxiv.org/abs/2503.20020' },
   lastVerified: '2026-11-28',

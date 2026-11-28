@@ -1,6 +1,6 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('bytedance2025grrl', locator)
+const P = (locator: string, quote?: string) => src('bytedance2025grrl', locator, quote)
 
 export default defineModel({
   id: 'gr-rl',
@@ -17,6 +17,15 @@ export default defineModel({
   summary: 'Reinforcement-learning post-training framework built on GR-3 for long-horizon dexterous manipulation.',
   delta: 'Adds multi-stage offline and online reinforcement learning on top of the GR-3 generalist VLA.',
   lineage: [{ parent: 'gr-3', relation: 'built-on', delta: 'Applies reinforcement learning post-training to GR-3 for dexterous long-horizon tasks.', sources: [P('§1')] }],
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: reported(5e9, P('§2', 'a multi-task critic Qϕ with a total of 5B parameters'), {
+      asReported: '5B',
+      note: 'Covers the VLA policy and the multi-task critic together; the paper does not split the count.',
+    }),
+  },
   links: { paper: 'https://arxiv.org/abs/2512.01801' },
   lastVerified: '2026-11-28',
 })

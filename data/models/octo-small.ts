@@ -4,6 +4,7 @@ import { defineModel, reported, src } from '@/schema/define'
 const P = (locator: string, quote?: string) => src('octomodelteam2024octo', locator, quote)
 const C = (locator: string, quote?: string) => src('octomodels2023octocode', locator, quote)
 const W = (locator: string, quote?: string) => src('octomodels2024octoproject', locator, quote)
+const M = (locator: string, quote?: string) => src('octomodels2023octosmallcard', locator, quote)
 
 export default defineModel({
   id: 'octo-small',
@@ -34,6 +35,32 @@ export default defineModel({
       sources: [P('Table V'), P('§III-E', 'Pretrained Octo checkpoints for Octo-Small (27M params) and Octo-Base (93M params).')],
     },
   ],
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: reported(27e6, [
+      P('§III-E', 'Pretrained Octo checkpoints for Octo-Small (27M params) and Octo-Base (93M params).'),
+      M('Model description', 'The model is a Transformer with 27M parameters (equivalent to a ViT-S).'),
+    ], {
+      asReported: '27M',
+      note: 'The JAX checkpoint has no safetensors count. Language goes through a frozen T5-Base encoder (config.json: finetune_encoder false).',
+    }),
+  },
+  inference: {
+    chunk: reported(4, [
+      M('Model description', 'predicting 7-dimensional actions 4 steps into the future using a diffusion policy'),
+      M('config.json: model.heads.action.kwargs.pred_horizon', '"pred_horizon": 4'),
+    ]),
+    executeSteps: reported(1, C('examples/04_eval_finetuned_on_robot.py: TemporalEnsembleWrapper', 'env = TemporalEnsembleWrapper(env, FLAGS.action_horizon)'), {
+      confidence: 'medium',
+      note: 'The official WidowX eval ensembles overlapping 4-step chunks and executes one action per query; the README allows executing all 4 instead.',
+    }),
+    controlHz: reported(5, C('examples/04_eval_finetuned_on_robot.py: STEP_DURATION', 'STEP_DURATION = 0.2'), {
+      confidence: 'medium',
+      note: 'WidowX BridgeV2 eval script shared by both Octo sizes; a 0.2 s step is 5 Hz.',
+    }),
+  },
   links: {
     paper: 'https://arxiv.org/abs/2405.12213',
     project: 'https://octo-models.github.io/',

@@ -1,6 +1,7 @@
-import { defineModel, reported, src } from '@/schema/define'
+import { defineModel, na, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('huang2023voxposer', locator)
+const P = (locator: string, quote?: string) => src('huang2023voxposer', locator, quote)
+const C = (locator: string, quote?: string) => src('huang2023voxposercode', locator, quote)
 
 export default defineModel({
   id: 'voxposer',
@@ -15,6 +16,19 @@ export default defineModel({
   },
   summary: 'Zero-shot robot harness where LLMs and VLMs synthesize code that composes 3D affordance and constraint voxel value maps for motion planning.',
   lineage: [{ parent: 'code-as-policies', relation: 'inspired-by', delta: 'Synthesizes 3D affordance and constraint value maps instead of direct API waypoints.', sources: [P('§2')] }],
-  links: { paper: 'https://arxiv.org/abs/2307.05973' },
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: na({
+      sources: [P('§4: LLMs and Prompting', 'We use GPT-4 [2] from OpenAI API')],
+      note: 'No trainable policy of its own: GPT-4 writes the value-map code, and OWL-ViT, Segment Anything and XMem handle perception (§4). §3.4 can optionally learn a dynamics model from online interaction.',
+    }),
+  },
+  links: {
+    paper: 'https://arxiv.org/abs/2307.05973',
+    code: 'https://github.com/huangwl18/VoxPoser',
+    license: reported('MIT', C('LICENSE')),
+  },
   lastVerified: '2026-11-28',
 })

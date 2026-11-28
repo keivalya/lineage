@@ -2,6 +2,7 @@ import { defineModel, reported, src } from '@/schema/define'
 
 /** RT-2 built on PaLM-E 12B. Table numbers follow the arXiv HTML view (PDF numbers in brackets). */
 const P = (locator: string, quote?: string) => src('brohan2023rt2', locator, quote)
+const W = (locator: string, quote?: string) => src('brohan2023rt2project', locator, quote)
 
 export default defineModel({
   id: 'rt-2-palm-e',
@@ -63,6 +64,21 @@ export default defineModel({
       ],
     },
   ],
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: reported(12e9, P('§4', 'RT-2-PaLM-E is built from 12B PaLM-E'), { asReported: '12B' }),
+  },
+  inference: {
+    chunk: reported(1, W('Approach Overview', 'the robot action at the particular time step'), {
+      confidence: 'medium',
+      note: 'One tokenized action per query, as for every RT-2 variant.',
+    }),
+    executeSteps: reported(1, W('Approach Overview', 'the robot action at the particular time step'), {
+      confidence: 'medium',
+    }),
+  },
   links: {
     paper: 'https://arxiv.org/abs/2307.15818',
     project: 'https://robotics-transformer2.github.io/',

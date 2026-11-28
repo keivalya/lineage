@@ -15,6 +15,9 @@ export default defineModel({
     backbone: reported({ family: 'llm', name: 'PaLM 540B' }, P('§4')),
   },
   summary: 'Hierarchical robot planner multiplying LLM skill probabilities with learned affordance value functions to ground language in real-world skills.',
-  links: { paper: 'https://arxiv.org/abs/2204.01691' },
+  links: {
+    paper: 'https://arxiv.org/abs/2204.01691',
+    code: 'https://github.com/google-research/google-research/tree/master/saycan',
+  },
   lastVerified: '2026-11-28',
 })

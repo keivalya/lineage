@@ -1,0 +1,32 @@
+import { defineSource } from '@/schema/define'
+
+export default defineSource({
+  id: 'fan2026from',
+  kind: 'paper',
+  title: 'From Pixels to Actions--Towards Native Vision-Language-Action Policies',
+  authors: [
+    'Weichen Fan',
+    'Haiwen Diao',
+    'Penghao Wu',
+    'Siyuan Hu',
+    'Ziqi Huang',
+    'Tianqi Liu',
+    'Mingze Sun',
+    'Ziyi Wang',
+    'Zhongang Cai',
+    'Hanming Deng',
+    'Quan Wang',
+    'Lei Yang',
+    'Lewei Lu',
+    'Fangzhou Hong',
+    'Zhaoxi Chen',
+    'Dahua Lin',
+    'Ziwei Liu',
+  ],
+  date: '2026-11-04',
+  venue: 'arXiv',
+  url: 'https://arxiv.org/abs/2611.06918',
+  arxiv: '2611.06918',
+  accessed: '2026-11-28',
+  bibtex: "@misc{fan2026from,\n  title={From Pixels to Actions--Towards Native Vision-Language-Action Policies},\n  author={Weichen Fan and Haiwen Diao and Penghao Wu and Siyuan Hu and Ziqi Huang and Tianqi Liu and Mingze Sun and Ziyi Wang and Zhongang Cai and Hanming Deng and Quan Wang and Lei Yang and Lewei Lu and Fangzhou Hong and Zhaoxi Chen and Dahua Lin and Ziwei Liu},\n  year={2026},\n  eprint={2611.06918},\n  archivePrefix={arXiv}\n}",
+})

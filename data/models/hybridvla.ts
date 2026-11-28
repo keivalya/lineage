@@ -1,6 +1,7 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('liu2025hybridvla', locator)
+const P = (locator: string, quote?: string) => src('liu2025hybridvla', locator, quote)
+const C = (locator: string, quote?: string) => src('liu2025hybridvlacode', locator, quote)
 
 export default defineModel({
   id: 'hybridvla',
@@ -19,6 +20,18 @@ export default defineModel({
     { parent: 'openvla', relation: 'inspired-by', delta: 'Combines OpenVLA-style autoregressive tokens with in-backbone action diffusion.', sources: [P('§1')] },
     { parent: 'diffusion-policy', relation: 'inspired-by', delta: 'Integrates continuous action diffusion directly into the VLM transformer.', sources: [P('§2')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2503.10631' },
+  inference: {
+    chunk: reported(1, P('§4.1', 'without employing action chunking'), {
+      confidence: 'medium',
+      note: 'Each pass predicts the next 7-DoF end-effector action (§3, §4.1); the paper runs all models without action chunking.',
+    }),
+  },
+  links: {
+    paper: 'https://arxiv.org/abs/2503.10631',
+    project: 'https://hybrid-vla.github.io/',
+    code: 'https://github.com/PKU-HMI-Lab/Hybrid-VLA',
+    weights: 'https://pan.baidu.com/s/134S9y8UwoNlyw3yUKozbRw?pwd=1spu',
+    license: reported('MIT', C('LICENSE', 'MIT License')),
+  },
   lastVerified: '2026-11-28',
 })

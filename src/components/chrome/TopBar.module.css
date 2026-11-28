@@ -67,3 +67,21 @@
 .icon:hover {
   background: var(--wash);
 }
+
+/* Phones: search shrinks to its icon so it never crowds the title */
+@media (max-width: 600px) {
+  .pillLabel,
+  .kbd {
+    display: none;
+  }
+  .pill {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .floating {
+    top: 10px;
+    right: 12px;
+  }
+}

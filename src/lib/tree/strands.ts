@@ -216,7 +216,7 @@ export function layoutStrands(graph: TreeGraph, W = LAYOUT_W, H = LAYOUT_H): Str
 
   const trunk: Pt[] = []
   // The trunk has no start or end: it runs far past the catalogue in both directions and fades into fog.
-  for (let x = -W; x <= 2 * W; x += 12) trunk.push({ x, y: trunkY(x, H) })
+  for (let x = -3 * W; x <= 4 * W; x += 12) trunk.push({ x, y: trunkY(x, H) })
 
   // Tips: nodes with no outgoing non-cross relation fray outward.
   const hasOut = new Set(edges.filter((e) => !e.cross).map((e) => e.edge.from))

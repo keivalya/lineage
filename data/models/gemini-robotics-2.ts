@@ -12,7 +12,10 @@ export default defineModel({
   facets: {
     class: { primary: 'vla', also: [] },
     actionRep: undisclosed({ checked: [B('Overview')] }),
-    backbone: reported({ family: 'unified-multimodal', name: 'Gemini 2.5', ref: 'gemini-2-5' }, B('Overview')),
+    backbone: undisclosed({
+      checked: [B('Full post, including the Gemini Robotics 2, ER 2 and On-Device 2 descriptions')],
+      note: 'The announcement names no foundation model for the VLA. The earlier Gemini 2.5 value had no support in it.',
+    }),
   },
   summary: 'Second-generation Gemini Robotics VLA paired with Embodied Reasoning 2 for whole-body humanoid control and multi-robot coordination.',
   delta: 'Extends Gemini Robotics from tabletop bimanual arms to whole-body humanoid loco-manipulation and simultaneous thinking.',

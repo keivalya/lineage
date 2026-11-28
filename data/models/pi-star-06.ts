@@ -1,6 +1,6 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('pi2025pistar06', locator)
+const P = (locator: string, quote?: string) => src('pi2025pistar06', locator, quote)
 
 export default defineModel({
   id: 'pi-star-06',
@@ -16,6 +16,11 @@ export default defineModel({
   },
   summary: 'Advantage-conditioned VLA trained with offline and on-robot reinforcement learning (RECAP) on a Gemma 3 4B backbone.',
   delta: 'Upgrades the VLM backbone from PaliGemma 3B to Gemma 3 4B and adds advantage-conditioned RL from autonomous rollouts.',
+  inference: {
+    controlHz: reported(50, P('§V-A', 'joint angles and gripper commands at 50 Hz'), {
+      note: 'The static bimanual system used for the iterative-improvement experiments is also controlled at 50 Hz (§V-D).',
+    }),
+  },
   lineage: [{ parent: 'pi05', relation: 'successor', delta: 'Moves from PaliGemma 3B to Gemma 3 4B and adds RECAP reinforcement learning.', sources: [P('§1')] }],
   links: { paper: 'https://arxiv.org/abs/2511.14759' },
   lastVerified: '2026-11-28',

@@ -73,7 +73,8 @@ export function layoutSpace(flat: StrandLayout): SpaceLayout {
     let pos: V3
     if (n.side === 0) {
       // Foundations ride the braid, fanned slightly in depth.
-      pos = [cx, cy - off * 0.85, cz + 0.22 * Math.sin(i * 2.3)]
+      const rootFan = wx < -2.5 ? (i % 2 ? 1 : -1) * (1.2 + (i % 5) * 0.38) : -off * 0.85
+      pos = [cx, cy + rootFan, cz + 0.22 * Math.sin(i * 2.3)]
     } else {
       const r = Math.abs(off) * RADIAL
       const phi = angleOf(n.family)

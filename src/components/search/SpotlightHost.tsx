@@ -1,6 +1,7 @@
 'use client'
 
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { prefetchSearch } from './prefetch'
 import { OPEN_SEARCH } from './events'
 
 const Spotlight = lazy(() => import('./Spotlight'))
@@ -9,6 +10,7 @@ export function SpotlightHost() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   useEffect(() => {
+    prefetchSearch()
     const onOpen = (event: Event) => {
       setQuery((event as CustomEvent<{ query?: string }>).detail?.query ?? '')
       setOpen(true)

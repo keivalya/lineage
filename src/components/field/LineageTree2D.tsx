@@ -297,11 +297,6 @@ export function LineageTree2D({ graph }: { graph: TreeGraph }) {
 
   return (
     <section aria-label="Lineage of robot models" className={styles.fullscreen}>
-      <div className={styles.viewControls} role="group" aria-label="Tree view controls">
-        <button type="button" aria-label="Zoom in" onClick={() => setCam(c => ({ ...c, k: clamp(c.k * 1.33, 1, 12) }))}>+</button>
-        <button type="button" aria-label="Zoom out" onClick={() => setCam(c => ({ ...c, k: clamp(c.k * 0.75, 1, 12) }))}>−</button>
-        <button type="button" onClick={() => { setSelected(null); setHovered(null); setCam(homeCam(size.w, size.h)) }}>Overview</button>
-      </div>
       <div ref={stage} className={styles.stage} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onDoubleClick={() => setCam(homeCam(size.w, size.h))}>
         <canvas
           ref={canvas}

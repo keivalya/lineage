@@ -17,6 +17,7 @@ export default function Spotlight({ initialQuery, onClose }: { initialQuery: str
   const router = useRouter()
   const dialog = useRef<HTMLDialogElement>(null)
   const input = useRef<HTMLInputElement>(null)
+  const backdropPress = useRef(false)
   const previous = useRef<HTMLElement | null>(null)
   const [engine, setEngine] = useState<Engine | null>(null)
   const [error, setError] = useState(false)
@@ -81,22 +82,20 @@ export default function Spotlight({ initialQuery, onClose }: { initialQuery: str
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setActive((n) => Math.max(0, Math.min(rows.length - 1, n + (e.key === 'ArrowDown' ? 1 : -1)))) }
     if (e.key === 'Enter' || (e.key === 'Tab' && parsed.pending && rows.length)) { e.preventDefault(); navigate(selected) }
   }
-  return <dialog ref={dialog} className={styles.dialog} onClose={onClose} onClick={(e) => { if (e.target === dialog.current) onClose() }} aria-label="Search Lineage">
+  return <dialog ref={dialog} className={styles.dialog} onClose={onClose} onPointerDown={(e) => { backdropPress.current = e.target === dialog.current }} onClick={(e) => { if (e.target === dialog.current && backdropPress.current) onClose() }} aria-label="Search Lineage">
     <div className={styles.panel}>
-      <div className={styles.inputWrap}><input ref={input} className={styles.input} role="combobox" aria-expanded="true" aria-controls="search-results" aria-label="Search models, methods, and facts" aria-autocomplete="list" aria-activedescendant={selected ? `search-result-${selectedIndex}` : undefined} placeholder="Search models, methods, facts…" value={query} onChange={(e) => { setQuery(e.target.value); setActive(0); setLimit(7) }} onKeyDown={onKey} /><button className={styles.close} onClick={onClose} aria-label="Close search" aria-keyshortcuts="Escape">Close</button></div>
-      <div className={styles.filterBar}>
-        <button type="button" aria-expanded={filtersOpen} aria-controls="search-filters" onClick={() => setFiltersOpen(!filtersOpen)}>Filters{filterChips.length ? ` (${filterChips.length})` : ''}</button>
-        {!!filterChips.length && <button type="button" onClick={() => { setFilters({}); setActive(0); setLimit(7) }}>Clear filters</button>}
-        <span role="status">{engine && !parsed.pending ? `${results.length} results` : ''}</span>
-      </div>
+      <div className={styles.inputWrap}><input ref={input} className={styles.input} role="combobox" aria-expanded="true" aria-controls="search-results" aria-label="Search models, methods, and facts" aria-autocomplete="list" aria-activedescendant={selected ? `search-result-${selectedIndex}` : undefined} placeholder="Search models, methods, facts…" value={query} onChange={(e) => { setQuery(e.target.value); setActive(0); setLimit(7) }} onKeyDown={onKey} /><button type="button" className={styles.filterToggle} aria-label="Filters" aria-expanded={filtersOpen} aria-controls="search-filters" data-active={filterChips.length > 0} onClick={() => setFiltersOpen(!filtersOpen)}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8Z" /></svg>
+      </button></div>
       {filtersOpen && <div id="search-filters" className={styles.filters}>
         {([['class', 'Model type'], ['org', 'Organization'], ['year', 'Year'], ['backbone', 'Backbone']] as const).map(([key, label]) => {
           const values = key === 'year' ? [...new Set(engine?.data.docs.flatMap(d => d.type === 'model' && d.date ? [d.date.slice(0, 4)] : []) ?? [])].sort().reverse().map(value => ({ value, label: value })) : engine?.data.facets[key] ?? []
           return <label key={key}>{label}<select aria-label={label} value={filters[key] ?? ''} onChange={e => { setFilters(f => ({ ...f, [key]: e.target.value })); setActive(0); setLimit(7) }}><option value="">All</option>{values.map(v => <option key={v.value} value={v.value}>{v.label}</option>)}</select></label>
         })}
+        {!!filterChips.length && <button type="button" className={styles.clearFilters} onClick={() => { setFilters({}); setActive(0); setLimit(7) }}>Clear filters</button>}
       </div>}
       <div className={styles.body}><div className={styles.results}><div id="search-results" role="listbox" aria-label="Search results">
-        {rows.map((row, i) => <div key={`${row.label}-${i}`} id={`search-result-${i}`} role="option" aria-selected={i === selectedIndex} className={styles.row} onMouseEnter={() => setActive(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => navigate(row)}><span>{row.label}</span>{row.sub && <small>{row.sourceUrl ? <a href={row.sourceUrl} onClick={(e) => e.stopPropagation()}>{row.sub}</a> : row.sub}</small>}</div>)}
+        {rows.map((row, i) => <div key={`${row.label}-${i}`} id={`search-result-${i}`} role="option" aria-selected={i === selectedIndex} className={styles.row} onPointerMove={() => setActive(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => navigate(row)}><span>{row.label}</span>{row.sub && <small>{row.sourceUrl ? <a href={row.sourceUrl} onClick={(e) => e.stopPropagation()}>{row.sub}</a> : row.sub}</small>}</div>)}
         {!rows.length && <p className={styles.empty}>{error ? 'Search could not load.' : engine ? 'No matches.' : 'Loading search…'}</p>}
         </div>
         {!parsed.pending && results.length > limit && <div role="presentation"><button type="button" className={styles.more} onClick={() => setLimit(n => n + 14)}>Show more results</button></div>}

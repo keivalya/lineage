@@ -19,4 +19,10 @@ export default defineChangelog([
     ids: ['libero', 'libero-plus', 'libero-pro', 'calvin', 'simplerenv', 'robotwin-2', 'robocasa', 'rlbench', 'real-world'],
     note: 'Benchmarks with protocols and the conditions that decide which results are comparable.',
   },
+  {
+    date: '2026-11-28',
+    kind: 'added',
+    ids: ['mini-vla', 'pico-wam'],
+    note: 'mini-VLA, a minimal teaching diffusion policy, and pico-WAM, a compact world action model built on it, from their repositories and the pico-WAM paper.',
+  },
 ])

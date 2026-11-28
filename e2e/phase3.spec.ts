@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test'
 test('tree reveals sourced ancestry on full-screen star canvas', async ({ page, isMobile }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
+  // A still camera keeps node targets stable; motion is exercised by the screenshot run.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await expect(page.getByRole('img', { name: /Timeline of robot model lineages/ })).toBeVisible()
   const node = page.getByRole('button', { name: /π0.5, vla/ })

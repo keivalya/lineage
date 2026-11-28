@@ -504,7 +504,8 @@ export class LineageScene {
     this.modernFocus = false
     this.interact()
     this.tween = null
-    this.cam.radius = clamp(this.cam.radius * factor, 2.4, 48)
+    const maxRadius = this.overview(this.w / this.h).radius
+    this.cam.radius = clamp(this.cam.radius * factor, 2.4, maxRadius)
   }
 
   setPointer(nx: number, ny: number) {

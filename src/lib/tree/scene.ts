@@ -96,7 +96,8 @@ void main() {
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
   vPulse = pow(0.5 + 0.5 * sin(t * len * 1.6 - uTime * uMotion * 1.4 + ph * 2.0), 14.0);
-  vFog = clamp(1.15 - (-mv.z - 5.0) / 24.0, 0.12, 1.0);
+  // Near: gentle depth fade. Far: all the way to nothing, so the trunk never shows an end.
+  vFog = clamp(1.15 - (-mv.z - 5.0) / 24.0, 0.12, 1.0) * smoothstep(64.0, 34.0, -mv.z);
   vColor = aColor;
 }
 `
@@ -131,7 +132,7 @@ void main() {
   gl_PointSize = s * uPixelRatio * (240.0 / max(0.5, -mv.z));
   vColor = aColor;
   vState = aState;
-  vFog = clamp(1.15 - (-mv.z - 5.0) / 24.0, 0.15, 1.0);
+  vFog = clamp(1.15 - (-mv.z - 5.0) / 24.0, 0.15, 1.0) * smoothstep(64.0, 34.0, -mv.z);
 }
 `
 const NODE_FRAG = /* glsl */ `
@@ -229,7 +230,7 @@ function fibreGeometry(edges: SpaceEdge[], mode: Mode): THREE.BufferGeometry {
       const alpha =
         mode === 'highlight'
           ? core ? 0.95 : 0.6
-          : quiet ? (e.cross ? 0.035 : 0.055) : e.onTrunk ? (core ? 0.09 : 0.05) : core ? 0.27 : 0.14
+          : quiet ? (e.cross ? 0.035 : 0.055) : e.onTrunk ? (core ? 0.035 : 0.02) : core ? 0.27 : 0.14
       const phase = seed * 40 + s * 2.399
       const a = amp * (core ? 0.32 : 0.8 + (0.3 * ((s * 7) % 5)) / 4)
       for (let i = 0; i < segs; i++) {
@@ -257,7 +258,7 @@ function trunkGeometry(x0: number, x1: number): THREE.BufferGeometry {
   const tan: number[] = []
   const par: number[] = []
   const col: number[] = []
-  const segs = 420
+  const segs = 1600
   const len = x1 - x0
   const pts: V3[] = []
   for (let i = 0; i <= segs; i++) pts.push(trunkAt(x0 + (i / segs) * len))
@@ -270,13 +271,13 @@ function trunkGeometry(x0: number, x1: number): THREE.BufferGeometry {
     for (let i = 0; i < segs; i++) {
       for (const j of [i, i + 1]) {
         const p = pts[j]!
-        const fade = Math.min(1, (j / segs) * 6, ((segs - j) / segs) * 6)
+        const fade = Math.min(1, (j / segs) * 30, ((segs - j) / segs) * 30)
         const a = pts[Math.max(0, j - 1)]!
         const b = pts[Math.min(segs, j + 1)]!
         pos.push(p[0], p[1], p[2])
         tan.push(b[0] - a[0], b[1] - a[1], b[2] - a[2])
         par.push(j / segs, phase, amp, len * 0.35)
-        col.push(rgb[0], rgb[1], rgb[2], (core ? 0.24 : 0.12) * fade)
+        col.push(rgb[0], rgb[1], rgb[2], (core ? 0.36 : 0.19) * fade)
       }
     }
   }
@@ -319,7 +320,7 @@ function backgroundTexture(): THREE.Texture {
 export class LineageScene {
   private renderer: THREE.WebGLRenderer
   private scene = new THREE.Scene()
-  private camera = new THREE.PerspectiveCamera(36, 1, 0.1, 120)
+  private camera = new THREE.PerspectiveCamera(36, 1, 0.1, 160)
   private composer: EffectComposer
   private bloom: UnrealBloomPass
   private finish: ShaderPass
@@ -356,6 +357,8 @@ export class LineageScene {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
     this.renderer.toneMappingExposure = 0.92
     this.scene.background = backgroundTexture()
+    // Built-in materials (the floor line) fade into the distance like the fibres do.
+    this.scene.fog = new THREE.Fog(new THREE.Color('#050b1c'), 12, 34)
 
     const motion = opts.reducedMotion ? 0 : 1
     const common = { uTime: { value: 0 }, uMotion: { value: motion } }
@@ -526,8 +529,9 @@ export class LineageScene {
     const k = this.cam.radius * 0.0011
     const right = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0)
     const up = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 1)
+    const [lo, hi] = this.layout.span
     this.cam.target = [
-      this.cam.target[0] - right.x * dx * k + up.x * dy * k,
+      clamp(this.cam.target[0] - right.x * dx * k + up.x * dy * k, lo - 10, hi + 10),
       this.cam.target[1] - right.y * dx * k + up.y * dy * k,
       this.cam.target[2] - right.z * dx * k + up.z * dy * k,
     ]

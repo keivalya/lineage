@@ -214,6 +214,19 @@ describe('tiers and facets', () => {
   it('requires architecture on tier B', () => {
     expect(hasError(run((f) => { model(f).tier = 'B'; delete model(f).architecture }), /needs architecture/)).toBe(true)
   })
+  it('lets tier C carry parameters without a component graph, but not tier B', () => {
+    const paramsOnly = { components: [], edges: [], systems: [], totalParams: { status: 'reported', value: 4.5e8, sources: [{ id: 'doe2025example', locator: 'Table 1' }] } }
+    const tierC = run((f) => {
+      f.models.push({
+        id: 'tiny-params', name: 'Tiny Params', aliases: [], org: ['example-lab'],
+        date: { status: 'reported', value: '2025-03', sources: [{ id: 'doe2025example', locator: 'abstract' }] },
+        tier: 'C', facets: { class: { primary: 'generalist-policy', also: [] } }, summary: 'A tiny policy.',
+        architecture: paramsOnly, links: {}, lastVerified: '2026-11-28',
+      })
+    })
+    expect(errors(tierC)).toEqual([])
+    expect(hasError(run((f) => { model(f).tier = 'B'; model(f).architecture = paramsOnly }), /at least one component and one edge/)).toBe(true)
+  })
   it('accepts a minimal tier C model', () => {
     const r = run((f) => {
       f.models.push({

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
-import { Header } from '@/components/chrome/Header'
+import { TopBar } from '@/components/chrome/TopBar'
 import { SpotlightHost } from '@/components/search/SpotlightHost'
 import '@/styles/global.css'
 
@@ -20,8 +20,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#content">
           Skip to content
         </a>
-        <Header />
-        <main id="content">{children}</main>
+        <main id="content">
+          <TopBar />
+          {children}
+        </main>
         <SpotlightHost />
       </body>
     </html>

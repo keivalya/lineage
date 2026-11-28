@@ -391,7 +391,7 @@ export function validateCatalog(raw: RawCatalog, opts: ValidateOptions): Validat
       const leaves = arch.components.filter((c) => children(c.id).length === 0)
       const tol = (fact: Fact<number>) => Math.max(0.05 * (fact.value ?? 0), precisionOf(fact.asReported))
       const total = arch.totalParams
-      if (total.status === 'reported' && leaves.every((c) => c.params?.status === 'reported')) {
+      if (total.status === 'reported' && leaves.length > 0 && leaves.every((c) => c.params?.status === 'reported')) {
         const sum = leaves.reduce((s, c) => s + (c.params?.value ?? 0), 0)
         if (Math.abs(sum - (total.value ?? 0)) > tol(total)) {
           err(f, `leaf params sum to ${sum.toExponential(3)}, reported total is ${total.value?.toExponential(3)}; outside tolerance, so mark the total derived or note the gap`, 'architecture.totalParams')

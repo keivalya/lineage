@@ -256,6 +256,6 @@ export async function layoutArchitecture(m: Model, direction: 'RIGHT' | 'DOWN'):
 }
 
 export async function layoutModel(m: Model): Promise<ModelLayouts | null> {
-  if (!m.architecture) return null
+  if (!m.architecture?.components.length) return null
   return { right: await layoutArchitecture(m, 'RIGHT'), down: await layoutArchitecture(m, 'DOWN') }
 }

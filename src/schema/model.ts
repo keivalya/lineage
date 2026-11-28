@@ -65,10 +65,11 @@ export const Edge = z
   })
   .strict()
 
+/** Tier C may carry only totalParams (empty components and edges); tiers A and B need the full graph. */
 export const Architecture = z
   .object({
-    components: z.array(Component).min(1),
-    edges: z.array(Edge).min(1),
+    components: z.array(Component),
+    edges: z.array(Edge),
     systems: z.array(System),
     totalParams: Params,
   })
@@ -295,6 +296,9 @@ function checkTier(m: ModelShape, ctx: z.RefinementCtx<ModelShape>) {
     need(m.facets.adjacentRole, ['facets', 'adjacentRole'], 'facets.adjacentRole')
   }
   need(m.architecture, ['architecture'], 'architecture')
+  if (m.architecture && (m.architecture.components.length === 0 || m.architecture.edges.length === 0)) {
+    ctx.addIssue({ code: 'custom', message: `tier ${m.tier} needs at least one component and one edge`, path: ['architecture'] })
+  }
   need(m.io, ['io'], 'io')
   need(m.training, ['training'], 'training')
   if (m.training && m.training.length === 0) {

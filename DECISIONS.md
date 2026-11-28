@@ -36,3 +36,15 @@ One line per judgment call. Newest at the bottom. Format: date | decision | reas
 | 2026-11-28 | Home h1 is the one-line sentence; the wordmark is a link | Exactly one visible heading per page |
 | 2026-11-28 | `/explore` is one vertical sequence of figures with shared filter chips | Matches the model page grammar; no tabs or section titles needed |
 | 2026-11-28 | Node 24 LTS in CI via `.nvmrc`; pnpm 12.23.0 | Local Node 25.8 lacks corepack; 24 has the widest tool support |
+| 2026-11-28 | Name stays "Lineage"; deploy to GitHub Pages at lineage.keivalya.com (root) with keivalya.com/lineage as the second address; `NEXT_PUBLIC_BASE_PATH` builds a sub-path copy if GitHub's redirect isn't enough | Owner's decision; one build serves the subdomain, the env var covers the sub-path case |
+| 2026-11-28 | Commits authored as "Keivalya Pandya" (repo-local git config), pushed after every commit | Owner's instruction |
+| 2026-11-28 | Dataset pages at `/d/[id]` confirmed | Owner approved |
+| 2026-11-28 | ESLint 9.39.5, not 10 | eslint-config-next 16's React, import and a11y plugins declare peer eslint ≤ 9 |
+| 2026-11-28 | pnpm 12: `allowBuilds: { esbuild: true }`; keep pnpm's default minimum release age (no exclusions) | pnpm 12 blocks unreviewed build scripts and day-old releases; pinning versions older than the cutoff (eslint 9.39.5) avoids exceptions |
+| 2026-11-28 | Protocols declare comparability `conditions` (e.g. LIBERO `training`: per-suite \| multi-suite \| not-stated); evals must state each | Per-suite vs multi-suite training, demo budgets and task subsets change comparability without changing the benchmark |
+| 2026-11-28 | Alias collisions: error within one entity kind, warning across kinds | "LIBERO" the benchmark and a LIBERO dataset can share a name; two models can't |
+| 2026-11-28 | Lane resolution: explicit → lineage lane → hidden class lanes → lead org (first listed) → class lane → fallback lane | A co-author's org must not move a model; adjacent world models stay hidden even from big labs |
+| 2026-11-28 | Empty `reasoning` or `memory` arrays mean "none" | Avoids a "none" value that could coexist with real values |
+| 2026-11-28 | Reported numeric facts need a locator; quotes optional but requested from research agents | Locators are the brief's rule; quotes make REVIEW.md checks one click |
+| 2026-11-28 | No JSON Schema export for now | Data files are TypeScript, so the editor already gets types and autocomplete; revisit if JSON data appears |
+| 2026-11-28 | Stage kinds defined in research-logs/CONTRACT.md: the first and largest policy-training phase is `pretrain` even when it starts from a pretrained VLM, with the paper's own name in `label` | RT-2's "co-fine-tuning" and π0's "pre-training" must line up in the rail and the diff |

@@ -4,7 +4,9 @@ Static, interactive atlas of robot foundation models (VLAs, WAMs, LBMs). The spe
 
 ## Status
 
-- Phase 0 (plan) done on branch `phase-0-plan`, awaiting go-ahead. No app code yet.
+- Phase 0 (plan) approved. Phase 1 (data foundation) in progress on branch `phase-1-data`.
+- Deploy: GitHub Pages at lineage.keivalya.com (root); `NEXT_PUBLIC_BASE_PATH=/lineage` builds a copy for keivalya.com/lineage.
+- Git: commit as "Keivalya Pandya" (repo-local config) and push after every commit. Never mention AI tools anywhere.
 - Stop at the end of every phase. Report what was done, screenshots (desktop 1440×900 and mobile 375×812, light and dark), and open questions. Then wait.
 
 ## Stack (pinned, see PLAN §10)
@@ -29,7 +31,8 @@ tests/ e2e/ research-logs/ generated/ (gitignored)
 
 ## Commands
 
-`pnpm validate`, `pnpm test`, `pnpm gen`, `pnpm build`, `pnpm dev`, `pnpm e2e`, `pnpm shots`, `pnpm review`, `pnpm lint`.
+`pnpm validate` (add `--only id,id` to filter), `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm dev`, `pnpm diff <from> <to>`. Planned: `pnpm gen`, `pnpm e2e`, `pnpm shots`, `pnpm review`.
+pnpm 12 refuses unreviewed build scripts (`allowBuilds` in pnpm-workspace.yaml) and releases younger than its minimum age; pin versions that are a few days old.
 Keep `validate` and `test` green at every commit.
 
 ## Data conventions
@@ -41,7 +44,8 @@ Keep `validate` and `test` green at every commit.
 - Every source ref has a locator. Quotes ≤ 15 words. Keep `asReported` for the source's own precision.
 - Numbers raw (params as a count, shares 0–1, benchmark values in protocol units). Dates `YYYY-MM-DD` or `YYYY-MM`.
 - Facets `class` and `actionRep` are `{ primary, also[] }`. Derived facets (stages, openness, embodiment, inputs, planning) are never stored.
-- Protocol is the comparability key for evals. Real-world results use benchmark `real-world`.
+- Protocol is the comparability key for evals, together with the protocol's `conditions` (e.g. LIBERO `training`). Real-world results use `real-world/author-reported`.
+- Research agents follow `research-logs/CONTRACT.md` (reserved ids, file ownership, stage kinds, component ids).
 - Research: paper > tech report or blog > code, config or model card > talk > third-party. Social posts only if org-posted, never the only source for a number. Unsourced beliefs go to `VERIFY.md` and the field is `undisclosed`.
 
 ## Design tokens (PLAN §8.3)

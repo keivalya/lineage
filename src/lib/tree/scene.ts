@@ -1,13 +1,12 @@
 /**
  * Cinematic WebGL scene for the lineage tree (client only, loaded on demand).
  * Fibres twist helically around each relation with light pulses travelling from past to present;
- * the trunk is a braid of foundation models; bloom, vignette, grain and filmic tone mapping finish it.
+ * the trunk is a braid of foundation models; restrained lighting keeps the model labels legible.
  */
 import * as THREE from 'three'
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js'
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import type { TreeKind } from './graph'
 import { bezier3, trunkAt, type SpaceEdge, type SpaceLayout, type V3 } from './space'
@@ -108,7 +107,7 @@ varying vec4 vColor;
 varying float vPulse;
 varying float vFog;
 void main() {
-  float a = vColor.a * (0.7 + uPulse * vPulse) * vFog * uDim;
+  float a = vColor.a * (0.34 + uPulse * vPulse * 0.42) * vFog * uDim;
   gl_FragColor = vec4(vColor.rgb, a);
 }
 `
@@ -183,23 +182,6 @@ void main() {
 }
 `
 
-const FINISH = {
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) } },
-  vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-  fragmentShader: /* glsl */ `
-    uniform sampler2D tDiffuse; uniform float uTime; uniform vec2 uRes; varying vec2 vUv;
-    float rand(vec2 co) { return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453); }
-    void main() {
-      vec2 c = vUv - 0.5;
-      float r2 = dot(c, c);
-      vec2 off = c * r2 * 0.010;
-      vec3 col = vec3(texture2D(tDiffuse, vUv + off).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - off).b);
-      col *= 1.0 - smoothstep(0.12, 0.62, r2) * 0.6;
-      col += (rand(vUv * uRes + fract(uTime) * 97.0) - 0.5) * 0.028;
-      gl_FragColor = vec4(col, 1.0);
-    }`,
-}
-
 // ── geometry ────────────────────────────────────────────────────────
 type Mode = 'base' | 'highlight'
 
@@ -214,7 +196,7 @@ function fibreGeometry(edges: SpaceEdge[], mode: Mode): THREE.BufferGeometry {
     const segs = clamp(Math.round(len * 11), 14, 90)
     const quiet = !e.primary
     if (mode === 'base' && quiet && e.cross && chord > 9) continue
-    const n = mode === 'highlight' ? Math.round(6 + e.thickness * 1.6) : quiet ? 2 : Math.round(3 + e.thickness * 1.5)
+    const n = mode === 'highlight' ? Math.round(6 + e.thickness * 1.6) : quiet ? 1 : Math.round(2 + e.thickness * 0.9)
     const amp = (e.cross ? 0.03 : 0.04 + e.thickness * 0.022) * (mode === 'highlight' ? 1.15 : 1)
     const pts: V3[] = []
     for (let i = 0; i <= segs; i++) pts.push(bezier3(e, i / segs))
@@ -323,7 +305,6 @@ export class LineageScene {
   private camera = new THREE.PerspectiveCamera(36, 1, 0.1, 160)
   private composer: EffectComposer
   private bloom: UnrealBloomPass
-  private finish: ShaderPass
   private fibreMat: THREE.ShaderMaterial
   private trunkMat: THREE.ShaderMaterial
   private highlightMat: THREE.ShaderMaterial
@@ -422,7 +403,7 @@ export class LineageScene {
         })
       }
     }
-    for (let i = 0; i < 1100; i++) {
+    for (let i = 0; i < 140; i++) {
       sparks.push({
         p: [(rand() - 0.5) * 30, (rand() - 0.5) * 12, -12 + rand() * 18],
         size: 0.08 + rand() * 0.12,
@@ -435,24 +416,6 @@ export class LineageScene {
     this.sparkMat = pointMat(SPARK_FRAG)
     this.scene.add(new THREE.Points(pointsGeometry(sparks), this.sparkMat))
 
-    // Faint vertical light streaks far behind the tree.
-    const plane = new THREE.PlaneGeometry(1, 1)
-    for (let i = 0; i < 28; i++) {
-      const col = i % 5 === 0 ? MAGENTA : i % 3 === 0 ? [70, 220, 210] as RGB : [90, 150, 255] as RGB
-      const m = new THREE.ShaderMaterial({
-        uniforms: { uColor: { value: new THREE.Color(...lin(col)) }, uAlpha: { value: 0.03 + rand() * 0.06 } },
-        vertexShader: STREAK_VERT,
-        fragmentShader: STREAK_FRAG,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-      })
-      const s = new THREE.Mesh(plane, m)
-      s.scale.set(0.03 + rand() * 0.16, 7 + rand() * 9, 1)
-      s.position.set((rand() - 0.5) * 34, (rand() - 0.5) * 3, -7 - rand() * 9)
-      this.scene.add(s)
-    }
-
     // A faint floor line with year ticks under the timeline.
     const floor: number[] = [layout.trunk.x0, -3.3, 0, layout.trunk.x1, -3.3, 0]
     for (const y of layout.years) floor.push(y.x, -3.3, 0, y.x, -3.08, 0)
@@ -464,10 +427,8 @@ export class LineageScene {
     // Post-processing.
     this.composer = new EffectComposer(this.renderer)
     this.composer.addPass(new RenderPass(this.scene, this.camera))
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.78, 0.5, 0.1)
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.06, 0.25, 0.45)
     this.composer.addPass(this.bloom)
-    this.finish = new ShaderPass(FINISH)
-    this.composer.addPass(this.finish)
     this.composer.addPass(new OutputPass())
 
     this.cam = this.overview(16 / 9)
@@ -601,7 +562,6 @@ export class LineageScene {
     this.bloom.resolution.set(this.w / 2, this.h / 2)
     this.camera.aspect = this.w / this.h
     this.camera.updateProjectionMatrix()
-    this.finish.uniforms.uRes!.value.set(this.w, this.h)
     for (const m of [this.nodeMat, this.sparkMat]) m.uniforms.uPixelRatio!.value = pr
     if (first) {
       const home = this.overview(this.w / this.h)
@@ -642,7 +602,6 @@ export class LineageScene {
     this.camera.updateMatrixWorld()
 
     for (const m of [this.fibreMat, this.trunkMat, this.highlightMat, this.nodeMat, this.sparkMat]) m.uniforms.uTime!.value = t
-    this.finish.uniforms.uTime!.value = animating ? t : 0
     this.composer.render()
     this.dirty = false
 

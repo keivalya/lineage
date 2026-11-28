@@ -26,3 +26,13 @@
 .dialog { margin: min(6dvh, 48px) auto 0; max-height: calc(100dvh - 64px); }
 .panel { max-height: calc(100dvh - 64px); }
 @media(max-width:650px) { .dialog { margin-top: 12px; max-height: calc(100dvh - 24px); } .panel { max-height: calc(100dvh - 24px); } }
+
+.filterToggle { display: inline-flex; flex: 0 0 44px; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; transition: background 160ms ease, color 160ms ease; }
+.filterToggle:hover, .filterToggle[aria-expanded=true] { color: var(--ink); background: var(--wash); }
+.filterToggle[data-active=true] { color: var(--ink); box-shadow: inset 0 -2px var(--ink); }
+.clearFilters { justify-self: start; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.dialog[open] .panel { transform-origin: top center; animation: spotlight-enter 320ms cubic-bezier(.16,1,.3,1) both; will-change: transform, opacity; }
+.dialog[open]::backdrop { animation: spotlight-backdrop 280ms ease-out both; }
+@keyframes spotlight-enter { from { opacity: 0; transform: translateY(-12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes spotlight-backdrop { from { opacity: 0; } to { opacity: 1; } }
+@media(prefers-reduced-motion:reduce) { .dialog[open] .panel, .dialog[open]::backdrop { animation: none; } .filterToggle { transition: none; } }

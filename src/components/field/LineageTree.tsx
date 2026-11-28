@@ -119,17 +119,20 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
           q.depth = p.depth
         } else proj.current.set(id, { x: p.x, y: p.y, depth: p.depth, scale: 1 })
       }
+      let previousYear: { x: number; y: number } | null = null
       years.forEach((y) => {
         const el = yearRefs.current.get(y.year)
         if (!el) return
         el.setAttribute('x', y.x.toFixed(1))
         el.setAttribute('y', y.y.toFixed(1))
-        el.style.display = y.visible ? '' : 'none'
+        const show = y.visible && (!previousYear || Math.hypot(y.x - previousYear.x, y.y - previousYear.y) >= 42)
+        el.style.display = show ? '' : 'none'
+        if (show) previousYear = y
       })
       if (frames.current % 3 !== 1) return
       const { selected: sel, hovered: hov, connected } = live.current
       const visibleOrder = order.filter((n) => projected.get(n.id)?.visible)
-      const placed = placeLabels(visibleOrder, proj.current, { selected: sel, connected, degree: degrees, viewportWidth: w, viewportHeight: h })
+      const placed = placeLabels(visibleOrder, proj.current, { selected: sel, connected, degree: degrees, showAllFoundations: true, viewportWidth: w, viewportHeight: h })
       for (const n of order) {
         const el = labelRefs.current.get(n.id)
         if (!el) continue
@@ -366,11 +369,6 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
             )
           })}
         </svg>
-      </div>
-      <div className={styles.viewControls} role="group" aria-label="Tree view controls">
-        <button type="button" aria-label="Zoom in" onClick={() => sceneRef.current?.dolly(0.75)}>+</button>
-        <button type="button" aria-label="Zoom out" onClick={() => sceneRef.current?.dolly(1.33)}>−</button>
-        <button type="button" onClick={() => { setSelected(null); setHovered(null); sceneRef.current?.reset() }}>Overview</button>
       </div>
       {!selectedNode && (
         <p className={styles.hint} aria-hidden="true">

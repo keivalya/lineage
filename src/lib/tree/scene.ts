@@ -424,15 +424,32 @@ export class LineageScene {
 
   // ── camera ──
   private overview(aspect: number): CamState {
-    const [a, b] = this.layout.span
-    const mid = (a + b) / 2
-    return aspect >= 1.1
-      ? { target: [mid + 1.1, 0.25, 0], radius: 12.8, yaw: 0.5, pitch: 0.13 }
-      : { target: [mid, 0, 0], radius: Math.max(24, 14 / aspect), yaw: 0.15, pitch: 0.08 }
+    if (aspect < 1.1) {
+      const [a, b] = this.layout.span
+      return { target: [(a + b) / 2, 0, 0], radius: Math.max(24, 14 / aspect), yaw: 0.15, pitch: 0.08 }
+    }
+    // Fit the actual model bounds, rather than aiming at the time-axis midpoint.
+    // A shallow angle preserves chronology and separates branches in depth.
+    const box = new THREE.Box3()
+    for (const node of this.layout.nodes.values()) box.expandByPoint(new THREE.Vector3(...node.pos))
+    const center = box.getCenter(new THREE.Vector3())
+    const yaw = 0.22, pitch = 0.1
+    const forward = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch))
+    const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw))
+    const up = new THREE.Vector3().crossVectors(forward, right)
+    const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))
+    let radius = 10
+    for (const node of this.layout.nodes.values()) {
+      const relative = new THREE.Vector3(...node.pos).sub(center)
+      const depth = relative.dot(forward)
+      radius = Math.max(radius, depth + Math.abs(relative.dot(right)) / (tan * aspect * 0.86), depth + Math.abs(relative.dot(up)) / (tan * 0.8))
+    }
+    return { target: center.toArray() as V3, radius, yaw, pitch }
   }
 
   private introStart(): CamState {
-    return { target: [this.layout.span[0] + 0.8, 0.1, 0], radius: 3.4, yaw: 1.32, pitch: 0.05 }
+    const home = this.overview(this.w / this.h)
+    return { ...home, radius: home.radius * 1.06 }
   }
 
   private camPosition(c: CamState, t: number): THREE.Vector3 {
@@ -491,7 +508,7 @@ export class LineageScene {
   }
 
   setPointer(nx: number, ny: number) {
-    if (this.hold) return
+    if (this.hold || this.opts.reducedMotion) return
     this.pointer.x = clamp(nx, -1, 1)
     this.pointer.y = clamp(ny, -1, 1)
   }
@@ -556,7 +573,7 @@ export class LineageScene {
       const home = this.overview(this.w / this.h)
       if (first && this.w / this.h >= 1.1 && this.opts.intro && !this.opts.reducedMotion) {
         this.cam = this.introStart()
-        this.tween = { from: this.introStart(), to: home, start: performance.now() + 250, dur: 6500 }
+        this.tween = { from: this.introStart(), to: home, start: performance.now(), dur: 900 }
       } else { this.cam = home; this.tween = null }
     }
     this.dirty = true

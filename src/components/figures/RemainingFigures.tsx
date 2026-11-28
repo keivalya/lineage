@@ -65,6 +65,6 @@ export function EvaluationFigure({ data }: { data: PageData }) {
 
 export function LineageFigure({ data }: { data: PageData }) {
   const { parents, children, siblings } = data.relatives
-  const node = (r: typeof parents[number]) => <Link key={r.id} href={`/m/${r.id}/`} className={styles.relative}><Swatch color={r.color} /> <span>{r.name}</span><small>{r.relation.replaceAll('-', ' ')}{r.delta ? ` · ${r.delta}` : ''}</small></Link>
+  const node = (r: typeof parents[number]) => <Link key={r.id} href={r.href ?? `/m/${r.id}/`} className={styles.relative}><Swatch color={r.color} /> <span>{r.name}</span><small>{r.relation.replaceAll('-', ' ')}{r.delta ? ` · ${r.delta}` : ''}</small></Link>
   return <div><div className={styles.lineage}><div>{parents.map(node)}</div><div className={styles.focus}><Swatch color={data.model.derived.color} /> {data.model.name}</div><div>{children.map(node)}</div></div>{siblings.length > 0 && <div className={styles.siblings}>Also in this lineage: {siblings.map(node)}</div>}</div>
 }

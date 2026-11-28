@@ -17,7 +17,11 @@ export default defineModel({
   },
   summary: 'Componentized VLA pairing a Prismatic-7B VLM with a separate Diffusion Action Transformer for continuous action chunks.',
   delta: 'Decouples action generation from the OpenVLA-style VLM via a dedicated DiT diffusion action module.',
-  lineage: [{ parent: 'openvla', relation: 'inspired-by', delta: 'Replaces discrete OpenVLA action tokens with a decoupled DiT diffusion action module.', sources: [P('§1')] }],
+  lineage: [
+    { parent: 'openvla', relation: 'inspired-by', delta: 'Replaces discrete OpenVLA action tokens with a decoupled DiT diffusion action module.', sources: [P('§1')] },
+    { parent: 'dit', relation: 'built-on', delta: 'Uses a Diffusion Transformer (DiT) conditioned on VLM cognition tokens to emit action chunks.', sources: [P('§3.2')] },
+    { parent: 'ddim', relation: 'built-on', delta: 'Uses DDIM sampling to accelerate continuous action chunk denoising.', sources: [P('§3.2'), src('song2020ddim', '§4.2')] },
+  ],
   architecture: {
     components: [],
     edges: [],

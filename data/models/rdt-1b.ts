@@ -17,7 +17,13 @@ export default defineModel({
     backbone: reported({ family: 'llm', name: 'T5-XXL', ref: 't5-xxl' }, P('§3.2')),
   },
   summary: '1.2B-parameter diffusion transformer pretrained on 46 multi-robot datasets in a unified action space for bimanual manipulation.',
-  lineage: [{ parent: 'diffusion-policy', relation: 'inspired-by', delta: 'Scales visuomotor action diffusion to a 1.2B multi-robot DiT.', sources: [P('§2')] }],
+  lineage: [
+    { parent: 'diffusion-policy', relation: 'inspired-by', delta: 'Scales visuomotor action diffusion to a 1.2B multi-robot DiT.', sources: [P('§2')] },
+    { parent: 'dit', relation: 'built-on', delta: 'Uses a Diffusion Transformer with QKNorm, RMSNorm, and cross-attention for bimanual actions.', sources: [P('§3.3')] },
+    { parent: 'ddpm', relation: 'built-on', delta: 'Trains continuous bimanual action generation with a denoising diffusion objective.', sources: [P('§3.1'), src('ho2020denoising', '§2')] },
+    { parent: 'dpm-solver-pp', relation: 'built-on', delta: 'Uses DPM-Solver++ to cut inference sampling from 100 steps to 5 steps at 6 Hz chunks.', sources: [P('§4'), src('lu2022dpmsolverpp', '§3')] },
+    { parent: 'siglip-so400m', relation: 'built-on', delta: 'Encodes multi-view camera observations with a frozen SigLIP vision encoder.', sources: [P('§3.2')] },
+  ],
   architecture: {
     components: [],
     edges: [],

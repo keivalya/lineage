@@ -11,6 +11,7 @@ export default defineFoundation({
   date: reported("2021-12-20", src("rombach2021latentdiffusion", "arXiv v1")),
   parents: [
     { parent: "ddpm", relation: "built-on", sources: [src("rombach2021latentdiffusion", "Section 3.2: Latent Diffusion Models")] },
+    { parent: "vqgan", relation: "built-on", sources: [src("rombach2021latentdiffusion", "Section 3.1: Perceptual Image Compression")] },
   ],
   links: { paper: "https://arxiv.org/abs/2112.10752" },
   lastVerified: '2026-11-28',

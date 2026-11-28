@@ -41,6 +41,7 @@ export interface ProtocolPanel {
 }
 
 export interface RelNode {
+  href?: string
   id: string
   name: string
   date?: string

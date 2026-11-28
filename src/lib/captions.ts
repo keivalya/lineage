@@ -91,7 +91,7 @@ export function lineageCaption(m: ModelView, rel: { parents: RelNode[]; children
   const p = rel.parents
   const c = rel.children.length
   if (!p.length && !c) return `${m.name} has no catalogued parent or descendant yet.`
-  const parentText = p.length ? `${m.name} is ${list(p.map((x) => `${/^[aeiou]/.test(x.relation) ? 'an' : 'a'} ${x.relation.replace('-', ' ')} of ${x.name}`))}` : `${m.name} starts its lineage here`
+  const parentText = p.length && p.every(x => x.relation === 'built-on') ? `${m.name} builds on ${list(p.map(x => x.name))}` : p.length ? `${m.name} is ${list(p.map((x) => `${/^[aeiou]/.test(x.relation) ? 'an' : 'a'} ${x.relation.replace('-', ' ')} of ${x.name}`))}` : `${m.name} starts its lineage here`
   const childText = c ? `${c === 1 ? 'one catalogued model' : `${c} catalogued models`} build on it` : 'nothing in the catalog builds on it yet'
   return `${parentText}; ${childText}.`
 }

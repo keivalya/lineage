@@ -2,8 +2,8 @@ import { defineFoundation, reported, src } from '@/schema/define'
 
 export default defineFoundation({
   id: "ddpm",
-  name: "Denoising diffusion",
-  aliases: ["DDPM", "Denoising Diffusion Probabilistic Models"],
+  name: "DDPM",
+  aliases: ["Denoising diffusion", "Denoising Diffusion Probabilistic Models"],
   org: ["uc-berkeley"],
   family: "architecture",
   historical: true,

@@ -133,8 +133,9 @@ export function buildPageData(site: SiteData, id: string): PageData | null {
   // lineage neighbourhood
   const rel = (rid: string, relation: string, delta?: string): RelNode => {
     const x = models.get(rid)
+    const foundation = site.foundations.find(y => y.id === rid)
     const method = site.methods.find((y) => y.id === rid)
-    return { id: rid, name: x?.name ?? method?.name ?? rid, date: x?.date.value ?? method?.date.value, relation, delta, color: x?.derived.color ?? null }
+    return { id: rid, name: x?.name ?? foundation?.name ?? method?.name ?? rid, href: x ? `/m/${rid}/` : foundation?.links.paper ?? foundation?.links.project, date: x?.date.value ?? foundation?.date.value ?? method?.date.value, relation, delta, color: x?.derived.color ?? null }
   }
   const relatives = {
     parents: m.derived.parents.map((p) => rel(p.id, p.relation, p.delta)),

@@ -334,7 +334,11 @@ export default defineModel({
       sources: [P('§IV-A'), P('Fig. 4 (HTML; PDF Fig. 5)'), W('Results: zero-shot table')],
     },
   ],
-  lineage: [],
+  lineage: [
+    { parent: 'ddpm', relation: 'built-on', delta: 'Trains the continuous action head with the standard DDPM denoising objective.', sources: [P('§III-C'), src('ho2020denoising', '§2')] },
+    { parent: 'improved-ddpm', relation: 'built-on', delta: 'Uses the Improved DDPM cosine noise schedule for 20-step action denoising.', sources: [P('§III-C'), src('nichol2021improved', '§3.2')] },
+    { parent: 'diffusion-policy', relation: 'inspired-by', delta: 'Adapts conditional diffusion action heads to a multi-robot generalist transformer.', sources: [P('§III-C')] },
+  ],
   links: {
     paper: 'https://arxiv.org/abs/2405.12213',
     project: 'https://octo-models.github.io/',

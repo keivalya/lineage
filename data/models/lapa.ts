@@ -13,9 +13,9 @@ export default defineModel({
   facets: {
     class: { primary: 'latent-action', also: ['vla'] },
     actionRep: reported({ primary: 'latent-actions', also: [] }, P('§3')),
-    backbone: reported({ family: 'llm', name: 'Llama 2 7B', ref: 'llama-2-7b' }, P('§3.2')),
+    backbone: reported({ family: 'unified-multimodal', name: 'LWM-Chat-1M (7B)', ref: 'lwm-7b' }, P('§4.2')),
   },
-  summary: 'Unsupervised latent action pretraining from internet human videos using a VQ-VAE latent action tokenizer and a Llama 2 backbone.',
+  summary: 'Unsupervised latent action pretraining from internet human videos using a VQ-VAE latent action tokenizer and a 7B Large World Model backbone.',
   lineage: [{ parent: 'openvla', relation: 'inspired-by', delta: 'Pretrains VLA policies on unlabeled human videos via discrete latent actions.', sources: [P('§1')] }],
   architecture: {
     components: [],

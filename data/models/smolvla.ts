@@ -18,7 +18,11 @@ export default defineModel({
   },
   summary: 'Compact 450M open VLA pairing SmolVLM2 with a flow-matching action expert and asynchronous inference for consumer hardware.',
   delta: 'Scales the VLM plus flow-matching expert recipe down to 450M parameters trained on community LeRobot datasets.',
-  lineage: [{ parent: 'pi0', relation: 'inspired-by', delta: 'Adapts the VLM plus flow-matching action expert design to a 450M SmolVLM2 backbone.', sources: [P('§3')] }],
+  lineage: [
+    { parent: 'pi0', relation: 'inspired-by', delta: 'Adapts the VLM plus flow-matching action expert design to a 450M SmolVLM2 backbone.', sources: [P('§3')] },
+    { parent: 'flow-matching-2022', relation: 'built-on', delta: 'Trains the interleaved-attention action expert with conditional flow matching.', sources: [P('§3.1'), src('lipman2022flow', '§3')] },
+    { parent: 'rectified-flow', relation: 'built-on', delta: 'Uses rectified-flow linear interpolation paths for continuous action chunk generation.', sources: [P('§3.1'), src('liu2022rectified', '§2')] },
+  ],
   architecture: {
     components: [],
     edges: [],

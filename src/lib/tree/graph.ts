@@ -199,15 +199,24 @@ export function buildTreeGraph(models: ModelView[], sources: Source[], foundatio
     }
 
     for (const component of model.architecture?.components ?? []) {
-      if (component.kind !== 'language-model') continue
+      const isLang = component.kind === 'language-model'
+      const isFoundationComp =
+        isLang ||
+        component.kind === 'vision-encoder' ||
+        component.kind === 'video-backbone' ||
+        component.kind === 'vlm'
+      if (!isFoundationComp) continue
       const initialized = component.initFrom
       const name = initialized?.value?.name
+      const ref = initialized?.value?.ref
       if (!name || name.toLowerCase() === 'scratch') continue
-      const componentName = backboneNode ? component.label.replace(/, first .*$/, '').replace(/ \(frozen\)$/, '') : name
+      // Non-language components only emit an edge when they explicitly reference a first-class foundation.
+      if (!isLang && (!ref || !foundationNodes.has(ref))) continue
+      const componentName = backboneNode && isLang ? component.label.replace(/, first .*$/, '').replace(/ \(frozen\)$/, '') : name
       const source = urlFor(component.params?.sources[0]?.id) ?? urlFor(initialized.sources[0]?.id)
-      const parent = resolveFoundation(componentName, initialized.value?.ref, source)
+      const parent = resolveFoundation(componentName, ref, source)
       if (backboneNode && backboneNode.id !== parent.id) {
-        addEdge({ from: parent.id, to: backboneNode.id, relation: 'component', source })
+        addEdge({ from: parent.id, to: isLang ? backboneNode.id : model.id, relation: isLang ? 'component' : 'backbone', source })
       } else if (!backboneNode) {
         addEdge({ from: parent.id, to: model.id, relation: 'backbone', source })
       }

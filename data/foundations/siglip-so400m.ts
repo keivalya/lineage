@@ -9,6 +9,10 @@ export default defineFoundation({
   family: 'vision-encoder',
   params: reported(400_000_000, src('zhai2023siglip', '§4.1'), { asReported: '400M' }),
   summary: 'Shape-optimized 400M vision encoder trained with pairwise sigmoid image-text contrastive loss.',
+  parents: [
+    { parent: 'vit', relation: 'built-on', sources: [src('zhai2023siglip', '§4.1')] },
+    { parent: 'clip-vit', relation: 'inspired-by', sources: [src('zhai2023siglip', '§2')] },
+  ],
   links: { paper: 'https://arxiv.org/abs/2303.15343' },
   lastVerified: '2026-11-28',
 })

@@ -24,8 +24,8 @@ export default async function ModelPage({ params }: { params: Promise<{ id: stri
   const data = buildPageData(getSite(), id)
   if (!data) notFound()
   const m = data.model
-  const parent = m.derived.parents[0]
-  const parentName = parent ? getSite().models.find((x) => x.id === parent.id)?.name : undefined
+  const parent = data.relatives.parents[0]
+  const parentName = parent?.name
   return (
     <article className={styles.page}>
       <header className={styles.head}>
@@ -40,7 +40,7 @@ export default async function ModelPage({ params }: { params: Promise<{ id: stri
         <p className={styles.lede2}>
           {m.delta}{' '}
           <span className={styles.relation}>
-            Compared with <Link href={`/m/${parent.id}/`}>{parentName ?? parent.id}</Link>.
+            Compared with <Link href={parent.href ?? `/m/${parent.id}/`}>{parentName ?? parent.id}</Link>.
           </span>
         </p>
       )}

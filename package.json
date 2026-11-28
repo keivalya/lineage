@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "diff": "tsx scripts/diff.ts"
+    "diff": "tsx scripts/diff.ts",
+    "review": "tsx scripts/review.ts"
   },
   "dependencies": {
     "next": "16.4.6",

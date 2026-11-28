@@ -33,4 +33,6 @@ export interface SiteData {
   changelog: ChangelogEntry[]
   /** model id → architecture layouts (absent for models without an architecture) */
   layouts: Record<string, ModelLayouts>
+  /** Stable component positions shared by all models in each lineage. */
+  lineageLayouts?: Record<string, ModelLayouts>
 }

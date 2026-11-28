@@ -4,8 +4,9 @@ Static, interactive atlas of robot foundation models (VLAs, WAMs, LBMs). The spe
 
 ## Status
 
-- Phase 0 (plan) approved. Phase 1 (data foundation) in progress on branch `phase-1-data`.
-- Deploy: GitHub Pages at lineage.keivalya.com (root); `NEXT_PUBLIC_BASE_PATH=/lineage` builds a copy for keivalya.com/lineage.
+- Phase 0 (plan) approved. Phase 1 (data foundation) done on branch `phase-1-data`, awaiting go-ahead.
+- Deploy: `.github/workflows/deploy.yml` publishes `main` to GitHub Pages, live at https://www.keivalya.com/lineage/. The base path comes from the Pages settings. To move to lineage.keivalya.com: add DNS CNAME `lineage` → `keivalya.github.io`, then `gh api -X PUT repos/keivalya/lineage/pages -f cname=lineage.keivalya.com` and re-run the deploy workflow.
+- Merges to `main` go through pull requests.
 - Git: commit as "Keivalya Pandya" (repo-local config) and push after every commit. Never mention AI tools anywhere.
 - Stop at the end of every phase. Report what was done, screenshots (desktop 1440×900 and mobile 375×812, light and dark), and open questions. Then wait.
 
@@ -31,7 +32,7 @@ tests/ e2e/ research-logs/ generated/ (gitignored)
 
 ## Commands
 
-`pnpm validate` (add `--only id,id` to filter), `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm dev`, `pnpm diff <from> <to>`. Planned: `pnpm gen`, `pnpm e2e`, `pnpm shots`, `pnpm review`.
+`pnpm validate` (add `--only id,id` to filter), `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm dev`, `pnpm diff <from> <to>`. `pnpm review [--top N] [--write]` lists the least-confident facts (REVIEW.md with --write). Planned: `pnpm gen`, `pnpm e2e`, `pnpm shots`.
 pnpm 12 refuses unreviewed build scripts (`allowBuilds` in pnpm-workspace.yaml) and releases younger than its minimum age; pin versions that are a few days old.
 Keep `validate` and `test` green at every commit.
 

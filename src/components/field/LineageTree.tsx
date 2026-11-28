@@ -8,6 +8,23 @@ import styles from './lineage-tree.module.css'
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value))
 
+/** Deterministic deep-space background starfield (no runtime randomness / hydration mismatch). */
+const BG_STARS = Array.from({ length: 110 }, (_, i) => {
+  const s1 = Math.sin(i * 12.9898 + 78.233) * 43758.5453
+  const s2 = Math.sin(i * 93.9898 + 19.133) * 24634.6345
+  const s3 = Math.sin(i * 45.164 + 63.726) * 19283.4712
+  const fx = s1 - Math.floor(s1)
+  const fy = s2 - Math.floor(s2)
+  const fz = s3 - Math.floor(s3)
+  return {
+    x: +(fx * 1440).toFixed(1),
+    y: +(fy * 860).toFixed(1),
+    r: +(0.45 + fz * 1.25).toFixed(2),
+    o: +(0.18 + fz * 0.52).toFixed(2),
+    twinkle: i % 5 === 0,
+  }
+})
+
 /** Compute full transitive upstream ancestors and downstream descendants for many-to-many lineage tracing. */
 function traceLineage(
   startId: string,
@@ -44,7 +61,6 @@ function traceLineage(
   return { nodes, edges }
 }
 
-/** Build a smooth SVG path through a list of projected 2D points. */
 function polylinePath(pts: { x: number; y: number }[], closed = false): string {
   if (pts.length === 0) return ''
   let d = `M ${pts[0]!.x.toFixed(1)} ${pts[0]!.y.toFixed(1)}`
@@ -54,81 +70,44 @@ function polylinePath(pts: { x: number; y: number }[], closed = false): string {
   return closed ? `${d} Z` : d
 }
 
+/** 4-point diffraction starlight flare path centered at (0, 0). */
+function starFlarePath(radius: number): string {
+  const r = radius.toFixed(1)
+  const k = (radius * 0.14).toFixed(1)
+  return `M 0 -${r} L ${k} -${k} L ${r} 0 L ${k} ${k} L 0 ${r} L -${k} ${k} L -${r} 0 L -${k} -${k} Z`
+}
+
 export function LineageTree({ graph }: { graph: TreeGraph }) {
   const [yaw, setYaw] = useState(-0.38)
-  const [pitch, setPitch] = useState(0.32)
-  const [zoom, setZoom] = useState(0.9)
+  const [pitch, setPitch] = useState(0.28)
+  const [zoom, setZoom] = useState(1.0)
   const [selected, setSelected] = useState<string | null>(null)
   const [hovered, setHovered] = useState<string | null>(null)
-  const [query, setQuery] = useState('')
-  const [kind, setKind] = useState('all')
-  const [orbiting, setOrbiting] = useState(false)
   const drag = useRef<{ x: number; y: number; yaw: number; pitch: number; moved: boolean } | null>(null)
   const raf = useRef<number | null>(null)
-  const stageRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (stageRef.current && stageRef.current.scrollWidth > stageRef.current.clientWidth) {
-      stageRef.current.scrollLeft = (stageRef.current.scrollWidth - stageRef.current.clientWidth) / 2
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelected(null)
     }
+    window.addEventListener('keydown', onKey)
     return () => {
+      window.removeEventListener('keydown', onKey)
       if (raf.current !== null) cancelAnimationFrame(raf.current)
     }
   }, [])
 
-  // Gentle alive 3D orbit when idle (automatically pauses on selection, drag, search, or reduced-motion).
-  useEffect(() => {
-    if (!orbiting || selected !== null || query.trim().length > 0) return
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-    let frameId = 0
-    let last = performance.now()
-    const tick = (now: number) => {
-      const dt = Math.min(50, now - last)
-      last = now
-      if (!drag.current) {
-        setYaw((v) => v + dt * 0.00014)
-      }
-      frameId = requestAnimationFrame(tick)
-    }
-    frameId = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frameId)
-  }, [orbiting, selected, query])
-
-  const { nodeById, incoming, outgoing, degrees, modelCount, foundationCount, foundations } = useMemo(() => {
+  const { nodeById, incoming, outgoing, degrees } = useMemo(() => {
     const byId = new Map<string, TreeNode>()
-    const fnds: TreeNode[] = []
-    let models = 0
-    for (const node of graph.nodes) {
-      byId.set(node.id, node)
-      if (node.kind === 'foundation') fnds.push(node)
-      else models++
-    }
+    for (const node of graph.nodes) byId.set(node.id, node)
     const inc = new Map<string, TreeEdge[]>()
     const out = new Map<string, TreeEdge[]>()
     for (const edge of graph.edges) {
       inc.set(edge.to, [...(inc.get(edge.to) ?? []), edge])
       out.set(edge.from, [...(out.get(edge.from) ?? []), edge])
     }
-    return {
-      nodeById: byId,
-      incoming: inc,
-      outgoing: out,
-      degrees: computeDegrees(graph),
-      modelCount: models,
-      foundationCount: fnds.length,
-      foundations: fnds,
-    }
+    return { nodeById: byId, incoming: inc, outgoing: out, degrees: computeDegrees(graph) }
   }, [graph])
-
-  const nodes = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase()
-    return graph.nodes.filter((node) => (kind === 'all' || node.kind === kind) && (!q || node.name.toLocaleLowerCase().includes(q)))
-  }, [graph.nodes, kind, query])
-
-  const visibleEdges = useMemo(() => {
-    const nodeIds = new Set(nodes.map((node) => node.id))
-    return graph.edges.filter((edge) => nodeIds.has(edge.from) && nodeIds.has(edge.to))
-  }, [graph.edges, nodes])
 
   const focusId = selected ?? hovered
   const traced = useMemo(() => {
@@ -153,7 +132,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
   }, [graph.trunk, cosY, sinY, cosP, sinP, zoom])
 
   const projectedRings = useMemo(() => {
-    const segs = 28
+    const segs = 32
     return graph.rings.map((ring) => {
       const pts: { x: number; y: number }[] = []
       for (let i = 0; i < segs; i++) {
@@ -161,14 +140,13 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
         const v: Vec3 = { x: ring.radius * Math.cos(a), y: ring.y, z: ring.radius * 0.85 * Math.sin(a) }
         pts.push(projectPoint(v, cosY, sinY, cosP, sinP, zoom))
       }
-      const labelPt = projectPoint({ x: ring.radius + 0.25, y: ring.y, z: 0 }, cosY, sinY, cosP, sinP, zoom)
+      const labelPt = projectPoint({ x: ring.radius + 0.22, y: ring.y, z: 0 }, cosY, sinY, cosP, sinP, zoom)
       return { year: ring.year, path: polylinePath(pts, true), labelPt }
     })
   }, [graph.rings, cosY, sinY, cosP, sinP, zoom])
 
-  // Depth-sorted 3D curved branches so background filaments render cleanly behind foreground boughs.
   const projectedEdges = useMemo(() => {
-    return visibleEdges
+    return graph.edges
       .map((edge) => {
         const from = projected.get(edge.from)!
         const to = projected.get(edge.to)!
@@ -182,11 +160,11 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
         return { edge, d, depth, weight, targetKind: targetNode?.kind ?? 'vla' }
       })
       .sort((a, b) => b.depth - a.depth)
-  }, [visibleEdges, projected, cosY, sinY, cosP, sinP, zoom, nodeById])
+  }, [graph.edges, projected, cosY, sinY, cosP, sinP, zoom, nodeById])
 
   const ordered = useMemo(
-    () => [...nodes].sort((a, b) => (projected.get(b.id)?.depth ?? 0) - (projected.get(a.id)?.depth ?? 0)),
-    [nodes, projected],
+    () => [...graph.nodes].sort((a, b) => (projected.get(b.id)?.depth ?? 0) - (projected.get(a.id)?.depth ?? 0)),
+    [graph.nodes, projected],
   )
 
   const connectedSet = useMemo(() => traced?.nodes ?? new Set<string>(), [traced])
@@ -197,67 +175,24 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
         selected,
         connected: connectedSet,
         degree: degrees,
-        showAllFoundations: kind === 'foundation',
-        searchActive: query.trim().length > 0,
+        viewportWidth: 1440,
+        viewportHeight: 860,
       }),
-    [ordered, projected, selected, connectedSet, degrees, kind, query],
+    [ordered, projected, selected, connectedSet, degrees],
   )
 
-  const reset = () => {
-    setYaw(-0.38)
-    setPitch(0.32)
-    setZoom(0.9)
-    setSelected(null)
-  }
   const choose = (node: TreeNode) => setSelected(node.id)
 
   const relationLabel = (rel: TreeEdge['relation']) => {
-    if (rel === 'backbone') return 'Built on'
+    if (rel === 'backbone' || rel === 'built-on') return 'Built on'
     if (rel === 'component') return 'Includes'
     if (rel === 'inspired-by') return 'Inspired by'
-    if (rel === 'built-on') return 'Built on'
     return rel.replace('-', ' ')
   }
 
   return (
-    <section aria-label="Interactive model lineage tree" className={styles.section}>
-      <div className={styles.topline}>
-        <p>
-          {modelCount} robot models <span aria-hidden="true">/</span> {foundationCount} named foundations{' '}
-          <span aria-hidden="true">/</span> {graph.edges.length} sourced links
-        </p>
-        <p className={styles.desktopHint}>Drag to orbit in 3D. Select any node to illuminate its full ancestry &amp; descendants.</p>
-        <p className={styles.mobileHint}>Swipe to explore. Use the controls to orbit in 3D.</p>
-      </div>
-      <div className={styles.controls}>
-        <label className={styles.search}>
-          Find a model or foundation
-          <input value={query} onChange={(event) => setQuery(event.target.value)} type="search" placeholder="Search this tree" />
-        </label>
-        <label className={styles.filter}>
-          Show
-          <select value={kind} onChange={(event) => setKind(event.target.value)}>
-            <option value="all">All nodes</option>
-            <option value="foundation">Foundations</option>
-            <option value="vla">VLAs</option>
-            <option value="wam">WAMs</option>
-            <option value="latent">Latent-action</option>
-            <option value="policy">Other policies</option>
-          </select>
-        </label>
-        <div className={styles.camera} aria-label="Tree camera controls">
-          <button onClick={() => setOrbiting((v) => !v)} aria-pressed={orbiting} title="Toggle gentle 3D orbit">
-            {orbiting ? 'Pause' : 'Orbit'}
-          </button>
-          <button onClick={() => setYaw((value) => value - 0.25)} aria-label="Rotate left">↶</button>
-          <button onClick={() => setYaw((value) => value + 0.25)} aria-label="Rotate right">↷</button>
-          <button onClick={() => setZoom((value) => clamp(value + 0.18, 0.55, 2.1))} aria-label="Zoom in">+</button>
-          <button onClick={() => setZoom((value) => clamp(value - 0.18, 0.55, 2.1))} aria-label="Zoom out">−</button>
-          <button onClick={reset}>Reset view</button>
-        </div>
-      </div>
+    <section aria-label="Interactive model lineage tree" className={styles.fullscreen}>
       <div
-        ref={stageRef}
         className={styles.stage}
         onPointerDown={(event) => {
           if (event.pointerType !== 'mouse' || (event.target instanceof Element && event.target.closest('[data-node]'))) return
@@ -269,8 +204,8 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
           const dx = event.clientX - drag.current.x
           const dy = event.clientY - drag.current.y
           if (Math.abs(dx) + Math.abs(dy) > 3) drag.current.moved = true
-          const nextYaw = drag.current.yaw + dx * 0.0065
-          const nextPitch = clamp(drag.current.pitch + dy * 0.0045, -0.62, 0.62)
+          const nextYaw = drag.current.yaw + dx * 0.0055
+          const nextPitch = clamp(drag.current.pitch + dy * 0.004, -0.62, 0.62)
           if (raf.current !== null) cancelAnimationFrame(raf.current)
           raf.current = requestAnimationFrame(() => {
             setYaw(nextYaw)
@@ -279,35 +214,66 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
           })
         }}
         onPointerUp={() => {
+          if (drag.current && !drag.current.moved) setSelected(null)
           drag.current = null
+        }}
+        onDoubleClick={() => {
+          setYaw(-0.38)
+          setPitch(0.28)
+          setZoom(1.0)
         }}
         onWheel={(event) => {
           if (event.ctrlKey) return
-          setZoom((value) => clamp(value - event.deltaY * 0.001, 0.55, 2.1))
+          setZoom((value) => clamp(value - event.deltaY * 0.0009, 0.6, 2.2))
         }}
       >
-        <svg viewBox="0 0 1000 680" role="img" aria-label={`Three-dimensional lineage tree with ${nodes.length} visible nodes`}>
+        <svg
+          viewBox="0 0 1440 860"
+          preserveAspectRatio="xMidYMid meet"
+          role="img"
+          aria-label={`Three-dimensional lineage tree with ${graph.nodes.length} visible nodes`}
+        >
           <defs>
-            <radialGradient id="tree-cosmos" cx="50%" cy="54%" r="62%">
-              <stop offset="0%" stopColor="#132645" stopOpacity="0.92" />
-              <stop offset="48%" stopColor="#0a1326" stopOpacity="0.96" />
-              <stop offset="100%" stopColor="#050811" stopOpacity="1" />
+            <radialGradient id="space-bg" cx="50%" cy="54%" r="65%">
+              <stop offset="0%" stopColor="#102140" stopOpacity="0.95" />
+              <stop offset="46%" stopColor="#081022" stopOpacity="0.98" />
+              <stop offset="100%" stopColor="#03060e" stopOpacity="1" />
             </radialGradient>
             <linearGradient id="trunk-grad" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0%" stopColor="#f0ca7d" stopOpacity="0.85" />
-              <stop offset="42%" stopColor="#8ed4ff" stopOpacity="0.95" />
-              <stop offset="78%" stopColor="#b9b8ff" stopOpacity="0.92" />
-              <stop offset="100%" stopColor="#e2a8ff" stopOpacity="0.72" />
+              <stop offset="0%" stopColor="#f5d184" stopOpacity="0.9" />
+              <stop offset="44%" stopColor="#94daff" stopOpacity="0.96" />
+              <stop offset="78%" stopColor="#c4b5ff" stopOpacity="0.94" />
+              <stop offset="100%" stopColor="#eab0ff" stopOpacity="0.78" />
             </linearGradient>
+            <radialGradient id="star-halo-foundation" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#fff8dc" stopOpacity="0.95" />
+              <stop offset="32%" stopColor="#f6cc78" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#f6cc78" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="star-halo-vla" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+              <stop offset="34%" stopColor="#8fd4ff" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#5aaeff" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="star-halo-wam" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#fff2ff" stopOpacity="0.95" />
+              <stop offset="34%" stopColor="#d896ff" stopOpacity="0.58" />
+              <stop offset="100%" stopColor="#b066ff" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="star-halo-policy" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#effffb" stopOpacity="0.95" />
+              <stop offset="34%" stopColor="#75e8d4" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#42c8b2" stopOpacity="0" />
+            </radialGradient>
             <filter id="trunk-glow" x="-30%" y="-20%" width="160%" height="140%">
-              <feGaussianBlur stdDeviation="5.5" result="blur" />
+              <feGaussianBlur stdDeviation="6.5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
             <filter id="filament-glow" x="-25%" y="-25%" width="150%" height="150%">
-              <feGaussianBlur stdDeviation="2.6" result="blur" />
+              <feGaussianBlur stdDeviation="3" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -315,7 +281,22 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
             </filter>
           </defs>
 
-          <rect x="0" y="0" width="1000" height="680" fill="url(#tree-cosmos)" />
+          <rect x="0" y="0" width="1440" height="860" fill="url(#space-bg)" />
+
+          {/* Ambient Deep-Space Starfield */}
+          <g className={styles.starfield} aria-hidden="true">
+            {BG_STARS.map((s, i) => (
+              <circle
+                key={i}
+                cx={s.x}
+                cy={s.y}
+                r={s.r}
+                fill="#d8e9ff"
+                opacity={s.o}
+                className={s.twinkle ? styles.twinkle : undefined}
+              />
+            ))}
+          </g>
 
           {/* 3D Chronological Timeline Rings */}
           <g className={styles.rings} aria-hidden="true">
@@ -341,34 +322,31 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
             {projectedEdges.map(({ edge, d, depth, weight, targetKind }, index) => {
               const isHighlighted = traced !== null && traced.edges.has(edge)
               const isDim = traced !== null && !isHighlighted
-              const depthFade = clamp(1 - (depth + 3.5) / 14, 0.24, 0.96)
-              const baseWidth = clamp(0.85 + weight * 0.32, 0.9, 2.4) * (0.75 + depthFade * 0.35)
+              const depthFade = clamp(1 - (depth + 3.5) / 14, 0.22, 0.96)
+              const baseWidth = clamp(0.8 + weight * 0.34, 0.9, 2.7) * (0.75 + depthFade * 0.35)
               const isCross = edge.relation === 'inspired-by' || edge.relation === 'other'
               const isRoot = edge.relation === 'backbone' || edge.relation === 'component'
               const strokeColor = isHighlighted
-                ? '#fff3d1'
+                ? '#fff5d6'
                 : isRoot
-                  ? '#d7b97c'
+                  ? '#e6c278'
                   : isCross
-                    ? '#c684f5'
+                    ? '#ca8cff'
                     : targetKind === 'wam'
-                      ? '#d28eff'
-                      : targetKind === 'latent'
-                        ? '#6fe5d0'
-                        : targetKind === 'policy'
-                          ? '#7dd3c8'
-                          : '#8ecbff'
+                      ? '#d896ff'
+                      : targetKind === 'latent' || targetKind === 'policy'
+                        ? '#76e6d3'
+                        : '#91d0ff'
 
               return (
                 <g key={`${edge.from}-${edge.to}-${edge.relation}-${index}`}>
-                  {/* Soft luminous aura for highlighted or trunk-heavy branches */}
                   {(isHighlighted || (!isDim && weight >= 2.2)) && (
                     <path
                       d={d}
                       fill="none"
                       stroke={strokeColor}
-                      strokeWidth={isHighlighted ? baseWidth * 3.1 : baseWidth * 2.2}
-                      strokeOpacity={isHighlighted ? 0.36 : 0.14 * depthFade}
+                      strokeWidth={isHighlighted ? baseWidth * 3.2 : baseWidth * 2.3}
+                      strokeOpacity={isHighlighted ? 0.42 : 0.16 * depthFade}
                       filter="url(#filament-glow)"
                       className={styles.branchAura}
                     />
@@ -377,19 +355,18 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
                     d={d}
                     fill="none"
                     stroke={strokeColor}
-                    strokeWidth={isHighlighted ? Math.max(2, baseWidth * 1.35) : baseWidth}
-                    strokeOpacity={isHighlighted ? 0.95 : isDim ? 0.08 : (isCross ? 0.42 : 0.62) * depthFade}
+                    strokeWidth={isHighlighted ? Math.max(2.1, baseWidth * 1.35) : baseWidth}
+                    strokeOpacity={isHighlighted ? 0.96 : isDim ? 0.08 : (isCross ? 0.44 : 0.66) * depthFade}
                     strokeDasharray={isCross ? '3 5' : edge.relation === 'variant' ? '2 4' : isRoot ? '5 4' : undefined}
                     className={styles.branch}
                   />
-                  {/* Flowing luminous energy pulse along active traced pathways or major trunk boughs */}
-                  {(isHighlighted || (!isDim && weight >= 2.6)) && (
+                  {(isHighlighted || (!isDim && weight >= 2.8)) && (
                     <path
                       d={d}
                       fill="none"
                       stroke={isHighlighted ? '#ffffff' : strokeColor}
-                      strokeWidth={isHighlighted ? 1.6 : 1.15}
-                      strokeOpacity={isHighlighted ? 0.9 : 0.48 * depthFade}
+                      strokeWidth={isHighlighted ? 1.7 : 1.15}
+                      strokeOpacity={isHighlighted ? 0.92 : 0.5 * depthFade}
                       className={styles.branchFlow}
                     />
                   )}
@@ -398,7 +375,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
             })}
           </g>
 
-          {/* Depth-Sorted 3D Nodes */}
+          {/* Depth-Sorted Luminous Star Nodes (prominence -> brightness & starlight flare) */}
           {ordered.map((node) => {
             const point = projected.get(node.id)!
             const label = labels.get(node.id)
@@ -406,15 +383,28 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
             const inTrace = traced !== null && traced.nodes.has(node.id)
             const dim = traced !== null && !inTrace
             const hiddenLabel = label ? !label.visible : node.kind === 'foundation'
-            const baseR = node.kind === 'foundation' ? 4.2 : 5.4
-            const scaledR = clamp(baseR * point.scale + (node.weight - 1) * 0.7, 3.2, 8.2)
+
+            // Influence / luminosity scales with node.weight (1.0 -> 5.0)
+            const prominence = clamp((node.weight - 1) / 3.5, 0, 1)
+            const coreR = clamp((2.6 + prominence * 3.8) * point.scale, 2.2, 7.6)
+            const haloR = coreR * (2.6 + prominence * 2.1)
+            const flareR = coreR * (2.8 + prominence * 2.6)
+            const haloId =
+              node.kind === 'foundation'
+                ? 'url(#star-halo-foundation)'
+                : node.kind === 'wam'
+                  ? 'url(#star-halo-wam)'
+                  : node.kind === 'policy' || node.kind === 'latent'
+                    ? 'url(#star-halo-policy)'
+                    : 'url(#star-halo-vla)'
+
             return (
               <g
                 key={node.id}
                 data-node={node.id}
                 data-kind={node.kind}
                 data-label-hidden={hiddenLabel ? 'true' : undefined}
-                className={`${styles.node} ${active ? styles.activeNode : ''} ${inTrace ? styles.tracedNode : ''} ${dim ? styles.dimNode : ''} ${hiddenLabel ? styles.hiddenLabel : ''}`}
+                className={`${styles.node} ${active ? styles.activeNode : ''} ${inTrace ? styles.tracedNode : ''} ${dim ? styles.dimNode : ''}`}
                 transform={`translate(${point.x.toFixed(1)} ${point.y.toFixed(1)})`}
                 role="button"
                 tabIndex={0}
@@ -430,11 +420,26 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
                   }
                 }}
               >
-                <circle r="10.5" className={styles.hit} />
-                {(active || inTrace || node.weight >= 2.2) && (
-                  <circle r={scaledR * 2.1} className={styles.halo} data-kind={node.kind} />
+                <circle r="11" className={styles.hit} />
+                {/* Radial luminous starlight glow scaled by influence */}
+                <circle
+                  r={active ? haloR * 1.45 : haloR}
+                  fill={haloId}
+                  opacity={active ? 1 : inTrace ? 0.92 : clamp(0.45 + prominence * 0.55, 0.45, 1)}
+                  className={styles.starHalo}
+                />
+                {/* 4-point diffraction spikes on influential / active / traced stars */}
+                {(prominence >= 0.28 || active || inTrace) && (
+                  <path
+                    d={starFlarePath(active ? flareR * 1.35 : flareR)}
+                    className={styles.starFlare}
+                    data-kind={node.kind}
+                    opacity={active ? 0.95 : clamp(0.38 + prominence * 0.58, 0.38, 0.92)}
+                  />
                 )}
-                <circle r={scaledR} className={styles.mark} data-kind={node.kind} />
+                {/* Star body + white-hot incandescent center */}
+                <circle r={coreR} className={styles.mark} data-kind={node.kind} />
+                <circle r={Math.max(1.2, coreR * 0.48)} fill="#ffffff" className={styles.starCore} />
                 {(!hiddenLabel || active || hovered === node.id) && (
                   <text x={label?.dx ?? 11} y={label?.dy ?? 4} textAnchor={label?.anchor ?? 'start'}>
                     {node.name}
@@ -446,113 +451,67 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
         </svg>
       </div>
 
-      <div className={styles.legend} aria-label="Tree color and branch legend">
-        <span><i className={styles.dotFoundation} /> Foundation root</span>
-        <span><i className={styles.dotVla} /> VLA bough</span>
-        <span><i className={styles.dotWam} /> World-action (WAM)</span>
-        <span><i className={styles.dotLatent} /> Latent-action</span>
-        <span><i className={styles.dotPolicy} /> Generalist policy</span>
-        <span><i className={styles.lineSolid} /> Direct lineage</span>
-        <span><i className={styles.lineDashed} /> Backbone / root</span>
-        <span><i className={styles.lineCross} /> Cross-inspiration</span>
-      </div>
-
-      <div className={styles.details} aria-live="polite">
-        {selectedNode ? (
-          <>
+      {/* Minimal floating glass details card — appears only when a star is selected */}
+      {selectedNode && (
+        <aside className={styles.card} aria-live="polite" aria-label={`Details for ${selectedNode.name}`}>
+          <div className={styles.cardHead}>
             <div>
               <strong>{selectedNode.name}</strong>
-              <span>
+              <span className={styles.meta}>
                 {selectedNode.kind === 'foundation'
-                  ? `Named foundation${selectedNode.family ? ` (${selectedNode.family})` : ''}`
+                  ? `Foundation${selectedNode.family ? ` · ${selectedNode.family}` : ''}`
                   : selectedNode.kind.toUpperCase()}
                 {selectedNode.date ? ` · ${selectedNode.date.slice(0, 7)}` : ''}
               </span>
-              {traced && traced.nodes.size > 1 && (
-                <span className={styles.traceCount}>
-                  {traced.nodes.size - 1} connected nodes across full lineage
+            </div>
+            <button type="button" className={styles.close} onClick={() => setSelected(null)} aria-label="Clear selection">
+              ×
+            </button>
+          </div>
+          <div className={styles.relationships}>
+            {directIncoming.map((edge, index) => {
+              const parent = nodeById.get(edge.from)
+              return (
+                <span key={`in-${index}`} className={styles.relItem}>
+                  {relationLabel(edge.relation)}{' '}
+                  <button type="button" className={styles.nodeJump} onClick={() => parent && choose(parent)}>
+                    {parent?.name ?? edge.from}
+                  </button>
+                  {edge.source && (
+                    <>
+                      {' '}
+                      ·{' '}
+                      <a href={edge.source} target="_blank" rel="noreferrer">
+                        source
+                      </a>
+                    </>
+                  )}
                 </span>
-              )}
-            </div>
-            <div className={styles.relationships}>
-              {directIncoming.length > 0 && (
-                <div className={styles.relGroup}>
-                  {directIncoming.map((edge, index) => {
-                    const parent = nodeById.get(edge.from)
-                    return (
-                      <span key={`in-${index}`} className={styles.relItem}>
-                        {relationLabel(edge.relation)}{' '}
-                        <button type="button" className={styles.nodeJump} onClick={() => parent && choose(parent)}>
-                          {parent?.name ?? edge.from}
-                        </button>
-                        {edge.source && (
-                          <>
-                            {' '}
-                            ·{' '}
-                            <a href={edge.source} target="_blank" rel="noreferrer">
-                              source
-                            </a>
-                          </>
-                        )}
-                      </span>
-                    )
-                  })}
-                </div>
-              )}
-              {directOutgoing.length > 0 && (
-                <div className={styles.relGroup}>
-                  {directOutgoing.map((edge, index) => {
-                    const child = nodeById.get(edge.to)
-                    return (
-                      <span key={`out-${index}`} className={styles.relItem}>
-                        {edge.relation === 'inspired-by' ? 'Inspired' : 'Used by'}{' '}
-                        <button type="button" className={styles.nodeJump} onClick={() => child && choose(child)}>
-                          {child?.name ?? edge.to}
-                        </button>
-                        {edge.source && (
-                          <>
-                            {' '}
-                            ·{' '}
-                            <a href={edge.source} target="_blank" rel="noreferrer">
-                              source
-                            </a>
-                          </>
-                        )}
-                      </span>
-                    )
-                  })}
-                </div>
-              )}
-              {directIncoming.length === 0 && directOutgoing.length === 0 && (
-                <span>No documented link in this catalog</span>
-              )}
-            </div>
-            <div className={styles.links}>
-              {selectedNode.href && <Link href={selectedNode.href}>Open model</Link>}
-              {selectedNode.source && (
-                <a href={selectedNode.source} target="_blank" rel="noreferrer">
-                  Primary source
-                </a>
-              )}
-              <button onClick={() => setSelected(null)}>Clear selection</button>
-            </div>
-          </>
-        ) : (
-          <p>
-            Select any foundation or robot model to illuminate its full upstream ancestry and downstream canopy. Solid glowing boughs show direct lineage; dashed gold tendrils show backbones; violet arcs show cross-lineage inspirations.
-          </p>
-        )}
-      </div>
-      <p className={styles.note}>
-        The tree rises chronologically from foundational roots (2021–2025) through 2022–2026 robot lineages. Every branch links directly to a primary source.
-      </p>
-      <div className={styles.foundationIndex} aria-label="Named foundations in this tree">
-        {foundations.map((node) => (
-          <button key={node.id} onClick={() => choose(node)} aria-pressed={selected === node.id}>
-            {node.name}
-          </button>
-        ))}
-      </div>
+              )
+            })}
+            {directOutgoing.slice(0, 8).map((edge, index) => {
+              const child = nodeById.get(edge.to)
+              return (
+                <span key={`out-${index}`} className={styles.relItem}>
+                  {edge.relation === 'inspired-by' ? 'Inspired' : 'Used by'}{' '}
+                  <button type="button" className={styles.nodeJump} onClick={() => child && choose(child)}>
+                    {child?.name ?? edge.to}
+                  </button>
+                </span>
+              )
+            })}
+            {directOutgoing.length > 8 && <span className={styles.meta}>+{directOutgoing.length - 8} more descendants</span>}
+          </div>
+          <div className={styles.cardLinks}>
+            {selectedNode.href && <Link href={selectedNode.href}>Open model</Link>}
+            {selectedNode.source && (
+              <a href={selectedNode.source} target="_blank" rel="noreferrer">
+                Primary source
+              </a>
+            )}
+          </div>
+        </aside>
+      )}
     </section>
   )
 }

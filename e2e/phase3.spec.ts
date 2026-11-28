@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('tree reveals sourced ancestry and responds to camera controls', async ({ page }) => {
+test('tree reveals sourced ancestry on full-screen star canvas', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
@@ -8,10 +8,8 @@ test('tree reveals sourced ancestry and responds to camera controls', async ({ p
   await page.getByRole('button', { name: /π0.5, vla/ }).click()
   await expect(page.getByRole('link', { name: 'Open model' })).toHaveAttribute('href', /\/m\/pi05\//)
   await expect(page.getByText(/Built on PaliGemma/)).toBeVisible()
-  await page.getByRole('button', { name: 'Zoom in' }).click()
-  await page.getByRole('button', { name: 'Reset view' }).click()
-  await page.getByRole('searchbox', { name: 'Find a model or foundation' }).fill('DreamZero')
-  await expect(page.getByRole('img', { name: /with 1 visible nodes/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Clear selection' }).click()
+  await expect(page.getByRole('link', { name: 'Open model' })).toBeHidden()
   expect(errors).toEqual([])
 })
 

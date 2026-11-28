@@ -16,6 +16,4 @@ export default defineSource({
   url: 'https://github.com/NVIDIA/Isaac-GR00T',
   archive: 'https://web.archive.org/web/20260630020110/https://github.com/NVIDIA/Isaac-GR00T',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{nvidia2025isaacgr00treleases,\n  title={Isaac GR00T},\n  author={NVIDIA},\n  year={2025},\n  howpublished={\\url{https://github.com/NVIDIA/Isaac-GR00T}},\n  note={Tags n1.5-release (4af2b62), n1.6-release (ead5283) and n1.7-release (23ace64), accessed 2026-11-28}\n}',
 })

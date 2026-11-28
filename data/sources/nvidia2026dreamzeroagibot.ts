@@ -11,6 +11,4 @@ export default defineSource({
   venue: 'Hugging Face',
   url: 'https://huggingface.co/GEAR-Dreams/DreamZero-AgiBot',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{nvidia2026dreamzeroagibot,\n  title={DreamZero-AgiBot},\n  author={{NVIDIA GEAR}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/GEAR-Dreams/DreamZero-AgiBot}},\n  note={Hugging Face model repo, accessed 2026-11-28}\n}',
 })

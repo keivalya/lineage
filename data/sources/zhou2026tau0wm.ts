@@ -31,5 +31,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2606.01027',
   arxiv: '2606.01027',
   accessed: '2026-11-28',
-  bibtex: "@misc{zhou2026tau0wm,\n  title={$\\tau_0$-WM: A Unified Video-Action World Model for Robotic Manipulation},\n  author={Pengfei Zhou and Shengcong Chen and Di Chen and Jiaxu Wang and Rongjun Jin and Bingwen Zhu and Yike Pan and Songen Gu and Kuanning Wang and Shufeng Nan and Xingyu Qiu and Chenhao Qiu and Pu Yang and Yunuo Cai and Jianxiong Gao and Yifan Li and Yanwei Fu and Xiangyu Yue and Zhi Chen and Jianlan Luo},\n  year={2026},\n  eprint={2606.01027},\n  archivePrefix={arXiv}\n}",
 })

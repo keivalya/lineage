@@ -40,5 +40,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2605.02881',
   arxiv: '2605.02881',
   accessed: '2026-11-28',
-  bibtex: "@misc{fang2026molmoact2,\n  title={MolmoAct2: Action Reasoning Models for Real-world Deployment},\n  author={Haoquan Fang and Jiafei Duan and Donovan Clay and Sam Wang and Shuo Liu and Weikai Huang and Xiang Fan and Wei-Chuan Tsai and Shirui Chen and Yi Ru Wang and Shanli Xing and Jaemin Cho and Jae Sung Park and Ainaz Eftekhar and Peter Sushko and Karen Farley and Angad Wadhwa and Cole Harrison and Winson Han and Ying-Chun Lee and Eli VanderBilt and Rose Hendrix and Suveen Ellawela and Lucas Ngoo and Joyce Chai and Zhongzheng Ren and Ali Farhadi and Dieter Fox and Ranjay Krishna},\n  year={2026},\n  eprint={2605.02881},\n  archivePrefix={arXiv}\n}",
 })

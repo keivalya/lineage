@@ -31,5 +31,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2611.03815',
   arxiv: '2611.03815',
   accessed: '2026-11-28',
-  bibtex: "@misc{wu2026airoa0,\n  title={AIRoA-0: Long-Horizon, Precise, Cross-Embodiment Manipulation from Handheld Data},\n  author={Yueh-Hua Wu and Kei Ota and Hanlong Li and Hayata Yuasa and Jason Wang and Kengo Ikeuchi and Kensuke Chiyoma and Makoto Sugiura and Masafumi Takahashi and Masatoshi Tateno and Naoaki Kanazawa and Nicola Scianca and Petr Khrapchenkov and Satoshi Otsubo and Takehiko Ohkawa and Takuya Okubo and Tatsuya Matsushima and Yuki Noguchi and Yuma Shin and Zixuan Zhong},\n  year={2026},\n  eprint={2611.03815},\n  archivePrefix={arXiv}\n}",
 })

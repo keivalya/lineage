@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2304.07193',
   arxiv: '2304.07193',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{oquab2023dinov2,\n  title={DINOv2: Learning Robust Visual Features without Supervision},\n  author={Maxime Oquab and Timothee Darcet and Theo Moutakanni and Piotr Bojanowski},\n  year={2023},\n  eprint={2304.07193},\n  archivePrefix={arXiv}\n}',
 })

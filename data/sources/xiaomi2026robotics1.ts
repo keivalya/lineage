@@ -45,5 +45,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2607.15330',
   arxiv: '2607.15330',
   accessed: '2026-11-28',
-  bibtex: "@misc{xiaomi2026robotics1,\n  title={Xiaomi-Robotics-1: Scaling Vision-Language-Action Models with over 100K Hours of Real-World Trajectories},\n  author={{Xiaomi Robotics Team} and Jun Guo and Piaopiao Jin and Jason Li and Peiyan Li and Yingyan Li and Futeng Liu and Wanli Peng and Optimus Qin and Yifei Su and Nan Sun and Qiao Sun and Runze Suo and Heyun Wang and Yunhong Wang and Rujie Wu and Caoyu Xia and Lina Zhang and Jack Zhao and Guoliang Chen and Wenlong Chen and Xinze He and Bin Li and Qing Li and Zhuorong Li and Heng Qu and Wenxuan Song and Diyun Xiang and Yifan Xie and Peiran Xu and Hangjun Ye and Wen Ye and Han Zhao and Quanyun Zhou},\n  year={2026},\n  eprint={2607.15330},\n  archivePrefix={arXiv}\n}",
 })

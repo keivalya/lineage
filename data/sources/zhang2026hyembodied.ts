@@ -37,5 +37,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2606.14409',
   arxiv: '2606.14409',
   accessed: '2026-11-28',
-  bibtex: "@misc{zhang2026hyembodied,\n  title={Hy-Embodied-0.5-VLA: From Vision-Language-Action Models to a Real-World Robot Learning Stack},\n  author={He Zhang and Lingzhu Xiang and Haitao Lin and Zeyu Huang and Minghui Wang and Dingyan Zhong and Yubo Dong and Yihao Wu and Yongming Rao and Dongsheng Zhang and Wanjia He and Ling Chen and Kai Huang and Jiahao Chen and Sichang Su and Xumin Yu and Ziyi Wang and Chengwei Zhu and Xiao Teng and Yuchun Guo and Yufeng Zhang and Yuandong Liu and Rui Wang and Zisheng Lu and Han Hu and Zhengyou Zhang},\n  year={2026},\n  eprint={2606.14409},\n  archivePrefix={arXiv}\n}",
 })

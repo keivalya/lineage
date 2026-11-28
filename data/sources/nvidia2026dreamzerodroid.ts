@@ -12,6 +12,4 @@ export default defineSource({
   url: 'https://huggingface.co/GEAR-Dreams/DreamZero-DROID',
   archive: 'https://web.archive.org/web/20260305011236/https://huggingface.co/GEAR-Dreams/DreamZero-DROID',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{nvidia2026dreamzerodroid,\n  title={DreamZero-DROID},\n  author={{NVIDIA GEAR}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/GEAR-Dreams/DreamZero-DROID}},\n  note={Hugging Face model card, accessed 2026-11-28}\n}',
 })

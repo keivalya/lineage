@@ -40,5 +40,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2607.13960',
   arxiv: '2607.13960',
   accessed: '2026-11-28',
-  bibtex: "@misc{ye2026gigaworldpolicy05,\n  title={GigaWorld-Policy-0.5: A Faster and Stronger WAM Empowered by AutoResearch},\n  author={{GigaWorld Team} and Angen Ye and Angyuan Ma and Boyuan Wang and Chaojun Ni and Fangzheng Ye and Guan Huang and Guo Li and Guosheng Zhao and Haodong Yan and Hengtao Li and Jiwen Lu and Kai Wang and Mingming Yu and Qitang Hu and Qiuping Deng and Songling Liu and Xiaoyu Tian and Xiaofeng Wang and Xinyu Zhou and Xiuwei Xu and Xinze Chen and Yang Wang and Yejun Zeng and Yifan Chang and Yun Ye and Zhenyu Wu and Zhanqian Wu and Zheng Zhu},\n  year={2026},\n  eprint={2607.13960},\n  archivePrefix={arXiv}\n}",
 })

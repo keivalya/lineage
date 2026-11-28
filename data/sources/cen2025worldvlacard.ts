@@ -9,5 +9,4 @@ export default defineSource({
   url: 'https://huggingface.co/Alibaba-DAMO-Academy/WorldVLA',
   archive: 'https://web.archive.org/web/2026/https://huggingface.co/Alibaba-DAMO-Academy/WorldVLA',
   accessed: '2026-11-28',
-  bibtex: "@misc{cen2025worldvlacard,\n  title={WorldVLA model card (Alibaba-DAMO-Academy/WorldVLA)},\n  author={{Alibaba DAMO Academy}},\n  year={2025},\n  howpublished={\\url{https://huggingface.co/Alibaba-DAMO-Academy/WorldVLA}}\n}",
 })

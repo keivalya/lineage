@@ -15,6 +15,4 @@ export default defineSource({
   url: 'https://huggingface.co/nvidia/GR00T-N1.6-3B',
   archive: 'https://web.archive.org/web/20261106051729/https://huggingface.co/nvidia/GR00T-N1.6-3B',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{nvidia2025gr00tn163b,\n  title={GR00T-N1.6-3B},\n  author={NVIDIA},\n  year={2025},\n  howpublished={\\url{https://huggingface.co/nvidia/GR00T-N1.6-3B}},\n  note={Hugging Face model card and configs, revision d0814e7, accessed 2026-11-28}\n}',
 })

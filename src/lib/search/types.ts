@@ -70,7 +70,6 @@ export interface ModelDoc extends BaseDoc {
   facts: Record<FactKey, FactAnswer>
   thumb?: Thumb
   spark?: { ids: string[]; names: string[]; dates: string[]; index: number }
-  bibtex?: string
 }
 
 export interface OtherDoc extends BaseDoc {

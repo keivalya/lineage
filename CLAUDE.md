@@ -62,7 +62,7 @@ Keep `validate` and `test` green at every commit.
 
 - Action families (light fill): bins/discrete-diffusion `#0072B2`, FAST/VQ `#56B4E9`, regression `#009E73`, diffusion `#E69F00`, flow `#D55E00`, video `#CC79A7`, latent `#F0E442`. Donut mark for variants. Dark values in PLAN.
 - Diff: added `#0F7B8A`, removed `#B8336A`, changed `#9A6A00`, always with + − ~ and stroke style.
-- Type: Roboto Flex (self-hosted subset). h1 wdth 135 wght 620; diagram labels wdth 72–80. System UI stack only in Spotlight; `ui-monospace` only for BibTeX.
+- Type: Roboto Flex (self-hosted subset). h1 wdth 135 wght 620; diagram labels wdth 72–80. System UI stack only in Spotlight. Source lists show bibliographic facts and direct links, without citation counts or BibTeX.
 
 ## Never do
 

@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2205.06175',
   arxiv: '2205.06175',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{reed2022gato,\n  title={A Generalist Agent},\n  author={Scott Reed and Konrad Zolna and Emilio Parisotto and Sergio Gomez Colmenarejo and Nando de Freitas},\n  year={2022},\n  eprint={2205.06175},\n  archivePrefix={arXiv}\n}',
 })

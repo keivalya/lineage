@@ -35,7 +35,7 @@ If the paper and the released checkpoint disagree (for example, the paper says "
   - `links.code` is the official repository.
   - `links.license` is `reported('<SPDX or name>', src(…, 'LICENSE' or 'model card: license'))`.
 - **Closed models** (Gemini Robotics, Helix and similar): add only what the paper or official post states, and leave weights empty. Don't mark anything as undisclosed just to fill a gap.
-- Add the sources you cite (`data/sources/<bibtexkey>.ts`, with kinds `paper`, `model-card`, `code` or `blog`). Before creating one, check whether it exists (`ls data/sources | grep …`) and reuse it if so.
+- Add the sources you cite (`data/sources/<source-id>.ts`, with kinds `paper`, `model-card`, `code` or `blog`). Before creating one, check whether it exists (`ls data/sources | grep …`) and reuse it if so.
 
 ## Format for a tier C model
 

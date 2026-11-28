@@ -12,6 +12,4 @@ export default defineSource({
   url: 'https://github.com/NVlabs/cosmos-policy',
   archive: 'https://web.archive.org/web/20260518133609/https://github.com/NVlabs/cosmos-policy',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{nvidia2026cosmospolicycode,\n  title={Cosmos Policy},\n  author={NVIDIA},\n  year={2026},\n  howpublished={\\url{https://github.com/NVlabs/cosmos-policy}},\n  note={Commit 18a2acc, accessed 2026-11-28}\n}',
 })

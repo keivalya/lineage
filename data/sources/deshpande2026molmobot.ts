@@ -37,5 +37,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2603.16861',
   arxiv: '2603.16861',
   accessed: '2026-11-28',
-  bibtex: "@misc{deshpande2026molmobot,\n  title={MolmoB0T: Large-Scale Simulation Enables Zero-Shot Manipulation},\n  author={Abhay Deshpande and Maya Guru and Rose Hendrix and Snehal Jauhri and Ainaz Eftekhar and Rohun Tripathi and Max Argus and Jordi Salvador and Haoquan Fang and Matthew Wallingford and Wilbert Pumacay and Yejin Kim and Quinn Pfeifer and Ying-Chun Lee and Piper Wolters and Omar Rayyan and Mingtong Zhang and Jiafei Duan and Karen Farley and Winson Han and Eli Vanderbilt and Dieter Fox and Ali Farhadi and Georgia Chalvatzaki and Dhruv Shah and Ranjay Krishna},\n  year={2026},\n  eprint={2603.16861},\n  archivePrefix={arXiv}\n}",
 })

@@ -17,5 +17,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2606.04233',
   arxiv: '2606.04233',
   accessed: '2026-11-28',
-  bibtex: "@misc{jiang2026what,\n      title={What Are We Actually Benchmarking in Robot Manipulation?},\n      author={Tianchong Jiang and Xiangshan Tan and Samuel Wheeler and Luzhe Sun and Tewodros W. Ayalew and Matthew Walter},\n      year={2026},\n      eprint={2606.04233},\n      archivePrefix={arXiv},\n      primaryClass={cs.RO},\n      url={https://arxiv.org/abs/2606.04233},\n}",
 })

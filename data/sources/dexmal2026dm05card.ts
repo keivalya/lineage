@@ -10,5 +10,4 @@ export default defineSource({
   venue: 'Hugging Face',
   url: 'https://huggingface.co/Dexmal/DM05',
   accessed: '2026-11-28',
-  bibtex: "@misc{dexmal2026dm05card,\n  title={DM05 model card (Dexmal/DM05)},\n  author={{Dexmal}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/Dexmal/DM05}}\n}",
 })

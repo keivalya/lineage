@@ -9,5 +9,4 @@ export default defineSource({
   url: 'https://huggingface.co/DravenALG/VLANeXt',
   archive: 'https://web.archive.org/web/2026/https://huggingface.co/DravenALG/VLANeXt',
   accessed: '2026-11-28',
-  bibtex: "@misc{wu2025vlanextcard,\n  title={VLANeXt LIBERO checkpoints model card (DravenALG/VLANeXt)},\n  author={Xiao-Ming Wu},\n  year={2025},\n  howpublished={\\url{https://huggingface.co/DravenALG/VLANeXt}}\n}",
 })

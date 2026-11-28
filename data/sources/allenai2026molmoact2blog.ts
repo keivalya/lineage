@@ -10,5 +10,4 @@ export default defineSource({
   venue: 'Ai2 blog',
   url: 'https://allenai.org/blog/molmoact2',
   accessed: '2026-11-28',
-  bibtex: "@misc{allenai2026molmoact2blog,\n  title={MolmoAct 2: An open foundation for robots that work in the real world},\n  author={{Ai2}},\n  year={2026},\n  howpublished={\\url{https://allenai.org/blog/molmoact2}}\n}",
 })

@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2610.10270',
   arxiv: '2610.10270',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{guo2026vpp2,\n  title={Video Prediction Policy 2: Predict Better, Act Better},\n  author={Yanjiang Guo and Haodong Yan and Zhide Zhong and Xiaoyu Chen and Jianyu Chen},\n  year={2026},\n  eprint={2610.10270},\n  archivePrefix={arXiv}\n}',
 })

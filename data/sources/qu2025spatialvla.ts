@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2501.15830',
   arxiv: '2501.15830',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{qu2025spatialvla,\n  title={SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Models},\n  author={Delin Qu and Haoming Song and Qizhi Chen and Yuanqi Yao and Xinyi Ye and Yan Ding and Zhigang Wang and Jiayuan Gu and Bin Zhao and Dong Wang and Xuelong Li},\n  year={2025},\n  eprint={2501.15830},\n  archivePrefix={arXiv}\n}',
 })

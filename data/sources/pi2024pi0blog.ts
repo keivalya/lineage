@@ -36,6 +36,4 @@ export default defineSource({
   url: 'https://www.pi.website/blog/pi0',
   archive: 'https://web.archive.org/web/2026/https://www.pi.website/blog/pi0',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{pi2024pi0blog,\n  title={$\\pi_0$: Our First Generalist Policy},\n  author={Kevin Black and Noah Brown and Danny Driess and Michael Equi and Adnan Esmail and Chelsea Finn and Nick Fusai and Lachy Groom and Karol Hausman and Brian Ichter and Szymon Jakubczak and Tim Jones and Kay Ke and Sergey Levine and Adrian Li-Bell and Mohith Mothukuri and Suraj Nair and Karl Pertsch and Lucy Shi and James Tanner and Quan Vuong and Anna Walling and Haohuan Wang and Ury Zhilinsky},\n  howpublished={Physical Intelligence blog},\n  year={2024},\n  month={oct},\n  url={https://www.pi.website/blog/pi0}\n}',
 })

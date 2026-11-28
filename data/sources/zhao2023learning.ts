@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2304.13705',
   arxiv: '2304.13705',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{zhao2023learning,\n  title={Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware},\n  author={Tony Z. Zhao and Vikash Kumar and Sergey Levine and Chelsea Finn},\n  year={2023},\n  eprint={2304.13705},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO},\n  url={https://arxiv.org/abs/2304.13705}\n}',
 })

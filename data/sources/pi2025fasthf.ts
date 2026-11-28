@@ -11,6 +11,4 @@ export default defineSource({
   url: 'https://huggingface.co/physical-intelligence/fast',
   archive: 'https://web.archive.org/web/2026/https://huggingface.co/physical-intelligence/fast',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{pi2025fasthf,\n  title={FAST: Efficient Action Tokenization for Vision-Language-Action Models (model card)},\n  author={{Physical Intelligence}},\n  howpublished={Hugging Face},\n  year={2025},\n  url={https://huggingface.co/physical-intelligence/fast}\n}',
 })

@@ -10,5 +10,4 @@ export default defineSource({
   venue: 'Hugging Face',
   url: 'https://huggingface.co/InternRobotics/InternVLA-A1.5-base',
   accessed: '2026-11-28',
-  bibtex: "@misc{internrobotics2026internvlaa15card,\n  title={InternVLA-A1.5-base model card (InternRobotics/InternVLA-A1.5-base)},\n  author={{InternRobotics}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/InternRobotics/InternVLA-A1.5-base}}\n}",
 })

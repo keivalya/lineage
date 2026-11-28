@@ -27,5 +27,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2405.05941',
   arxiv: '2405.05941',
   accessed: '2026-11-28',
-  bibtex: "@misc{li2024evaluating,\n      title={Evaluating Real-World Robot Manipulation Policies in Simulation},\n      author={Xuanlin Li and Kyle Hsu and Jiayuan Gu and Karl Pertsch and Oier Mees and Homer Rich Walke and Chuyuan Fu and Ishikaa Lunawat and Isabel Sieh and Sean Kirmani and Sergey Levine and Jiajun Wu and Chelsea Finn and Hao Su and Quan Vuong and Ted Xiao},\n      year={2024},\n      eprint={2405.05941},\n      archivePrefix={arXiv},\n      primaryClass={cs.RO},\n      url={https://arxiv.org/abs/2405.05941},\n}",
 })

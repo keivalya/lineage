@@ -39,15 +39,6 @@ export function byline(authors: string[], date: string): string {
   return `${who}, ${year}`
 }
 
-function countRefs(node: unknown, counts: Map<string, number>) {
-  if (Array.isArray(node)) return node.forEach((n) => countRefs(n, counts))
-  if (!node || typeof node !== 'object') return
-  for (const [k, v] of Object.entries(node)) {
-    if (k === 'sources' && Array.isArray(v)) for (const r of v as { id: string }[]) counts.set(r.id, (counts.get(r.id) ?? 0) + 1)
-    else countRefs(v, counts)
-  }
-}
-
 const evalKey = (e: Eval) => `${e.benchmark}|${e.protocol}|${e.metric}|${e.setting}|${canon(e.conditions ?? {})}`
 
 /** One eval per model per comparability key, preferring the default checkpoint. */
@@ -68,12 +59,10 @@ export function buildPageData(site: SiteData, id: string): PageData | null {
   const models = new Map(site.models.map((x) => [x.id, x]))
 
   // sources, in order of first use
-  const counts = new Map<string, number>()
-  countRefs(m, counts)
   const sources: SourceInfo[] = m.derived.sources.flatMap((sid, i) => {
     const s = site.sources.find((x) => x.id === sid)
     if (!s) return []
-    return [{ id: s.id, n: i + 1, title: s.title, byline: byline(s.authors, s.date), venue: s.venue, url: s.url, kind: s.kind, bibtex: s.bibtex, uses: counts.get(s.id) ?? 0 }]
+    return [{ id: s.id, n: i + 1, title: s.title, byline: byline(s.authors, s.date), venue: s.venue, url: s.url, kind: s.kind }]
   })
 
   // datasets, embodiments, methods referenced on the page

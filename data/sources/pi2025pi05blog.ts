@@ -47,6 +47,4 @@ export default defineSource({
   url: 'https://www.pi.website/blog/pi05',
   archive: 'https://web.archive.org/web/2026/https://www.pi.website/blog/pi05',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{pi2025pi05blog,\n  title={$\\pi_{0.5}$: a VLA with Open-World Generalization},\n  author={Kevin Black and Noah Brown and James Darpinian and Karan Dhabalia and Danny Driess and Adnan Esmail and Michael Equi and Chelsea Finn and Niccolo Fusai and Manuel Galliker and Dibya Ghosh and Lachy Groom and Karol Hausman and Brian Ichter and Szymon Jakubczak and Tim Jones and Liyiming Ke and Devin LeBlanc and Sergey Levine and Adrian Li-Bell and Mohith Mothukuri and Suraj Nair and Karl Pertsch and Allen Ren and Lucy Xiaoyang Shi and Laura Smith and Jost Tobias Springenberg and Kyle Stachowicz and James Tanner and Quan Vuong and Homer Walke and Anna Walling and Haohuan Wang and Lili Yu and Ury Zhilinsky},\n  howpublished={Physical Intelligence blog},\n  year={2025},\n  month={apr},\n  url={https://www.pi.website/blog/pi05}\n}',
 })

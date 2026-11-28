@@ -111,9 +111,6 @@ function modelDoc(m: ModelView, site: SiteData, sources: Map<string, Source>): M
     actionHead: answer(m.facets.actionRep, sources, (v) => ACTION_REP_LABEL[v.primary]),
     license: answer(m.links.license, sources, (v) => v),
   }
-  const paperSource =
-    site.sources.find((s) => m.links.paper && (s.url === m.links.paper || (s.arxiv && m.links.paper.includes(s.arxiv)))) ??
-    m.derived.sources.map((id) => sources.get(id)).find((s) => s?.kind === 'paper')
   const date = m.date.value
   return {
     key: `model:${m.id}`,
@@ -152,7 +149,6 @@ function modelDoc(m: ModelView, site: SiteData, sources: Map<string, Source>): M
     facts,
     thumb: thumbOf(site.layouts[m.id]),
     spark,
-    bibtex: paperSource?.bibtex,
   }
 }
 

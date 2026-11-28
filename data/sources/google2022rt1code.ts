@@ -15,6 +15,4 @@ export default defineSource({
   url: 'https://github.com/google-research/robotics_transformer',
   archive: 'https://web.archive.org/web/20260624160422/https://github.com/google-research/robotics_transformer',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{google2022rt1code,\n  title={Robotics Transformer},\n  author={{Google Research}},\n  year={2022},\n  howpublished={\\url{https://github.com/google-research/robotics_transformer}},\n  note={Commit 4569641, accessed 2026-11-28}\n}',
 })

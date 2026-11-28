@@ -10,5 +10,4 @@ export default defineSource({
   venue: 'Hugging Face',
   url: 'https://huggingface.co/runwayml/praxis-1-base',
   accessed: '2026-11-28',
-  bibtex: "@misc{runway2026praxis1card,\n  title={Praxis-1 base model card (runwayml/praxis-1-base)},\n  author={{Runway}},\n  year={2026},\n  howpublished={\\url{https://huggingface.co/runwayml/praxis-1-base}}\n}",
 })

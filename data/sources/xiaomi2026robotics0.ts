@@ -34,6 +34,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2602.12684',
   arxiv: '2602.12684',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{xiaomi2026robotics0,\n  title={Xiaomi-Robotics-0: An Open-Sourced Vision-Language-Action Model with Real-Time Execution},\n  author={Rui Cai and Jun Guo and Xinze He and Piaopiao Jin and Jie Li and Bingxuan Lin and Futeng Liu and Wei Liu and Fei Ma and Kun Ma and Feng Qiu and Heng Qu and Yifei Su and Qiao Sun and Dong Wang and Donghao Wang and Yunhong Wang and Rujie Wu and Diyun Xiang and Yu Yang and Hangjun Ye and Yuan Zhang and Quanyun Zhou},\n  year={2026},\n  eprint={2602.12684},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO},\n  url={https://arxiv.org/abs/2602.12684}\n}',
 })

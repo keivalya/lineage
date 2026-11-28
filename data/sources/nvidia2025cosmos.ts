@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2501.03575',
   arxiv: '2501.03575',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{nvidia2025cosmos,\n  title={Cosmos World Foundation Model Platform for Physical AI},\n  author={NVIDIA},\n  year={2025},\n  eprint={2501.03575},\n  archivePrefix={arXiv}\n}',
 })

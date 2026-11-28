@@ -1,29 +1,5 @@
-'use client'
-
-import { useState } from 'react'
 import type { SourceInfo } from '@/lib/page-types'
 import styles from './figures.module.css'
-
-function CopyBibtex({ bibtex }: { bibtex: string }) {
-  const [done, setDone] = useState(false)
-  return (
-    <button
-      type="button"
-      className={styles.copy}
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(bibtex)
-          setDone(true)
-          setTimeout(() => setDone(false), 1500)
-        } catch {
-          setDone(false)
-        }
-      }}
-    >
-      {done ? 'Copied' : 'Copy BibTeX'}
-    </button>
-  )
-}
 
 const KIND: Record<string, string> = {
   paper: 'paper',
@@ -50,10 +26,9 @@ export function SourcesList({ sources }: { sources: SourceInfo[] }) {
             <span className={styles.rowMuted}>
               {' '}
               {s.venue && s.venue !== KIND[s.kind] ? `${s.venue}, ` : ''}
-              {KIND[s.kind]}; cited {s.uses} {s.uses === 1 ? 'time' : 'times'}
+              {KIND[s.kind]}
             </span>
           </span>
-          <CopyBibtex bibtex={s.bibtex} />
         </li>
       ))}
     </ol>

@@ -10,5 +10,4 @@ export default defineSource({
   venue: 'GitHub',
   url: 'https://github.com/XiaomiRobotics/Xiaomi-Robotics-1',
   accessed: '2026-11-28',
-  bibtex: "@misc{xiaomi2026robotics1code,\n  title={Xiaomi-Robotics-1: official repository},\n  author={{Xiaomi Robotics Team}},\n  year={2026},\n  howpublished={\\url{https://github.com/XiaomiRobotics/Xiaomi-Robotics-1}},\n  note={configs and LICENSE}\n}",
 })

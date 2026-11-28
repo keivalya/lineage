@@ -10,6 +10,4 @@ export default defineSource({
   url: 'https://arxiv.org/abs/2308.01390',
   arxiv: '2308.01390',
   accessed: '2026-11-28',
-  bibtex:
-    '@misc{awadalla2023openflamingo,\n  title={OpenFlamingo: An Open-Source Framework for Training Large Autoregressive Vision-Language Models},\n  author={Anas Awadalla and Irena Gao and Josh Gardner and Jack Hessel and Ludwig Schmidt},\n  year={2023},\n  eprint={2308.01390},\n  archivePrefix={arXiv}\n}',
 })

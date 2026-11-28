@@ -7,6 +7,7 @@ import { ACTION_REP_LABEL, STAGE_LABEL } from '@/lib/labels'
 import type { PageData } from '@/lib/page-types'
 import { hasValue } from '@/schema'
 import { ConceptTerm } from '../primitives/ConceptTerm'
+import { SourceText } from '../primitives/SourceText'
 import { FactDetails } from '../primitives/FactValue'
 import { OverlayTip, useOverlay } from '../primitives/Tip'
 import styles from './figures.module.css'
@@ -304,7 +305,7 @@ export function ArchitectureFigure({ data }: { data: PageData }) {
             {frozen.length ? `frozen in ${frozen.join(', ')}` : ''}
           </span>
         )}
-        {c.note && <span style={{ display: 'block', color: 'var(--muted)', marginTop: 4 }}>{c.note}</span>}
+        {c.note && <span style={{ display: 'block', color: 'var(--muted)', marginTop: 4 }}><SourceText text={c.note} url={data.sources[0]?.url} /></span>}
         {concept && data.concepts.includes(concept) && (
           <span style={{ display: 'block', marginTop: 6 }}>
             <ConceptTerm concept={concept}>{concept === 'action-tokenization' ? 'How action tokens work' : `How ${ACTION_REP_LABEL[c.produces ?? 'flow-matching']} works`}</ConceptTerm>

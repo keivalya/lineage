@@ -5,6 +5,7 @@ import type { Fact } from '@/schema'
 import styles from './primitives.module.css'
 import { useSources } from './SourcesContext'
 import { Tip } from './Tip'
+import { SourceText } from './SourceText'
 
 const STATUS: Record<Fact<unknown>['status'], string> = {
   reported: 'Reported',
@@ -28,7 +29,7 @@ export function FactDetails({ fact, title }: { fact: Fact<unknown>; title?: stri
       </span>
       {fact.note && (
         <span className={styles.tipRow} style={{ display: 'block' }}>
-          {fact.note}
+          <SourceText text={fact.note} url={sources.get(fact.sources[0]?.id ?? '')?.url} />
         </span>
       )}
       {fact.sources.map((r, i) => {
@@ -36,8 +37,8 @@ export function FactDetails({ fact, title }: { fact: Fact<unknown>; title?: stri
         return (
           <span key={i} className={styles.tipRow} style={{ display: 'block' }}>
             {fact.status === 'undisclosed' ? 'Checked ' : ''}
-            {s ? <a href={`#src-${s.n}`}>[{s.n}]</a> : `[${r.id}]`} {r.locator}
-            {r.quote ? <q className={styles.tipQuote}> {r.quote}</q> : null}
+            {s ? <a href={s.url}>{s.title}</a> : `[${r.id}]`}
+            {r.quote ? <q className={styles.tipQuote}> <SourceText text={r.quote} url={s?.url} /></q> : null}
           </span>
         )
       })}

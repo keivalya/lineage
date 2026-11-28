@@ -8,8 +8,9 @@ export interface FactAnswer {
   /** Display text, e.g. "3.3B", "50 actions", "not disclosed". */
   text: string
   status: Status | 'absent'
-  /** "Black et al. 2024, §3"; absent for derived or undisclosed facts. */
+  /** Compact author and year; absent for derived or undisclosed facts. */
   source?: string
+  sourceUrl?: string
   /** Formula for derived values. */
   formula?: string
 }

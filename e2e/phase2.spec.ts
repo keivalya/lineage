@@ -12,6 +12,7 @@ for (const id of models) {
       await expect(page.locator(`#${figure}`)).toBeVisible()
     }
     await expect(page.locator('#sources')).toBeVisible()
+    expect(await page.locator('body').evaluate((el) => (el as HTMLElement).innerText.includes('§'))).toBe(false)
     await page.screenshot({ path: `screenshots/${id}-${testInfo.project.name}.png`, fullPage: true })
     expect(errors).toEqual([])
   })
@@ -26,4 +27,13 @@ test('Spotlight finds a model and restores focus', async ({ page }) => {
   await expect(page.getByRole('option').first()).toContainText('π0.5')
   await page.keyboard.press('Escape')
   await expect(pill).toBeFocused()
+})
+
+test('fact tooltips link to papers without section symbols', async ({ page }) => {
+  await page.goto('/m/pi05/')
+  await page.locator('dl').first().getByText('3.3B').first().focus()
+  const tooltip = page.getByRole('tooltip').first()
+  await expect(tooltip).toBeVisible()
+  await expect(tooltip).not.toContainText('§')
+  expect(await tooltip.locator('a[href^="http"]').count()).toBeGreaterThan(0)
 })

@@ -34,22 +34,22 @@ export function thumbOf(l: ModelLayouts | undefined, W = 200, H = 72): Thumb | u
   }
 }
 
-/** "Black et al. 2024, §3" from the first source of a fact. */
+/** Compact author and year from the first source of a fact. */
 const ORG_AUTHOR = /\b(Team|Intelligence|Collaboration|Lab|Laboratory|Inc|Research|Robotics|NVIDIA|Google|DeepMind|Meta|Microsoft|OpenAI)\b/
 
-/** "Black et al. 2024, §3"; org authors stay whole: "Physical Intelligence 2025, §4". */
+/** Organization authors stay whole. The matching source URL is stored beside this label. */
 export function citeOf(f: Fact<unknown> | undefined, sources: Map<string, Source>): string | undefined {
   const ref = f?.sources[0]
   if (!ref) return undefined
   const s = sources.get(ref.id)
-  if (!s) return ref.locator
+  if (!s) return undefined
   const first = s.authors[0] ?? ''
   const who = ORG_AUTHOR.test(first)
     ? first
     : s.authors.length > 1
       ? `${first.split(' ').at(-1) ?? first} et al.`
       : (first.split(' ').at(-1) ?? first)
-  return `${who} ${s.date.slice(0, 4)}, ${ref.locator}`
+  return `${who} ${s.date.slice(0, 4)}`
 }
 
 function answer<T>(f: Fact<T> | undefined, sources: Map<string, Source>, show: (v: T) => string | undefined): FactAnswer {
@@ -61,6 +61,7 @@ function answer<T>(f: Fact<T> | undefined, sources: Map<string, Source>, show: (
     text: (text ?? 'not disclosed') + (f.status === 'derived' && text && !text.endsWith('◦') ? ' ◦' : ''),
     status: f.status,
     source: f.status === 'derived' ? undefined : citeOf(f, sources),
+    sourceUrl: f.status === 'derived' ? undefined : sources.get(f.sources[0]?.id ?? '')?.url,
     formula: f.formula,
   }
 }
@@ -101,6 +102,7 @@ function modelDoc(m: ModelView, site: SiteData, sources: Map<string, Source>): M
             text: systems.map((s) => `${s.label.split(':')[0]} ${s.rateHz.value} Hz`).join(', '),
             status: 'reported',
             source: citeOf(systems[0]!.rateHz, sources),
+            sourceUrl: sources.get(systems[0]!.rateHz.sources[0]?.id ?? '')?.url,
           }
         : answer(m.inference?.controlHz, sources, () => formatNumber(m.inference?.controlHz, 'Hz')),
     backbone: answer(m.facets.backbone, sources, (v) => v.name ?? v.family),

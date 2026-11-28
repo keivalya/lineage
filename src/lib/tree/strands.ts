@@ -227,7 +227,7 @@ export function layoutStrands(graph: TreeGraph, W = LAYOUT_W, H = LAYOUT_H): Str
   const years: { year: number; x: number }[] = []
   for (let y = Math.ceil(minYear); y <= maxYear; y++) years.push({ year: y, x: xAt(y) })
 
-  return { width: W, height: H, minYear, maxYear: Math.floor(maxYear), years, nodes, edges, trunk, trunkX: [trunk[0]!.x, trunk[trunk.length - 1]!.x], tips }
+  return { width: W, height: H, minYear, maxYear: Math.floor(dated[dated.length - 1]!), years, nodes, edges, trunk, trunkX: [trunk[0]!.x, trunk[trunk.length - 1]!.x], tips }
 }
 
 export function bezierAt(e: { from: Pt; c1: Pt; c2: Pt; to: Pt }, t: number): Pt {

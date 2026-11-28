@@ -62,7 +62,7 @@ export function textWidth(s: string, size: number, wdth = 80): number {
 }
 
 export const sizeOf = (params: number) => Math.max(0, Math.min(1, (Math.log10(params) - 6) / 5))
-export const heightOf = (size: number | null) => (size === null ? 44 : Math.round(30 + 36 * size))
+export const heightOf = (size: number | null) => (size === null ? 46 : Math.round(36 + 30 * size))
 
 interface Built {
   graph: ElkNode
@@ -133,7 +133,7 @@ function build(m: Model, direction: 'RIGHT' | 'DOWN'): Built {
       sub = h !== undefined && d !== undefined ? `${h} × ${d}` : h !== undefined ? `${h} steps` : undefined
     }
     meta.set(end, { id: end, role: role === 'in' ? 'input' : 'output', compound: false, label: label ?? kind, sub, size: null })
-    roots.push({ id: end, width: Math.max(textWidth(label ?? kind, 12) + 22, sub ? textWidth(sub, 11, 72) + 22 : 0, 76), height: 30 })
+    roots.push({ id: end, width: Math.max(textWidth(label ?? kind, 12) + 26, sub ? textWidth(sub, 11, 72) + 26 : 0, 76), height: sub ? 38 : 28 })
   }
 
   const edges: ElkExtendedEdge[] = arch.edges.map((e, i) => {
@@ -155,7 +155,7 @@ function build(m: Model, direction: 'RIGHT' | 'DOWN'): Built {
         'elk.direction': direction,
         'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
         'elk.edgeRouting': 'ORTHOGONAL',
-        'elk.layered.spacing.nodeNodeBetweenLayers': direction === 'RIGHT' ? '64' : '44',
+        'elk.layered.spacing.nodeNodeBetweenLayers': direction === 'RIGHT' ? '48' : '40',
         'elk.spacing.nodeNode': '24',
         'elk.spacing.edgeNode': '14',
         'elk.spacing.edgeEdge': '10',

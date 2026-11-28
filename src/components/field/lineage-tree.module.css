@@ -38,7 +38,7 @@
 .node {
   cursor: pointer;
   outline: none;
-  transition: opacity 180ms ease-out, transform 160ms ease-out;
+  transition: opacity 180ms ease-out;
 }
 .hit {
   fill: transparent;
@@ -58,7 +58,7 @@
 .node:focus-visible .ring {
   stroke-width: 2;
 }
-.node:active { transform: scale(1.12); }
+.node:active .ring { stroke-width: 3; }
 
 .label,
 .foundationLabel {
@@ -220,3 +220,7 @@
     transition: none;
   }
 }
+
+.card { animation: detail-enter 180ms ease-out both; }
+@keyframes detail-enter { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }

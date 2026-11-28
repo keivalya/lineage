@@ -176,6 +176,14 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
     el?.addEventListener('wheel', onWheel, { passive: false })
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelected(null)
+      const target = e.target
+      const control = target instanceof Element && target.closest('input, textarea, select, button, a, [contenteditable], dialog')
+      if (e.code === 'Space' && !control && !e.repeat) {
+        e.preventDefault()
+        setSelected(null)
+        setHovered(null)
+        sceneRef.current?.reset()
+      }
     }
     window.addEventListener('keydown', onKey)
 
@@ -197,13 +205,6 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
   }
 
   const onNodeKey = (e: ReactKeyboardEvent<SVGGElement>, i: number) => {
-    if (e.code === 'Space') {
-      e.preventDefault()
-      setSelected(null)
-      setHovered(null)
-      sceneRef.current?.reset()
-      return
-    }
     const here = proj.current.get(order[i]!.id)
     let j: number | null = null
     if (e.key === 'ArrowRight') j = Math.min(order.length - 1, i + 1)
@@ -223,7 +224,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
         }
       })
     }
-    if (e.key === 'Enter' || e.key === ' ') {
+    if (e.key === 'Enter') {
       e.preventDefault()
       choose(order[i]!.id)
       return
@@ -245,15 +246,6 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
     e.currentTarget.setPointerCapture(e.pointerId)
   }
 
-  const onStageKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-    const target = e.target
-    const isControl = target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(target.tagName)
-    if (e.code !== 'Space' || isControl) return
-    e.preventDefault()
-    setSelected(null)
-    setHovered(null)
-    sceneRef.current?.reset()
-  }
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const scene = sceneRef.current
     const r = stage.current?.getBoundingClientRect()
@@ -305,7 +297,6 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        onKeyDown={onStageKeyDown}
         onPointerLeave={() => sceneRef.current?.setPointer(0, 0)}
         onDoubleClick={() => sceneRef.current?.reset()}
         onContextMenu={(e) => e.preventDefault()}
@@ -377,7 +368,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
       </div>
       {!selectedNode && (
         <p className={styles.hint} aria-hidden="true">
-          Drag to orbit, shift-drag to pan, scroll to move closer
+          Drag to orbit, shift-drag to pan, scroll to zoom, Space to reset
         </p>
       )}
 

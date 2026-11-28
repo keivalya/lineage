@@ -168,20 +168,6 @@ void main() {
 }
 `
 
-const STREAK_VERT = /* glsl */ `
-varying vec2 vUv;
-void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
-`
-const STREAK_FRAG = /* glsl */ `
-uniform vec3 uColor;
-uniform float uAlpha;
-varying vec2 vUv;
-void main() {
-  float a = smoothstep(0.0, 0.45, vUv.y) * smoothstep(1.0, 0.55, vUv.y) * pow(1.0 - abs(vUv.x - 0.5) * 2.0, 2.0);
-  gl_FragColor = vec4(uColor, a * uAlpha);
-}
-`
-
 // ── geometry ────────────────────────────────────────────────────────
 type Mode = 'base' | 'highlight'
 

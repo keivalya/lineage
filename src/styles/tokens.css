@@ -1,0 +1,167 @@
+/*
+ * Design tokens (PLAN §8.3). Colour is for data only: chrome uses ground, ink, muted, rule, wash.
+ * Contrast and colour-vision distances are tested in tests/palette.test.ts.
+ */
+:root {
+  color-scheme: light;
+
+  /* theme: Fog ground, blue-black ink */
+  --ground: #f4f5f7;
+  --ink: #18202c;
+  --muted: #586273;
+  --rule: #d3d8df;
+  --wash: #e8ebef;
+  --hatch: #7c8696;
+  --glass: rgb(244 245 247 / 0.74);
+  --shadow-panel: 0 24px 64px rgb(24 32 44 / 0.18), 0 2px 8px rgb(24 32 44 / 0.08);
+  --grad: 0;
+
+  /* action families: fill and stroke (stroke ≥ 3:1 against ground) */
+  --rep-tokens-discrete: #0072b2;
+  --rep-tokens-discrete-stroke: #00326d;
+  --rep-tokens-learned: #56b4e9;
+  --rep-tokens-learned-stroke: #0070a1;
+  --rep-regression: #009e73;
+  --rep-regression-stroke: #005c36;
+  --rep-diffusion: #e69f00;
+  --rep-diffusion-stroke: #9e5b00;
+  --rep-flow: #d55e00;
+  --rep-flow-stroke: #8a1000;
+  --rep-video: #cc79a7;
+  --rep-video-stroke: #843865;
+  --rep-latent: #f0e442;
+  --rep-latent-stroke: #7a6e00;
+
+  /* evolve and compare only; never on the same marks as category fills */
+  --diff-added: #0f7b8a;
+  --diff-removed: #b8336a;
+  --diff-changed: #9a6a00;
+
+  /* dataset ramp: darkest = closest to the target robot */
+  --ramp-1: #2b3646;
+  --ramp-2: #495362;
+  --ramp-3: #69727f;
+  --ramp-4: #8a929e;
+  --ramp-5: #adb4bd;
+  --ramp-6: #d2d7de;
+  --ramp-label-dark: #ffffff;
+  --ramp-label-light: #18202c;
+
+  /* type */
+  --font-sans: 'Roboto Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --t-2xs: 11px;
+  --t-xs: 12px;
+  --t-s: 12.5px;
+  --t-body: 15px;
+  --t-base: 16px;
+  --t-lede: 18px;
+  --t-value: 22px;
+  --t-home: 26px;
+  --t-h1: clamp(34px, 4.6vw, 56px);
+
+  /* space and shape */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+  --s-9: 96px;
+  --gutter: 40px;
+  --text-col: 64ch;
+  --figure-max: 1200px;
+  --radius-control: 2px;
+  --radius-popover: 8px;
+  --radius-panel: 16px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ground: #0e1218;
+    --ink: #e3e7ed;
+    --muted: #98a2b1;
+    --rule: #2a313c;
+    --wash: #18202a;
+    --hatch: #7a8596;
+    --glass: rgb(20 25 33 / 0.72);
+    --shadow-panel: 0 24px 64px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.3);
+    --grad: -25;
+    --rep-tokens-discrete: #3a93d3;
+    --rep-tokens-discrete-stroke: #62b9fb;
+    --rep-tokens-learned: #7cc6f0;
+    --rep-tokens-learned-stroke: #a3edff;
+    --rep-regression: #2cb58a;
+    --rep-regression-stroke: #5ddcaf;
+    --rep-diffusion: #f0ae1e;
+    --rep-diffusion-stroke: #ffd556;
+    --rep-flow: #ee7a2a;
+    --rep-flow-stroke: #ffa056;
+    --rep-video: #d98db8;
+    --rep-video-stroke: #ffb3df;
+    --rep-latent: #ede06a;
+    --rep-latent-stroke: #ffff93;
+    --diff-added: #3fb7c6;
+    --diff-removed: #e2779f;
+    --diff-changed: #d9a43a;
+    --ramp-1: #d5dbe3;
+    --ramp-2: #b1b8c1;
+    --ramp-3: #8f96a1;
+    --ramp-4: #6e7681;
+    --ramp-5: #4f5763;
+    --ramp-6: #323a46;
+    --ramp-label-dark: #0e1218;
+    --ramp-label-light: #e3e7ed;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0e1218;
+  --ink: #e3e7ed;
+  --muted: #98a2b1;
+  --rule: #2a313c;
+  --wash: #18202a;
+  --hatch: #7a8596;
+  --glass: rgb(20 25 33 / 0.72);
+  --shadow-panel: 0 24px 64px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.3);
+  --grad: -25;
+  --rep-tokens-discrete: #3a93d3;
+  --rep-tokens-discrete-stroke: #62b9fb;
+  --rep-tokens-learned: #7cc6f0;
+  --rep-tokens-learned-stroke: #a3edff;
+  --rep-regression: #2cb58a;
+  --rep-regression-stroke: #5ddcaf;
+  --rep-diffusion: #f0ae1e;
+  --rep-diffusion-stroke: #ffd556;
+  --rep-flow: #ee7a2a;
+  --rep-flow-stroke: #ffa056;
+  --rep-video: #d98db8;
+  --rep-video-stroke: #ffb3df;
+  --rep-latent: #ede06a;
+  --rep-latent-stroke: #ffff93;
+  --diff-added: #3fb7c6;
+  --diff-removed: #e2779f;
+  --diff-changed: #d9a43a;
+  --ramp-1: #d5dbe3;
+  --ramp-2: #b1b8c1;
+  --ramp-3: #8f96a1;
+  --ramp-4: #6e7681;
+  --ramp-5: #4f5763;
+  --ramp-6: #323a46;
+  --ramp-label-dark: #0e1218;
+  --ramp-label-light: #e3e7ed;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 16px;
+  }
+}

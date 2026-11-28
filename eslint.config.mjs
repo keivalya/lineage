@@ -5,7 +5,12 @@ import nextTs from 'eslint-config-next/typescript'
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores(['.next/**', 'out/**', 'generated/**', 'next-env.d.ts', 'coverage/**']),
+  globalIgnores(['.next/**', 'out/**', 'generated/**', 'next-env.d.ts', 'coverage/**', 'test-results/**']),
+  {
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', destructuredArrayIgnorePattern: '^_' }],
+    },
+  },
   {
     // Data files hold literals only. The define helpers are the single allowed import.
     files: ['data/**/*.ts'],

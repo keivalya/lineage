@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { formatDate } from '@/lib/format'
 import { getSite } from '@/lib/site-data'
 import styles from './home.module.css'
+import { LineageRiver } from '@/components/field/LineageRiver'
 
 /** Interim home until the river (Phase 3): the sentence and a plain chronological index. */
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <div className={styles.page}>
       <h1 className={styles.h1}>Every vision-language-action, world-action and large behavior model, drawn from its papers.</h1>
+      <LineageRiver models={site.models} lanes={site.lanes} capabilities={site.capabilities} sources={site.sources} />
       <section aria-label="All models, newest first" className={styles.index}>
         <ol className={styles.list}>
           {models.map((m) => (
@@ -26,7 +28,7 @@ export default function Home() {
           ))}
         </ol>
         <p className={styles.caption}>
-          {models.length} models so far, newest first. The lineage river replaces this list in the next phase.
+          {models.length} models so far, newest first.
         </p>
       </section>
     </div>

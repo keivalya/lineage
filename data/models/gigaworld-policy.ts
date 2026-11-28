@@ -11,7 +11,10 @@ export default defineModel({
   tier: 'C',
   facets: {
     class: { primary: 'wam', also: [] },
-    actionRep: reported({ primary: 'joint-video-action', also: [] }, P('§3')),
+    actionRep: reported({ primary: 'flow-matching', also: ['joint-video-action'] }, P('§3: Training Objective', 'We use flow matching to optimize both action prediction and visual feedforward dynamics'), {
+      note: 'Actions are decoded alone by default; enabling the video branch denoises future video tokens jointly with the action tokens.',
+    }),
+    wamPattern: reported([{ pattern: 'aux-video-objective', actionEncoding: 'separate-head', planSpace: 'latents' }], P('Abstract', 'explicit future-video generation is optional at inference time')),
     backbone: reported({ family: 'video-generation', name: 'Wan2.2-5B', ref: 'wan2-2-5b' }, P('§3')),
   },
   summary: 'Action-centered causal world-action model predicting action and future-image tokens with optional video generation at inference.',

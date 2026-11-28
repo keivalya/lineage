@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react'
 import { openSearch } from '@/components/search/events'
 import { prefetchSearch } from '@/components/search/prefetch'
-import styles from './Header.module.css'
+import styles from './TopBar.module.css'
 
 const noop = () => () => {}
 const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)

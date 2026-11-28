@@ -214,9 +214,9 @@ export function layoutStrands(graph: TreeGraph, W = LAYOUT_W, H = LAYOUT_H): Str
     })
   }
 
-  // The trunk spans the whole timeline.
   const trunk: Pt[] = []
-  for (let x = PAD_X * 0.2; x <= W - PAD_X * 0.2; x += 12) trunk.push({ x, y: trunkY(x, H) })
+  // The trunk has no start or end: it runs far past the catalogue in both directions and fades into fog.
+  for (let x = -W; x <= 2 * W; x += 12) trunk.push({ x, y: trunkY(x, H) })
 
   // Tips: nodes with no outgoing non-cross relation fray outward.
   const hasOut = new Set(edges.filter((e) => !e.cross).map((e) => e.edge.from))

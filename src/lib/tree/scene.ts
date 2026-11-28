@@ -257,7 +257,7 @@ function trunkGeometry(x0: number, x1: number): THREE.BufferGeometry {
   const tan: number[] = []
   const par: number[] = []
   const col: number[] = []
-  const segs = 420
+  const segs = 960
   const len = x1 - x0
   const pts: V3[] = []
   for (let i = 0; i <= segs; i++) pts.push(trunkAt(x0 + (i / segs) * len))
@@ -270,7 +270,7 @@ function trunkGeometry(x0: number, x1: number): THREE.BufferGeometry {
     for (let i = 0; i < segs; i++) {
       for (const j of [i, i + 1]) {
         const p = pts[j]!
-        const fade = Math.min(1, (j / segs) * 6, ((segs - j) / segs) * 6)
+        const fade = Math.min(1, (j / segs) * 30, ((segs - j) / segs) * 30)
         const a = pts[Math.max(0, j - 1)]!
         const b = pts[Math.min(segs, j + 1)]!
         pos.push(p[0], p[1], p[2])
@@ -319,7 +319,7 @@ function backgroundTexture(): THREE.Texture {
 export class LineageScene {
   private renderer: THREE.WebGLRenderer
   private scene = new THREE.Scene()
-  private camera = new THREE.PerspectiveCamera(36, 1, 0.1, 120)
+  private camera = new THREE.PerspectiveCamera(36, 1, 0.1, 160)
   private composer: EffectComposer
   private bloom: UnrealBloomPass
   private finish: ShaderPass
@@ -356,6 +356,8 @@ export class LineageScene {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
     this.renderer.toneMappingExposure = 0.92
     this.scene.background = backgroundTexture()
+    // Built-in materials (the floor line) fade into the distance like the fibres do.
+    this.scene.fog = new THREE.Fog(new THREE.Color('#050b1c'), 12, 34)
 
     const motion = opts.reducedMotion ? 0 : 1
     const common = { uTime: { value: 0 }, uMotion: { value: motion } }

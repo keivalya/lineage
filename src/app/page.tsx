@@ -8,7 +8,6 @@ export default function Home() {
   return (
     <div className={styles.page}>
       <h1 className={styles.h1}>Robotics models and their foundations.</h1>
-      <p className={styles.coverage}>{site.models.length} robot models · {site.foundations.length} named foundations</p>
       <LineageTree graph={buildTreeGraph(site.models, site.sources, site.foundations)} />
     </div>
   )

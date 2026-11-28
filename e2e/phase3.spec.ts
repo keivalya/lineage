@@ -97,3 +97,16 @@ test('node click keeps its projected position and navigation animates', async ({
   await expect(page).toHaveURL(/\/m\/pi05\//)
   await expect(page.locator('.page-transition')).toHaveCSS('animation-name', 'page-arrive')
 })
+
+test('overview frames the catalog and restores the view after zooming', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const nodes = page.locator('[data-node]')
+  await expect.poll(() => nodes.evaluateAll(elements => elements.filter(el => getComputedStyle(el).visibility === 'visible').length)).toBeGreaterThan(125)
+  const node = page.locator('[data-node="pi05"]')
+  const before = await node.getAttribute('transform')
+  await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
+  await expect.poll(() => node.getAttribute('transform')).not.toBe(before)
+  await page.getByRole('button', { name: 'Overview', exact: true }).click()
+  await expect.poll(() => node.getAttribute('transform')).toBe(before)
+})

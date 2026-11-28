@@ -22,10 +22,22 @@
   text-shadow: 0 2px 18px rgba(4, 7, 17, 0.9);
 }
 
+.coverage {
+  position: absolute;
+  top: 55px;
+  left: var(--gutter);
+  z-index: 4;
+  color: rgba(225, 235, 248, 0.82);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
 @media (max-width: 720px) {
   .h1 {
     top: 18px;
     right: 64px;
     font-size: 16px;
   }
+  .coverage {top: 43px;font-size:12px}
 }

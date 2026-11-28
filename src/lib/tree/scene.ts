@@ -107,7 +107,7 @@ varying vec4 vColor;
 varying float vPulse;
 varying float vFog;
 void main() {
-  float a = vColor.a * (0.34 + uPulse * vPulse * 0.42) * vFog * uDim;
+  float a = vColor.a * (0.48 + uPulse * vPulse * 0.58) * vFog * uDim;
   gl_FragColor = vec4(vColor.rgb, a);
 }
 `
@@ -403,7 +403,7 @@ export class LineageScene {
         })
       }
     }
-    for (let i = 0; i < 140; i++) {
+    for (let i = 0; i < 220; i++) {
       sparks.push({
         p: [(rand() - 0.5) * 30, (rand() - 0.5) * 12, -12 + rand() * 18],
         size: 0.08 + rand() * 0.12,
@@ -427,7 +427,7 @@ export class LineageScene {
     // Post-processing.
     this.composer = new EffectComposer(this.renderer)
     this.composer.addPass(new RenderPass(this.scene, this.camera))
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.06, 0.25, 0.45)
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.16, 0.3, 0.3)
     this.composer.addPass(this.bloom)
     this.composer.addPass(new OutputPass())
 

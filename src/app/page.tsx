@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div className={styles.page}>
       <h1 className={styles.h1}>Where robot models come from.</h1>
-      <LineageTree graph={buildTreeGraph(site.models, site.sources)} />
+      <LineageTree graph={buildTreeGraph(site.models, site.sources, site.foundations)} />
       <section aria-label="All models, newest first" className={styles.index}>
         <ol className={styles.list}>
           {models.map((m) => (

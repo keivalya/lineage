@@ -1,0 +1,20 @@
+import { defineModel, reported, src } from '@/schema/define'
+
+const P = (locator: string) => src('ichter2022saycan', locator)
+
+export default defineModel({
+  id: 'saycan',
+  name: 'SayCan',
+  aliases: ['PaLM-SayCan'],
+  org: ['google', 'everyday-robots'],
+  date: reported('2022-04-04', P('arXiv v1')),
+  tier: 'C',
+  facets: {
+    class: { primary: 'hierarchical-system', also: [] },
+    actionRep: reported({ primary: 'continuous-regression', also: [] }, P('§3')),
+    backbone: reported({ family: 'llm', name: 'PaLM 540B' }, P('§4')),
+  },
+  summary: 'Hierarchical robot planner multiplying LLM skill probabilities with learned affordance value functions to ground language in real-world skills.',
+  links: { paper: 'https://arxiv.org/abs/2204.01691' },
+  lastVerified: '2026-11-28',
+})

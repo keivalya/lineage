@@ -32,7 +32,7 @@ export default defineModel({
   facets: {
     class: { primary: 'vla', also: [] },
     actionRep: reported({ primary: 'discrete-bins', also: [] }, P('§3.2', 'we discretize each dimension of the robot actions separately into one of 256 bins')),
-    backbone: reported({ family: 'vlm', name: 'Prismatic-7B (DINOv2 + SigLIP, Llama 2 7B)' }, P('§3.1', 'we build on the Prismatic-7B VLM')),
+    backbone: reported({ family: 'vlm', name: 'Prismatic-7B (DINOv2 + SigLIP, Llama 2 7B)', ref: 'prismatic-7b' }, P('§3.1', 'we build on the Prismatic-7B VLM')),
     control: reported('single-system', P('§2', 'directly fine-tuning VLMs to generate robot actions')),
     reasoning: reported([], P('§3.2', 'mapped to a string of predicted robot actions'), {
       note: 'The model outputs action tokens only.',

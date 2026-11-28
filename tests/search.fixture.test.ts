@@ -9,7 +9,7 @@ const cases = [
   ['rt2', 'model:rt-2'], ['flow', 'concept:flow-matching'], ['FAST', 'method:fast'],
   ['libero', 'benchmark:libero'], ['droid', 'dataset:droid'], ['physical intelligence', 'org:physical-intelligence'],
   ['octo', 'model:octo'], ['dreamzero', 'model:dreamzero'], ['dream zero', 'model:dreamzero'],
-  ['rt-2 x', 'model:rt-2'], ['action chunking', 'concept:action-chunking'], ['flow matching', 'concept:flow-matching'],
+  ['rt-2 x', 'model:rt-2-x'], ['action chunking', 'concept:action-chunking'], ['flow matching', 'concept:flow-matching'],
   ['openvla', 'model:openvla'], ['rt-1', 'model:rt-1'], ['pi05', 'model:pi05'],
   ['nvidia', 'org:nvidia'], ['bridge data', 'dataset:bridge-v2'], ['calvin', 'benchmark:calvin'],
 ] as const

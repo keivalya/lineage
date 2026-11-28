@@ -1,0 +1,22 @@
+import { defineModel, reported, src } from '@/schema/define'
+
+const P = (locator: string) => src('bytedance2025grrl', locator)
+
+export default defineModel({
+  id: 'gr-rl',
+  name: 'GR-RL',
+  aliases: ['ByteDance GR-RL'],
+  org: ['bytedance'],
+  date: reported('2025-12-01', P('arXiv v1')),
+  tier: 'C',
+  facets: {
+    class: { primary: 'vla', also: [] },
+    actionRep: reported({ primary: 'flow-matching', also: [] }, P('§2')),
+    backbone: reported({ family: 'vlm', name: 'Qwen2.5-VL-3B', ref: 'qwen2-5-vl-3b' }, P('§2')),
+  },
+  summary: 'Reinforcement-learning post-training framework built on GR-3 for long-horizon dexterous manipulation.',
+  delta: 'Adds multi-stage offline and online reinforcement learning on top of the GR-3 generalist VLA.',
+  lineage: [{ parent: 'gr-3', relation: 'built-on', delta: 'Applies reinforcement learning post-training to GR-3 for dexterous long-horizon tasks.', sources: [P('§1')] }],
+  links: { paper: 'https://arxiv.org/abs/2512.01801' },
+  lastVerified: '2026-11-28',
+})

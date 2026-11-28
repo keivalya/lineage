@@ -53,7 +53,7 @@ export default defineModel({
   facets: {
     class: { primary: 'vla', also: [] },
     actionRep: reported({ primary: 'flow-matching', also: [] }, P('§IV', 'uses conditional flow matching [28, 32] to model the continuous distribution of actions')),
-    backbone: reported({ family: 'vlm', name: 'PaliGemma 3B' }, P('§IV', 'in practice we use PaliGemma [5] as our base model')),
+    backbone: reported({ family: 'vlm', name: 'PaliGemma 3B', ref: 'paligemma-3b' }, P('§IV', 'in practice we use PaliGemma [5] as our base model')),
     control: reported('single-system', P('App. A-B', 'is implemented as a single transformer with two sets of weights')),
     reasoning: reported([], P('§V-B', 'we can use a high-level VLM to make these semantic inferences'), {
       note: 'Subtask decomposition comes from a separate high-level VLM in some experiments (π0-HL), not from π0 itself.',

@@ -20,7 +20,7 @@ export default defineModel({
   facets: {
     class: { primary: 'vla', also: [] },
     actionRep: reported({ primary: 'discrete-bins', also: [] }, P('§3.2', 'are discretized into 256 bins uniformly')),
-    backbone: reported({ family: 'vlm', name: 'PaLI-X 55B' }, P('§4', 'RT-2-PaLI-X is built from 5B and 55B PaLI-X')),
+    backbone: reported({ family: 'vlm', name: 'PaLI-X 55B', ref: 'pali-x-55b' }, P('§4', 'RT-2-PaLI-X is built from 5B and 55B PaLI-X')),
     control: reported('single-system', P('Abstract', 'a single end-to-end trained model')),
     reasoning: reported([], P('§4.4', 'we fine-tune a variant of RT-2 with PaLM-E'), {
       note: 'Chain-of-thought planning was shown only for a further fine-tuned RT-2-PaLM-E variant, not for RT-2-PaLI-X.',

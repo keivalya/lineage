@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import styles from './Header.module.css'
 import { SearchPill } from './SearchPill'
-import { ThemeToggle } from './ThemeToggle'
 
-/** The only chrome: wordmark, search pill, theme toggle. No nav bar. */
+/** Minimal chrome: wordmark and search pill. No nav bar. */
 export function Header() {
   return (
     <header className={styles.header}>
@@ -12,7 +11,6 @@ export function Header() {
       </Link>
       <div className={styles.tools}>
         <SearchPill />
-        <ThemeToggle />
       </div>
     </header>
   )

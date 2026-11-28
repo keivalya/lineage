@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import {
+  BackboneFamily,
   BenchmarkKind,
   ChangeKind,
   DatasetAccess,
@@ -206,6 +207,31 @@ export const Method = z
   })
   .strict()
 
+// ── foundations (upstream LLMs, VLMs, vision encoders, video models) ─
+export const FoundationParent = z
+  .object({
+    parent: Id,
+    relation: z.enum(['component', 'successor', 'variant', 'built-on']),
+    sources: z.array(SourceRef).min(1),
+  })
+  .strict()
+
+export const Foundation = z
+  .object({
+    id: Id,
+    name: z.string().min(1),
+    aliases: z.array(z.string().min(1)),
+    org: z.array(Id).min(1),
+    date: factOf(IsoDate),
+    family: BackboneFamily,
+    params: factOf(z.number().positive()).optional(),
+    summary: plainText(30),
+    parents: z.array(FoundationParent).optional(),
+    links: Links,
+    lastVerified: FullDate,
+  })
+  .strict()
+
 // ── field-level structure ───────────────────────────────────────────
 export const Lineage = z
   .object({
@@ -265,6 +291,8 @@ export type Concept = z.infer<typeof Concept>
 export type RLSpec = z.infer<typeof RLSpec>
 export type Links = z.infer<typeof Links>
 export type Method = z.infer<typeof Method>
+export type FoundationParent = z.infer<typeof FoundationParent>
+export type Foundation = z.infer<typeof Foundation>
 export type Lineage = z.infer<typeof Lineage>
 export type Lane = z.infer<typeof Lane>
 export type Annotation = z.infer<typeof Annotation>

@@ -58,3 +58,6 @@ One line per judgment call. Newest at the bottom. Format: date | decision | reas
 | 2026-11-28 | Web data that reaches a model only through its VLM's own pretraining is a note on the `vlm` component, not a mixture item | GR00T N1 lists no web data in its mixture table |
 | 2026-11-28 | One `dreamzero` entry covers both released checkpoints (AgiBot, DROID) as two pretrain stages | Same architecture and action head; the size class doesn't differ |
 | 2026-11-28 | Known limitation: diff treats datasets folded into a parent dataset (`includes`) as dropped | Fix in Phase 3, when diff gains a catalog-aware mode |
+| 2026-11-28 | Compute one union architecture layout for each lineage at build time | Shared component ids keep the same coordinates as the generation changes; added, changed and removed states use the diff palette |
+| 2026-11-28 | Frontier results share protocol, metric, setting and condition values before they share an axis | A common benchmark name alone does not make two reported scores comparable |
+| 2026-11-28 | Comparison diagrams use the largest selected layout as a shared view box | Component sizes stay comparable across models with different architecture widths |

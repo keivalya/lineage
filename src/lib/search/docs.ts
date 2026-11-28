@@ -263,7 +263,7 @@ export function buildSearchData(site: SiteData): SearchData {
       id: l.id,
       type: 'lineage',
       name: l.label,
-      url: `/m/${l.spine.at(-1)}/#lineage`,
+      url: `/evolve/${l.id}/`,
       aliases: [l.name, `${l.name} lineage`, `${l.name} models`],
       sub: members.join(', '),
       summary: `${l.spine.length} ${l.spine.length === 1 ? 'generation' : 'generations'} so far: ${members.join(', ')}.`,

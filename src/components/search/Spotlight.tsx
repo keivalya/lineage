@@ -44,7 +44,7 @@ export default function Spotlight({ initialQuery, onClose }: { initialQuery: str
   else {
     if (answer) {
       if (answer.kind === 'fact') rows.push({ label: `${answer.model.name} · ${answer.label}: ${answer.fact.text}`, sub: answer.fact.source, sourceUrl: answer.fact.sourceUrl, url: answer.url, doc: answer.model })
-      else if (answer.kind === 'compare') rows.push({ label: `${answer.a.name} vs ${answer.b.name}`, sub: answer.items.join(' · ') })
+      else if (answer.kind === 'compare') rows.push({ label: `${answer.a.name} vs ${answer.b.name}`, sub: answer.items.join(' · '), url: `/compare/?m=${answer.a.id},${answer.b.id}` })
       else rows.push({ label: answer.title, sub: answer.models.map((m) => m.name).join(', '), url: answer.models[0]?.url })
     }
     results.forEach((doc) => rows.push({ label: doc.name, sub: doc.sub, url: doc.url, doc }))

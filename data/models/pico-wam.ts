@@ -54,7 +54,10 @@ export default defineModel({
       { from: 'planner', to: 'out:action-chunk', carries: 'action-chunk' },
     ],
     systems: [],
-    totalParams: undisclosed({ checked: [C('README: How pico-WAM is built')], note: 'Layer widths are given (128-d latent, 512-unit policy layers) but not a parameter count.' }),
+    totalParams: undisclosed({
+      checked: [P('§3'), P('App. A'), C('README: How pico-WAM is built'), C('docs/'), C('experiments/ and reproduction/analysis/ reports')],
+      note: 'Layer widths are given (128-d latent, 512-unit policy layers) but not a parameter count. scripts/train.py and followup/architecture.py compute one at run time, but no archived report records it.',
+    }),
   },
   io: {
     inputs: [
@@ -72,8 +75,17 @@ export default defineModel({
     ],
   },
   inference: {
-    chunk: reported(8, C('README: component table: Policy', 'Predict a chunk of eight 2-D actions')),
-    executeSteps: reported(4, C('README: How pico-WAM is built', 'executes four actions from each eight-action chunk')),
+    chunk: reported(8, [
+      P('Fig. 2', 'Reactive control executes four actions from each eight-action chunk'),
+      C('README: component table: Policy', 'Predict a chunk of eight 2-D actions'),
+    ]),
+    executeSteps: reported(4, [
+      P('Fig. 2', 'Reactive control executes four actions from each eight-action chunk'),
+      C('README: How pico-WAM is built', 'executes four actions from each eight-action chunk'),
+    ]),
+    controlHz: reported(10, [C('envs/pusht_env.py: CONTROL_HZ', 'SIM_HZ, CONTROL_HZ = 100, 10'), P('§4.1', 'provide 25,444 transitions at 10 Hz')], {
+      note: 'Simulated Push-T: each action moves a PD target that is held for ten 100 Hz physics substeps (envs/pusht_env.py: step).',
+    }),
     denoiseSteps: na(),
     planning: reported(
       { kind: 'sample-and-rank', scorer: 'world-model' },

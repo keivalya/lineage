@@ -1,12 +1,12 @@
 import { defineModel, reported, src } from '@/schema/define'
 
-const P = (locator: string) => src('ye2026gigaworldpolicy', locator)
+const P = (locator: string, quote?: string) => src('ye2026gigaworldpolicy', locator, quote)
 
 export default defineModel({
   id: 'gigaworld-policy',
   name: 'GigaWorld-Policy',
   aliases: ['GigaWorld Policy'],
-  org: ['tsinghua'],
+  org: ['gigaai'],
   date: reported('2026-03-18', P('arXiv v1')),
   tier: 'C',
   facets: {
@@ -16,6 +16,22 @@ export default defineModel({
   },
   summary: 'Action-centered causal world-action model predicting action and future-image tokens with optional video generation at inference.',
   lineage: [{ parent: 'dreamzero', relation: 'inspired-by', delta: 'Makes future video generation optional at inference for faster action-centered world modeling.', sources: [P('§2')] }],
-  links: { paper: 'https://arxiv.org/abs/2603.17240' },
+  architecture: {
+    components: [],
+    edges: [],
+    systems: [],
+    totalParams: reported(5e9, P('§3.2', 'adapts a 5B-parameter diffusion Transformer'), {
+      asReported: '5B',
+      confidence: 'medium',
+      note: 'The paper sizes the Wan2.2 backbone that the model adapts; it gives no separate count for the action and state projections.',
+    }),
+  },
+  inference: {
+    chunk: reported(48, P('§4', 'We set the action chunk length to p=48')),
+  },
+  links: {
+    paper: 'https://arxiv.org/abs/2603.17240',
+    code: 'https://github.com/open-gigaai/giga-world-policy',
+  },
   lastVerified: '2026-11-28',
 })

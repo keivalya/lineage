@@ -332,6 +332,7 @@ export class LineageScene {
   private h = 1
   private start = performance.now()
   private lastNow = performance.now()
+  private maxRadial = 2.5
   private dirty = true
   private v = new THREE.Vector3()
   private disposed = false
@@ -378,6 +379,13 @@ export class LineageScene {
     // Nodes.
     const nodes = [...layout.nodes.values()]
     nodes.forEach((n, i) => this.nodeIndex.set(n.id, i))
+    this.maxRadial = Math.max(
+      1.8,
+      ...nodes.map((n) => {
+        const [, cy, cz] = trunkAt(n.pos[0])
+        return Math.hypot(n.pos[1] - cy, n.pos[2] - cz)
+      }),
+    )
     this.targetNodeState = new Float32Array(nodes.length)
     this.currentNodeState = new Float32Array(nodes.length)
     this.nodeGeo = pointsGeometry(
@@ -467,10 +475,21 @@ export class LineageScene {
     return !!this.tween && this.tween.dur > 3000
   }
 
+  private get isPortrait(): boolean {
+    return this.w / this.h < 1.1
+  }
+
   private camPosition(c: CamState, t: number): THREE.Vector3 {
     const d = this.opts.reducedMotion ? 0 : this.drift
     const yaw = c.yaw + d * 0.06 * Math.sin(t * 0.11) + this.pointer.sx * 0.035
     const pitch = c.pitch + d * 0.03 * Math.sin(t * 0.13 + 1) + this.pointer.sy * 0.022
+    if (this.isPortrait) {
+      return new THREE.Vector3(
+        c.target[0] + c.radius * Math.sin(yaw),
+        c.target[1] + c.radius * Math.cos(yaw) * Math.sin(pitch),
+        c.target[2] + c.radius * Math.cos(yaw) * Math.cos(pitch),
+      )
+    }
     return new THREE.Vector3(
       c.target[0] + c.radius * Math.sin(yaw) * Math.cos(pitch),
       c.target[1] + c.radius * Math.sin(pitch),
@@ -507,8 +526,13 @@ export class LineageScene {
     this.modernFocus = false
     this.interact()
     this.tween = null
-    this.cam.yaw -= dx * 0.005
-    this.cam.pitch = clamp(this.cam.pitch + dy * 0.004, -0.95, 0.95)
+    if (this.isPortrait) {
+      this.cam.pitch -= dx * 0.006
+      this.cam.yaw = clamp(this.cam.yaw - dy * 0.0045, -0.95, 0.95)
+    } else {
+      this.cam.yaw -= dx * 0.005
+      this.cam.pitch = clamp(this.cam.pitch + dy * 0.004, -0.95, 0.95)
+    }
   }
 
   pan(dx: number, dy: number) {
@@ -519,11 +543,20 @@ export class LineageScene {
     const right = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0)
     const up = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 1)
     const [lo, hi] = this.layout.span
-    this.cam.target = [
-      clamp(this.cam.target[0] - right.x * dx * k + up.x * dy * k, lo - 10, hi + 10),
-      this.cam.target[1] - right.y * dx * k + up.y * dy * k,
-      this.cam.target[2] - right.z * dx * k + up.z * dy * k,
-    ]
+    const nx = clamp(this.cam.target[0] - right.x * dx * k + up.x * dy * k, lo - 1.6, hi + 1.6)
+    let ny = this.cam.target[1] - right.y * dx * k + up.y * dy * k
+    let nz = this.cam.target[2] - right.z * dx * k + up.z * dy * k
+    const [, cy, cz] = trunkAt(nx)
+    const dyTrunk = ny - cy
+    const dzTrunk = nz - cz
+    const radial = Math.hypot(dyTrunk, dzTrunk)
+    const limit = this.maxRadial + 0.6
+    if (radial > limit) {
+      const s = limit / radial
+      ny = cy + dyTrunk * s
+      nz = cz + dzTrunk * s
+    }
+    this.cam.target = [nx, ny, nz]
   }
 
   dolly(factor: number) {

@@ -67,6 +67,9 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
   const frames = useRef(0)
   const drag = useRef<{ id: number; x: number; y: number; moved: boolean; pan: boolean } | null>(null)
   const touches = useRef(new Map<number, { x: number; y: number }>())
+  const multiTouch = useRef(false)
+  const lastTap = useRef<{ time: number; x: number; y: number } | null>(null)
+  const suppressClick = useRef(false)
 
   const { nodeById, incoming, outgoing, degrees, order } = useMemo(() => {
     const byId = new Map(graph.nodes.map((n) => [n.id, n]))
@@ -199,6 +202,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
   if (mode === '2d') return <LineageTree2D graph={graph} />
 
   const choose = (id: string) => {
+    if (suppressClick.current) return
     setSelected(id)
     sceneRef.current?.flyTo(id)
   }
@@ -240,7 +244,15 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.target instanceof Element && e.target.closest('button, a, aside') || (e.pointerType !== 'touch' && e.target instanceof Element && e.target.closest('[data-node]'))) return
-    touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (e.pointerType === 'touch') {
+      touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (touches.current.size >= 2) {
+        multiTouch.current = true
+        lastTap.current = null
+        if (drag.current) drag.current.moved = true
+        return
+      }
+    }
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, pan: e.shiftKey || e.button === 2 }
     if (e.pointerType !== 'touch') e.currentTarget.setPointerCapture(e.pointerId)
   }
@@ -254,6 +266,11 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
       const before = [...t.values()]
       t.set(e.pointerId, { x: e.clientX, y: e.clientY })
       const after = [...t.values()]
+      const midBeforeX = (before[0]!.x + before[1]!.x) * 0.5
+      const midBeforeY = (before[0]!.y + before[1]!.y) * 0.5
+      const midAfterX = (after[0]!.x + after[1]!.x) * 0.5
+      const midAfterY = (after[0]!.y + after[1]!.y) * 0.5
+      scene?.pan(midAfterX - midBeforeX, midAfterY - midBeforeY)
       const d0 = Math.hypot(before[0]!.x - before[1]!.x, before[0]!.y - before[1]!.y)
       const d1 = Math.hypot(after[0]!.x - after[1]!.x, after[0]!.y - after[1]!.y)
       if (d0 > 0 && d1 > 0) scene?.dolly(d0 / d1)
@@ -261,22 +278,44 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
       return
     }
     if (t.has(e.pointerId)) t.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (e.pointerType === 'touch' && multiTouch.current) return
     const d = drag.current
     if (!d || d.id !== e.pointerId) return
-    if (e.pointerType === 'touch' && !d.moved && Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) > 3) e.currentTarget.setPointerCapture(e.pointerId)
+    if (e.pointerType === 'touch' && !d.moved && Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) > 4) e.currentTarget.setPointerCapture(e.pointerId)
     const dx = e.clientX - d.x
     const dy = e.clientY - d.y
-    if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true
+    if (Math.abs(dx) + Math.abs(dy) > 4) d.moved = true
     d.x = e.clientX
     d.y = e.clientY
-    if (d.pan || e.pointerType === 'touch') scene?.pan(dx, dy)
+    if (d.pan) scene?.pan(dx, dy)
     else scene?.orbit(dx, dy)
   }
   const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const wasMulti = multiTouch.current
     touches.current.delete(e.pointerId)
+    if (touches.current.size === 0) multiTouch.current = false
     if (drag.current?.id === e.pointerId) {
-      if (!drag.current.moved) setSelected(null)
+      const moved = drag.current.moved
       drag.current = null
+      if (!moved && !wasMulti) {
+        if (e.pointerType === 'touch') {
+          const now = e.timeStamp
+          const prev = lastTap.current
+          if (prev && now - prev.time < 320 && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 40) {
+            lastTap.current = null
+            suppressClick.current = true
+            window.setTimeout(() => { suppressClick.current = false }, 350)
+            setSelected(null)
+            setHovered(null)
+            sceneRef.current?.reset()
+            return
+          }
+          lastTap.current = { time: now, x: e.clientX, y: e.clientY }
+          if (!(e.target instanceof Element && e.target.closest('[data-node]'))) setSelected(null)
+        } else {
+          setSelected(null)
+        }
+      }
     }
   }
 
@@ -296,7 +335,11 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         onPointerLeave={() => sceneRef.current?.setPointer(0, 0)}
-        onDoubleClick={() => sceneRef.current?.reset()}
+        onDoubleClick={() => {
+          setSelected(null)
+          setHovered(null)
+          sceneRef.current?.reset()
+        }}
         onContextMenu={(e) => e.preventDefault()}
       >
         <canvas

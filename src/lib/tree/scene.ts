@@ -49,7 +49,12 @@ const lin = (c: RGB): [number, number, number] => {
   return [col.r, col.g, col.b]
 }
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+const easeIntro = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+/** Responsive lift-off with a long, feathery deceleration (approx. cubic-bezier(0.22, 1, 0.36, 1)). */
+const easeGlide = (t: number) => {
+  const u = clamp(t, 0, 1)
+  return 1 - Math.pow(1 - u, 4) * (1 - 0.18 * u)
+}
 function hash(s: string): number {
   let h = 2166136261
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619)
@@ -128,7 +133,11 @@ void main() {
   vec3 p = position + aDrift.xyz * sin(uTime * uMotion * aDrift.w + position.x * 3.1);
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
-  float s = aSize * (aState > 1.5 ? 2.4 : aState > 0.5 ? 1.7 : aState < -0.5 ? 0.75 : 1.0);
+  float sDim = mix(0.76, 1.0, smoothstep(-1.0, 0.0, aState));
+  float sHov = mix(1.0, 1.65, smoothstep(0.0, 1.0, aState));
+  float sSel = mix(1.0, 1.42, smoothstep(1.0, 2.0, aState));
+  float breathe = 1.0 + 0.055 * smoothstep(1.3, 2.0, aState) * sin(uTime * uMotion * 2.4);
+  float s = aSize * sDim * sHov * sSel * breathe;
   gl_PointSize = s * uPixelRatio * (240.0 / max(0.5, -mv.z));
   vColor = aColor;
   vState = aState;
@@ -147,9 +156,9 @@ void main() {
   if (d > 1.0) discard;
   float core = smoothstep(0.2, 0.0, d);
   float glow = exp(-d * d * 6.0) * 0.6;
-  float flare = 0.0;
-  if (vState > 1.5) flare = (exp(-abs(c.x) * 70.0) + exp(-abs(c.y) * 70.0)) * (1.0 - d) * 0.9;
-  float dim = vState < -0.5 ? 0.22 : 1.0;
+  float selAmt = smoothstep(1.0, 2.0, vState);
+  float flare = (exp(-abs(c.x) * 64.0) + exp(-abs(c.y) * 64.0)) * (1.0 - d) * 0.88 * selAmt;
+  float dim = mix(0.22, 1.0, smoothstep(-1.0, 0.0, vState));
   vec3 col = mix(vColor.rgb, vec3(1.0), clamp(core + flare, 0.0, 1.0));
   gl_FragColor = vec4(col, (core + glow + flare) * vColor.a * dim * vFog);
 }
@@ -303,11 +312,17 @@ export class LineageScene {
   private sparkMat: THREE.ShaderMaterial
   private nodeGeo: THREE.BufferGeometry
   private highlight: THREE.LineSegments | null = null
+  private highlightSignature = ''
+  private targetFibreDim = 1
+  private targetTrunkDim = 1
+  private targetHighlightDim = 0
+  private targetNodeState: Float32Array
+  private currentNodeState: Float32Array
   private nodeIndex = new Map<string, number>()
   private projected = new Map<string, Projected>()
   private years: { year: number; x: number; y: number; visible: boolean }[]
   private cam: CamState
-  private tween: { from: CamState; to: CamState; start: number; dur: number } | null = null
+  private tween: { from: CamState; to: CamState; start: number; dur: number; arc: number; kind: 'intro' | 'glide'; awaitingFirstFrame?: boolean } | null = null
   private pointer = { x: 0, y: 0, sx: 0, sy: 0 }
   /** true while a model is hovered: the camera holds still so the target doesn't slide away */
   private hold = false
@@ -316,6 +331,7 @@ export class LineageScene {
   private w = 1
   private h = 1
   private start = performance.now()
+  private lastNow = performance.now()
   private dirty = true
   private v = new THREE.Vector3()
   private disposed = false
@@ -362,6 +378,8 @@ export class LineageScene {
     // Nodes.
     const nodes = [...layout.nodes.values()]
     nodes.forEach((n, i) => this.nodeIndex.set(n.id, i))
+    this.targetNodeState = new Float32Array(nodes.length)
+    this.currentNodeState = new Float32Array(nodes.length)
     this.nodeGeo = pointsGeometry(
       nodes.map((n) => ({
         p: n.pos,
@@ -460,12 +478,20 @@ export class LineageScene {
     )
   }
 
-  private go(to: CamState, dur: number) {
+  private go(to: CamState, dur: number, arc = 0, kind: 'intro' | 'glide' = 'glide') {
     if (this.opts.reducedMotion || dur <= 0) {
       this.cam = to
       this.tween = null
     } else {
-      this.tween = { from: { ...this.cam, target: [...this.cam.target] as V3 }, to, start: performance.now(), dur: dur * 1000 }
+      this.tween = {
+        from: { ...this.cam, target: [...this.cam.target] as V3 },
+        to,
+        start: performance.now(),
+        dur: dur * 1000,
+        arc,
+        kind,
+        awaitingFirstFrame: true,
+      }
     }
     this.dirty = true
   }
@@ -519,34 +545,61 @@ export class LineageScene {
     const n = this.layout.nodes.get(id)
     if (!n) return
     this.interact()
-    this.go({ target: [...n.pos] as V3, radius: Math.min(this.cam.radius, 5.6), yaw: this.cam.yaw, pitch: this.cam.pitch }, 1.4)
+    const dist = Math.hypot(n.pos[0] - this.cam.target[0], n.pos[1] - this.cam.target[1], n.pos[2] - this.cam.target[2])
+    const targetRadius = Math.min(this.cam.radius, 5.4)
+    const maxRadius = this.overview(this.w / this.h).radius
+    const arc = Math.min(maxRadius - Math.max(this.cam.radius, targetRadius), Math.max(0, (dist - 2.2) * 0.16))
+    const dur = clamp(0.85 + dist * 0.045, 0.85, 1.45)
+    this.go({ target: [...n.pos] as V3, radius: targetRadius, yaw: this.cam.yaw, pitch: this.cam.pitch }, dur, arc, 'glide')
   }
 
   reset() {
     this.modernFocus = true
     this.interact()
-    this.go(this.overview(this.w / this.h), 1.3)
+    this.go(this.overview(this.w / this.h), 1.25, 0, 'glide')
   }
 
   // ── state ──
   setHighlight(edgeKeys: Set<string> | null, nodeIds: Set<string> | null, hovered: string | null, selected: string | null) {
-    if (this.highlight) {
-      this.scene.remove(this.highlight)
-      this.highlight.geometry.dispose()
-      this.highlight = null
-    }
-    if (edgeKeys && edgeKeys.size) {
-      this.highlight = new THREE.LineSegments(fibreGeometry(this.layout.edges.filter((e) => edgeKeys.has(e.key)), 'highlight'), this.highlightMat)
-      this.scene.add(this.highlight)
+    const nextSig = edgeKeys && edgeKeys.size ? [...edgeKeys].sort().join('\0') : ''
+    if (nextSig !== this.highlightSignature) {
+      this.highlightSignature = nextSig
+      if (edgeKeys && edgeKeys.size) {
+        if (this.highlight) {
+          this.scene.remove(this.highlight)
+          this.highlight.geometry.dispose()
+          this.highlight = null
+        }
+        this.highlight = new THREE.LineSegments(fibreGeometry(this.layout.edges.filter((e) => edgeKeys.has(e.key)), 'highlight'), this.highlightMat)
+        this.scene.add(this.highlight)
+        this.highlightMat.uniforms.uDim!.value = this.opts.reducedMotion ? 1 : 0
+        this.targetHighlightDim = 1
+      } else {
+        this.targetHighlightDim = 0
+        if (this.opts.reducedMotion && this.highlight) {
+          this.scene.remove(this.highlight)
+          this.highlight.geometry.dispose()
+          this.highlight = null
+        }
+      }
     }
     const dimmed = nodeIds !== null
-    this.fibreMat.uniforms.uDim!.value = dimmed ? 0.2 : 1
-    this.trunkMat.uniforms.uDim!.value = dimmed ? 0.45 : 1
+    this.targetFibreDim = dimmed ? 0.18 : 1
+    this.targetTrunkDim = dimmed ? 0.42 : 1
+    if (this.opts.reducedMotion) {
+      this.fibreMat.uniforms.uDim!.value = this.targetFibreDim
+      this.trunkMat.uniforms.uDim!.value = this.targetTrunkDim
+    }
     const state = this.nodeGeo.getAttribute('aState') as THREE.BufferAttribute
     for (const [id, i] of this.nodeIndex) {
-      state.setX(i, id === selected ? 2 : id === hovered ? 1 : dimmed && !nodeIds!.has(id) ? -1 : 0)
+      const target = id === selected ? 2 : id === hovered ? 1 : dimmed && !nodeIds!.has(id) ? -1 : 0
+      this.targetNodeState[i] = target
+      if (this.opts.reducedMotion) {
+        this.currentNodeState[i] = target
+        state.setX(i, target)
+      }
     }
-    state.needsUpdate = true
+    if (this.opts.reducedMotion) state.needsUpdate = true
     this.hold = hovered !== null
     if (this.hold) {
       this.pointer.x = this.pointer.sx
@@ -577,7 +630,7 @@ export class LineageScene {
       const home = this.overview(this.w / this.h)
       if (first && this.opts.intro && !this.opts.reducedMotion) {
         this.cam = this.introStart()
-        this.tween = { from: this.introStart(), to: home, start: performance.now(), dur: 4400 }
+        this.tween = { from: this.introStart(), to: home, start: performance.now(), dur: 4400, arc: 0, kind: 'intro', awaitingFirstFrame: true }
         this.introAwaitingFirstFrame = true
       } else { this.cam = home; this.tween = null }
     }
@@ -588,27 +641,86 @@ export class LineageScene {
     if (this.disposed) return
     if (typeof document !== 'undefined' && (document.hidden || document.querySelector('dialog[open]'))) return
     const now = performance.now()
+    const dt = clamp((now - this.lastNow) / 1000, 0.001, 0.05)
+    this.lastNow = now
     const t = (now - this.start) / 1000
     const animating = !this.opts.reducedMotion
     if (!animating && !this.dirty && !this.tween) return
 
     const startingIntro = this.introAwaitingFirstFrame && this.introPlaying
-    if (startingIntro && this.tween) this.tween.start = now
+    if (this.tween?.awaitingFirstFrame) {
+      this.tween.start = now
+      this.tween.awaitingFirstFrame = false
+    }
     if (this.tween) {
-      const k = ease(clamp((now - this.tween.start) / this.tween.dur, 0, 1))
-      const { from, to } = this.tween
+      const raw = clamp((now - this.tween.start) / this.tween.dur, 0, 1)
+      const k = this.tween.kind === 'intro' ? easeIntro(raw) : easeGlide(raw)
+      const { from, to, arc } = this.tween
+      const maxRadius = this.overview(this.w / this.h).radius
+      const arcBoost = arc > 0 ? Math.sin(Math.PI * raw) * arc : 0
       this.cam = {
         target: [0, 1, 2].map((i) => from.target[i]! + (to.target[i]! - from.target[i]!) * k) as V3,
-        radius: from.radius + (to.radius - from.radius) * k,
+        radius: Math.min(maxRadius, from.radius + (to.radius - from.radius) * k + arcBoost),
         yaw: from.yaw + (to.yaw - from.yaw) * k,
         pitch: from.pitch + (to.pitch - from.pitch) * k,
       }
-      if (k >= 1) this.tween = null
+      if (raw >= 1) this.tween = null
     }
+
+    if (animating) {
+      const fadeAlpha = 1 - Math.exp(-7.5 * dt)
+      const hiAlpha = 1 - Math.exp(-6.5 * dt)
+      const nodeAlpha = 1 - Math.exp(-9.5 * dt)
+      const fDim = this.fibreMat.uniforms.uDim!.value as number
+      if (Math.abs(fDim - this.targetFibreDim) > 0.001) {
+        this.fibreMat.uniforms.uDim!.value = fDim + (this.targetFibreDim - fDim) * fadeAlpha
+      } else {
+        this.fibreMat.uniforms.uDim!.value = this.targetFibreDim
+      }
+      const tDim = this.trunkMat.uniforms.uDim!.value as number
+      if (Math.abs(tDim - this.targetTrunkDim) > 0.001) {
+        this.trunkMat.uniforms.uDim!.value = tDim + (this.targetTrunkDim - tDim) * fadeAlpha
+      } else {
+        this.trunkMat.uniforms.uDim!.value = this.targetTrunkDim
+      }
+      if (this.highlight) {
+        const hDim = this.highlightMat.uniforms.uDim!.value as number
+        if (Math.abs(hDim - this.targetHighlightDim) > 0.004) {
+          this.highlightMat.uniforms.uDim!.value = hDim + (this.targetHighlightDim - hDim) * hiAlpha
+        } else {
+          this.highlightMat.uniforms.uDim!.value = this.targetHighlightDim
+          if (this.targetHighlightDim === 0) {
+            this.scene.remove(this.highlight)
+            this.highlight.geometry.dispose()
+            this.highlight = null
+          }
+        }
+      }
+      const state = this.nodeGeo.getAttribute('aState') as THREE.BufferAttribute
+      let changed = false
+      for (let i = 0; i < this.targetNodeState.length; i++) {
+        const cur = this.currentNodeState[i]!
+        const tgt = this.targetNodeState[i]!
+        const diff = tgt - cur
+        if (Math.abs(diff) > 0.002) {
+          const next = cur + diff * nodeAlpha
+          this.currentNodeState[i] = next
+          state.setX(i, next)
+          changed = true
+        } else if (cur !== tgt) {
+          this.currentNodeState[i] = tgt
+          state.setX(i, tgt)
+          changed = true
+        }
+      }
+      if (changed) state.needsUpdate = true
+    }
+
     const driftGoal = now > this.idleUntil && !this.tween && !this.hold ? 1 : 0
-    this.drift += (driftGoal - this.drift) * (driftGoal ? 0.01 : 0.12)
-    this.pointer.sx += (this.pointer.x - this.pointer.sx) * 0.04
-    this.pointer.sy += (this.pointer.y - this.pointer.sy) * 0.04
+    this.drift += (driftGoal - this.drift) * (1 - Math.exp(-(driftGoal ? 0.65 : 7.5) * dt))
+    const ptrAlpha = 1 - Math.exp(-3.2 * dt)
+    this.pointer.sx += (this.pointer.x - this.pointer.sx) * ptrAlpha
+    this.pointer.sy += (this.pointer.y - this.pointer.sy) * ptrAlpha
 
     this.camera.position.copy(this.camPosition(this.cam, t))
     this.camera.lookAt(this.cam.target[0], this.cam.target[1], this.cam.target[2])

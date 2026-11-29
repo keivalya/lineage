@@ -86,6 +86,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
   // Keep the per-frame overlay writer's view of the selection current.
   useEffect(() => {
     live.current = { selected, hovered, connected: traced?.nodes ?? new Set() }
+    frames.current = 0
     const keys = traced ? new Set([...traced.edges].map((e) => edgeKey(e.from, e.to, e.relation))) : null
     sceneRef.current?.setHighlight(keys, traced?.nodes ?? null, hovered, selected)
   }, [traced, hovered, selected, ready])
@@ -348,6 +349,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
                 onKeyDown={(e) => onNodeKey(e, i)}
               >
                 <circle r={14} className={styles.hit} />
+                {isSel && <circle r={11} className={styles.ringRipple} />}
                 <circle r={9} className={styles.ring} />
                 <text
                   ref={(el) => {
@@ -372,7 +374,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
       )}
 
       {selectedNode && (
-        <aside className={styles.card} aria-live="polite" aria-label={`Details for ${selectedNode.name}`}>
+        <aside key={selectedNode.id} className={styles.card} aria-live="polite" aria-label={`Details for ${selectedNode.name}`}>
           <div className={styles.cardHead}>
             <div>
               <strong>{selectedNode.name}</strong>

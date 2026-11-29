@@ -232,16 +232,16 @@
   .touchHint { display: inline; }
   .card { bottom: calc(18px + env(safe-area-inset-bottom)); max-height: 38dvh; border-radius: 18px; }
   .close { min-width: 44px; min-height: 44px; margin-top: -8px; margin-right: -8px; }
-  .nodeJump, .cardLinks a { min-height: 44px; display: inline-flex; align-items: center; }
+  .cardLinks a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 
-.relationships { display: grid; gap: 4px; }
-.relItem { flex-wrap: wrap; }
-.descendants summary { cursor: pointer; min-height: 44px; display: list-item; align-content: center; color: #d4e3f7; }
-.descendants summary span { color: #b8c9e4; }
+.relationships { display: grid; gap: 6px; }
+.relLine { margin: 0; color: #b8c9e4; line-height: 1.5; }
+.relVerb { color: #9db2d1; }
+.card .relLink { color: #e8f0fa; text-decoration: underline; text-decoration-color: rgba(142, 184, 240, 0.45); text-underline-offset: 3px; }
+.card .relLink:hover { color: #ffffff; text-decoration-color: #ffffff; }
 .node:focus-visible .ring { opacity: 1; stroke: #fff; stroke-width: 3px; }
 .node:focus-visible .label, .node:focus-visible .foundationLabel { fill: white; }
 .hint { color: #b8c9e4; }
-.sourceLink { display: inline-flex; align-items: center; min-height: 44px; }
-.close, .nodeJump, .cardLinks a { min-height: 44px; }
+.close, .cardLinks a { min-height: 44px; }
 .historySummary { margin: 0; color: #c5d4e8; line-height: 1.55; }

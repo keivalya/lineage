@@ -7,7 +7,7 @@ import { computeDegrees, placeLabels, type ProjectedPoint } from '@/lib/tree/lab
 import { renderTree, sizeSurfaces, type Surfaces, type View } from '@/lib/tree/render'
 import { layoutStrands, LAYOUT_H, LAYOUT_W } from '@/lib/tree/strands'
 import styles from './lineage-tree.module.css'
-import { Relationships } from './Relationships'
+import { formatMonthYear, Relationships } from './Relationships'
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
 const KIND_LABEL: Record<TreeNode['kind'], string> = {
@@ -364,7 +364,7 @@ export function LineageTree2D({ graph }: { graph: TreeGraph }) {
               <strong>{selectedNode.name}</strong>
               <span className={styles.meta}>
                 <span>{selectedNode.kind === 'foundation' ? `${selectedNode.historical ? 'Historical work' : 'Foundation model'}${selectedNode.family ? `, ${selectedNode.family}` : ''}` : KIND_LABEL[selectedNode.kind] === 'vla' ? 'VLA' : KIND_LABEL[selectedNode.kind]}</span>
-                {selectedNode.date && <span>{selectedNode.date.slice(0, 7)}</span>}
+                {selectedNode.date && <span>{formatMonthYear(selectedNode.date)}</span>}
               </span>
             </div>
             <button type="button" className={styles.close} onClick={() => setSelected(null)} aria-label="Clear selection">

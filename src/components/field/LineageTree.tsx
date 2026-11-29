@@ -366,12 +366,6 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
           })}
         </svg>
       </div>
-      {!selectedNode && (
-        <p className={styles.hint} aria-hidden="true">
-          <span className={styles.desktopHint}>Drag to orbit, shift-drag to pan, scroll to zoom, Space to reset</span>
-          <span className={styles.touchHint}>Drag to pan · Pinch to zoom · Tap a model</span>
-        </p>
-      )}
 
       {selectedNode && (
         <aside key={selectedNode.id} className={styles.card} aria-live="polite" aria-label={`Details for ${selectedNode.name}`}>

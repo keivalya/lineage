@@ -1,0 +1,257 @@
+{
+  "reel_id": "decision-transformer",
+  "lineage_id": "decision-transformer",
+  "title": "The reward you ask for",
+  "archetype": "mechanism-discovery",
+  "paper": {
+    "source_id": "chen2021decisiontransformer",
+    "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+    "authors": [
+      "Lili Chen",
+      "Kevin Lu",
+      "Aravind Rajeswaran",
+      "Kimin Lee",
+      "Aditya Grover",
+      "Michael Laskin",
+      "Pieter Abbeel",
+      "Aravind Srinivas",
+      "Igor Mordatch"
+    ],
+    "venue": "arXiv",
+    "year": 2021,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2106.01345",
+      "https://sites.google.com/berkeley.edu/decision-transformer",
+      "https://github.com/kzl/decision-transformer"
+    ]
+  },
+  "central_thesis": "Decision Transformer turns reinforcement learning into sequence modeling: each step of each run is labeled with the reward still to come, the run is read as a sentence of return, state and action, and the model predicts the next action; asking for a high return at the start makes it produce behavior that earns it, without a value function or a policy gradient.",
+  "one_sentence": "Decision Transformer never learns which action is best; it learns which actions led to which returns, and the return becomes the prompt that asks for the behavior.",
+  "key_finding": {
+    "text": "Trained on 10,000 random-action trajectories, Decision Transformer succeeds in Key-to-Door 94.6% of the time, against 13.3% for CQL, 1.6% for behavior cloning on all data and 3.1% for a random policy; %BC trained only on successful episodes reaches 95.1%.",
+    "evaluation_context": "Grid world with three phases (key room, empty room, door room) and a single binary reward at the door, a variant of Mesnard et al.; trained on 10,000 trajectories of random actions; author-reported in Table 6 (p. 9) with no seed count or spread.",
+    "claim_id": "c12"
+  },
+  "material_limitation": "On the task shown, cloning only the successful runs does as well as Decision Transformer (95.1% vs 94.6%), so with one binary reward, conditioning on success works much like filtering the data by outcome (c14). Elsewhere it is competitive rather than dominant: CQL scores higher on 5 of 12 Gym datasets (c17) and on 2 of 4 Atari games, where the paper calls it competitive in 3 of 4 (c21). The desired return is chosen by hand per environment (c23), and the method conditions on deterministic returns, leaving stochastic settings to future work (c22).",
+  "duration_seconds": 29.5,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "credit-assignment",
+    "grid-world",
+    "mechanism-discovery",
+    "offline-rl",
+    "return-conditioning",
+    "sequence-modeling",
+    "sparse-reward",
+    "transformer"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 22273941,
+      "sha256": "b4921fb74cbede2f47241e304abb636d14c526940269fea30fe6418c728da9a9",
+      "site": null,
+      "release": "decision-transformer--master-b4921fb7.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 2452840,
+      "sha256": "0b6907534a6c3467ac74f0adc1c73faab34fda1dc1f0396ca6f1551c7da6f89f",
+      "site": "/reels/decision-transformer/web-0b690753.mp4",
+      "release": "decision-transformer--web-0b690753.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 101352,
+      "sha256": "8566dec8308ff91c2e84ce150661f4f11a40132f8c19622e52b6af88855fb522",
+      "site": "/reels/decision-transformer/poster-8566dec8.jpg",
+      "release": "decision-transformer--poster-8566dec8.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 801,
+      "sha256": "afcec189f2a54872368fcb904970b0d21a33f0e4fdef94a8fa89dfdcc3ea87dd",
+      "site": "/reels/decision-transformer/captions-afcec189.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 793,
+      "sha256": "0a695c4bf5f17618136d90ac096a9da2d507b0f4c0782fc50eba498394111d67",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "It learned this from ten thousand random runs. Reward comes only at the door. Value learning passes it back, step by step. Decision Transformer tags every step with the reward to come, and reads each run like a sentence. Ask for success, and it predicts the next action. Success: 94.6%. TD learning: 13%. Cloning only successes matched it. Reward isn't what it maximizes. It's what you ask for.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T12:29:23+00:00",
+    "storyboard_sha256": "53db8d694772614ebcc92e4a49b59ef695b93de6550162493e7fb83b370664bc",
+    "video_sha256": "b4921fb74cbede2f47241e304abb636d14c526940269fea30fe6418c728da9a9"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 90,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.50s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.50s, plan 29.50s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.50s, video 29.50s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.2 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.3 dB vs music -29.4 dB before ducking (8.1 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 12 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 1.54% over 118 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.994; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "23.14% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/decision-transformer/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/decision-transformer/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "12 cues, last ends 28.95s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "12 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/decision-transformer/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/decision-transformer/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.50s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "2.45 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "101 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/decision-transformer/out/contact_sheet.png"
+      }
+    ]
+  }
+}

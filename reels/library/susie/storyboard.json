@@ -1,0 +1,406 @@
+{
+  "reel_id": "susie",
+  "lineage_id": "susie",
+  "paper_id": "black2023susie",
+  "paper_version": "arXiv v1",
+  "title": "One picture ahead",
+  "duration_seconds": 29.0,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that a robot can plan with an image editor: the instruction becomes an edit of the current camera picture into one a few steps in the future, and a policy that never reads a word only has to reach that picture, which guided a hard grasp far better than handing the same kind of policy a real photo of the finished task.",
+  "instead_of": "Instead of training a policy to read the instruction, or steering it toward a picture of the finished task, the researchers fine-tune an Internet-pretrained image-editing diffusion model on robot and human videos to imagine the scene a few steps ahead, and train a goal-reaching policy that sees only images, on robot data, to reach it, sampling a new picture every 20 steps, which let a WidowX arm put a hard-to-grasp pepper in a pot or bowl, in a scene with an unseen background, in 10 of 20 trials, where a policy given the real final photo succeeded in 1.",
+  "central_thesis": "SuSIE splits a task between two models that meet in a picture: an Internet-pretrained image editor, tuned on robot and human videos, imagines the scene a few steps ahead, and a goal-reaching policy that never reads the words drives the robot to that picture; then it imagines again. A near imagined picture guided the grasp better than the real finished one.",
+  "learning_objective": "A viewer can explain how SuSIE turns an instruction into a near-future picture that a word-blind policy reaches, why the loop repeats, and why a near picture is easier to follow than a photo of the finished task.",
+  "narrative_archetype": "mechanism-discovery",
+  "hook_candidates": [
+    {
+      "text": "Put the pepper in the bowl. This picture hasn't happened yet.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. The second pane on screen is a hypothetical future observation (c3), so the line is literally true, and muted it is still a scene and its ghost. The core explains the ghost and the implication returns to it."
+    },
+    {
+      "text": "This robot plans by editing photos.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "True (c1, c5) and the paper's own intuition, but abstract on a muted first frame; kept as the idea the core shows."
+    },
+    {
+      "text": "Show a robot the finished picture, and it still fumbles the grasp.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 4,
+        "specificity": 4,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "True for Oracle GCBC with the pepper in Scene B (c24, c25), but not in Scenes A and C (c26, c27). Used as the problem beat, where the evidence chart can show all three scenes."
+    },
+    {
+      "text": "The part of this robot that moves has never read a word.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "True (c9, c10), but hard to picture and it hides the near-future idea."
+    },
+    {
+      "text": "Asked to put a pepper in a bowl, an image editor draws the next second.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 2
+      },
+      "resolved_by_reel": true,
+      "note": "Rejected: the paper gives 11 to 14 steps, not a time (c7)."
+    },
+    {
+      "text": "One picture ahead beats a photo of the finish.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Holds on scene averages in Table 3, not on every task (c29); better as the evidence than as a slogan."
+    }
+  ],
+  "selected_hook": "Put the pepper in the bowl. This picture hasn't happened yet.",
+  "narration": "Put the pepper in the bowl. This picture hasn't happened yet. Shown the finished scene, a policy still fumbles the grasp. SuSIE fine-tunes a web-pretrained image editor, on robot and human videos, to imagine a few steps ahead. A policy that never reads words reaches that picture. Then, it imagines again. Real robot, pepper tasks: finished photo, one in twenty. Imagined pictures, ten. Its only plan is the next picture.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.5,
+      "narration": "Put the pepper in the bowl. This picture hasn't happened yet.",
+      "caption_cues": [
+        "Put the pepper in the bowl.",
+        "This picture hasn't happened yet."
+      ],
+      "honesty": "illustration",
+      "visual_description": "Frame 0 is also the last frame. In the dark, a corridor of time runs up and away from the viewer. At the front stands the present: a square camera picture drawn in fine solid lines, an arm reaching in from the top, a coral bell pepper on a faint blue table grid, an orange pot on the left and a ceramic bowl on the right. A little further up the corridor floats a second square, the same scene drawn in fine dots, but the gripper has come down and opened around the pepper. A dashed ember thread runs from the real gripper to the dotted one. The instruction sits under the header in quotes. On 'This picture hasn't happened yet' the dotted picture brightens and its dots shimmer.",
+      "visual_elements": [
+        "present picture (solid line art)",
+        "imagined picture (stipple)",
+        "time corridor",
+        "gripper-to-ghost thread",
+        "instruction label"
+      ],
+      "animation_sequence": [
+        "frame 0 is the closing frame: present picture, imagined picture one step up the corridor, thread",
+        "slow periodic drift of the camera",
+        "the imagined picture brightens and shimmers on the second cue"
+      ],
+      "on_screen_text": [
+        "“put the pepper in the bowl”"
+      ],
+      "claim_ids": [
+        "c3",
+        "c20"
+      ],
+      "viewer_question": "What is the dotted picture, and why is the robot in it already at the pepper?",
+      "viewer_understanding": "The robot is looking at a picture of a moment that has not happened yet."
+    },
+    {
+      "id": "problem",
+      "start": 3.5,
+      "end": 7.4,
+      "narration": "Shown the finished scene, a policy still fumbles the grasp.",
+      "caption_cues": [
+        "Shown the finished scene,",
+        "a policy still fumbles the grasp."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The dotted picture dissolves back into noise. Far up the corridor a different square settles: the finished scene, drawn in solid lines, the pepper inside the bowl. A long dashed thread stretches from the real gripper all the way to it. The gripper sets off toward the pepper, closes on its edge, and the pepper slips out sideways and rocks to rest; the fingers close on air and the thread flickers. The finished picture says where things end up, not how to grip them.",
+      "visual_elements": [
+        "far picture of the finished task (solid, dim)",
+        "long thread to the final goal",
+        "gripper reach",
+        "pepper slipping"
+      ],
+      "animation_sequence": [
+        "the imagined picture dissolves",
+        "the finished-task picture settles far up the corridor; the camera eases back to hold it",
+        "the gripper reaches, closes, the pepper slips away; the thread flickers"
+      ],
+      "on_screen_text": [
+        "Real photo of the finished task"
+      ],
+      "claim_ids": [
+        "c22",
+        "c24",
+        "c21"
+      ],
+      "viewer_question": "If the robot knows exactly what done looks like, why does it miss?",
+      "viewer_understanding": "A picture of the end says where things finish, not how to make the grasp in between."
+    },
+    {
+      "id": "core",
+      "start": 7.4,
+      "end": 19.2,
+      "narration": "SuSIE fine-tunes a web-pretrained image editor, on robot and human videos, to imagine a few steps ahead. A policy that never reads words reaches that picture. Then, it imagines again.",
+      "caption_cues": [
+        "SuSIE fine-tunes a web-pretrained image editor,",
+        "on robot and human videos,",
+        "to imagine a few steps ahead.",
+        "A policy that never reads words reaches that picture.",
+        "Then, it imagines again."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The far picture fades. Deep behind the corridor a field of thousands of tiny lavender frames lights up: the web-scale pretraining the editor starts from. Short strips of frames, some marked with a gripper and some with a hand, stream out of the field toward the slot just ahead of the present: robot and human videos. A ghost copy of the present lifts off, slides one step up the corridor and dissolves into lavender noise, while fine filaments run in from the quoted instruction; the noise condenses, dot by dot, into the edited picture: the gripper down and open around the pepper. The thread draws taut between the real gripper and the dotted one, and the gripper follows it until the two coincide; the dotted picture slides forward into the present and turns solid. Then again, faster: a picture with the pepper gripped and lifted, reached; a picture with the pepper in the bowl, reached.",
+      "visual_elements": [
+        "field of tiny frames (pretraining)",
+        "robot and human video strips",
+        "ghost copy dissolving into noise",
+        "instruction filaments",
+        "stipple condensing into the edited picture",
+        "taut thread",
+        "gripper reaching",
+        "imagined picture merging into the present",
+        "two faster cycles"
+      ],
+      "animation_sequence": [
+        "far picture fades; field of tiny frames lights deep behind",
+        "strips with gripper and hand marks stream toward the slot ahead",
+        "copy of the present lifts, slides one step ahead, dissolves to noise; words feed in; noise condenses into the edited picture",
+        "thread tightens; the gripper reaches the imagined pose; the imagined picture merges into the present",
+        "imagine again: gripped and lifted, reached; pepper in the bowl, reached"
+      ],
+      "on_screen_text": [
+        "Image editor, pretrained at Internet scale",
+        "Imagined, 11 to 14 steps ahead",
+        "Policy sees two pictures, no words"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c14",
+        "c15",
+        "c16",
+        "c17",
+        "c18",
+        "c19",
+        "c31",
+        "c32",
+        "c34"
+      ],
+      "viewer_question": "Where does the picture come from, and what does the robot do with it?",
+      "viewer_understanding": "An image editor, pretrained on Internet-scale data and tuned on robot and human videos, turns the instruction into a picture a few steps ahead; a policy that sees only the current and imagined pictures drives the arm there; then a new picture is imagined from wherever the robot now is."
+    },
+    {
+      "id": "evidence",
+      "start": 19.2,
+      "end": 25.0,
+      "narration": "Real robot, pepper tasks: finished photo, one in twenty. Imagined pictures, ten.",
+      "caption_cues": [
+        "Real robot, pepper tasks:",
+        "finished photo, one in twenty.",
+        "Imagined pictures, ten."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing leaves completely before the tag changes. Editorial bars on one 0 to 100% scale. Headline: real robot, Scene B, the pepper into a pot or a bowl, a background the robot data never had, 2 tasks of 10 trials. A slate bar for the policy shown a real photo of the finished task stops at 5% (1 of 20); a luminous gold bar for SuSIE's imagined pictures grows to 50% (10 of 20). Below, smaller and dimmer, the same comparison in the other two scenes: 83% versus 87% in the seen setting, 78% versus 88% with an unseen table. Footnote: the oracle policy has the same design but was trained to reach final goals.",
+      "visual_elements": [
+        "0-100% scale",
+        "Scene B pair of bars with counts",
+        "Scenes A and C as compact pairs",
+        "protocol line",
+        "oracle footnote"
+      ],
+      "animation_sequence": [
+        "drawing fades out fully",
+        "headline and scale draw in",
+        "the photo bar grows to 5%, then the imagined-pictures bar to 50%",
+        "the other two scenes appear, smaller; the footnote fades in"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "Real robot, Scene B: pepper into pot or bowl",
+        "New background; 2 tasks, 10 trials each",
+        "Shown a real photo of the finished task",
+        "5%, 1 of 20",
+        "Following imagined pictures (SuSIE)",
+        "50%, 10 of 20",
+        "Scene A, seen setting: 83% vs 87%",
+        "Scene C, unseen table: 78% vs 88%",
+        "Photo policy: same design, trained for final goals",
+        "Reported result, Table 3"
+      ],
+      "claim_ids": [
+        "c25",
+        "c26",
+        "c27",
+        "c28",
+        "c29",
+        "c23",
+        "c22",
+        "c20",
+        "c30"
+      ],
+      "viewer_question": "Does a near imagined picture really beat the real finished one?",
+      "viewer_understanding": "On a real robot, with the hard-to-grasp pepper in a scene with an unseen background, following imagined pictures succeeded 10 times in 20 against 1 in 20 for the finished photo; in the two easier scenes the gap was small."
+    },
+    {
+      "id": "implication",
+      "start": 25.0,
+      "end": 29.0,
+      "narration": "Its only plan is the next picture.",
+      "caption_cues": [
+        "Its only plan is the next picture."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The corridor returns at the start of a new attempt: the present picture with the arm raised and the pepper on the table, the instruction under the header. A ghost of the present lifts, slides one step up the corridor and dissolves into noise, which condenses into the first imagined picture; the thread draws from the gripper to its dotted twin. The frame settles exactly on the opening frame, now read as the robot's entire plan: one imagined picture, a few steps ahead.",
+      "visual_elements": [
+        "present picture",
+        "edit from noise",
+        "imagined picture",
+        "thread",
+        "instruction label"
+      ],
+      "animation_sequence": [
+        "stage returns at the start state",
+        "the first picture is imagined again, from noise",
+        "the frame matches frame 0 (loop)"
+      ],
+      "on_screen_text": [
+        "“put the pepper in the bowl”"
+      ],
+      "claim_ids": [
+        "c13",
+        "c11",
+        "c3"
+      ],
+      "viewer_question": "So what was the dotted picture at the start?",
+      "viewer_understanding": "It is the plan: SuSIE never plans a whole path or video, only the next picture, and it draws a new one each time the robot gets there."
+    }
+  ],
+  "key_result": {
+    "value": 0.5,
+    "unit": "success rate",
+    "metric": "Average task success over Scene B's two bell-pepper tasks (pepper into an orange pot; pepper into a ceramic bowl)",
+    "baseline": "Oracle GCBC, the same policy design trained to reach final goals and given a real image of the completed task: 0.05 (1 of 20)",
+    "evaluation_context": "Real robot (WidowX250), Scene B: a seen tabletop with a novel background and distractors; the ceramic bowl is unseen in BridgeData V2. 10 trials per task with the same object positions for both methods. Table 3, arXiv v1. Scenes A and C, same protocol: 0.83 vs 0.87 and 0.78 vs 0.88.",
+    "claim_id": "c25"
+  },
+  "material_limitation": "The headline comparison is small: two real-robot tasks of 10 trials each, 1 of 20 against 10 of 20 successes (c25, c28). In the other two real scenes the gap is 4 and 10 points (c26, c27), and on 3 of Table 3's 13 task rows the oracle is ahead (c29). The oracle is the authors' privileged baseline, trained for final goals, not an identical policy (c22). The editor and the policy are trained separately, so the editor can imagine a picture the policy cannot reach, and the authors found the low-level policy often limits performance (c33). Real-world evidence covers 9 tasks in 3 scenes on one arm.",
+  "simplifications": [
+    "The scene is original line art (a bell pepper, an orange pot, a ceramic bowl, a generic arm on a table grid), not the paper's photographs or Fig. 3. Pictures are square because the models use 256 x 256 images (c34).",
+    "Imagined pictures are drawn as dots condensing from noise, a stand-in for the editor's 50-step DDIM sampling (c34); the dots are not the model's pixels or its internal representation.",
+    "Time is drawn as depth: each pane one subgoal interval ahead. The paper samples training subgoals 11 to 14 steps ahead for real-robot data and runs the policy 20 steps toward each subgoal (c7, c11).",
+    "The reel draws three subgoals for the task: at the pepper, gripped and lifted, in the bowl. The paper does not report how many subgoals a pepper task takes.",
+    "Web-scale pretraining is drawn as a field of tiny frames, and robot and human videos as short strips marked with a gripper or a hand; none of it is data.",
+    "The fumble in the problem beat is drawn to illustrate c24; it is not a recorded rollout.",
+    "The gripper moves along a smooth drawn path; the real policy is a diffusion policy that predicts chunks of 4 actions and averages overlapping predictions (c16).",
+    "Narration is synthesised (Kokoro-82M, voice af_heart) and the music and sound design are generated in code."
+  ],
+  "final_takeaway": "SuSIE never plans a path: an Internet-pretrained image editor imagines the next picture, a word-blind policy reaches it, and the loop repeats.",
+  "source_urls": [
+    "https://arxiv.org/abs/2310.10639",
+    "https://arxiv.org/pdf/2310.10639v1"
+  ],
+  "tags": [
+    "subgoal-generation",
+    "image-editing",
+    "diffusion",
+    "goal-conditioned-policy",
+    "hierarchical-control",
+    "zero-shot",
+    "real-world"
+  ],
+  "music": {
+    "transpose": 4,
+    "bpm": 92,
+    "seed": 2310,
+    "mood": "A floating major ninth for the picture that has not happened; the relative minor under the fumble; the core climbs I, iii, V, one chord per imagined picture reached; the result rests on a borrowed flat seven; the close falls back to the opening chord so the loop imagines again.",
+    "chords": {
+      "hook": [
+        "Fmaj9"
+      ],
+      "problem": [
+        "Am9"
+      ],
+      "core": [
+        "Cmaj9",
+        "Em9",
+        "Gmaj9"
+      ],
+      "evidence": [
+        "Bbmaj7"
+      ],
+      "implication": [
+        "Cmaj9",
+        "Fmaj9"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Real robot, Scene B: pepper into pot or bowl",
+    "sub": "New background; 2 tasks, 10 trials each",
+    "rows": [
+      {
+        "label": "Shown a real photo of the finished task",
+        "value": 0.05,
+        "display": "5%",
+        "highlight": false
+      },
+      {
+        "label": "Following imagined pictures (SuSIE)",
+        "value": 0.5,
+        "display": "50%",
+        "highlight": true
+      },
+      {
+        "label": "Scene A, seen setting: photo",
+        "value": 0.83,
+        "display": "83%",
+        "highlight": false
+      },
+      {
+        "label": "Scene A, seen setting: SuSIE",
+        "value": 0.87,
+        "display": "87%",
+        "highlight": false
+      },
+      {
+        "label": "Scene C, unseen table: photo",
+        "value": 0.78,
+        "display": "78%",
+        "highlight": false
+      },
+      {
+        "label": "Scene C, unseen table: SuSIE",
+        "value": 0.88,
+        "display": "88%",
+        "highlight": false
+      }
+    ]
+  }
+}

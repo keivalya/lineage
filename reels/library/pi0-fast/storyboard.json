@@ -1,0 +1,439 @@
+{
+  "reel_id": "pi0-fast",
+  "lineage_id": "pi0-fast",
+  "paper_id": "pertsch2025fast",
+  "paper_version": "arXiv v1",
+  "title": "The motion, not the clock",
+  "duration_seconds": 28.6,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that recording a motion more finely can make an autoregressive model learn it worse: binned step by step, each token nearly repeats the one before, so next-token prediction is already satisfied by copying. Compressing each second of motion into a few frequency coefficients first gives every token something left to predict.",
+  "instead_of": "Instead of turning every joint at every time step into its own bin token, the researchers transform each one-second action chunk with a discrete cosine transform, round away the small coefficients, put the low frequencies first and merge the integers with byte-pair encoding, which lets an ordinary autoregressive VLA (π0 predicting FAST tokens) train on dexterous 20 Hz and 50 Hz real-robot data where per-step bins made no progress.",
+  "central_thesis": "Next-token prediction learns from what the earlier tokens do not already say. Per-step bins of a finely sampled motion say almost nothing new, so copying wins; FAST first compresses each second of motion into a few frequency coefficients, so the number of tokens follows the motion, not the sampling rate.",
+  "learning_objective": "A viewer can explain why per-step bin tokens of high-frequency actions are near copies of each other, and how a cosine transform, rounding and merging turn one second of motion into a few informative tokens.",
+  "narrative_archetype": "counterintuitive-result",
+  "hook_candidates": [
+    {
+      "text": "Sample a motion more finely, and the model gets worse.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. The paper's own case study (§IV, Fig. 3): the same curve sampled from 25 to 800 times, and the binned model's error climbs until it copies the first action (c3, c4). The viewer's expectation (more detail helps) is visible and broken in the first three seconds."
+    },
+    {
+      "text": "Fifty times a second, a robot's next action token is almost always its last one.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": true,
+      "note": "Overstates: with 256 bins, tokens at 50 Hz are strongly correlated, not identical (the drawn motion repeats exactly 4% of the time at 50 Hz, 81% at 800)."
+    },
+    {
+      "text": "700 tokens for one second of shirt folding.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "True (Table I) but number-first and abstract on a muted frame; better as the evidence."
+    },
+    {
+      "text": "The trick that shrinks a photo lets a robot fold laundry.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 2,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": false,
+      "note": "JPEG shares only the transform, and laundry folding also needed π0's data and task fine-tuning (Appendix E)."
+    },
+    {
+      "text": "A robot model that learned to stand still.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 4,
+        "relevance": 4,
+        "specificity": 2,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": true,
+      "note": "The copying result is from the toy case study; for real robots the paper says the binned policies made no progress, not that they stood still."
+    },
+    {
+      "text": "Next-token prediction, with nothing left to predict.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "The right idea, but nothing to see; 'nothing' overstates 'approaches zero'."
+    }
+  ],
+  "selected_hook": "Sample a motion more finely, and the model gets worse.",
+  "narration": "Sample a motion more finely, and the model gets worse. Binned per step, tokens nearly repeat. Copying the last one scores well. FAST compresses first. A cosine transform rewrites each joint as a few frequencies. Round away the rest, then merge repeats. Every token carries news. At 50 Hz, two arms, one second: 700 binned tokens. FAST: 53. Tokens count the motion, not the clock.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.4,
+      "narration": "Sample a motion more finely, and the model gets worse.",
+      "caption_cues": [
+        "Sample a motion more finely,",
+        "and the model gets worse."
+      ],
+      "honesty": "illustration",
+      "visual_description": "First frame, also the last. At the bottom, a fine-line two-link arm in mid-gesture. Above it, the one-second motion of its elbow as a dashed ink curve over a hairline time axis, threaded with 50 small beads, one per sample, and the motion the model predicts as a warm ember line lying exactly on it; a playhead hairline runs across, and the arm follows the ember line. At the top, a short row of pale-cyan capsules: seven tokens. The capsules fade. The beads multiply from 50 to 800 a second until they fuse into one bright thread, and each one drops a fine blue tick into a tape at the top, which fills into a dense barcode. The ember line sags into a flat line at the motion's first value, and the arm stops at its first pose while the playhead keeps moving.",
+      "visual_elements": [
+        "fine-line two-link arm",
+        "dashed target curve on a time axis",
+        "sample beads",
+        "ember predicted line",
+        "playhead",
+        "FAST capsules",
+        "binned tick tape"
+      ],
+      "animation_sequence": [
+        "frame 0: arm in motion, 50 beads, ember line on the curve, seven capsules",
+        "capsules fade; beads multiply to 800 a second; ticks fill the tape",
+        "the ember line flattens to the first value; the arm stops at its first pose"
+      ],
+      "on_screen_text": [
+        "Samples per second"
+      ],
+      "data_labels": [
+        "50",
+        "800"
+      ],
+      "claim_ids": [
+        "c3",
+        "c4",
+        "c2"
+      ],
+      "viewer_question": "Why would more detail make a model worse?",
+      "viewer_understanding": "In the paper's case study, binning a motion sampled more finely made an autoregressive model predict it worse, until it only repeated the first action."
+    },
+    {
+      "id": "problem",
+      "start": 3.4,
+      "end": 7.6,
+      "narration": "Binned per step, tokens nearly repeat. Copying the last one scores well.",
+      "caption_cues": [
+        "Binned per step, tokens nearly repeat.",
+        "Copying the last one scores well."
+      ],
+      "honesty": "illustration",
+      "visual_description": "A faint ruler of bins rises beside the curve (the per-dimension bins RT-2 made familiar); one stretch of beads snaps onto its ticks, and the first twelve ticks of the tape open into numerals, the bin numbers of the drawn elbow at 800 samples a second, most identical to their neighbour. Then a muted ghost of each numeral slides one place right, the guess 'same as last'; a ring closes under every slot where the guess is right, and most slots ring. The ember line, which is that copy, stays flat and the arm stays still.",
+      "visual_elements": [
+        "bin ruler",
+        "beads snapping to bins",
+        "enlarged bin numerals",
+        "copy ghosts",
+        "rings under correct guesses",
+        "flat ember line"
+      ],
+      "animation_sequence": [
+        "ruler fades in; beads snap to its ticks",
+        "the first twelve ticks open into numerals",
+        "ghosts slide one place right; rings close under matches"
+      ],
+      "on_screen_text": [
+        "Elbow: one token per step",
+        "Guess: same as last"
+      ],
+      "data_labels": [
+        "bin numbers of the drawn motion"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c5",
+        "c6"
+      ],
+      "viewer_question": "If copying already scores well, what is left for the model to learn?",
+      "viewer_understanding": "Per-step bins of a finely sampled motion change little from one token to the next, so predicting a copy already scores well and the model learns little about the motion itself."
+    },
+    {
+      "id": "core",
+      "start": 7.6,
+      "end": 18.0,
+      "narration": "FAST compresses first. A cosine transform rewrites each joint as a few frequencies. Round away the rest, then merge repeats. Every token carries news.",
+      "caption_cues": [
+        "FAST compresses first.",
+        "A cosine transform rewrites each joint as a few frequencies.",
+        "Round away the rest, then merge repeats.",
+        "Every token carries news."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The numerals and the tape dissolve and the beads go quiet. The view tilts: the elbow curve peels into a waterfall of cosine strands receding in depth, the k-th strand being the k-th cosine at its coefficient's amplitude: the first few swing visibly, the rest lie almost flat, like a harp with most strings still. A fainter waterfall for the shoulder lies behind. Each strand ends at the left in a bead sized by its coefficient. Scaled by ten and rounded, every coefficient smaller than one half becomes zero: hundreds of strands go dark at once from the far end forward, and only the first few stay lit, with their integers (for the drawn motion: −6, −80, 60, −24, 12, −6 for the elbow; 6, 104, 20, −16, 6 for the shoulder); their sum still lies on the dashed curve. The survivors of both joints rise into the token band in order, lowest frequency first with the two joints alternating, followed by a long run of zeros, and the run and the frequent pairs fold into a few pale-cyan capsules. Then the capsules light one at a time; with each, the ember line is rebuilt from the coefficients received so far, converging coarse to fine onto the curve and leaving each earlier approximation as a faint filigree, and the arm moves again. The drawing fades out before the evidence beat.",
+      "visual_elements": [
+        "tilted waterfall of cosine strands",
+        "coefficient beads",
+        "rounding to zero",
+        "integer labels on the surviving coefficients",
+        "zigzag order through both joints",
+        "run of zeros",
+        "merge into capsules",
+        "coarse-to-fine filigree",
+        "arm moving again"
+      ],
+      "animation_sequence": [
+        "numerals and tape dissolve; the view tilts",
+        "the curve peels into cosine strands; coefficient beads at the left",
+        "rounding: most strands go dark; survivors keep integers; their sum lies on the curve",
+        "survivors rise in low-first, alternating order; zeros trail; merge into capsules",
+        "capsules light in turn; the ember line converges coarse to fine; the arm moves"
+      ],
+      "on_screen_text": [
+        "Frequencies of each joint",
+        "Scaled by 10, rounded",
+        "Low frequencies first",
+        "Merged into a few tokens",
+        "Coarse shape first"
+      ],
+      "data_labels": [
+        "integer coefficients of the drawn motion"
+      ],
+      "claim_ids": [
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c16",
+        "c31",
+        "c32",
+        "c33"
+      ],
+      "viewer_question": "How can a few numbers stand for a whole second of motion?",
+      "viewer_understanding": "A smooth second of motion is mostly a few low-frequency cosines; FAST keeps only those coefficients, orders them coarse first and merges the rest away, so each token carries real information about the motion."
+    },
+    {
+      "id": "evidence",
+      "start": 18.0,
+      "end": 23.6,
+      "narration": "At 50 Hz, two arms, one second: 700 binned tokens. FAST: 53.",
+      "caption_cues": [
+        "At 50 Hz, two arms, one second: 700 binned tokens.",
+        "FAST: 53."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing leaves the screen completely before the tag changes. A heading names the measure, tokens for one second of robot motion, and a subhead the protocol: real robot data, both tokenizers at comparable reconstruction error. Four pairs of bars on one linear scale from 0 to 700 tokens, as Table I reports them: BridgeV2, 7 dims at 5 Hz, 35 binned and 20 FAST; DROID, 7 dims at 15 Hz, 105 and 29; table bussing, 7 dims at 20 Hz, 140 and 28; shirt folding, 14 dims at 50 Hz, 700 and 53. Binned bars are slate, FAST bars pale cyan, each labelled with its value. A footnote, set apart, gives a separate experiment: policies trained on binned tokens made no progress on the 20 Hz and 50 Hz tasks, while compressed tokens trained effectively (Fig. 6).",
+      "visual_elements": [
+        "protocol heading",
+        "four pairs of bars on one scale",
+        "value labels",
+        "legend",
+        "separated footnote"
+      ],
+      "animation_sequence": [
+        "the drawing fades out",
+        "heading; binned bars grow from zero, the 50 Hz bar across the frame",
+        "FAST bars grow; footnote"
+      ],
+      "on_screen_text": [
+        "Tokens for one second of robot motion"
+      ],
+      "data_labels": [
+        "BridgeV2, 7 dims, 5 Hz",
+        "DROID, 7 dims, 15 Hz",
+        "Table bussing, 7 dims, 20 Hz",
+        "Shirt folding, 14 dims, 50 Hz",
+        "35",
+        "20",
+        "105",
+        "29",
+        "140",
+        "28",
+        "700",
+        "53",
+        "Binned per step",
+        "FAST",
+        "Reported result, Table I"
+      ],
+      "claim_ids": [
+        "c17",
+        "c18",
+        "c19",
+        "c20",
+        "c21",
+        "c25",
+        "c23",
+        "c24"
+      ],
+      "viewer_question": "Does it compress real robot data, and does that matter for learning?",
+      "viewer_understanding": "Binned token counts grow with dimensions times frequency, to 700 for one second of two-arm shirt folding at 50 Hz; FAST needs 20 to 53 at comparable reconstruction error. In a separate test, policies on binned tokens made no progress at 20 and 50 Hz."
+    },
+    {
+      "id": "implication",
+      "start": 23.6,
+      "end": 28.6,
+      "narration": "Tokens count the motion, not the clock.",
+      "caption_cues": [
+        "Tokens count the motion, not the clock."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The drawing returns once the chart has gone: the arm in motion, the ember line on the curve, the capsules in the token band. The beads multiply from 50 to 800 a second and fall back, while the capsules stay as they are and the ember line stays on the curve; the arm finishes its gesture and the frame settles into the opening frame, now read as one second of motion held by a few tokens of news.",
+      "visual_elements": [
+        "arm in motion",
+        "beads multiplying and returning",
+        "unchanged capsules",
+        "ember line on the curve",
+        "opening frame"
+      ],
+      "animation_sequence": [
+        "chart fades; the drawing returns",
+        "beads multiply to 800 and back; capsules unchanged",
+        "the arm completes the gesture: the opening frame"
+      ],
+      "on_screen_text": [
+        "Samples per second"
+      ],
+      "data_labels": [
+        "50",
+        "800"
+      ],
+      "claim_ids": [
+        "c22",
+        "c3"
+      ],
+      "viewer_question": "What changed between the first frame and the last?",
+      "viewer_understanding": "With FAST the number of tokens follows how much the motion does, not how often it is sampled, so finer sampling no longer drowns the model in copies."
+    }
+  ],
+  "key_result": {
+    "value": 53,
+    "unit": "tokens per one-second action chunk",
+    "metric": "Average number of action tokens per 1-second chunk (FAST), at reconstruction error comparable to per-step binning",
+    "baseline": "Per-step 256-bin tokenization of the same chunks: 700 tokens (compression 13.2). Other rows: BridgeV2 35 vs 20, DROID 105 vs 29, table bussing 140 vs 28.",
+    "evaluation_context": "Real-robot bimanual T-shirt folding dataset (ARX, 14 action dimensions, 50 Hz), 1-second chunks, default hyperparameters for both tokenizers, comparable reconstruction accuracy (Table I, p. 7). A property of the tokens, not a policy result; the policy comparison is Fig. 6 (c23, c24).",
+    "claim_id": "c17"
+  },
+  "material_limitation": "Fewer tokens are not free: π0-FAST, which matches diffusion π0 overall (c26), decodes about 30 to 60 tokens with its full 2B language model and needs about 750 ms per one-second chunk on an RTX 4090, against about 100 ms for diffusion π0 (c27), because it decodes token by token (c28); the authors found this acceptable only for the static tasks they tested and call for faster decoding for dynamic ones. The compression is slightly lossy (c29), and policies were tested only on static manipulators (c30).",
+  "simplifications": [
+    "The arm, its motion and every number inside the drawing are illustrative: a drawn two-joint arm whose one-second joint motions are smooth curves chosen for the reel, already in [-1, 1] (the paper first maps each dimension's 1st and 99th quantiles there). Bin numbers use 256 uniform bins; coefficients use an orthonormal DCT-II per joint, scaled by 10 and rounded (the paper's single-dataset scale; it does not state the DCT normalization). None of these numbers come from the paper's data, and Fig. 4's example numbers are not reused.",
+    "The hook and problem draw the paper's didactic case study (§IV, Fig. 3: a small autoregressive transformer interpolating a cubic spline through four points, sampled 25 to 800 times per sequence, one model per rate) as one joint of an arm sampled 50 to 800 times a second. The frozen arm shows what copying the first action means for a chunk; it is not an observed robot behaviour. On real robots the paper reports that binned policies made no progress at 20 and 50 Hz (Fig. 6).",
+    "Only the elbow's strands are drawn in full; the shoulder is faint. Real chunks have 7 to 14 dimensions in the paper's evaluations (FAST+ pads to 32).",
+    "The merge is schematic: the drawing folds the run of zeros and frequent pairs into seven capsules. Real byte-pair encoding is trained on a dataset of chunks (vocabulary 1024 in the single-dataset experiments); its token ids are not shown and the capsule count is the drawing's, not a measurement.",
+    "The coarse-to-fine rebuild shows partial sums of the coefficients received so far, to make 'low frequencies first' visible. π0-FAST decodes a chunk's tokens (typically 30 to 60) before inverting the merge and the transform; the robot never executes a partial chunk.",
+    "In the closing the capsule count stays fixed while the sampling rate changes. Table I shows FAST counts change little across rates (20 to 29 tokens for 7-dimensional data from 5 to 20 Hz, 53 for 14 dimensions at 50 Hz) while binned counts grow with dimensions times frequency.",
+    "'Every token carries news' paraphrases the paper's 'high-information tokens' and the marginal information of each token (§IV, §V).",
+    "The arm moves in slow motion: one second of motion is drawn over about two and a half seconds.",
+    "The chart's footnote is a separate experiment (Fig. 6: per-task policies on the π0 backbone), described with the paper's words, not values read from its bars.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart) and the music and sound design are generated in code."
+  ],
+  "final_takeaway": "Per-step bins make the number of tokens follow the clock, and a finely sampled motion becomes a string of near copies; FAST compresses each second into a few frequency coefficients first, so the tokens follow the motion and each one carries information worth predicting.",
+  "source_urls": [
+    "https://arxiv.org/abs/2501.09747",
+    "https://arxiv.org/pdf/2501.09747v1",
+    "https://pi.website/research/fast"
+  ],
+  "tags": [
+    "vision-language-action",
+    "action-tokenization",
+    "compression",
+    "discrete-cosine-transform",
+    "autoregressive",
+    "high-frequency-control",
+    "dexterous-manipulation"
+  ],
+  "music": {
+    "transpose": -4,
+    "bpm": 92,
+    "seed": 2501,
+    "mood": "An open major-ninth figure that ticks with the samples, a minor chord that stalls when the copies pile up, a three-chord climb as the motion splits into frequencies and folds into a few tokens, a plain arrival for the measurement, and a return to the opening chord so the loop closes in harmony as well as picture.",
+    "chords": {
+      "hook": [
+        "Fmaj9"
+      ],
+      "problem": [
+        "Am9"
+      ],
+      "core": [
+        "Bbmaj7",
+        "Cmaj9",
+        "Fmaj9"
+      ],
+      "evidence": [
+        "Cmaj9"
+      ],
+      "implication": [
+        "Bbmaj7",
+        "Fmaj9"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Tokens for one second of robot motion",
+    "sub": "Real robot data, comparable reconstruction error",
+    "rows": [
+      {
+        "label": "BridgeV2, 7 dims, 5 Hz: binned per step",
+        "value": 0.05,
+        "display": "35",
+        "highlight": false
+      },
+      {
+        "label": "BridgeV2, 7 dims, 5 Hz: FAST",
+        "value": 0.028571,
+        "display": "20",
+        "highlight": true
+      },
+      {
+        "label": "DROID, 7 dims, 15 Hz: binned per step",
+        "value": 0.15,
+        "display": "105",
+        "highlight": false
+      },
+      {
+        "label": "DROID, 7 dims, 15 Hz: FAST",
+        "value": 0.041429,
+        "display": "29",
+        "highlight": true
+      },
+      {
+        "label": "Table bussing, 7 dims, 20 Hz: binned per step",
+        "value": 0.2,
+        "display": "140",
+        "highlight": false
+      },
+      {
+        "label": "Table bussing, 7 dims, 20 Hz: FAST",
+        "value": 0.04,
+        "display": "28",
+        "highlight": true
+      },
+      {
+        "label": "Shirt folding, 14 dims, 50 Hz: binned per step",
+        "value": 1.0,
+        "display": "700",
+        "highlight": false
+      },
+      {
+        "label": "Shirt folding, 14 dims, 50 Hz: FAST",
+        "value": 0.075714,
+        "display": "53",
+        "highlight": true
+      }
+    ]
+  }
+}

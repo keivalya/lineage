@@ -6,13 +6,13 @@ export default defineModel({
   id: 'decision-transformer',
   name: 'Decision Transformer',
   aliases: ['DT'],
-  org: ['uc-berkeley', 'google'],
+  org: ['uc-berkeley', 'meta', 'google'],
   date: reported('2021-06-02', P('arXiv v1')),
   tier: 'C',
   facets: {
     class: { primary: 'generalist-policy', also: [] },
     actionRep: reported({ primary: 'continuous-regression', also: ['discrete-bins'] }, P('§3')),
-    backbone: reported({ family: 'llm', name: 'GPT-2', ref: 'gpt-2' }, P('§3.2')),
+    backbone: reported({ family: 'llm', name: 'GPT', ref: 'gpt-2' }, P('§2.2', 'we use the GPT architecture')),
   },
   summary: 'Casts offline reinforcement learning as return-conditioned autoregressive sequence modeling over trajectories with a causal GPT-style Transformer.',
   links: {

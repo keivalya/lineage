@@ -1,0 +1,390 @@
+{
+  "reel_id": "gr00t-n1",
+  "lineage_id": "gr00t-n1",
+  "paper_id": "nvidia2025gr00t",
+  "paper_version": "arXiv v2",
+  "title": "Actions between frames",
+  "duration_seconds": 29.57,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that thousands of hours of video with no motor commands in them, people's hands at work, become training data for a humanoid once a separate model learns to read the change between two frames as an action, a code that a hand and a robot gripper share, and the video is then trained as one more body.",
+  "instead_of": "Instead of pretraining a humanoid policy only on robot data that records motor commands, of which the humanoid's own teleoperation is just 88 hours, the researchers label action-less video with latent actions (the encoder of a model trained to rebuild a later frame from an earlier one and a code) and with inverse-dynamics pseudo-actions, and train one model on human, generated, simulated and real robot data, each source through its own small encoder; post-trained on a tenth of each real GR-1 task's demonstrations, the pretrained model averaged 42.6% on 13 tabletop tasks where Diffusion Policy trained only on those demonstrations averaged 10.2%, a comparison of two different models scored with partial credit.",
+  "central_thesis": "Human video records what happened but not the motor commands; GR00T N1 infers them from the change between two frames, a latent action that a hand and a gripper share, and so trains on video as one more body beside its robots.",
+  "learning_objective": "A viewer can explain how a video without motor commands can still provide action labels (a model encodes the change between two frames into a code that is enough to redraw the later frame), and why that lets one humanoid model train on human video beside robot data.",
+  "narrative_archetype": "mechanism-discovery",
+  "hook_candidates": [
+    {
+      "text": "Thousands of hours of hands at work. Not one motor command.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. 2,517 hours of human video with no action labels (c1, c2). Frame 0 shows the gold code between two frames of a hand; it goes out on 'Not one motor command', and the closing line explains it."
+    },
+    {
+      "text": "No internet of robot data exists. So where does a humanoid learn?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "The paper's own framing (§1), but nothing to see on a muted first frame."
+    },
+    {
+      "text": "88 hours of humanoid demos. 2,517 hours of human video. Only one has actions.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": true,
+      "note": "Misleading as a hook: pretraining also used about 3,200 hours of other robots' real data and 1,743 hours of simulation, all with actions (Table 7). The 88 and 2,517 hours appear only as labels on the problem beat, where the claim is about the humanoid's own demonstrations."
+    },
+    {
+      "text": "A robot can't copy a video. There are no actions in it.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "'Can't copy' overstates; robots have learned from video in other ways (§5)."
+    },
+    {
+      "text": "This humanoid learned from people's hands, robots' dreams and simulated twins.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Evocative, but no experiment isolates what each source contributed to pretraining."
+    },
+    {
+      "text": "What if every video were robot training data?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 4,
+        "specificity": 2,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": false,
+      "note": "Overclaims; the paper uses curated egocentric and generated video."
+    }
+  ],
+  "selected_hook": "Thousands of hours of hands at work. Not one motor command.",
+  "narration": "Thousands of hours of hands at work. Not one motor command. Humanoid demos record actions, but they're scarce. GR00T N1 infers the rest. From two frames, a model encodes the change: one latent action, for hand or gripper. Video becomes one more body. A tenth of the demos: 42.6% pretrained, 10.2% from scratch. No command was recorded. The action was there, between the frames.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 4.03,
+      "narration": "Thousands of hours of hands at work. Not one motor command.",
+      "caption_cues": [
+        "Thousands of hours of hands at work.",
+        "Not one motor command."
+      ],
+      "honesty": "illustration",
+      "visual_description": "Frame 0 is also the last frame: seen from above, one strip of film lies on a dark floor, two frames large, a fine-line hand carrying a coral apple from right to left between them, sprocket holes along both margins. In the gap between the two frames sits a gold code: a row of signed stems with beads and the smooth envelope through them. The edges of neighbouring strips show at the sides. The camera rises and pulls back: lane after lane of film runs off into the dark, every frame a hand at work, soft playheads sweeping along the strips, a gold code in every gap. On 'Not one motor command' every code goes out, leaving a dashed empty rule in each gap.",
+      "visual_elements": [
+        "one strip of human video, two frames large",
+        "gold latent-action code in the gap",
+        "sprocketed film margins",
+        "lanes of film receding",
+        "playheads",
+        "dashed empty slots"
+      ],
+      "animation_sequence": [
+        "frame 0: the closing close-up, code lit",
+        "the camera rises over lanes of hands at work",
+        "every code goes out; dashed empty slots remain"
+      ],
+      "on_screen_text": [],
+      "claim_ids": [
+        "c1",
+        "c2"
+      ],
+      "viewer_question": "Thousands of hours of people doing things. What was that gold mark, and why is it gone?",
+      "viewer_understanding": "Human video shows what happened but records no motor commands."
+    },
+    {
+      "id": "problem",
+      "start": 4.03,
+      "end": 7.6,
+      "narration": "Humanoid demos record actions, but they're scarce.",
+      "caption_cues": [
+        "Humanoid demos record actions, but they're scarce."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The camera tilts up the lanes toward their far edge. Beyond it lies one short strip turned crosswise, three frames of a robot hand, blue, with solid blue bars in its two gaps: recorded actions. Behind it stands a fine-line humanoid. The blue actions rise out of their gaps through a blue ring at the humanoid's chest. The human lanes, endless, keep their empty slots. Two labels: the archive, human video, 2,517 hours; the short strip, humanoid demos, 88 hours.",
+      "visual_elements": [
+        "lanes of human video with empty slots",
+        "the humanoid's own short strip",
+        "recorded actions (blue bars)",
+        "blue actions rising into a ring",
+        "humanoid figure"
+      ],
+      "animation_sequence": [
+        "the camera tilts up to the far edge",
+        "the humanoid strip and its recorded actions light; the humanoid appears",
+        "blue actions rise through the humanoid's ring; labels"
+      ],
+      "on_screen_text": [
+        "Human video: 2,517 hours",
+        "Humanoid demos: 88 hours"
+      ],
+      "claim_ids": [
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c19"
+      ],
+      "viewer_question": "If only the humanoid's own demos carry actions, how can the rest help?",
+      "viewer_understanding": "Imitation needs actions; the data that records them for this humanoid is tiny next to the video that does not."
+    },
+    {
+      "id": "core",
+      "start": 7.6,
+      "end": 18.18,
+      "narration": "GR00T N1 infers the rest. From two frames, a model encodes the change: one latent action, for hand or gripper. Video becomes one more body.",
+      "caption_cues": [
+        "GR00T N1 infers the rest.",
+        "From two frames, a model encodes the change:",
+        "one latent action, for hand or gripper.",
+        "Video becomes one more body."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The camera tilts back down to the hero strip, everything else recedes, and the strip parts at the pair's gap. String art: threads from a grid across both whole pictures, faint, and from the moving hand, bright, close in from above and below onto one point between the frames: an hourglass. The point unfolds into the gold code. The threads fall away and a dashed gold copy of the earlier hand, driven by the code, slides into the later frame and lands on the hand there: the code is enough to redraw the change. A blue robot-arm strip slides in beside it, the same move with a gripper, recorded actions in its gaps; its own hourglass closes onto a point that unfolds into a similar gold code, and a dotted gold line joins the two codes. The camera pulls back and tilts up: a wave of gold codes runs out through every human gap; the arm strip unrolls to full length; at the humanoid, a gold ring appears beside the two blue ones, and gold actions rise from the video through it into the humanoid's chest.",
+      "visual_elements": [
+        "parted pair of frames",
+        "string-art hourglass (encoder)",
+        "latent point",
+        "gold code",
+        "dashed redraw (decoder)",
+        "robot-arm strip with recorded actions",
+        "similar gold code",
+        "dotted link between codes",
+        "gold wave through every gap",
+        "gold ring beside the blue rings",
+        "gold actions rising into the humanoid"
+      ],
+      "animation_sequence": [
+        "tilt down to the hero strip; the rest recedes; the strip parts",
+        "threads close onto one point; it unfolds into the code",
+        "the dashed redraw slides into the later frame",
+        "the arm strip slides in; its threads close; a similar code; the link",
+        "pull back; gold wave; arm strip unrolls; the gold ring draws; actions rise"
+      ],
+      "on_screen_text": [
+        "Two frames in, one code out",
+        "The code redraws the later frame",
+        "Similar codes, hand or gripper",
+        "Video: one more body"
+      ],
+      "claim_ids": [
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c16",
+        "c14",
+        "c17",
+        "c18",
+        "c19",
+        "c30"
+      ],
+      "viewer_question": "How do you get an action out of a video that never recorded one?",
+      "viewer_understanding": "A model learns to squeeze two frames into one code that, with the first frame, is enough to redraw the second; that code serves as the action, a hand and a gripper making the same move get similar codes, and the video then trains one model as one more body, through its own encoder."
+    },
+    {
+      "id": "evidence",
+      "start": 18.18,
+      "end": 24.64,
+      "narration": "A tenth of the demos: 42.6% pretrained, 10.2% from scratch.",
+      "caption_cues": [
+        "A tenth of the demos:",
+        "42.6% pretrained, 10.2% from scratch."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing has left the screen before the tag changes. A heading names the setting, the real GR-1 humanoid on 13 tabletop tasks, and a subhead the scoring, average success with partial credit over 10 trials per task (5 for machinery packing). Two groups of bars on one 0 to 100% scale, from Table 3: post-trained on a tenth of the demos, GR00T N1 pretrained 42.6% in gold and Diffusion Policy from scratch 10.2% in slate; on all the demos, 76.8% and 46.4%, dimmer. A footnote: different models, not an ablation; the gap is pretraining and architecture together.",
+      "visual_elements": [
+        "protocol heading and subhead",
+        "two bar groups, two rows each",
+        "value labels",
+        "caveat footnote"
+      ],
+      "animation_sequence": [
+        "the drawing has gone; heading and subhead",
+        "the tenth-of-the-demos bars grow with the narration",
+        "the all-demos group grows, dimmer; footnote"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "Real GR-1 humanoid, 13 tabletop tasks",
+        "Average success, partial credit, 10 trials per task (5 for one)",
+        "Post-trained on a tenth of the demos",
+        "On all the demos",
+        "GR00T N1, pretrained 42.6%",
+        "Diffusion Policy, from scratch 10.2%",
+        "GR00T N1, pretrained 76.8%",
+        "Diffusion Policy, from scratch 46.4%",
+        "0, 50%, 100%",
+        "Different models, not an ablation: the gap is",
+        "pretraining and architecture together.",
+        "Reported result, Table 3"
+      ],
+      "claim_ids": [
+        "c20",
+        "c21",
+        "c22",
+        "c23",
+        "c24",
+        "c25",
+        "c26",
+        "c27"
+      ],
+      "viewer_question": "Does training on all of it help a real humanoid learn new tasks?",
+      "viewer_understanding": "With a tenth of the task demos, the pretrained model scored far higher on real GR-1 tasks than a policy trained from scratch on the same demos (42.6% against 10.2%); the comparison mixes pretraining with a different model, and success uses partial credit."
+    },
+    {
+      "id": "implication",
+      "start": 24.64,
+      "end": 29.57,
+      "narration": "No command was recorded. The action was there, between the frames.",
+      "caption_cues": [
+        "No command was recorded.",
+        "The action was there, between the frames."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The drawing returns once the chart has gone: the far end, gold in every gap, gold and blue actions rising through their rings into the humanoid. On 'between the frames' the camera tilts down and descends the lanes; the arm strip, the humanoid and its strip pass out of view, and the camera settles over the hero strip: two frames of a hand carrying an apple, a gold code between them. The opening frame, now read as an action inferred from video.",
+      "visual_elements": [
+        "gold in every gap",
+        "actions rising through the rings",
+        "descent to the hero strip",
+        "the gold code between two frames"
+      ],
+      "animation_sequence": [
+        "the stage returns at the far end",
+        "the camera descends to the hero strip",
+        "the frame matches frame 0 (loop)"
+      ],
+      "on_screen_text": [],
+      "claim_ids": [
+        "c9",
+        "c10",
+        "c16"
+      ],
+      "viewer_question": "So what was the gold mark in the first frame?",
+      "viewer_understanding": "An action, inferred from the change between two frames of a video that never recorded a command."
+    }
+  ],
+  "key_result": {
+    "value": 0.426,
+    "unit": "success rate (partial credit)",
+    "metric": "Average success over 13 real-world GR-1 tabletop tasks, partial scoring, 10 trials per task (5 for machinery packing)",
+    "baseline": "Diffusion Policy trained on the same 10% of the task demonstrations: 0.102. With all demonstrations: GR00T-N1-2B 0.768, Diffusion Policy 0.464.",
+    "evaluation_context": "Real Fourier GR-1 humanoid; four task categories (pick-and-place, articulated, industrial, two-robot coordination); GR00T-N1-2B pretrained on human, generated, simulated and robot data and post-trained on a 10% subsample of each task's teleoperation data; Diffusion Policy is a different model trained on that data only. Author-reported, Table 3; averages recomputed from Table 5 as means over 13 tasks.",
+    "claim_id": "c20"
+  },
+  "material_limitation": "The result compares a pretrained 2.2B model with a different, from-scratch baseline, so it shows pretraining and model together, not the contribution of human video or of latent actions (c23). No experiment in the paper isolates latent actions from human video; the only ablation of inferred-action video is a preliminary post-training test with generated videos and inverse-dynamics labels, with gains of a few points, such as real pick-and-place rising from 36.0% to 42.0% (c28), and its figure changed between arXiv versions. The model mainly targets short-horizon tabletop manipulation (c27), scored with partial credit over 10 trials per task (c21).",
+  "simplifications": [
+    "The strips, hands, gripper, robot hand, apples and humanoid are drawings, not the paper's videos or robots; no image is taken from the paper. The human strips stand for the seven egocentric datasets; the humanoid is a generic figure, not the Fourier GR-1.",
+    "'GR00T N1 infers the rest' is shorthand for its data pipeline: a separate latent action model (a VQ-VAE) labels the video, and an inverse dynamics model labels generated video (c8, c14).",
+    "Consecutive frames on a strip stand for a frame and the frame a fixed window H later, the pair the latent action model reads (c9).",
+    "The latent action is drawn as a gold code of nine signed values. In the paper it is the encoder's continuous embedding before quantization (c10); the drawn count is not its dimension.",
+    "The string-art threads picture the encoder reading both whole pictures and squeezing them to one code, brighter on the moving body where the pictures differ. They are not the network's computation, which works on pixels.",
+    "The dashed redraw stands for the decoder, which rebuilds the later frame from the earlier frame and the code (c9).",
+    "The hand and the gripper receive similar, not identical, codes, as in Fig. 4's qualitative retrieval of similar latent actions across embodiments (c12); the paper reports no measure of how close they are, and the drawn difference is not to scale.",
+    "Recorded actions are drawn as blue bars. Robot data also receives latent actions in pretraining (c19); they are drawn only on the arm strip in the wide view.",
+    "Strip lengths: human video runs off into the dark (2,517.0 h), the humanoid's own strip is three frames (88.4 h). The arm strip stands for all other robots' real data (3,200.4 h in Table 7), not to scale. Simulation (1,742.6 h) and generated video (827.3 h, labelled with latent and inverse-dynamics actions, c14) are part of pretraining but are not drawn.",
+    "The rings stand for the per-embodiment encoders (MLPs, c17), the gold one for the latent-action 'LAPA' embodiment (c11). Actions rising into the humanoid stand for training one model on every source (c18); the vision-language module, the diffusion transformer and flow matching are not drawn, and mixture weights are not given in the paper.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart); the music and sound design are generated in code."
+  ],
+  "final_takeaway": "Video records no motor commands, but the change between two frames can be read as an action; with those inferred actions, human video trains one humanoid model beside its robots, as one more body.",
+  "source_urls": [
+    "https://arxiv.org/abs/2503.14734",
+    "https://arxiv.org/pdf/2503.14734v2",
+    "https://arxiv.org/pdf/2503.14734v1"
+  ],
+  "tags": [
+    "vision-language-action",
+    "humanoid",
+    "latent-actions",
+    "human-video",
+    "data-pyramid",
+    "synthetic-data",
+    "cross-embodiment",
+    "real-robot"
+  ],
+  "music": {
+    "transpose": -2,
+    "bpm": 86,
+    "seed": 2503,
+    "mood": "Written in G major and played two semitones down: an open vi minor-ninth for the silent hours of video, a IV that waits while the humanoid's own data runs short, a ii to first-inversion V to I climb as the code forms between two frames and the video joins the robots in one model, a plain iii under the result, and IV back to the opening vi so the loop asks again.",
+    "chords": {
+      "hook": [
+        "Em9"
+      ],
+      "problem": [
+        "Cmaj9"
+      ],
+      "core": [
+        "Am9",
+        "D/F#",
+        "Gmaj9"
+      ],
+      "evidence": [
+        "Bm9"
+      ],
+      "implication": [
+        "Cmaj9",
+        "Em9"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Real GR-1 humanoid, 13 tabletop tasks",
+    "sub": "Average success, partial credit, 10 trials per task (5 for one)",
+    "rows": [
+      {
+        "label": "GR00T N1, pretrained",
+        "value": 0.426,
+        "display": "42.6%",
+        "highlight": true
+      },
+      {
+        "label": "Diffusion Policy, from scratch",
+        "value": 0.102,
+        "display": "10.2%",
+        "highlight": false
+      },
+      {
+        "label": "GR00T N1, pretrained",
+        "value": 0.768,
+        "display": "76.8%",
+        "highlight": true
+      },
+      {
+        "label": "Diffusion Policy, from scratch",
+        "value": 0.464,
+        "display": "46.4%",
+        "highlight": false
+      }
+    ]
+  }
+}

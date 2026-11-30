@@ -1,0 +1,403 @@
+{
+  "reel_id": "pi05",
+  "lineage_id": "pi05",
+  "paper_id": "pi2025pi05",
+  "paper_version": "arXiv v1",
+  "title": "Borrowed knowledge",
+  "duration_seconds": 28.8,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that what lets a mobile robot work in a home it has never seen is mostly not data from that home, or even from robots like it: 97.6% of its pre-training examples come from other robots, labs and the web, and a model trained in 104 other homes did about as well in the test homes as one trained with them, while home data alone, even from the test homes, fell far behind.",
+  "instead_of": "Instead of collecting ever more data from the target robot in ever more homes, the researchers co-train one vision-language-action model on many kinds of data (other robots, web images and text, hand-labelled subtasks, people coaching the robot in words) and have it write each next subtask before acting on it, which lets a mobile manipulator carry out multi-stage cleaning tasks in mock and real homes absent from its training data, on tasks it was trained on.",
+  "central_thesis": "No robot can practise in every home, so π0.5 learns mostly elsewhere: other robots teach the low level (how to move), the web, subtask labels and verbal coaching teach the high level (what things are, what comes next), and one model writes the next step and then acts on it. In unseen mock homes, a model trained in 104 other homes matched one trained with the test homes; without the other robots' data both fell far behind.",
+  "learning_objective": "A viewer can explain why data from other robots, the web and human-labelled subtasks lets a home robot work in a home it has never seen, and that the same model first writes its next step in words and then moves.",
+  "narrative_archetype": "new-capability",
+  "hook_candidates": [
+    {
+      "text": "This robot has never seen this kitchen.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. Every experiment runs in environments not seen in training (c1, c2). The picture shows it working; the obvious question, how, is what the reel answers. The drawn kitchen is not one of the paper's homes, which the simplifications say."
+    },
+    {
+      "text": "97.6% of what it learned did not come from robots like it, in homes.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Strongest number, but 'of what it learned' overstates: it is 97.6% of training examples in the first phase (c7). Used as an on-screen label in the core instead."
+    },
+    {
+      "text": "To clean a new home, should a robot practise in that home first?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "The right question for Fig. 8, but abstract on a muted first frame."
+    },
+    {
+      "text": "Trained in 104 homes. Tested in none of them.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "The 104-location model is a study variant with a reduced recipe (c17), not the full π0.5; as a hook it would blur the two."
+    },
+    {
+      "text": "A robot cleans a kitchen it has never seen.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "'Cleans' overstates: per-task progress in real homes was 65% to 94% (Fig. 7b, c34)."
+    },
+    {
+      "text": "Most of what this robot knows, it learned from other robots and the web.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Gives the answer away and 'most of what it knows' is not measurable."
+    }
+  ],
+  "selected_hook": "This robot has never seen this kitchen.",
+  "narration": "This robot has never seen this kitchen. Practising in every home is impossible. π0.5 learns mostly elsewhere. Other robots teach it movement. Web data, what objects are. Annotated subtasks and coaching, what comes next. One model writes each step, then acts. In unseen mock homes, training elsewhere matched training there. Without other robots' data, both scored far lower. The kitchen is new. Its knowledge is borrowed.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.7,
+      "narration": "This robot has never seen this kitchen.",
+      "caption_cues": [
+        "This robot has never seen this kitchen."
+      ],
+      "honesty": "illustration",
+      "visual_description": "First frame, also the last: a fine-line kitchen in perspective (counter, sink, cabinets, dishes in coral) and a generic two-armed mobile manipulator in ink, holding a plate over the sink; behind its gripper a short flow-orange path (the action chunk it just ran) runs from the counter to the sink. Above its head a small bright ring (the model) and the subtask it wrote, 'put plate in the sink'. From the top of the frame, faint threads of light, cyan and white, run down into the ring: their origin is off screen. The command '“place the dishes in the sink”' sits under the header. The scene rewinds: the plate travels back along its path to the island, the gripper opens and the arm retracts to rest, the subtask unwrites. Everything in the world fades out before px 1288, clear of the captions.",
+      "visual_elements": [
+        "fine-line kitchen",
+        "mobile manipulator, two arms",
+        "plate, cup, bowl",
+        "orange action path",
+        "model ring",
+        "subtask text",
+        "faint threads from above",
+        "command"
+      ],
+      "animation_sequence": [
+        "frame 0: the plate over the sink, the subtask written, the path drawn",
+        "rewind: the plate returns to the island, the path retracts, the arm returns to rest, the subtask unwrites"
+      ],
+      "on_screen_text": [
+        "“place the dishes in the sink”"
+      ],
+      "data_labels": [
+        "put plate in the sink"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c3",
+        "c6"
+      ],
+      "viewer_question": "If it has never been here, how does it know what to do?",
+      "viewer_understanding": "The robot is acting in a home that was not in its training data."
+    },
+    {
+      "id": "problem",
+      "start": 3.7,
+      "end": 6.7,
+      "narration": "Practising in every home is impossible.",
+      "caption_cues": [
+        "Practising in every home is impossible."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The camera rises and pulls back until the kitchen is one small floor plan in a vast lattice of floor plans, homes stretching past every edge of the frame; the kitchen itself fades as it shrinks, and its tile stays dark. 104 tiles light in cyan, scattered in a soft cloud around it, every one of them on screen: the homes in its mobile robots' data (about 100). A dashed ring marks the kitchen's own tile, which is not one of them.",
+      "visual_elements": [
+        "lattice of home floor plans",
+        "104 lit training homes",
+        "the kitchen's tile with a dashed ring"
+      ],
+      "animation_sequence": [
+        "camera rises to top-down and pulls back; the kitchen becomes one tile",
+        "104 tiles light",
+        "dashed ring on the kitchen's tile"
+      ],
+      "on_screen_text": [
+        "Mobile robot data: about 100 homes"
+      ],
+      "claim_ids": [
+        "c4",
+        "c5"
+      ],
+      "viewer_question": "If its own robots practised in about a hundred homes, what about all the rest?",
+      "viewer_understanding": "Data from the robot itself can never cover every home it might meet."
+    },
+    {
+      "id": "core",
+      "start": 6.7,
+      "end": 18.2,
+      "narration": "π0.5 learns mostly elsewhere. Other robots teach it movement. Web data, what objects are. Annotated subtasks and coaching, what comes next. One model writes each step, then acts.",
+      "caption_cues": [
+        "π0.5 learns mostly elsewhere.",
+        "Other robots teach it movement.",
+        "Web data, what objects are.",
+        "Annotated subtasks and coaching, what comes next.",
+        "One model writes each step, then acts."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The lattice gathers: a point of light lifts off each lit home and flies into a small cluster at the left of a band of sources above the kitchen as the camera comes back down to the kitchen. The band fills: at the left, many small arm glyphs (other robots, in other homes and labs) in cyan; at the right, small image frames with box corners and caption lines (the web) and short written phrases (labelled steps, people coaching) in white. Thousands of fine threads, string art, curve from every glyph down into the model's ring above the robot; the thin cyan bundle from the homes is 2.4% of them. As each source is named it brightens and its threads pulse: the cyan threads carry on through the ring into the robot's arm and the orange path; the web's white threads land on the plate, which gains a box; the phrases' threads land beside the ring, where the subtask writes itself, 'pick up plate'. Then the robot picks up the plate along an orange path; 'put plate in the sink' writes; a second orange path takes the plate to the sink. Words first, then motion, from one ring; the label names the contrast with planners that pick from a skill list. The drawing fades out before the evidence beat.",
+      "visual_elements": [
+        "band of sources: home cluster, arm glyphs, web frames, phrases",
+        "string-art threads into the model ring",
+        "cyan threads to the arm (low level)",
+        "white threads to the plate and the subtask (high level)",
+        "box on the plate",
+        "subtask text",
+        "orange action paths",
+        "robot picking and placing the plate"
+      ],
+      "animation_sequence": [
+        "the lit homes contract into a small cluster; camera returns to the kitchen; the band of sources fills; threads converge into the ring",
+        "arm glyphs brighten; cyan threads pulse through the ring into the arm",
+        "web frames brighten; white threads land on the plate; a box closes on it",
+        "phrases brighten; threads land by the ring; 'pick up plate' writes",
+        "the arm follows an orange path and lifts the plate; 'put plate in the sink' writes; a second path to the sink; the drawing fades"
+      ],
+      "on_screen_text": [
+        "Pre-training: 2.4% from mobile robots in homes",
+        "Other robots, in homes and labs",
+        "Captions, questions, object boxes",
+        "Hand-labelled steps; people coaching in words",
+        "No separate planner, no skill list"
+      ],
+      "data_labels": [
+        "pick up plate",
+        "put plate in the sink",
+        "plate"
+      ],
+      "claim_ids": [
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c16",
+        "c35",
+        "c27",
+        "c28",
+        "c29",
+        "c30",
+        "c31",
+        "c36"
+      ],
+      "viewer_question": "Where does knowledge for a home it has never seen come from, and how does it turn into a step?",
+      "viewer_understanding": "Most of the pre-training data comes from other robots and other kinds of data: other robots inform how to move; the web, subtask labels and verbal coaching inform what things are and what to do next. The same model writes the next subtask as text and then produces the motion, unlike systems that pick from a list of skills with a separate planner."
+    },
+    {
+      "id": "evidence",
+      "start": 18.2,
+      "end": 23.9,
+      "narration": "In unseen mock homes, training elsewhere matched training there. Without other robots' data, both scored far lower.",
+      "caption_cues": [
+        "In unseen mock homes, training elsewhere matched training there.",
+        "Without other robots' data, both scored far lower."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing has gone. A heading names the test: four tasks in mock test homes, average task progress, values read from Fig. 8. Two groups of bars on one 0 to 100% scale, each with its whisker as plotted. First pre-trained on other robots' data: trained in 104 other homes, 86%; trained with the test homes, 83%. No pre-training on other robots' data: trained in 104 other homes, 5%; trained with the test homes, 39% (same row order as the first group). A footnote: one study with a reduced recipe; all four tasks were in training, and the test homes were unseen except by the two models trained with them; 86% is the line's point at 104 locations (the others are bars); band and whiskers as plotted, undefined in the paper.",
+      "visual_elements": [
+        "heading and protocol line",
+        "two groups of two bars with whiskers",
+        "footnote"
+      ],
+      "animation_sequence": [
+        "the drawing fades out",
+        "heading; first group grows from zero",
+        "second group grows; footnote"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "Four tasks in mock test homes",
+        "Average task progress, read from Fig. 8",
+        "First pre-trained on other robots’ data",
+        "Trained in 104 other homes 86%",
+        "Trained with the test homes 83%",
+        "No pre-training on other robots’ data",
+        "Trained in 104 other homes 5%",
+        "Trained with the test homes 39%",
+        "One study with a reduced recipe. All four tasks were in training; the test homes were unseen except by the two “with the test homes” models. 86% is a point on the figure’s line, the rest are bars. Band and whiskers as plotted; the paper does not define them.",
+        "Reported result, Fig. 8"
+      ],
+      "claim_ids": [
+        "c20",
+        "c21",
+        "c17",
+        "c18",
+        "c19",
+        "c22",
+        "c24",
+        "c25",
+        "c26"
+      ],
+      "viewer_question": "Does data from elsewhere really substitute for data from the home itself?",
+      "viewer_understanding": "In mock homes it had not seen, a model trained in 104 other homes reached about the same task progress as one trained with those homes, but only after pre-training on other robots' data; without it, both scored far lower. One study with a reduced recipe, not the full π0.5 run."
+    },
+    {
+      "id": "implication",
+      "start": 23.9,
+      "end": 28.8,
+      "narration": "The kitchen is new. Its knowledge is borrowed.",
+      "caption_cues": [
+        "The kitchen is new.",
+        "Its knowledge is borrowed."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The drawing returns once the chart has gone, in the opening's end state: the plate over the sink, the subtask 'put plate in the sink', the orange path complete, and the band of sources still above. On 'Its knowledge is borrowed' every glyph slides down its threads into the ring and the threads thin to the faint ones of the opening, as if absorbed: the opening frame, now read as a kitchen it has never seen, worked with knowledge from everywhere else.",
+      "visual_elements": [
+        "kitchen",
+        "robot with plate",
+        "threads thinning into the ring",
+        "subtask text",
+        "orange path",
+        "command"
+      ],
+      "animation_sequence": [
+        "the chart fades; the kitchen returns with the band of sources",
+        "the source band collapses into the ring; threads thin to the opening's",
+        "the opening frame"
+      ],
+      "on_screen_text": [
+        "“place the dishes in the sink”"
+      ],
+      "data_labels": [
+        "put plate in the sink"
+      ],
+      "claim_ids": [
+        "c3",
+        "c8",
+        "c34"
+      ],
+      "viewer_question": "So what changed?",
+      "viewer_understanding": "The home is new, but nearly everything the robot uses in it was learned from other robots, other homes, the web and people's labels."
+    }
+  ],
+  "key_result": {
+    "value": 0.86,
+    "unit": "average task progress (share of rubric points), read from a plot",
+    "metric": "Average task progress over four multi-stage tasks (dishes in sink, items in drawer, laundry basket, make bed) in mock homes, rubric points achieved",
+    "baseline": "Control trained with data from the test homes 0.83 (similar). Without pre-training on other robots' data: 0.39 with test-home data, 0.05 with the 104 locations. All read from Fig. 8 (reading error about half a point); whiskers as plotted, undefined in the paper.",
+    "evaluation_context": "Location-scaling study (§V-B, Fig. 8): models pre-trained on robot action data without mobile manipulation data, then post-trained for 40k steps on mobile manipulation data from 104 locations (each model sees the same number of samples), evaluated in mock homes not seen in training, on tasks that were in the training data; 10 evaluations per task by default (App. B). A study recipe, not the full π0.5 run. Author-reported.",
+    "claim_id": "c20"
+  },
+  "material_limitation": "The evidence is one study with a reduced recipe (pre-training on robot action data without mobile manipulation data, then 40k post-training steps; c17, c18), on four tasks that were themselves in the training data, evaluated in mock homes; the values are read from a plotted figure whose intervals the paper does not define (c20, c21) (c23). The full model's own ablations point the same way: removing both sources of other-robot data lowers task progress from about 79% to about 40% (Fig. 10; c27). In three real homes the full model reached 65% to 94% task progress per task over 10 trials each (Fig. 7b; c34), and the authors note it still makes mistakes: unfamiliar handles, occluded spills and a high-level policy that can be distracted (c32). Evaluated tasks lasted about 2 to 5 minutes (c33); prompts are simple and the context is short.",
+  "simplifications": [
+    "The kitchen, its dishes and the robot are drawings. The robot follows the paper's layout (two arms with parallel-jaw grippers, a wheeled base, a torso lift, cameras; c6) but is not either of its platforms. The command and the two subtasks are the paper's own, from a real rollout in Home 2 (Fig. 7a, c3), but the drawn kitchen is not one of the evaluated homes.",
+    "The lattice of homes is invented. 104 lit tiles stand for the about 100 homes of mobile manipulator data (c5; Fig. 8's largest split has 104 locations); the unlit tiles stand for homes it never saw. The non-mobile arms (ME) were recorded in a wider range of homes, which the lattice does not draw; the label says mobile robot data.",
+    "The band of sources draws the training data as glyphs: homes (mobile manipulator data), arms (other robots in homes and labs), image frames (web data) and phrases (subtask labels and verbal instructions). The home bundle is 2.4% of the threads, as in pre-training (c7). The other sources are not drawn to scale: the paper does not give their shares. Pre-training and post-training are merged: verbal instructions join only in post-training and laboratory data leaves (c8, c11).",
+    "Cyan threads (robot data) run to the motion and white threads (web, labels, coaching) to the words and the plate. That routing is the paper's framing of what each source mainly helps (c9, c10) and its ablations (c27 to c31); in the network all data trains one set of weights.",
+    "The ring stands for the one model that writes the subtask and produces the actions (c14, c15). Its action expert (separate weights, flow matching, 10 denoising steps) is not drawn; the π0 reel explains it. Unlike SayCan-style planners that score a fixed list of skills and hand the choice to separate policies (the paper's reference [2] is one of its examples of two separate models), the subtask is text the same model decodes token by token (c15, c36). The drawn subtask writes letter by letter for the same reason.",
+    "The box that closes on the plate illustrates knowing what an object is; the model is trained to predict boxes before subtasks (c35), but the paper does not say it outputs them at deployment.",
+    "Each orange path stands for one action chunk (50 actions, c16); the drawn robot moves much faster than the real one, and a real subtask can span several chunks.",
+    "Chart values are read from Fig. 8's embedded image and rounded to whole percents. The 86% is the line's point at 104 locations, drawn here as a bar like the other three; its whisker is the shaded band at that point. The other values are bars with their whiskers. The paper defines neither.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart); the music and sound design are generated in code."
+  ],
+  "final_takeaway": "The kitchen is new; its knowledge is borrowed: other robots, other homes, the web and people's labelled steps taught it, and one model turns that into the next written step and the next motion.",
+  "source_urls": [
+    "https://arxiv.org/abs/2504.16054",
+    "https://arxiv.org/pdf/2504.16054v1",
+    "https://www.pi.website/blog/pi05"
+  ],
+  "tags": [
+    "vision-language-action",
+    "co-training",
+    "open-world-generalization",
+    "mobile-manipulation",
+    "hierarchical-inference",
+    "cross-embodiment",
+    "real-robot"
+  ],
+  "music": {
+    "transpose": -2,
+    "bpm": 80,
+    "seed": 2504,
+    "mood": "An open first-inversion chord for a room it has never seen; a minor turn as the lattice of homes shows how few it knows; the core gathers ii to V to I as every source converges into one step; a plain IV under the result; the close returns through ii to the opening chord so the loop closes in harmony as well as picture.",
+    "chords": {
+      "hook": [
+        "D/F#"
+      ],
+      "problem": [
+        "Bm9"
+      ],
+      "core": [
+        "Em9",
+        "A6sus",
+        "Dmaj9"
+      ],
+      "evidence": [
+        "Gmaj9"
+      ],
+      "implication": [
+        "Em9",
+        "D/F#"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Four tasks in mock test homes",
+    "sub": "Average task progress, read from Fig. 8",
+    "rows": [
+      {
+        "label": "Trained in 104 other homes",
+        "value": 0.865,
+        "display": "86%",
+        "highlight": true
+      },
+      {
+        "label": "Trained with the test homes",
+        "value": 0.83,
+        "display": "83%",
+        "highlight": false
+      },
+      {
+        "label": "Trained in 104 other homes",
+        "value": 0.05,
+        "display": "5%",
+        "highlight": false
+      },
+      {
+        "label": "Trained with the test homes",
+        "value": 0.389,
+        "display": "39%",
+        "highlight": false
+      }
+    ]
+  }
+}

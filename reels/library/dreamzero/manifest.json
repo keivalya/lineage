@@ -1,0 +1,284 @@
+{
+  "reel_id": "dreamzero",
+  "lineage_id": "dreamzero",
+  "title": "Acting is part of the dream",
+  "archetype": "mechanism-discovery",
+  "paper": {
+    "source_id": "ye2026world",
+    "title": "World Action Models are Zero-shot Policies",
+    "authors": [
+      "Seonghyeon Ye",
+      "Yunhao Ge",
+      "Kaiyuan Zheng",
+      "Shenyuan Gao",
+      "Sihyun Yu",
+      "George Kurian",
+      "Suneel Indupuru",
+      "You Liang Tan",
+      "Chuning Zhu",
+      "Jiannan Xiang",
+      "Ayaan Malik",
+      "Kyungmin Lee",
+      "William Liang",
+      "Nadun Ranawaka",
+      "Jiasheng Gu",
+      "Yinzhen Xu",
+      "Guanzhi Wang",
+      "Fengyuan Hu",
+      "Avnish Narayan",
+      "Johan Bjorck",
+      "Jing Wang",
+      "Gwanghyun Kim",
+      "Dantong Niu",
+      "Ruijie Zheng",
+      "Yuqi Xie",
+      "Jimmy Wu",
+      "Qi Wang",
+      "Ryan Julian",
+      "Danfei Xu",
+      "Yilun Du",
+      "Yevgen Chebotar",
+      "Scott Reed",
+      "Jan Kautz",
+      "Yuke Zhu",
+      "Linxi \"Jim\" Fan",
+      "Joel Jang"
+    ],
+    "venue": "arXiv",
+    "year": 2026,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2602.15922",
+      "https://dreamzero0.github.io",
+      "https://github.com/dreamzero0/dreamzero"
+    ]
+  },
+  "central_thesis": "DreamZero turns a pretrained video model into a policy by making motion part of the prediction: from one noise, it denoises the next 1.6 seconds of frames and the 48 actions that go with them, together, executes, swaps the predicted frames for real ones, and predicts again. Tasks whose motion its robot data never showed become possible because the video model already predicts how things move.",
+  "one_sentence": "DreamZero does not imagine a future and then decide how to move: one video model predicts the next frames and the robot's motion together, from the same noise, and starts again from real frames every 1.6 seconds.",
+  "key_finding": {
+    "text": "On the ten unseen tasks on real AgiBot G1 robots, in unseen environments, DreamZero reached 39.5% average task progress; the best pretrained VLA baseline (pi0.5) reached 16.3%.",
+    "evaluation_context": "Real AgiBot G1 robots, 10 tasks whose motion is absent from the ~500 h robot pretraining data, unseen environments and objects, evaluated out of the box with no task data, 8 rollouts per task across 4 robots (80 per checkpoint), author-reported. Fig. 9 and §5.1 Q2, arXiv v1; reproduced from Fig. 9's per-task labels (39.49, 16.31).",
+    "claim_id": "c20"
+  },
+  "material_limitation": "39.5% is average task progress with partial credit, not success, and the paper reports no AgiBot success rate for the unseen tasks (c25); per task it ranges from 8.2% (fold map) to 85.7% (remove hat), and untying, the task drawn, scored 28.1% (c27). Most failures follow errors in the generated video, which the robot then executes faithfully (c32). The 14B model is expensive: 7 Hz control needs a one-step variant on two GB200 GPUs, and a naive single-GPU run takes about 5.7 s per action chunk (c33). Zero-shot here means unseen tasks and environments on the robot the model was trained on; a new robot needed 30 minutes of its own data.",
+  "duration_seconds": 29.95,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "bimanual",
+    "flow-matching",
+    "inverse-dynamics",
+    "mechanism-discovery",
+    "real-world",
+    "video-generation",
+    "world-action-model",
+    "zero-shot"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 16028981,
+      "sha256": "bb395fda6c510b454d7dd628c6b57a9cf2ca51586f4af8d7b56d98184756a3df",
+      "site": null,
+      "release": "dreamzero--master-bb395fda.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 2342999,
+      "sha256": "c83a81d94c28c2daf6022a8b2529a06dd209d0b29275ef48a65417193c6fe8e9",
+      "site": "/reels/dreamzero/web-c83a81d9.mp4",
+      "release": "dreamzero--web-c83a81d9.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 62438,
+      "sha256": "272a0e09909b8fb4fe5d3aa799b399a572483c2dd35b44175487fd03e42b5b2b",
+      "site": "/reels/dreamzero/poster-272a0e09.jpg",
+      "release": "dreamzero--poster-272a0e09.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 792,
+      "sha256": "1301c32bdd4a32f952a3037a50687393e93848d47aa501cb891616762f9a3c80",
+      "site": "/reels/dreamzero/captions-1301c32b.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 784,
+      "sha256": "cddfcd25c47775720148094bdff75563d307ee1456b3e7f7409f7436a2a168f6",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "Untie the shoelace. Its robot data never showed this motion. Policies built on still images often reach and grasp. DreamZero starts from a video model. It dreams what comes next, frames and actions sharpening together. Real frames replace the dream, and it dreams again. Real robots, unseen tasks: 39.5% progress versus 16.3. It doesn't dream, then decide. Acting is part of the dream.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T18:14:12+00:00",
+    "storyboard_sha256": "6321a201fd0d409fef9d8298f218a0727278a411f68d7a97f959f10bc51359ee",
+    "video_sha256": "bb395fda6c510b454d7dd628c6b57a9cf2ca51586f4af8d7b56d98184756a3df"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 90,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.95s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.95s, plan 29.95s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.95s, video 29.95s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.2 dB vs music -30.4 dB before ducking (9.3 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 12 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.80% over 120 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.993; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 181 (re-rendered), 262-263 (re-rendered), 569 (re-rendered)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "6.33% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/dreamzero/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/dreamzero/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "12 cues, last ends 29.40s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "12 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/dreamzero/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/dreamzero/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.95s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "2.34 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "62 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/dreamzero/out/contact_sheet.png"
+      }
+    ]
+  }
+}

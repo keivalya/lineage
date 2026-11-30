@@ -1,0 +1,291 @@
+{
+  "reel_id": "gr00t-n1",
+  "lineage_id": "gr00t-n1",
+  "title": "Actions between frames",
+  "archetype": "mechanism-discovery",
+  "paper": {
+    "source_id": "nvidia2025gr00t",
+    "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+    "authors": [
+      "NVIDIA",
+      "Johan Bjorck",
+      "Fernando Castañeda",
+      "Nikita Cherniadev",
+      "Xingye Da",
+      "Runyu Ding",
+      "Linxi \"Jim\" Fan",
+      "Yu Fang",
+      "Dieter Fox",
+      "Fengyuan Hu",
+      "Spencer Huang",
+      "Joel Jang",
+      "Zhenyu Jiang",
+      "Jan Kautz",
+      "Kaushil Kundalia",
+      "Lawrence Lao",
+      "Zhiqi Li",
+      "Zongyu Lin",
+      "Kevin Lin",
+      "Guilin Liu",
+      "Edith Llontop",
+      "Loic Magne",
+      "Ajay Mandlekar",
+      "Avnish Narayan",
+      "Soroush Nasiriany",
+      "Scott Reed",
+      "You Liang Tan",
+      "Guanzhi Wang",
+      "Zu Wang",
+      "Jing Wang",
+      "Qi Wang",
+      "Jiannan Xiang",
+      "Yuqi Xie",
+      "Yinzhen Xu",
+      "Zhenjia Xu",
+      "Seonghyeon Ye",
+      "Zhiding Yu",
+      "Ao Zhang",
+      "Hao Zhang",
+      "Yizhou Zhao",
+      "Ruijie Zheng",
+      "Yuke Zhu"
+    ],
+    "venue": "arXiv",
+    "year": 2025,
+    "version": "arXiv v2",
+    "links": [
+      "https://arxiv.org/abs/2503.14734",
+      "https://research.nvidia.com/publication/2025-03_nvidia-isaac-gr00t-n1-open-foundation-model-humanoid-robots",
+      "https://github.com/NVIDIA/Isaac-GR00T"
+    ]
+  },
+  "central_thesis": "Human video records what happened but not the motor commands; GR00T N1 infers them from the change between two frames, a latent action that a hand and a gripper share, and so trains on video as one more body beside its robots.",
+  "one_sentence": "Video records no motor commands, but the change between two frames can be read as an action; with those inferred actions, human video trains one humanoid model beside its robots, as one more body.",
+  "key_finding": {
+    "text": "On a real GR-1 humanoid, averaged over 13 tabletop tasks, GR00T-N1-2B post-trained on 10% of the task demonstrations scored 42.6% against 10.2% for Diffusion Policy on the same 10%; with all demonstrations, 76.8% against 46.4%.",
+    "evaluation_context": "Real Fourier GR-1 humanoid; four task categories (pick-and-place, articulated, industrial, two-robot coordination); GR00T-N1-2B pretrained on human, generated, simulated and robot data and post-trained on a 10% subsample of each task's teleoperation data; Diffusion Policy is a different model trained on that data only. Author-reported, Table 3; averages recomputed from Table 5 as means over 13 tasks.",
+    "claim_id": "c20"
+  },
+  "material_limitation": "The result compares a pretrained 2.2B model with a different, from-scratch baseline, so it shows pretraining and model together, not the contribution of human video or of latent actions (c23). No experiment in the paper isolates latent actions from human video; the only ablation of inferred-action video is a preliminary post-training test with generated videos and inverse-dynamics labels, with gains of a few points, such as real pick-and-place rising from 36.0% to 42.0% (c28), and its figure changed between arXiv versions. The model mainly targets short-horizon tabletop manipulation (c27), scored with partial credit over 10 trials per task (c21).",
+  "duration_seconds": 29.4,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "cross-embodiment",
+    "data-pyramid",
+    "human-video",
+    "humanoid",
+    "latent-actions",
+    "mechanism-discovery",
+    "real-robot",
+    "synthetic-data",
+    "vision-language-action"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 16661553,
+      "sha256": "5c29ecb1bf7b0ec158595f0b413f5cab354d75c9cd428fa5dac11a81f127df41",
+      "site": null,
+      "release": "gr00t-n1--master-5c29ecb1.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 2624128,
+      "sha256": "f4ceaaa1d18bef35e85f5f9b4f8abe70b5cfffb1bac2987d60a44bd780035a43",
+      "site": "/reels/gr00t-n1/web-f4ceaaa1.mp4",
+      "release": "gr00t-n1--web-f4ceaaa1.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 90172,
+      "sha256": "b4a419178b3f7fa62694e36279f18227677c68ae4e7317f6bebe7942652fdfd9",
+      "site": "/reels/gr00t-n1/poster-b4a41917.jpg",
+      "release": "gr00t-n1--poster-b4a41917.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 750,
+      "sha256": "68303494985acdb8a0c917c1c3a683b9062b88132211ded8503bdf5340677074",
+      "site": "/reels/gr00t-n1/captions-68303494.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 742,
+      "sha256": "3b856466030ff8d18cc21e5e741a30ef1f6cd3fb407a0d8014750b8de1c80a09",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "Thousands of hours of hands at work. Not one motor command. Humanoid demos record actions, but they're scarce. GR00T N1 infers the rest. From two frames, a model encodes the change: one latent action, for hand or gripper. Video becomes one more body. A tenth of the demos: 42.6% pretrained, 10.2% from scratch. No command was recorded. The action was there, between the frames.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T18:13:34+00:00",
+    "storyboard_sha256": "46cddea7d496836c70cd8885cf6e27cc524e4936f254d739958127f81411d76f",
+    "video_sha256": "5c29ecb1bf7b0ec158595f0b413f5cab354d75c9cd428fa5dac11a81f127df41"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 89,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.40s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.40s, plan 29.40s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.40s, video 29.40s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.1 dB vs music -30.1 dB before ducking (9.0 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 11 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 1.35% over 118 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.989; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 87 (re-rendered), 357 (re-rendered), 690-691 (re-rendered), 745 (re-rendered), 814 (re-rendered), 820 (re-rendered)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "4.32% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/gr00t-n1/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/gr00t-n1/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "11 cues, last ends 28.85s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "11 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/gr00t-n1/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/gr00t-n1/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.42s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "2.62 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "90 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/gr00t-n1/out/contact_sheet.png"
+      }
+    ]
+  }
+}

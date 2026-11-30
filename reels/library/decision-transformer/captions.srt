@@ -1,0 +1,47 @@
+1
+00:00:00,250 --> 00:00:02,880
+It learned this from ten thousand random runs.
+
+2
+00:00:03,230 --> 00:00:05,080
+Reward comes only at the door.
+
+3
+00:00:05,140 --> 00:00:08,030
+Value learning passes it back, step by step.
+
+4
+00:00:08,380 --> 00:00:11,970
+Decision Transformer tags every step with the reward to come,
+
+5
+00:00:12,030 --> 00:00:14,600
+and reads each run like a sentence.
+
+6
+00:00:14,660 --> 00:00:15,910
+Ask for success,
+
+7
+00:00:15,970 --> 00:00:17,800
+and it predicts the next action.
+
+8
+00:00:18,150 --> 00:00:20,710
+Success: 94.6%.
+
+9
+00:00:20,770 --> 00:00:23,010
+TD learning: 13%.
+
+10
+00:00:23,070 --> 00:00:25,180
+Cloning only successes matched it.
+
+11
+00:00:25,530 --> 00:00:27,610
+Reward isn't what it maximizes.
+
+12
+00:00:27,670 --> 00:00:28,950
+It's what you ask for.

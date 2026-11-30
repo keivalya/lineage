@@ -1,0 +1,30 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event). Spoken words inside cues, measured from the pauses in each clip: hook.0 'Atari' at about +1.2, 'captions' +1.75, 'chat' +2.3, 'a real robot arm' +2.75; core.0 'pixels' at about +0.75, 'words' +1.5, 'one stream of tokens' +2.9; core.1 'predict the next token' +0.95 to +2.2; core.2 'a word' at about +1.3 and 'a torque' at about +2.15; implication.1 'twenty actions a second' from about +0.9.",
+  "events": [
+    { "name": "flow", "at": "hook.start", "until": "problem.0+0.4", "sfx": "shimmer", "gain": 0.28 },
+    { "name": "name", "at": "hook.0+1.15", "until": "hook.0+3.2" },
+    { "name": "split", "at": "problem.0+0.1", "until": "problem.0+1.3", "sfx": "whoosh", "gain": 0.4 },
+    { "name": "regroup", "at": "core.start", "until": "core.0+0.9", "sfx": "slide", "gain": 0.32 },
+    { "name": "ruler", "at": "core.0+0.5", "until": "core.0+1.2", "sfx": "tick", "gain": 0.4 },
+    { "name": "fall", "at": "core.0+0.7", "until": "core.0+2.8", "sfx": "shimmer", "gain": 0.42 },
+    { "name": "labels", "at": "core.0+1.7", "until": "core.1-0.05" },
+    { "name": "stream", "at": "core.0+2.75", "until": "core.0.end", "sfx": "slide", "gain": 0.3 },
+    { "name": "read", "at": "core.1", "until": "core.1+0.6" },
+    { "name": "rays", "at": "core.1+0.3", "until": "core.1+1.2", "sfx": "rise", "gain": 0.4 },
+    { "name": "write1", "at": "core.1+1.35", "dur": 0.45, "sfx": "pop", "gain": 0.45 },
+    { "name": "write2", "at": "core.1+1.95", "dur": 0.45, "sfx": "pop", "gain": 0.3 },
+    { "name": "chat", "at": "core.2", "until": "core.2+1.05" },
+    { "name": "word", "at": "core.2+1.15", "dur": 0.45, "sfx": "tick", "gain": 0.45 },
+    { "name": "arm", "at": "core.2+1.55", "until": "core.2+2.0" },
+    { "name": "torque", "at": "core.2+2.05", "dur": 0.45, "sfx": "reveal", "gain": 0.7 },
+    { "name": "step", "at": "core.2+2.35", "until": "core.end-0.35" },
+    { "name": "chart", "at": "evidence.start", "until": "evidence.1-0.2" },
+    { "name": "bars", "at": "evidence.0+0.2", "dur": 1.2, "sfx": "tick", "gain": 0.5 },
+    { "name": "atari", "at": "evidence.1-0.2", "until": "evidence.end" },
+    { "name": "dots", "at": "evidence.1+0.05", "dur": 0.9, "sfx": "tick", "gain": 0.45 },
+    { "name": "back", "at": "implication.start", "until": "implication.start+0.45" },
+    { "name": "swell", "at": "implication.0", "until": "implication.0.end+0.1", "sfx": "rise", "gain": 0.3 },
+    { "name": "sweep", "at": "implication.1+0.9", "dur": 1.0, "sfx": "shimmer", "gain": 0.5 },
+    { "name": "loop", "at": "implication.1.end", "until": "implication.end-0.03", "sfx": "settle", "gain": 0.3 }
+  ]
+}

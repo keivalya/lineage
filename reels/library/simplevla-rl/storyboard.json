@@ -1,0 +1,385 @@
+{
+  "reel_id": "simplevla-rl",
+  "lineage_id": "simplevla-rl",
+  "paper_id": "li2025simplevlarl",
+  "paper_version": "arXiv v1",
+  "title": "One bit per try",
+  "duration_seconds": 30.0,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that a reward carrying one bit per attempt, success or failure, with no hint of how, is enough to take a vision-language-action model that imitated a single demonstration per task from 17.3% to 91.7% on simulated long tasks, past the same model imitating fifty demonstrations per task; and because the bit never says how, the policy is free to succeed in ways the demonstrations never showed.",
+  "instead_of": "Instead of collecting more human demonstrations to imitate, the researchers let a fine-tuned OpenVLA-OFT (re-built to output action tokens) sample groups of eight tries per task in simulation, score each whole try 1 or 0 by whether the task was completed, and raise the probability of tries that beat their group's average (GRPO, no value model, no KL), which allows a one-demonstration policy to outperform full-data imitation on LIBERO, in simulation, provided the starting policy succeeds at least sometimes.",
+  "central_thesis": "Imitation copies how a demonstration moved; SimpleVLA-RL rewards only whether a try worked, comparing each try with its group, so a policy that saw one demonstration per task practises its way past one that saw fifty, and can find ways no demonstration showed.",
+  "learning_objective": "A viewer can explain how a group of tries scored only 1 or 0 becomes a training signal (above the group's average is made more likely), and why a reward that judges only the outcome needs few demonstrations and leaves room for new behaviour.",
+  "narrative_archetype": "counterintuitive-result",
+  "hook_candidates": [
+    {
+      "text": "Eight tries. Two succeed. What should it learn?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. The picture is a GRPO group (8 samples per group, c7) seen before the viewer knows it; muted, the eight filaments and two lit endings carry the question. The core answers it (compare each try with the group), the close re-reads the same frame."
+    },
+    {
+      "text": "No demonstration ever pushed the can. After practice, the robot did.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "The strongest pull, but it opens on a RoboTwin 2.0 observation (c22) while the evidence is LIBERO; leading with it invites the two to be read as one experiment. Kept as the closing reveal, labelled separately."
+    },
+    {
+      "text": "One demonstration per task. Can practice beat fifty?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Gives the evidence away and has no picture."
+    },
+    {
+      "text": "Success or failure. One bit per try. Is that enough to learn from?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "The thesis as a question; abstract on a muted first frame."
+    },
+    {
+      "text": "It failed six times out of eight. That is how it learns.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Failures alone teach nothing (a group of all failures is skipped, c14); the comparison does. Overstates."
+    },
+    {
+      "text": "Reinforcement learning made language models reason. Can it make robots act?",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 1,
+        "relevance": 3,
+        "specificity": 2,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": false,
+      "note": "The paper's own motivation (DeepSeek-R1), but generic and pictureless."
+    }
+  ],
+  "selected_hook": "Eight tries. Two succeed. What should it learn?",
+  "narration": "Eight tries. Two succeed. What should it learn? Copying one demo per task, it mostly fails long tasks. SimpleVLA-RL lets it practice in simulation. Each try scores a one or a zero. Tries that beat their group's average become more likely. One demo plus practice: 92%. Fifty demos, copied: 87%. Told only whether, never how, it found a way nobody showed it.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 2.8,
+      "narration": "Eight tries. Two succeed. What should it learn?",
+      "caption_cues": [
+        "Eight tries. Two succeed.",
+        "What should it learn?"
+      ],
+      "honesty": "illustration",
+      "visual_description": "A dark table in perspective drawn in hairlines, seen on a diagonal: a coral can at the front left, a coral pot at the back right with a dashed goal ring beside it, a gripper waiting above the can. A faint dashed blue arc (the one demonstration) rises over the table. Eight filaments run from the gripper: six end outside the ring in dim slate (two closing on air beside the can, four setting it down off target), two end inside the ring in gold. One of the two follows the demonstration's lift; the other slides the can along the table.",
+      "visual_elements": [
+        "table grid",
+        "can",
+        "pot and goal ring",
+        "gripper",
+        "demonstration arc",
+        "eight tries",
+        "success and failure ends"
+      ],
+      "animation_sequence": [
+        "frame 0 shows the whole group",
+        "bright heads retrace all eight together, each carrying a faint can",
+        "on 'two succeed' the two endings flash gold and a ripple spreads from the ring",
+        "on the question the six failures dim"
+      ],
+      "on_screen_text": [],
+      "claim_ids": [
+        "c7"
+      ],
+      "viewer_question": "If two of eight worked, what does the robot take from that?",
+      "viewer_understanding": "A robot made several attempts at one task; some worked, most did not."
+    },
+    {
+      "id": "problem",
+      "start": 2.8,
+      "end": 6.2,
+      "narration": "Copying one demo per task, it mostly fails long tasks.",
+      "caption_cues": [
+        "Copying one demo per task,",
+        "it mostly fails long tasks."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The tries fade. The gripper carries the can along the demonstration, now solid blue: reach, grasp, lift, carry, place. The imitation policy's possible tries grow along it as a faint bundle that hugs the lift and spreads at the placement; their endings appear, a few gold inside the ring and most slate around it.",
+      "visual_elements": [
+        "demonstration arc",
+        "imitation bundle",
+        "frayed endings",
+        "goal ring"
+      ],
+      "animation_sequence": [
+        "tries fade",
+        "the gripper carries a can along the demonstration",
+        "imitation bundle grows along it",
+        "endings appear: most outside the ring"
+      ],
+      "on_screen_text": [
+        "One demonstration: grasp, lift, place",
+        "Imitation only: most tries miss"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c17"
+      ],
+      "viewer_question": "Why not just copy the demonstration better?",
+      "viewer_understanding": "Copying a few demonstrations leaves the policy unreliable on long tasks, and more demonstrations cost people's time."
+    },
+    {
+      "id": "core",
+      "start": 6.2,
+      "end": 21.2,
+      "narration": "SimpleVLA-RL lets it practice in simulation. Each try scores a one or a zero. Tries that beat their group's average become more likely.",
+      "caption_cues": [
+        "SimpleVLA-RL lets it practice in simulation.",
+        "Each try scores a one or a zero.",
+        "Tries that beat their group's average become more likely."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The camera pulls back. The bundle loosens (sampling at a higher temperature) and a group of eight tries is traced from it in warm white: the opening picture re-forms, unscored. Each ending is judged: gold for 1, slate for 0, a ripple at the ring, and the colour floods back along the whole try. Each bit flies up into a row of eight bars above the table; a dashed line marks their average (0.25), and the bars re-hang from that line: the two successes stand above it (+), the six failures hang below (-). The successes thicken, the failures thin, and the faint cloud of possible tries shifts toward the successes. Later groups flicker past faster and faster, the strip showing each group's bits and its average climbing, and the cloud gathers into two bright bundles into the ring: the lifted arc and a slide along the table.",
+      "visual_elements": [
+        "policy cloud",
+        "group of eight tries",
+        "1 and 0 endings",
+        "group strip with average line",
+        "advantage bars",
+        "later groups",
+        "converged bundles"
+      ],
+      "animation_sequence": [
+        "camera pulls back, cloud loosens",
+        "group 1 traced in warm white",
+        "endings judged, ripple, colour floods back along each try",
+        "bits fly into the strip",
+        "average drawn",
+        "bars re-hang from the average",
+        "successes thicken, failures thin, cloud shifts",
+        "groups 2 to 40 flicker past, faster; the average climbs",
+        "cloud converges into two bundles"
+      ],
+      "on_screen_text": [
+        "Eight tries, sampled from action tokens",
+        "One reward for the whole try",
+        "The group is its own baseline"
+      ],
+      "claim_ids": [
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c14",
+        "c20",
+        "c25"
+      ],
+      "viewer_question": "How can 1 or 0 at the end tell the robot which actions were good?",
+      "viewer_understanding": "Every action of a try shares its 1 or 0; comparing tries within the group turns the bits into a push up for the tries that beat the average and down for the rest, and repeating this concentrates the policy on what works."
+    },
+    {
+      "id": "evidence",
+      "start": 21.2,
+      "end": 26.6,
+      "narration": "One demo plus practice: 92%. Fifty demos, copied: 87%.",
+      "caption_cues": [
+        "One demo plus practice: 92%.",
+        "Fifty demos, copied: 87%."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing fades out completely. Four bars on one 0-100% scale from Table 5, LIBERO-Long: one demonstration per task imitated (17.3%), the same model after RL (91.7%, highlighted), fifty demonstrations per task imitated (86.5%), fifty then RL (98.5%). A footnote gives the protocol, the four-suite averages, the starting-success requirement and the model variant.",
+      "visual_elements": [
+        "chart head",
+        "four bars",
+        "values",
+        "footnote"
+      ],
+      "animation_sequence": [
+        "drawing fades out before the chart",
+        "row 1 grows",
+        "row 2 grows",
+        "row 3 grows",
+        "row 4 and footnote appear"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "1 demo per task, imitation only 17.3%",
+        "1 demo per task, then SimpleVLA-RL 91.7%",
+        "50 demos per task, imitation only 86.5%",
+        "50 demos per task, then SimpleVLA-RL 98.5%",
+        "Reported result, Table 5"
+      ],
+      "claim_ids": [
+        "c15",
+        "c16",
+        "c17",
+        "c18",
+        "c19",
+        "c21",
+        "c4"
+      ],
+      "viewer_question": "Does practice really replace demonstrations?",
+      "viewer_understanding": "In one simulated benchmark, one demonstration per task plus practice beat fifty demonstrations imitated; practice also helps the full-data model."
+    },
+    {
+      "id": "implication",
+      "start": 26.6,
+      "end": 30.0,
+      "narration": "Told only whether, never how, it found a way nobody showed it.",
+      "caption_cues": [
+        "Told only whether, never how,",
+        "it found a way nobody showed it."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The drawing returns: the two converged bundles. A ripple: both earn the same 1. The dashed demonstration brightens over the lifted bundle only. The slide along the table brightens while the lift dims; labels say pushing was never in the demonstrations and was observed separately, in RoboTwin 2.0 simulation. Then the bundles thin away and the opening group of eight returns with the faint dashed demonstration: the first frame, now read as a group compared against itself, with the push already among its two successes.",
+      "visual_elements": [
+        "converged bundles",
+        "push path",
+        "demonstration arc",
+        "opening group of eight"
+      ],
+      "animation_sequence": [
+        "drawing returns",
+        "ripple: the same reward for both bundles",
+        "demonstration brightens over the lift",
+        "push bundle brightens, lift dims, labels",
+        "bundles thin to the opening group (loop)"
+      ],
+      "on_screen_text": [
+        "Pushing: never in the demonstrations",
+        "Observed separately, in RoboTwin 2.0 simulation"
+      ],
+      "claim_ids": [
+        "c22",
+        "c23",
+        "c24"
+      ],
+      "viewer_question": "So what did the bit buy?",
+      "viewer_understanding": "Because the reward judged only the outcome, the policy could improve without more demonstrations and was free to succeed in a way no demonstration showed."
+    }
+  ],
+  "key_result": {
+    "value": 0.917,
+    "unit": "success rate",
+    "metric": "Average task success on LIBERO-Long (10 tasks), 50 held-out test scenarios per task, greedy decoding",
+    "baseline": "The same model before RL, after imitating one demonstration per task: 0.173. Imitating all 50 demonstrations per task: 0.865; that model after RL: 0.985.",
+    "evaluation_context": "Simulated LIBERO-Long; the paper's OpenVLA-OFT variant (single-view image, action tokens, SFT redone from scratch rather than from the official checkpoints) fine-tuned on one demonstration per task (One-Trajectory SFT), then SimpleVLA-RL with 0/1 outcome rewards in simulation (Table 5, §5.1). Across all four LIBERO suites: 48.9% to 96.9%, versus 91.0% from full-data imitation (c19).",
+    "claim_id": "c15"
+  },
+  "material_limitation": "Practice needs a simulator that can run many tries and check success automatically, and a starting policy that already succeeds sometimes: with no task demonstrations the success rate stayed at 0% after RL, and gains were larger from stronger starting models (RoboTwin 2.0, Table 7) (c21). The headline is simulation; trained only in simulation, the real-robot average rose from 17.5% to 38.5% over four tasks (Table 6) (c26). The rows are the paper's own token-output OpenVLA-OFT, not the official checkpoint (c4). The push is a qualitative RoboTwin 2.0 observation without a reported frequency, separate from the LIBERO result (c22).",
+  "simplifications": [
+    "The table, can, pot, gripper and paths are drawn to explain the method; they are not LIBERO or RoboTwin scenes or data from the paper. The push borrows the layout of RoboTwin 2.0's move can pot as §6.1 describes it (Fig. 5 is not reproduced).",
+    "Each drawn try is decided by four tokens (where the gripper meets the can, how high it carries, and two placement offsets), each sampled from a categorical distribution; the real policy is a 7B VLA that emits 256-bin action tokens in chunks (8 steps on LIBERO, 25 on RoboTwin), closed-loop from a camera image.",
+    "The training in the drawing is real on that toy policy: groups of 8 sampled at temperature 1.6, rewards 1 or 0 from a geometric success check, Eq. 8 advantages, one policy-gradient step on the token logits per group, groups with identical rewards skipped, no KL term. Clipping does nothing for a single on-policy step and is not drawn. The learning rate, the 40 groups and the tolerances are illustrative, and the toy ends near certain success: it is not to scale and none of its numbers are shown as results.",
+    "The toy's imitation policy gives pushing a small probability (3% at temperature 1, 6% at 1.6) although the demonstration lifts, so practice can sample a push. The paper reports that demonstrations never push and that the policy pushes after RL; it does not say how often its SFT model pushed before RL.",
+    "In the toy, pushing and lifting earn the same reward when the can reaches the ring, as §6.1 argues; that the push family grows in the drawing comes from the sampled groups, not from any modelled advantage of pushing.",
+    "The strip's bars and average are the drawn group's own numbers (2 of 8 succeed, average 0.25; advantages +1.73 and -0.58 drawn as heights and signs), not values from the paper.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart); the music and sound design are generated in code."
+  ],
+  "final_takeaway": "A reward that says only whether a try worked, compared within a group of tries, lets a VLA practise past what its few demonstrations taught, and leaves it free to find ways nobody showed it.",
+  "source_urls": [
+    "https://arxiv.org/abs/2509.09674",
+    "https://arxiv.org/pdf/2509.09674v1",
+    "https://github.com/PRIME-RL/SimpleVLA-RL"
+  ],
+  "tags": [
+    "reinforcement-learning",
+    "vision-language-action",
+    "post-training",
+    "grpo",
+    "outcome-reward",
+    "data-efficiency",
+    "simulation"
+  ],
+  "music": {
+    "transpose": -5,
+    "bpm": 80,
+    "seed": 2509,
+    "mood": "A minor ninth that keeps trying for the hook; a heavier relative minor under the imitation that falls short; the core climbs IV, V and I as each group is scored and the cloud gathers; an open suspended chord holds the result; the close returns through IV to the opening minor so the loop tries again.",
+    "chords": {
+      "hook": [
+        "Bm9"
+      ],
+      "problem": [
+        "Em9"
+      ],
+      "core": [
+        "Gmaj9",
+        "A6sus",
+        "Dmaj9"
+      ],
+      "evidence": [
+        "Asus2"
+      ],
+      "implication": [
+        "Gmaj9",
+        "Bm9"
+      ]
+    }
+  },
+  "chart": {
+    "head": "LIBERO-Long, in simulation",
+    "sub": "10 tasks; success over 50 held-out test scenarios each",
+    "rows": [
+      {
+        "label": "1 demo per task, imitation only",
+        "value": 0.173,
+        "display": "17.3%",
+        "highlight": false
+      },
+      {
+        "label": "1 demo per task, then SimpleVLA-RL",
+        "value": 0.917,
+        "display": "91.7%",
+        "highlight": true
+      },
+      {
+        "label": "50 demos per task, imitation only",
+        "value": 0.865,
+        "display": "86.5%",
+        "highlight": false
+      },
+      {
+        "label": "50 demos per task, then SimpleVLA-RL",
+        "value": 0.985,
+        "display": "98.5%",
+        "highlight": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event). Measured pauses inside cues: core.2 has none between 'Round away the rest,' and 'then merge repeats.' (estimated split near +1.1); evidence.0 '700 binned tokens' near +3.1; evidence.1 '53' at +0.57; implication.0 'not the clock' at +1.43.",
+  "events": [
+    { "name": "multiply", "at": "hook.0+0.15", "until": "hook.0.end", "sfx": "rise", "gain": 0.3 },
+    { "name": "capsOff", "at": "hook.0", "dur": 0.6 },
+    { "name": "collapse", "at": "hook.1-0.3", "until": "hook.1.end", "sfx": "slide", "gain": 0.3 },
+    { "name": "freeze", "at": "hook.1.end-0.25", "dur": 0.3, "sfx": "settle", "gain": 0.35 },
+
+    { "name": "open", "at": "problem.0+0.1", "until": "problem.0+1.0", "sfx": "whoosh", "gain": 0.3 },
+    { "name": "numerals", "at": "problem.0+0.9", "dur": 0.3, "sfx": "tick", "gain": 0.4 },
+    { "name": "copy", "at": "problem.1", "until": "problem.1+0.7", "sfx": "slide", "gain": 0.28 },
+    { "name": "rings", "at": "problem.1+0.75", "until": "problem.1+1.5", "sfx": "tick", "gain": 0.4 },
+
+    { "name": "clear", "at": "core.start", "until": "core.0+0.35" },
+    { "name": "tilt", "at": "core.0+0.2", "until": "core.0.end+0.1", "sfx": "whoosh", "gain": 0.35 },
+    { "name": "peel", "at": "core.1", "until": "core.1.end-0.4", "sfx": "shimmer", "gain": 0.3 },
+    { "name": "round", "at": "core.2", "until": "core.2+1.0", "sfx": "reveal", "gain": 0.6 },
+    { "name": "rise", "at": "core.2+1.05", "until": "core.2.end-0.05", "sfx": "slide", "gain": 0.28 },
+    { "name": "merge", "at": "core.2.end-0.2", "until": "core.3+0.4", "sfx": "pop", "gain": 0.45 },
+    { "name": "untilt", "at": "core.3+0.15", "until": "core.3+0.85" },
+    { "name": "decode", "at": "core.3+0.45", "until": "core.end-0.5", "sfx": "shimmer", "gain": 0.28 },
+    { "name": "out", "at": "core.end-0.45", "until": "core.end" },
+
+    { "name": "chart", "at": "evidence.start", "until": "evidence.end" },
+    { "name": "bars1", "at": "evidence.start+0.4", "dur": 1.4, "sfx": "tick", "gain": 0.45 },
+    { "name": "bars2", "at": "evidence.0+2.3", "dur": 1.0, "sfx": "tick", "gain": 0.4 },
+    { "name": "foot", "at": "evidence.0+3.1", "dur": 0.5 },
+    { "name": "hit53", "at": "evidence.1+0.5", "dur": 0.6, "sfx": "settle", "gain": 0.4 },
+
+    { "name": "back", "at": "evidence.end", "until": "implication.start+0.45" },
+    { "name": "sweep", "at": "implication.0+0.15", "until": "implication.0.end", "sfx": "slide", "gain": 0.2 },
+    { "name": "home", "at": "implication.0.end", "until": "implication.end-0.03" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "source_id": "pi2025pi05",
+  "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+  "short_title": "π0.5",
+  "authors": ["Physical Intelligence", "Kevin Black", "Noah Brown", "James Darpinian", "Karan Dhabalia", "Danny Driess", "Adnan Esmail", "Michael Equi", "Chelsea Finn", "Niccolo Fusai", "Manuel Y. Galliker", "Dibya Ghosh", "Lachy Groom", "Karol Hausman", "Brian Ichter", "Szymon Jakubczak", "Tim Jones", "Liyiming Ke", "Devin LeBlanc", "Sergey Levine", "Adrian Li-Bell", "Mohith Mothukuri", "Suraj Nair", "Karl Pertsch", "Allen Z. Ren", "Lucy Xiaoyang Shi", "Laura Smith", "Jost Tobias Springenberg", "Kyle Stachowicz", "James Tanner", "Quan Vuong", "Homer Walke", "Anna Walling", "Haohuan Wang", "Lili Yu", "Ury Zhilinsky"],
+  "attribution": "Physical Intelligence, 2025",
+  "venue": "arXiv",
+  "year": 2025,
+  "arxiv": "2504.16054",
+  "version_used": "arXiv v1 (2025-04-22)",
+  "versions_checked": [
+    {
+      "version": "arXiv v1",
+      "url": "https://arxiv.org/pdf/2504.16054v1",
+      "accessed": "2026-11-30",
+      "note": "The only version on arXiv (submission history checked 2026-11-30). 19 pages. Every locator in evidence.json is a page, section, figure or table of this PDF. Matches the Lineage record (data/models/pi05.ts dates arXiv v1, 2025-04-22). Author list as printed, with the organisation first as on arXiv. Result figures are embedded raster images with no printed values; numbers were read from them (evidence notes)."
+    }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2504.16054",
+    "project": "https://www.pi.website/blog/pi05"
+  },
+  "related_sources": []
+}

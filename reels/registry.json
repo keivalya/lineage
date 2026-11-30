@@ -6,11 +6,11 @@
     "tag": "reel-assets"
   },
   "totals": {
-    "reels": 10,
-    "shown": 10,
-    "web_bytes": 21207612,
-    "poster_bytes": 839002,
-    "master_bytes": 153946882
+    "reels": 20,
+    "shown": 20,
+    "web_bytes": 42168248,
+    "poster_bytes": 1651201,
+    "master_bytes": 296826120
   },
   "reels": [
     {
@@ -182,6 +182,64 @@
       }
     },
     {
+      "reel_id": "decision-transformer",
+      "lineage_id": "decision-transformer",
+      "source_id": "chen2021decisiontransformer",
+      "title": "The reward you ask for",
+      "paper_title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+      "year": 2021,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.5,
+      "archetype": "mechanism-discovery",
+      "tags": [
+        "credit-assignment",
+        "grid-world",
+        "mechanism-discovery",
+        "offline-rl",
+        "return-conditioning",
+        "sequence-modeling",
+        "sparse-reward",
+        "transformer"
+      ],
+      "one_sentence": "Decision Transformer never learns which action is best; it learns which actions led to which returns, and the return becomes the prompt that asks for the behavior.",
+      "key_finding": "Trained on 10,000 random-action trajectories, Decision Transformer succeeds in Key-to-Door 94.6% of the time, against 13.3% for CQL, 1.6% for behavior cloning on all data and 3.1% for a random policy; %BC trained only on successful episodes reaches 95.1%.",
+      "evaluation_context": "Grid world with three phases (key room, empty room, door room) and a single binary reward at the door, a variant of Mesnard et al.; trained on 10,000 trajectories of random actions; author-reported in Table 6 (p. 9) with no seed count or spread.",
+      "limitation": "On the task shown, cloning only the successful runs does as well as Decision Transformer (95.1% vs 94.6%), so with one binary reward, conditioning on success works much like filtering the data by outcome (c14). Elsewhere it is competitive rather than dominant: CQL scores higher on 5 of 12 Gym datasets (c17) and on 2 of 4 Atari games, where the paper calls it competitive in 3 of 4 (c21). The desired return is chosen by hand per environment (c23), and the method conditions on deterministic returns, leaving stochastic settings to future work (c22).",
+      "transcript": "It learned this from ten thousand random runs. Reward comes only at the door. Value learning passes it back, step by step. Decision Transformer tags every step with the reward to come, and reads each run like a sentence. Ask for success, and it predicts the next action. Success: 94.6%. TD learning: 13%. Cloning only successes matched it. Reward isn't what it maximizes. It's what you ask for.",
+      "has_audio": true,
+      "review_score": 90,
+      "rendered_at": "2026-11-30T12:29:23+00:00",
+      "assets": {
+        "master": {
+          "sha256": "b4921fb74cbede2f47241e304abb636d14c526940269fea30fe6418c728da9a9",
+          "bytes": 22273941,
+          "site": null,
+          "release": "decision-transformer--master-b4921fb7.mp4"
+        },
+        "web": {
+          "sha256": "0b6907534a6c3467ac74f0adc1c73faab34fda1dc1f0396ca6f1551c7da6f89f",
+          "bytes": 2452840,
+          "site": "/reels/decision-transformer/web-0b690753.mp4",
+          "release": "decision-transformer--web-0b690753.mp4"
+        },
+        "poster": {
+          "sha256": "8566dec8308ff91c2e84ce150661f4f11a40132f8c19622e52b6af88855fb522",
+          "bytes": 101352,
+          "site": "/reels/decision-transformer/poster-8566dec8.jpg",
+          "release": "decision-transformer--poster-8566dec8.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "afcec189f2a54872368fcb904970b0d21a33f0e4fdef94a8fa89dfdcc3ea87dd",
+          "bytes": 801,
+          "site": "/reels/decision-transformer/captions-afcec189.vtt",
+          "release": null,
+          "git": "reels/library/decision-transformer/captions.vtt"
+        }
+      }
+    },
+    {
       "reel_id": "diffusion-policy",
       "lineage_id": "diffusion-policy",
       "source_id": "chi2023diffusionpolicy",
@@ -233,6 +291,183 @@
           "site": "/reels/diffusion-policy/captions-1fdf284e.vtt",
           "release": null,
           "git": "reels/library/diffusion-policy/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "dreamzero",
+      "lineage_id": "dreamzero",
+      "source_id": "ye2026world",
+      "title": "Acting is part of the dream",
+      "paper_title": "World Action Models are Zero-shot Policies",
+      "year": 2026,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.95,
+      "archetype": "mechanism-discovery",
+      "tags": [
+        "bimanual",
+        "flow-matching",
+        "inverse-dynamics",
+        "mechanism-discovery",
+        "real-world",
+        "video-generation",
+        "world-action-model",
+        "zero-shot"
+      ],
+      "one_sentence": "DreamZero does not imagine a future and then decide how to move: one video model predicts the next frames and the robot's motion together, from the same noise, and starts again from real frames every 1.6 seconds.",
+      "key_finding": "On the ten unseen tasks on real AgiBot G1 robots, in unseen environments, DreamZero reached 39.5% average task progress; the best pretrained VLA baseline (pi0.5) reached 16.3%.",
+      "evaluation_context": "Real AgiBot G1 robots, 10 tasks whose motion is absent from the ~500 h robot pretraining data, unseen environments and objects, evaluated out of the box with no task data, 8 rollouts per task across 4 robots (80 per checkpoint), author-reported. Fig. 9 and §5.1 Q2, arXiv v1; reproduced from Fig. 9's per-task labels (39.49, 16.31).",
+      "limitation": "39.5% is average task progress with partial credit, not success, and the paper reports no AgiBot success rate for the unseen tasks (c25); per task it ranges from 8.2% (fold map) to 85.7% (remove hat), and untying, the task drawn, scored 28.1% (c27). Most failures follow errors in the generated video, which the robot then executes faithfully (c32). The 14B model is expensive: 7 Hz control needs a one-step variant on two GB200 GPUs, and a naive single-GPU run takes about 5.7 s per action chunk (c33). Zero-shot here means unseen tasks and environments on the robot the model was trained on; a new robot needed 30 minutes of its own data.",
+      "transcript": "Untie the shoelace. Its robot data never showed this motion. Policies built on still images often reach and grasp. DreamZero starts from a video model. It dreams what comes next, frames and actions sharpening together. Real frames replace the dream, and it dreams again. Real robots, unseen tasks: 39.5% progress versus 16.3. It doesn't dream, then decide. Acting is part of the dream.",
+      "has_audio": true,
+      "review_score": 90,
+      "rendered_at": "2026-11-30T18:14:12+00:00",
+      "assets": {
+        "master": {
+          "sha256": "bb395fda6c510b454d7dd628c6b57a9cf2ca51586f4af8d7b56d98184756a3df",
+          "bytes": 16028981,
+          "site": null,
+          "release": "dreamzero--master-bb395fda.mp4"
+        },
+        "web": {
+          "sha256": "c83a81d94c28c2daf6022a8b2529a06dd209d0b29275ef48a65417193c6fe8e9",
+          "bytes": 2342999,
+          "site": "/reels/dreamzero/web-c83a81d9.mp4",
+          "release": "dreamzero--web-c83a81d9.mp4"
+        },
+        "poster": {
+          "sha256": "272a0e09909b8fb4fe5d3aa799b399a572483c2dd35b44175487fd03e42b5b2b",
+          "bytes": 62438,
+          "site": "/reels/dreamzero/poster-272a0e09.jpg",
+          "release": "dreamzero--poster-272a0e09.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "1301c32bdd4a32f952a3037a50687393e93848d47aa501cb891616762f9a3c80",
+          "bytes": 792,
+          "site": "/reels/dreamzero/captions-1301c32b.vtt",
+          "release": null,
+          "git": "reels/library/dreamzero/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "gato",
+      "lineage_id": "gato",
+      "source_id": "reed2022gato",
+      "title": "A word or a torque",
+      "paper_title": "A Generalist Agent",
+      "year": 2022,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.7,
+      "archetype": "scaling-or-empirical-law",
+      "tags": [
+        "atari",
+        "behavior-cloning",
+        "generalist-agent",
+        "multi-embodiment",
+        "multi-task",
+        "real-robot",
+        "scaling",
+        "scaling-or-empirical-law",
+        "tokenization",
+        "transformer"
+      ],
+      "one_sentence": "Writing every task as tokens of one vocabulary let one set of weights act across games, captions, chat and a real arm, with the context choosing between a word and a torque; bigger did better on average, specialists still won where Gato was weak, and the arm's twenty actions a second set its size.",
+      "key_finding": "At the end of training, Fig. 8's curves read about 65% for the 1.18B model, about 59% for 364M and about 45% for 79M.",
+      "evaluation_context": "Gato's pretrained model on the control tasks it was trained on (Fig. 8: in-distribution, mean-aggregated within each control domain, then across all domains), 50 rollouts per task prompted with a successful demonstration; experts are the specialist RL agents that generated each task's data (§3.1, §4.1, §5.1). Values read by pixel measurement from Fig. 8 at about 5.25e11 tokens, the full training run; the text reports only the ordering. v3's Table 8 per-domain mean for the 1.18B model over 12 simulated domains is 65.3%.",
+      "limitation": "The average hides uneven skill, and the generalist rarely beats specialists. In Atari it reaches the average human score in 23 of 51 games, where a specialist with the same architecture reaches 44 and the RL agents that produced its data still do better (c20) (c21). In v3's per-domain table its normalized scores run from 93% on BabyAI down to 31% on Atari and 26% on DM Control from pixels (c33). Its chat is often superficial or factually incorrect (c27), and pretraining gave no benefit on the held-out game boxing (c34). On a real arm stacking shapes it had not seen, it matched rather than beat a single-task baseline, 50.2% against 49% (c26). It learns by imitation, offline and supervised, from data made by specialist RL agents (c28) (c29); scores are relative to those agents, so 100% means matching them, not mastery (c17). The paper's headline, over 450 of 604 tasks above half the expert score (c32), mixes denominators: 604 includes 8 vision and language datasets with no expert score (c15), and its figure plots 542 tasks, 254 of them from DM Lab. The scaling evidence is three model sizes on one data mixture (c18). Real-time control held the model at about 1.2B parameters and needed a one-timestep context and one-pass action sampling on the robot; even so each 0.05 s step overran by about 0.01 s (c24) (c25).",
+      "transcript": "One set of weights: Atari, captions, chat, a real robot arm. Usually, each task gets its own weights. Gato writes pixels, words and torques into one stream of tokens. One rule: predict the next token. The context decides whether it's a word or a torque. Bigger scored higher: on average, about 65% of expert. On Atari, specialists did better. Why not bigger? A real arm needs twenty actions a second.",
+      "has_audio": true,
+      "review_score": 90,
+      "rendered_at": "2026-11-30T18:07:57+00:00",
+      "assets": {
+        "master": {
+          "sha256": "778bc616c5c64e135db66c567080bc59695f88026c7c3a4bbaca2e1759e4b56f",
+          "bytes": 8589538,
+          "site": null,
+          "release": "gato--master-778bc616.mp4"
+        },
+        "web": {
+          "sha256": "ddcbfbc569a1bc672937acf5acabb519bcd4274fd2259f70417f74e3fa1606a2",
+          "bytes": 1678339,
+          "site": "/reels/gato/web-ddcbfbc5.mp4",
+          "release": "gato--web-ddcbfbc5.mp4"
+        },
+        "poster": {
+          "sha256": "a650fcaed2eebb768067329d738cda1449887ecc4b13f823e70997c28c2f5df7",
+          "bytes": 58493,
+          "site": "/reels/gato/poster-a650fcae.jpg",
+          "release": "gato--poster-a650fcae.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "1076dfdb68ddfac031c1c266337ca857ad54662b07ec7ee9352270291b717251",
+          "bytes": 705,
+          "site": "/reels/gato/captions-1076dfdb.vtt",
+          "release": null,
+          "git": "reels/library/gato/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "gr00t-n1",
+      "lineage_id": "gr00t-n1",
+      "source_id": "nvidia2025gr00t",
+      "title": "Actions between frames",
+      "paper_title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+      "year": 2025,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.4,
+      "archetype": "mechanism-discovery",
+      "tags": [
+        "cross-embodiment",
+        "data-pyramid",
+        "human-video",
+        "humanoid",
+        "latent-actions",
+        "mechanism-discovery",
+        "real-robot",
+        "synthetic-data",
+        "vision-language-action"
+      ],
+      "one_sentence": "Video records no motor commands, but the change between two frames can be read as an action; with those inferred actions, human video trains one humanoid model beside its robots, as one more body.",
+      "key_finding": "On a real GR-1 humanoid, averaged over 13 tabletop tasks, GR00T-N1-2B post-trained on 10% of the task demonstrations scored 42.6% against 10.2% for Diffusion Policy on the same 10%; with all demonstrations, 76.8% against 46.4%.",
+      "evaluation_context": "Real Fourier GR-1 humanoid; four task categories (pick-and-place, articulated, industrial, two-robot coordination); GR00T-N1-2B pretrained on human, generated, simulated and robot data and post-trained on a 10% subsample of each task's teleoperation data; Diffusion Policy is a different model trained on that data only. Author-reported, Table 3; averages recomputed from Table 5 as means over 13 tasks.",
+      "limitation": "The result compares a pretrained 2.2B model with a different, from-scratch baseline, so it shows pretraining and model together, not the contribution of human video or of latent actions (c23). No experiment in the paper isolates latent actions from human video; the only ablation of inferred-action video is a preliminary post-training test with generated videos and inverse-dynamics labels, with gains of a few points, such as real pick-and-place rising from 36.0% to 42.0% (c28), and its figure changed between arXiv versions. The model mainly targets short-horizon tabletop manipulation (c27), scored with partial credit over 10 trials per task (c21).",
+      "transcript": "Thousands of hours of hands at work. Not one motor command. Humanoid demos record actions, but they're scarce. GR00T N1 infers the rest. From two frames, a model encodes the change: one latent action, for hand or gripper. Video becomes one more body. A tenth of the demos: 42.6% pretrained, 10.2% from scratch. No command was recorded. The action was there, between the frames.",
+      "has_audio": true,
+      "review_score": 89,
+      "rendered_at": "2026-11-30T18:13:34+00:00",
+      "assets": {
+        "master": {
+          "sha256": "5c29ecb1bf7b0ec158595f0b413f5cab354d75c9cd428fa5dac11a81f127df41",
+          "bytes": 16661553,
+          "site": null,
+          "release": "gr00t-n1--master-5c29ecb1.mp4"
+        },
+        "web": {
+          "sha256": "f4ceaaa1d18bef35e85f5f9b4f8abe70b5cfffb1bac2987d60a44bd780035a43",
+          "bytes": 2624128,
+          "site": "/reels/gr00t-n1/web-f4ceaaa1.mp4",
+          "release": "gr00t-n1--web-f4ceaaa1.mp4"
+        },
+        "poster": {
+          "sha256": "b4a419178b3f7fa62694e36279f18227677c68ae4e7317f6bebe7942652fdfd9",
+          "bytes": 90172,
+          "site": "/reels/gr00t-n1/poster-b4a41917.jpg",
+          "release": "gr00t-n1--poster-b4a41917.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "68303494985acdb8a0c917c1c3a683b9062b88132211ded8503bdf5340677074",
+          "bytes": 750,
+          "site": "/reels/gr00t-n1/captions-68303494.vtt",
+          "release": null,
+          "git": "reels/library/gr00t-n1/captions.vtt"
         }
       }
     },
@@ -351,6 +586,64 @@
       }
     },
     {
+      "reel_id": "openvla-oft",
+      "lineage_id": "openvla-oft",
+      "source_id": "kim2025openvlaoft",
+      "title": "Fifty-six passes, or one",
+      "paper_title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+      "year": 2025,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.43,
+      "archetype": "counterintuitive-result",
+      "tags": [
+        "action-chunking",
+        "continuous-actions",
+        "counterintuitive-result",
+        "fine-tuning",
+        "inference-speed",
+        "parallel-decoding",
+        "simulation",
+        "vision-language-action"
+      ],
+      "one_sentence": "OpenVLA-OFT stops spelling actions out token by token and fills a whole chunk in one pass, as continuous values trained by L1 distance; in simulation that made the same model both 26 times faster at generating actions and more successful.",
+      "key_finding": "The full recipe (parallel decoding, 8-step chunks, continuous actions with L1 regression) reached 95.3% average LIBERO success with the same inputs as the 76.5% baseline: 96.2% Spatial, 98.3% Object, 96.2% Goal, 90.7% Long.",
+      "evaluation_context": "Simulated Franka arm in LIBERO, one third-person image and the instruction as inputs, filtered demonstrations, LoRA fine-tuning per suite, 8-step chunks executed in full (Table I). Throughput on one A100 over 100 queries: 4.2 actions per second for the baseline, 108.8 with parallel decoding and chunks, 109.7 for the full recipe, 26 times the baseline (Table II).",
+      "limitation": "The result is simulation: LIBERO's four suites with a simulated Franka arm, one camera image and the instruction, and the 76.5% baseline row taken from the OpenVLA paper rather than rerun (c18, c19). Most of the gain came from parallel decoding with chunking, which the paper evaluates only together (+13.7 points), and continuous L1 added 5.1 (c12, c14); diffusion matched L1 (c15). The 26x is generation throughput on one A100; a query got 3.3 times shorter and returns 8 actions, and the passes saved (56 to 1) overstate it (c21, c22). The abstract's 97.1% adds a wrist camera and robot state and runs at 17x, not 26x (c26). Real-robot results use an augmented recipe with FiLM on a bimanual ALOHA, scored by rubric over 10 to 24 trials per task (c27). The authors note L1 regression may struggle when demonstrations hold several valid ways to act (c28).",
+      "transcript": "OpenVLA spells out each move, one token at a time. Eight steps ahead takes 56 passes, each waiting on the last. OFT asks for all 56 at once. Empty slots that see one another fill in one pass, as continuous values, graded by distance. In simulation: 26 times faster, and success up from 77 to 95%. Not spelled out. Written whole, in one pass.",
+      "has_audio": true,
+      "review_score": 91,
+      "rendered_at": "2026-11-30T12:28:39+00:00",
+      "assets": {
+        "master": {
+          "sha256": "9fb1d37ac27a5ef11358b78dc1c8664899e3671b8b27310ce12ff6f67616c565",
+          "bytes": 10841325,
+          "site": null,
+          "release": "openvla-oft--master-9fb1d37a.mp4"
+        },
+        "web": {
+          "sha256": "da83820c7cc7f59bc99cdfdc04795e44ac633a5dcb8eb012e89c1f067f135575",
+          "bytes": 1882619,
+          "site": "/reels/openvla-oft/web-da83820c.mp4",
+          "release": "openvla-oft--web-da83820c.mp4"
+        },
+        "poster": {
+          "sha256": "fce3a4d344ad45660e5694357bac9d5109cd971a26ffff34f8efe5ffa6161a3d",
+          "bytes": 66000,
+          "site": "/reels/openvla-oft/poster-fce3a4d3.jpg",
+          "release": "openvla-oft--poster-fce3a4d3.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "ad8eb18a1a22314e51a0de442bb22e06f04af330f4c3d0334b0a946110f86894",
+          "bytes": 714,
+          "site": "/reels/openvla-oft/captions-ad8eb18a.vtt",
+          "release": null,
+          "git": "reels/library/openvla-oft/captions.vtt"
+        }
+      }
+    },
+    {
       "reel_id": "peract",
       "lineage_id": "peract",
       "source_id": "shridhar2022peract",
@@ -405,6 +698,180 @@
           "site": "/reels/peract/captions-068717f6.vtt",
           "release": null,
           "git": "reels/library/peract/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "pi0",
+      "lineage_id": "pi0",
+      "source_id": "black2024pi0",
+      "title": "It steers the flow",
+      "paper_title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+      "year": 2025,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.8,
+      "archetype": "mechanism-discovery",
+      "tags": [
+        "action-chunking",
+        "action-expert",
+        "cross-embodiment",
+        "dexterous-manipulation",
+        "flow-matching",
+        "mechanism-discovery",
+        "real-robot",
+        "vision-language-action"
+      ],
+      "one_sentence": "π0 adds a smaller action expert to a pre-trained vision-language model; it turns noise into a one-second chunk of continuous actions in ten flow-matching steps while the language model, which never outputs an action, steers the flow.",
+      "key_finding": "In the shirt-folding base-model evaluation, π0 scored 1.0 (10 of 10 episodes), π0-small 0.5 (5 of 10), and OpenVLA and Octo 0 (none of 10).",
+      "evaluation_context": "Real bimanual ARX robot (two 6-DoF arms, 50 Hz), out-of-box evaluation of the 700k-step base model on a task present in its pre-training data, 10 episodes per model (2 runs on each of 5 t-shirts), success or failure per episode. Exact values from the authors' blog chart; the paper's vector Fig. 7 bars decode to the same values. A 160k-step parity π0 also beat every baseline (text). Author-reported.",
+      "limitation": "The comparison is one task with 10 trials, on a task that is in π0's pre-training data of over 10,000 hours (c24) (c26), between models that differ in size, design and training steps: OpenVLA trained for 160k steps and Octo for 320k against π0's 700k, although a 160k-step π0 still beat both (c20) (c22) (c23). Harder, longer tasks such as laundry from a bin need post-training on 5 to more than 100 hours of curated data, after which π0 exceeds half the maximum score on each task evaluated (c27). Chunks run open-loop between replans every half second (c14), and one inference takes 73 ms with three cameras on an RTX 4090 (c29). The authors note that not all tasks work reliably and that how to compose the pre-training data remains open (c28).",
+      "transcript": "How does a language model fold a shirt? Words come, one at a time. Two arms need fifty actions, every second. π0 adds an action expert, beside the language model. Fifty actions start as noise. In ten flow steps, they become one second of motion. Shirt folding: π0 succeeded in all ten trials. OpenVLA and Octo, in none. The language model never spells out motion. Instead, it steers the flow.",
+      "has_audio": true,
+      "review_score": 90,
+      "rendered_at": "2026-11-30T18:07:12+00:00",
+      "assets": {
+        "master": {
+          "sha256": "7a269975853c310a3bea3138fad99d26970d82ac2d893646d1e025a600a30519",
+          "bytes": 19845119,
+          "site": null,
+          "release": "pi0--master-7a269975.mp4"
+        },
+        "web": {
+          "sha256": "ca3df17f5436d19848a641ed8563644cc1c505407d3b586b31f6008dc0d823c8",
+          "bytes": 2190173,
+          "site": "/reels/pi0/web-ca3df17f.mp4",
+          "release": "pi0--web-ca3df17f.mp4"
+        },
+        "poster": {
+          "sha256": "39bdd122573f6cde67c55685a5bfe19ec929a61b05c4a97aa9b14f5cf8269893",
+          "bytes": 145722,
+          "site": "/reels/pi0/poster-39bdd122.jpg",
+          "release": "pi0--poster-39bdd122.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "3bce9502e3f72fcaca45a315187d3e56fcc4e70a3eeded378a67f00f1e4461ba",
+          "bytes": 733,
+          "site": "/reels/pi0/captions-3bce9502.vtt",
+          "release": null,
+          "git": "reels/library/pi0/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "pi0-fast",
+      "lineage_id": "pi0-fast",
+      "source_id": "pertsch2025fast",
+      "title": "The motion, not the clock",
+      "paper_title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+      "year": 2025,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.6,
+      "archetype": "counterintuitive-result",
+      "tags": [
+        "action-tokenization",
+        "autoregressive",
+        "compression",
+        "counterintuitive-result",
+        "dexterous-manipulation",
+        "discrete-cosine-transform",
+        "high-frequency-control",
+        "vision-language-action"
+      ],
+      "one_sentence": "Per-step bins make the number of tokens follow the clock, and a finely sampled motion becomes a string of near copies; FAST compresses each second into a few frequency coefficients first, so the tokens follow the motion and each one carries information worth predicting.",
+      "key_finding": "On 1-second chunks of the bimanual T-shirt folding data (14 action dimensions at 50 Hz), per-step binning gives 700 tokens on average and FAST 53, a compression of 13.2.",
+      "evaluation_context": "Real-robot bimanual T-shirt folding dataset (ARX, 14 action dimensions, 50 Hz), 1-second chunks, default hyperparameters for both tokenizers, comparable reconstruction accuracy (Table I, p. 7). A property of the tokens, not a policy result; the policy comparison is Fig. 6 (c23, c24).",
+      "limitation": "Fewer tokens are not free: π0-FAST, which matches diffusion π0 overall (c26), decodes about 30 to 60 tokens with its full 2B language model and needs about 750 ms per one-second chunk on an RTX 4090, against about 100 ms for diffusion π0 (c27), because it decodes token by token (c28); the authors found this acceptable only for the static tasks they tested and call for faster decoding for dynamic ones. The compression is slightly lossy (c29), and policies were tested only on static manipulators (c30).",
+      "transcript": "Sample a motion more finely, and the model gets worse. Binned per step, tokens nearly repeat. Copying the last one scores well. FAST compresses first. A cosine transform rewrites each joint as a few frequencies. Round away the rest, then merge repeats. Every token carries news. At 50 Hz, two arms, one second: 700 binned tokens. FAST: 53. Tokens count the motion, not the clock.",
+      "has_audio": true,
+      "review_score": 91,
+      "rendered_at": "2026-11-30T12:28:14+00:00",
+      "assets": {
+        "master": {
+          "sha256": "414b5847252f6944837d703474b412fdcadf78df7702a2787b8553b3d7245185",
+          "bytes": 4968184,
+          "site": null,
+          "release": "pi0-fast--master-414b5847.mp4"
+        },
+        "web": {
+          "sha256": "eb25dc7a5011b88d387f15776f0da68b00de4a0a4d1f32925204b160338f0bfb",
+          "bytes": 1354072,
+          "site": "/reels/pi0-fast/web-eb25dc7a.mp4",
+          "release": "pi0-fast--web-eb25dc7a.mp4"
+        },
+        "poster": {
+          "sha256": "7d6c21302c8756e75529d564a0867dce4eac034d5d9c6f78f67c4cc52c98bae3",
+          "bytes": 43667,
+          "site": "/reels/pi0-fast/poster-7d6c2130.jpg",
+          "release": "pi0-fast--poster-7d6c2130.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "32be52a829c3fc613686a4813279fb8dca8a8cbd93ea0b7db4e8324e96308d12",
+          "bytes": 752,
+          "site": "/reels/pi0-fast/captions-32be52a8.vtt",
+          "release": null,
+          "git": "reels/library/pi0-fast/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "pi05",
+      "lineage_id": "pi05",
+      "source_id": "pi2025pi05",
+      "title": "Borrowed knowledge",
+      "paper_title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+      "year": 2025,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.675,
+      "archetype": "new-capability",
+      "tags": [
+        "co-training",
+        "cross-embodiment",
+        "hierarchical-inference",
+        "mobile-manipulation",
+        "new-capability",
+        "open-world-generalization",
+        "real-robot",
+        "vision-language-action"
+      ],
+      "one_sentence": "The kitchen is new; its knowledge is borrowed: other robots, other homes, the web and people's labelled steps taught it, and one model turns that into the next written step and the next motion.",
+      "key_finding": "In unseen mock homes, the model trained on 104 other locations reached about the same average task progress as a control trained with data from the test homes: about 86% against about 83% (read from Fig. 8).",
+      "evaluation_context": "Location-scaling study (§V-B, Fig. 8): models pre-trained on robot action data without mobile manipulation data, then post-trained for 40k steps on mobile manipulation data from 104 locations (each model sees the same number of samples), evaluated in mock homes not seen in training, on tasks that were in the training data; 10 evaluations per task by default (App. B). A study recipe, not the full π0.5 run. Author-reported.",
+      "limitation": "The evidence is one study with a reduced recipe (pre-training on robot action data without mobile manipulation data, then 40k post-training steps; c17, c18), on four tasks that were themselves in the training data, evaluated in mock homes; the values are read from a plotted figure whose intervals the paper does not define (c20, c21) (c23). The full model's own ablations point the same way: removing both sources of other-robot data lowers task progress from about 79% to about 40% (Fig. 10; c27). In three real homes the full model reached 65% to 94% task progress per task over 10 trials each (Fig. 7b; c34), and the authors note it still makes mistakes: unfamiliar handles, occluded spills and a high-level policy that can be distracted (c32). Evaluated tasks lasted about 2 to 5 minutes (c33); prompts are simple and the context is short.",
+      "transcript": "This robot has never seen this kitchen. Practising in every home is impossible. π0.5 learns mostly elsewhere. Other robots teach it movement. Web data, what objects are. Annotated subtasks and coaching, what comes next. One model writes each step, then acts. In unseen mock homes, training elsewhere matched training there. Without other robots' data, both scored far lower. The kitchen is new. Its knowledge is borrowed.",
+      "has_audio": true,
+      "review_score": 89,
+      "rendered_at": "2026-11-30T18:12:53+00:00",
+      "assets": {
+        "master": {
+          "sha256": "a233e41b733388134c9f801256d0dceee9e55ef59803c78af8f63e9ef7caccc5",
+          "bytes": 19180364,
+          "site": null,
+          "release": "pi05--master-a233e41b.mp4"
+        },
+        "web": {
+          "sha256": "dfdfd937d96a79d96b672b539ab13558ee7e31479dc4cc2bfbb1208e66b079c2",
+          "bytes": 2336461,
+          "site": "/reels/pi05/web-dfdfd937.mp4",
+          "release": "pi05--web-dfdfd937.mp4"
+        },
+        "poster": {
+          "sha256": "91829809b692f7ce81acbeb7e101e094d99f55c3a0f30d908007dfb8d35bf5a4",
+          "bytes": 86569,
+          "site": "/reels/pi05/poster-91829809.jpg",
+          "release": "pi05--poster-91829809.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "de6fa7c36fa9bb666f1693720912782e6b2ad99341565eaa0bf4638399d89adf",
+          "bytes": 795,
+          "site": "/reels/pi05/captions-de6fa7c3.vtt",
+          "release": null,
+          "git": "reels/library/pi05/captions.vtt"
         }
       }
     },
@@ -575,6 +1042,122 @@
           "site": "/reels/saycan/captions-43762dda.vtt",
           "release": null,
           "git": "reels/library/saycan/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "simplevla-rl",
+      "lineage_id": "simplevla-rl",
+      "source_id": "li2025simplevlarl",
+      "title": "One bit per try",
+      "paper_title": "SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning",
+      "year": 2025,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.71,
+      "archetype": "counterintuitive-result",
+      "tags": [
+        "counterintuitive-result",
+        "data-efficiency",
+        "grpo",
+        "outcome-reward",
+        "post-training",
+        "reinforcement-learning",
+        "simulation",
+        "vision-language-action"
+      ],
+      "one_sentence": "A reward that says only whether a try worked, compared within a group of tries, lets a VLA practise past what its few demonstrations taught, and leaves it free to find ways nobody showed it.",
+      "key_finding": "After SimpleVLA-RL on the one-demonstration model, LIBERO-Long success rose from 17.3% to 91.7%.",
+      "evaluation_context": "Simulated LIBERO-Long; the paper's OpenVLA-OFT variant (single-view image, action tokens, SFT redone from scratch rather than from the official checkpoints) fine-tuned on one demonstration per task (One-Trajectory SFT), then SimpleVLA-RL with 0/1 outcome rewards in simulation (Table 5, §5.1). Across all four LIBERO suites: 48.9% to 96.9%, versus 91.0% from full-data imitation (c19).",
+      "limitation": "Practice needs a simulator that can run many tries and check success automatically, and a starting policy that already succeeds sometimes: with no task demonstrations the success rate stayed at 0% after RL, and gains were larger from stronger starting models (RoboTwin 2.0, Table 7) (c21). The headline is simulation; trained only in simulation, the real-robot average rose from 17.5% to 38.5% over four tasks (Table 6) (c26). The rows are the paper's own token-output OpenVLA-OFT, not the official checkpoint (c4). The push is a qualitative RoboTwin 2.0 observation without a reported frequency, separate from the LIBERO result (c22).",
+      "transcript": "Eight tries. Two succeed. What should it learn? Copying one demo per task, it mostly fails long tasks. SimpleVLA-RL lets it practice in simulation. Each try scores a one or a zero. Tries that beat their group's average become more likely. One demo plus practice: 92%. Fifty demos, copied: 87%. Told only whether, never how, it found a way nobody showed it.",
+      "has_audio": true,
+      "review_score": 90,
+      "rendered_at": "2026-11-30T18:08:30+00:00",
+      "assets": {
+        "master": {
+          "sha256": "9be372c583d25eabd16c32b7c977009df20e1ec5a764ab1d6f1464ee3e2c6e36",
+          "bytes": 10903779,
+          "site": null,
+          "release": "simplevla-rl--master-9be372c5.mp4"
+        },
+        "web": {
+          "sha256": "98a27addf1a9be1eb2615234df514eb1fb27bc829a4bebb945d18bdd4c7ac138",
+          "bytes": 1919276,
+          "site": "/reels/simplevla-rl/web-98a27add.mp4",
+          "release": "simplevla-rl--web-98a27add.mp4"
+        },
+        "poster": {
+          "sha256": "3f8886b2a684c71e47eb84b5eea4277c01561f569ccb26cbff2c962988069fa0",
+          "bytes": 91201,
+          "site": "/reels/simplevla-rl/poster-3f8886b2.jpg",
+          "release": "simplevla-rl--poster-3f8886b2.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "fc9163e1b66e40d07d38c0084b41d9a05081f4c1e4129b39d219b385b3982057",
+          "bytes": 729,
+          "site": "/reels/simplevla-rl/captions-fc9163e1.vtt",
+          "release": null,
+          "git": "reels/library/simplevla-rl/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "susie",
+      "lineage_id": "susie",
+      "source_id": "black2023susie",
+      "title": "One picture ahead",
+      "paper_title": "Zero-Shot Robotic Manipulation with Pretrained Image-Editing Diffusion Models",
+      "year": 2023,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.59,
+      "archetype": "mechanism-discovery",
+      "tags": [
+        "diffusion",
+        "goal-conditioned-policy",
+        "hierarchical-control",
+        "image-editing",
+        "mechanism-discovery",
+        "real-world",
+        "subgoal-generation",
+        "zero-shot"
+      ],
+      "one_sentence": "SuSIE never plans a path: an Internet-pretrained image editor imagines the next picture, a word-blind policy reaches it, and the loop repeats.",
+      "key_finding": "Real robot, Scene B (the two bell-pepper tasks): Oracle GCBC succeeded 0.1 (pot) and 0.0 (bowl), average 0.05; SuSIE 0.5 and 0.5, average 0.50.",
+      "evaluation_context": "Real robot (WidowX250), Scene B: a seen tabletop with a novel background and distractors; the ceramic bowl is unseen in BridgeData V2. 10 trials per task with the same object positions for both methods. Table 3, arXiv v1. Scenes A and C, same protocol: 0.83 vs 0.87 and 0.78 vs 0.88.",
+      "limitation": "The headline comparison is small: two real-robot tasks of 10 trials each, 1 of 20 against 10 of 20 successes (c25, c28). In the other two real scenes the gap is 4 and 10 points (c26, c27), and on 3 of Table 3's 13 task rows the oracle is ahead (c29). The oracle is the authors' privileged baseline, trained for final goals, not an identical policy (c22). The editor and the policy are trained separately, so the editor can imagine a picture the policy cannot reach, and the authors found the low-level policy often limits performance (c33). Real-world evidence covers 9 tasks in 3 scenes on one arm.",
+      "transcript": "Put the pepper in the bowl. This picture hasn't happened yet. Shown the finished scene, a policy still fumbles the grasp. SuSIE fine-tunes a web-pretrained image editor, on robot and human videos, to imagine a few steps ahead. A policy that never reads words reaches that picture. Then, it imagines again. Real robot, pepper tasks: finished photo, one in twenty. Imagined pictures, ten. Its only plan is the next picture.",
+      "has_audio": true,
+      "review_score": 90,
+      "rendered_at": "2026-11-30T12:30:02+00:00",
+      "assets": {
+        "master": {
+          "sha256": "8e4c28613b65091c5af29e5e035e6ca35f3c5291b2d491f993966aa277488c1f",
+          "bytes": 13586454,
+          "site": null,
+          "release": "susie--master-8e4c2861.mp4"
+        },
+        "web": {
+          "sha256": "842db1ab69cb31f4dd9a2dc793c7a7c707855e4b53b914a89443a8ab0e8cba7b",
+          "bytes": 2179729,
+          "site": "/reels/susie/web-842db1ab.mp4",
+          "release": "susie--web-842db1ab.mp4"
+        },
+        "poster": {
+          "sha256": "8b9d6e8632182b77bd32afc14fab5e25802240b05011584871ff81624d0fb758",
+          "bytes": 66585,
+          "site": "/reels/susie/poster-8b9d6e86.jpg",
+          "release": "susie--poster-8b9d6e86.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "9999ee2a40649d2beb614f4ace1d592efce2450ee29fc1d3c10eef0d252f50a5",
+          "bytes": 862,
+          "site": "/reels/susie/captions-9999ee2a.vtt",
+          "release": null,
+          "git": "reels/library/susie/captions.vtt"
         }
       }
     }

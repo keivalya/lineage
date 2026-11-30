@@ -1,0 +1,43 @@
+1
+00:00:00,250 --> 00:00:02,030
+Sample a motion more finely,
+
+2
+00:00:02,090 --> 00:00:03,630
+and the model gets worse.
+
+3
+00:00:03,980 --> 00:00:06,600
+Binned per step, tokens nearly repeat.
+
+4
+00:00:06,660 --> 00:00:08,660
+Copying the last one scores well.
+
+5
+00:00:09,010 --> 00:00:10,720
+FAST compresses first.
+
+6
+00:00:10,780 --> 00:00:14,810
+A cosine transform rewrites each joint as a few frequencies.
+
+7
+00:00:14,870 --> 00:00:17,500
+Round away the rest, then merge repeats.
+
+8
+00:00:17,560 --> 00:00:19,570
+Every token carries news.
+
+9
+00:00:19,920 --> 00:00:24,220
+At 50 Hz, two arms, one second: 700 binned tokens.
+
+10
+00:00:24,280 --> 00:00:25,800
+FAST: 53.
+
+11
+00:00:26,150 --> 00:00:28,610
+Tokens count the motion, not the clock.

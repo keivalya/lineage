@@ -1,0 +1,268 @@
+{
+  "reel_id": "gato",
+  "lineage_id": "gato",
+  "title": "A word or a torque",
+  "archetype": "scaling-or-empirical-law",
+  "paper": {
+    "source_id": "reed2022gato",
+    "title": "A Generalist Agent",
+    "authors": [
+      "Scott Reed",
+      "Konrad Żołna",
+      "Emilio Parisotto",
+      "Sergio Gómez Colmenarejo",
+      "Alexander Novikov",
+      "Gabriel Barth-Maron",
+      "Mai Giménez",
+      "Yury Sulsky",
+      "Jackie Kay",
+      "Jost Tobias Springenberg",
+      "Tom Eccles",
+      "Jake Bruce",
+      "Ali Razavi",
+      "Ashley Edwards",
+      "Nicolas Heess",
+      "Yutian Chen",
+      "Raia Hadsell",
+      "Oriol Vinyals",
+      "Mahyar Bordbar",
+      "Nando de Freitas"
+    ],
+    "venue": "TMLR",
+    "year": 2022,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2205.06175"
+    ]
+  },
+  "central_thesis": "Gato writes images, words, button presses and joint torques as tokens of one sequence model's vocabulary, so one set of weights trained to predict the next token can act in hundreds of tasks, with the context deciding whether the next token is a word or a torque; across three sizes, bigger scored higher at equal training tokens, and real-time control of a real robot held it at about 1.2B parameters.",
+  "one_sentence": "Writing every task as tokens of one vocabulary let one set of weights act across games, captions, chat and a real arm, with the context choosing between a word and a torque; bigger did better on average, specialists still won where Gato was weak, and the arm's twenty actions a second set its size.",
+  "key_finding": {
+    "text": "At the end of training, Fig. 8's curves read about 65% for the 1.18B model, about 59% for 364M and about 45% for 79M.",
+    "evaluation_context": "Gato's pretrained model on the control tasks it was trained on (Fig. 8: in-distribution, mean-aggregated within each control domain, then across all domains), 50 rollouts per task prompted with a successful demonstration; experts are the specialist RL agents that generated each task's data (§3.1, §4.1, §5.1). Values read by pixel measurement from Fig. 8 at about 5.25e11 tokens, the full training run; the text reports only the ordering. v3's Table 8 per-domain mean for the 1.18B model over 12 simulated domains is 65.3%.",
+    "claim_id": "c19"
+  },
+  "material_limitation": "The average hides uneven skill, and the generalist rarely beats specialists. In Atari it reaches the average human score in 23 of 51 games, where a specialist with the same architecture reaches 44 and the RL agents that produced its data still do better (c20) (c21). In v3's per-domain table its normalized scores run from 93% on BabyAI down to 31% on Atari and 26% on DM Control from pixels (c33). Its chat is often superficial or factually incorrect (c27), and pretraining gave no benefit on the held-out game boxing (c34). On a real arm stacking shapes it had not seen, it matched rather than beat a single-task baseline, 50.2% against 49% (c26). It learns by imitation, offline and supervised, from data made by specialist RL agents (c28) (c29); scores are relative to those agents, so 100% means matching them, not mastery (c17). The paper's headline, over 450 of 604 tasks above half the expert score (c32), mixes denominators: 604 includes 8 vision and language datasets with no expert score (c15), and its figure plots 542 tasks, 254 of them from DM Lab. The scaling evidence is three model sizes on one data mixture (c18). Real-time control held the model at about 1.2B parameters and needed a one-timestep context and one-pass action sampling on the robot; even so each 0.05 s step overran by about 0.01 s (c24) (c25).",
+  "duration_seconds": 29.7,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "atari",
+    "behavior-cloning",
+    "generalist-agent",
+    "multi-embodiment",
+    "multi-task",
+    "real-robot",
+    "scaling",
+    "scaling-or-empirical-law",
+    "tokenization",
+    "transformer"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 8589538,
+      "sha256": "778bc616c5c64e135db66c567080bc59695f88026c7c3a4bbaca2e1759e4b56f",
+      "site": null,
+      "release": "gato--master-778bc616.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 1678339,
+      "sha256": "ddcbfbc569a1bc672937acf5acabb519bcd4274fd2259f70417f74e3fa1606a2",
+      "site": "/reels/gato/web-ddcbfbc5.mp4",
+      "release": "gato--web-ddcbfbc5.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 58493,
+      "sha256": "a650fcaed2eebb768067329d738cda1449887ecc4b13f823e70997c28c2f5df7",
+      "site": "/reels/gato/poster-a650fcae.jpg",
+      "release": "gato--poster-a650fcae.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 705,
+      "sha256": "1076dfdb68ddfac031c1c266337ca857ad54662b07ec7ee9352270291b717251",
+      "site": "/reels/gato/captions-1076dfdb.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 697,
+      "sha256": "1915aa3ce917e19cb6dacb12cd8b5e8c1a6b787ed10feeeabcb8e61c5e409f44",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "One set of weights: Atari, captions, chat, a real robot arm. Usually, each task gets its own weights. Gato writes pixels, words and torques into one stream of tokens. One rule: predict the next token. The context decides whether it's a word or a torque. Bigger scored higher: on average, about 65% of expert. On Atari, specialists did better. Why not bigger? A real arm needs twenty actions a second.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T18:07:57+00:00",
+    "storyboard_sha256": "5042dfa160b00163adbbbb5c1aeb6ef828d14a63f6656e0f64ff9f77dedf23af",
+    "video_sha256": "778bc616c5c64e135db66c567080bc59695f88026c7c3a4bbaca2e1759e4b56f"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 90,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.70s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.70s, plan 29.70s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.70s, video 29.70s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.0 LUFS integrated, -1.6 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.2 dB vs music -30.1 dB before ducking (8.9 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 9 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.87% over 119 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.992; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 41 (held), 48 (held), 54-55 (held), 60-61 (held), 67 (held), 72 (held), 78 (held)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "5.99% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/gato/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/gato/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "9 cues, last ends 29.15s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "9 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/gato/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/gato/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.72s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "1.68 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "58 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/gato/out/contact_sheet.png"
+      }
+    ]
+  }
+}

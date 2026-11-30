@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:01.680
+Untie the shoelace.
+
+2
+00:00:01.740 --> 00:00:04.210
+Its robot data never showed this motion.
+
+3
+00:00:04.560 --> 00:00:08.110
+Policies built on still images often reach and grasp.
+
+4
+00:00:08.460 --> 00:00:10.830
+DreamZero starts from a video model.
+
+5
+00:00:10.890 --> 00:00:12.470
+It dreams what comes next,
+
+6
+00:00:12.530 --> 00:00:15.200
+frames and actions sharpening together.
+
+7
+00:00:15.260 --> 00:00:17.210
+Real frames replace the dream,
+
+8
+00:00:17.270 --> 00:00:18.480
+and it dreams again.
+
+9
+00:00:18.830 --> 00:00:21.330
+Real robots, unseen tasks:
+
+10
+00:00:21.390 --> 00:00:25.320
+39.5% progress versus 16.3.
+
+11
+00:00:25.670 --> 00:00:27.570
+It doesn't dream, then decide.
+
+12
+00:00:27.630 --> 00:00:29.400
+Acting is part of the dream.

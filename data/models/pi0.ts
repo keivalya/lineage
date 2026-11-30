@@ -311,7 +311,7 @@ export default defineModel({
   ],
   lineage: [
     { parent: 'flow-matching-2022', relation: 'built-on', delta: 'Trains a continuous action expert with conditional flow matching over robot action chunks.', sources: [P('§I'), src('lipman2022flow', '§3')] },
-    { parent: 'rectified-flow', relation: 'built-on', delta: 'Uses straight-path flow matching trajectories for 10-step high-frequency action generation.', sources: [P('§III-B'), src('liu2022rectified', '§2')] },
+    { parent: 'rectified-flow', relation: 'built-on', delta: 'Uses straight-path flow matching trajectories for 10-step high-frequency action generation.', sources: [P('§IV', 'a simple linear-Gaussian (or optimal transport) probability path'), src('liu2022rectified', '§2')] },
     { parent: 'act', relation: 'inspired-by', delta: 'Adopts action chunking to control dexterous manipulation at up to 50 Hz.', sources: [P('§I')] },
   ],
   links: {

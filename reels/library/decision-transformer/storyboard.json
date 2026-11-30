@@ -1,0 +1,389 @@
+{
+  "reel_id": "decision-transformer",
+  "lineage_id": "decision-transformer",
+  "paper_id": "chen2021decisiontransformer",
+  "paper_version": "arXiv v1",
+  "title": "The reward you ask for",
+  "duration_seconds": 29.5,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that offline reinforcement learning needs no value function at all: if every step of every logged run is tagged with the reward that actually followed it, a Transformer trained only to predict the next action, like the next word, can be asked for success and will act for it, even when every run it learned from was random.",
+  "instead_of": "Instead of fitting a value function and passing the reward back through Bellman backups, the researchers label each step with its return-to-go, read trajectories as sequences of return, state and action tokens, and train a causal Transformer to predict the action; at test time the desired return is the first token, which lets a grid-world agent trained on random-action runs reach a delayed reward 94.6% of the time, under a single sparse reward and as well as cloning only the successful runs.",
+  "central_thesis": "Decision Transformer turns reinforcement learning into sequence modeling: each step of each run is labeled with the reward still to come, the run is read as a sentence of return, state and action, and the model predicts the next action; asking for a high return at the start makes it produce behavior that earns it, without a value function or a policy gradient.",
+  "learning_objective": "A viewer can explain why value learning struggles when the only reward comes long after the action that earned it, and how tagging steps with the reward to come and conditioning on the desired return lets a sequence model act for success instead.",
+  "narrative_archetype": "mechanism-discovery",
+  "hook_candidates": [
+    {
+      "text": "It learned this from ten thousand random runs.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. One purposeful path drawn over a tangle of random walks. Table 6 trains on 10K random-action trajectories (c11, c12) and the text says the learned policies produce near-optimal paths (c15). The puzzle, purpose from purposeless data, is what the core resolves; the drawn path is tagged as an illustration."
+    },
+    {
+      "text": "No value function. No policy gradient. Just the next action.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "The abstract's claim (c1), but it names what is missing before the viewer knows why it was needed. Kept as the core's label."
+    },
+    {
+      "text": "Tell a policy the score you want, and it plays for that score.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": false,
+      "note": "Fig. 4 shows achieved returns tracking the requested ones on Atari and D4RL (c18), but only as curves, and not in the Key-to-Door task the reel draws; resolving it would mean showing a behavior the paper did not test there."
+    },
+    {
+      "text": "What if reinforcement learning were autocomplete?",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 2,
+        "relevance": 4,
+        "specificity": 2,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Catchy, but 'autocomplete' undersells the return conditioning that makes it work, and a muted first frame cannot show it."
+    },
+    {
+      "text": "Three rooms. A key, a door, and one reward at the very end.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 5,
+        "relevance": 4,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Clear but a setup, not a puzzle. Its content moves into the problem beat."
+    },
+    {
+      "text": "Random walkers find the door 3% of the time. Can you learn from them?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Puts a reported number (Table 6's random policy, 3.1%) over a drawing, which the frame rules forbid, and 'walkers find the door' drops the key condition."
+    }
+  ],
+  "selected_hook": "It learned this from ten thousand random runs.",
+  "narration": "It learned this from ten thousand random runs. Reward comes only at the door. Value learning passes it back, step by step. Decision Transformer tags every step with the reward to come, and reads each run like a sentence. Ask for success, and it predicts the next action. Success: 94.6%. TD learning: 13%. Cloning only successes matched it. Reward isn't what it maximizes. It's what you ask for.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 2.93,
+      "narration": "It learned this from ten thousand random runs.",
+      "caption_cues": [
+        "It learned this from ten thousand random runs."
+      ],
+      "honesty": "illustration",
+      "visual_description": "First frame, also the last, seen from straight above: three rooms stacked down the frame in hairline walls with faint cell dots, a coral key in the top room and a coral door in the bottom room's wall. Through them runs a dense tangle of fine lavender lattice walks, one thread per run, joined from room to room by faint fans that converge on each room's entry; a few threads glow gold. Over the tangle, one bright white path goes straight to the key, waits briefly in the empty room and walks straight to the door; a small gold '1' sits at its start. The path un-writes from the door back to its start and the gold cools, leaving only the data; a swarm of tiny walkers sets off from the top room's entry and wanders, one dot per run.",
+      "visual_elements": [
+        "three rooms from above: key room, empty room, door room",
+        "about a thousand lavender lattice walks with entry fans",
+        "a few gold threads (runs that succeeded)",
+        "white generated path and gold prompt token 1",
+        "swarm of walkers, one per run"
+      ],
+      "animation_sequence": [
+        "frame 0: the closing picture, path and prompt in place",
+        "the path un-writes from the door to its start; gold threads cool to lavender",
+        "walkers set off from the key room's entry and diffuse"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "1"
+      ],
+      "claim_ids": [
+        "c11",
+        "c12",
+        "c15",
+        "c10"
+      ],
+      "viewer_question": "How does purposeful behavior come out of data where nothing was trying?",
+      "viewer_understanding": "The training data are random runs through three rooms; something learned a direct path from them."
+    },
+    {
+      "id": "problem",
+      "start": 2.93,
+      "end": 8.08,
+      "narration": "Reward comes only at the door. Value learning passes it back, step by step.",
+      "caption_cues": [
+        "Reward comes only at the door.",
+        "Value learning passes it back, step by step."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The walkers jump room to room; the few that carried the key and reach the door flash gold at the door, the only reward. The walkers fade. From the door, a cyan light starts back along those runs, one step per pulse, dimmer at every step; it thins out in the empty room and never reaches the key room by the end of the beat. A label reads 'Passed back one step per update'.",
+      "visual_elements": [
+        "walkers jumping room to room",
+        "gold flashes at the door (the only reward)",
+        "cyan value light creeping backward one step per pulse, fading",
+        "key room left dark"
+      ],
+      "animation_sequence": [
+        "walkers finish their runs; a few flash at the door",
+        "walkers fade; the door glows",
+        "cyan light steps backward along the successful runs, decaying; it dies in the empty room"
+      ],
+      "on_screen_text": [
+        "Passed back one step per update"
+      ],
+      "claim_ids": [
+        "c10",
+        "c8",
+        "c13",
+        "c16"
+      ],
+      "viewer_question": "If the reward only arrives at the door, how does anything learn that the key two rooms earlier mattered?",
+      "viewer_understanding": "Value-based methods carry the reward backward a step at a time, and over a long horizon the signal does not make it back to the key."
+    },
+    {
+      "id": "core",
+      "start": 8.08,
+      "end": 17.85,
+      "narration": "Decision Transformer tags every step with the reward to come, and reads each run like a sentence. Ask for success, and it predicts the next action.",
+      "caption_cues": [
+        "Decision Transformer tags every step with the reward to come,",
+        "and reads each run like a sentence.",
+        "Ask for success,",
+        "and it predicts the next action."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The cyan light is gone. All at once, every successful run turns gold and rises off the floor to height 1 along its whole length, while every other run stays on the floor at 0; the camera tilts to reveal two layers, one gold and sparse above, one lavender and dense below, with ticks 1 and 0 at the left. The label reads 'Return-to-go: reward still to come'. One gold run brightens and a bead travels along it while a sentence writes itself across the top of the stage: a gold 1, a lavender square for the state, a white arrow for the action, repeated for each step. The sentence clears. A gold 1 is written first, and a gold bead appears at the top room's entry on the upper layer. The model writes one arrow at a time and the white path grows with it along the upper layer: straight to the key, which glints; a jump to the empty room; a jump to the door room; straight to the door. At the door the sentence's last return token turns to 0 and the path falls to the floor. Label: 'No value function, no policy gradient'. The drawing fades out before the evidence beat.",
+      "visual_elements": [
+        "successful runs rising to height 1 together",
+        "camera tilt revealing two layers, ticks 1 and 0",
+        "sentence band: return token, state square, action arrow",
+        "prompt token 1 and prompt bead",
+        "white path written action by action on the upper layer",
+        "key glint; path dropping to 0 at the door"
+      ],
+      "animation_sequence": [
+        "successful runs turn gold and rise at once; camera tilts",
+        "one gold run brightens; its sentence writes itself",
+        "sentence clears; the prompt 1 is written",
+        "arrows appear one by one; the white path follows them to the key and on to the door",
+        "return token becomes 0; the path drops to the floor; the drawing fades"
+      ],
+      "on_screen_text": [
+        "Return-to-go: reward still to come",
+        "No value function, no policy gradient"
+      ],
+      "data_labels": [
+        "1",
+        "0"
+      ],
+      "claim_ids": [
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c1",
+        "c9",
+        "c24",
+        "c15"
+      ],
+      "viewer_question": "How can predicting the next action, with no value function, produce success?",
+      "viewer_understanding": "Every step carries the reward that actually followed it; trained to predict actions from that and the history, the model can be given a high return as its first token and will choose actions consistent with earning it, updating the target as rewards arrive."
+    },
+    {
+      "id": "evidence",
+      "start": 17.85,
+      "end": 25.23,
+      "narration": "Success: 94.6%. TD learning: 13%. Cloning only successes matched it.",
+      "caption_cues": [
+        "Success: 94.6%.",
+        "TD learning: 13%.",
+        "Cloning only successes matched it."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing is gone. A heading names the protocol: Key-to-Door success rate, trained on 10,000 random-action runs; the subhead says seeds and spread are not reported. Five bars on one 0-100% scale, ordered by value, as Table 6 reports them: cloning only successful runs (%BC) 95.1%, Decision Transformer 94.6% (highlighted), CQL (TD learning) 13.3%, random actions 3.1% (a reference row, hollow), cloning all runs (BC) 1.6%. A footnote: one grid task with one sparse reward; in the paper's Gym results (Table 2) CQL scores higher on 5 of 12 datasets.",
+      "visual_elements": [
+        "protocol heading and subhead",
+        "five bars, one scale, ordered by value",
+        "footnote with the Table 2 caveat"
+      ],
+      "animation_sequence": [
+        "drawing gone; heading appears",
+        "bars grow, Decision Transformer and %BC first, then CQL, random, BC",
+        "footnote"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "Key-to-Door success rate",
+        "Clone successful runs only (%BC) 95.1%",
+        "Decision Transformer 94.6%",
+        "CQL, TD learning 13.3%",
+        "Random actions 3.1%",
+        "Clone all runs (BC) 1.6%",
+        "One grid task, one sparse reward. On Gym (Table 2), CQL scores higher on 5 of 12 datasets.",
+        "Reported result, Table 6"
+      ],
+      "claim_ids": [
+        "c12",
+        "c11",
+        "c13",
+        "c14",
+        "c16",
+        "c17"
+      ],
+      "viewer_question": "Does it actually work, and is it better than the alternatives?",
+      "viewer_understanding": "Trained on random runs, Decision Transformer reached the door 94.6% of the time where TD learning managed 13.3%; cloning only the successful runs did as well, which shows what return conditioning is doing here; elsewhere the paper finds it competitive rather than always ahead."
+    },
+    {
+      "id": "implication",
+      "start": 25.23,
+      "end": 29.5,
+      "narration": "Reward isn't what it maximizes. It's what you ask for.",
+      "caption_cues": [
+        "Reward isn't what it maximizes.",
+        "It's what you ask for."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The drawing returns once the chart has gone, still tilted: the gold layer, the floor tangle and the white path. The camera eases back to straight overhead and the layers flatten into one picture; the sentence clears. On 'what you ask for' the gold 1 at the path's start brightens. The last frame is the first: the tangle, the few gold threads, the white path and the small gold 1, now read as data tagged with the reward to come and a sentence written after asking for 1.",
+      "visual_elements": [
+        "two layers flattening to the top view",
+        "prompt token 1 brightening",
+        "the opening frame"
+      ],
+      "animation_sequence": [
+        "drawing returns, tilted",
+        "camera returns overhead",
+        "the prompt 1 brightens; hold on the opening frame"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "1"
+      ],
+      "claim_ids": [
+        "c19",
+        "c4",
+        "c6",
+        "c18"
+      ],
+      "viewer_question": "So what was the 1 at the start of the path?",
+      "viewer_understanding": "The return is an input to the model, a prompt, rather than a quantity it is optimized to maximize; the path was generated by asking for success."
+    }
+  ],
+  "key_result": {
+    "value": 0.946,
+    "unit": "success rate",
+    "metric": "Key-to-Door success rate (reach the door having picked up the key)",
+    "baseline": "%BC on successful episodes only 0.951; CQL (TD learning) 0.133; behavior cloning on all runs 0.016; random policy 0.031. With 1K runs: DT 0.718, %BC 0.699, CQL 0.131, BC 0.014.",
+    "evaluation_context": "Grid world with three phases (key room, empty room, door room) and a single binary reward at the door, a variant of Mesnard et al.; trained on 10,000 trajectories of random actions; author-reported in Table 6 (p. 9) with no seed count or spread.",
+    "claim_id": "c12"
+  },
+  "material_limitation": "On the task shown, cloning only the successful runs does as well as Decision Transformer (95.1% vs 94.6%), so with one binary reward, conditioning on success works much like filtering the data by outcome (c14). Elsewhere it is competitive rather than dominant: CQL scores higher on 5 of 12 Gym datasets (c17) and on 2 of 4 Atari games, where the paper calls it competitive in 3 of 4 (c21). The desired return is chosen by hand per environment (c23), and the method conditions on deterministic returns, leaving stochastic settings to future work (c22).",
+  "simplifications": [
+    "The rooms, key, door, runs and path are drawings. The paper gives no room size, start positions or phase lengths for its Key-to-Door variant; the drawing uses 13 by 6 cell rooms, one entry per room and fixed-length random walks with four moves.",
+    "About a thousand runs are drawn, not ten thousand, and about 3% of them succeed, matching the 3.1% success of random actions in Table 6. The share of successful runs in the dataset is an inference from that column, not a reported number.",
+    "A run is drawn as one thread across the three rooms, joined from each room's last cell to the next room's entry. In the environment the agent is placed into each next room.",
+    "Height is the return-to-go. With a single binary reward at the door, a successful run's return-to-go is 1 at every step before the door and every other run's is 0, so the two layers are exact for this task; elsewhere returns-to-go are continuous.",
+    "The cyan light pictures the paper's description of TD learning (Bellman backups that propagate reward slowly; CQL unable to propagate Q-values over the long horizon). It is not a simulation of CQL, which learns conservative Q-values over states and actions; the fading stands for that failure, not for a measured quantity.",
+    "The sentence shows one token per return, state and action, with arrows for grid moves. In the model each token is a learned embedding of the raw input (a convolutional encoder for images) plus a learned timestep embedding, and the Transformer reads the last K timesteps (for Key-to-Door, v2 says the whole episode).",
+    "The white path is drawn near-optimal, as the paper describes its policies; the paper shows no rollout paths. What the agent does in the empty room is not described and is drawn as a short walk.",
+    "Generation is drawn one action per step at a fixed pace. At each step the model reads the context and outputs an action; after the door's reward the return token becomes 0, as Algorithm 1 decrements it.",
+    "The chart uses Table 6's 10K row only; the 1K row (71.8%, 69.9%, 13.1%, 1.4%, 3.1%) is in the key result. %BC is behavior cloning on successful episodes only; BC clones all runs.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart) and the music and sound design are generated in code."
+  ],
+  "final_takeaway": "Decision Transformer never learns which action is best; it learns which actions led to which returns, and the return becomes the prompt that asks for the behavior.",
+  "source_urls": [
+    "https://arxiv.org/abs/2106.01345",
+    "https://arxiv.org/pdf/2106.01345v1",
+    "https://arxiv.org/pdf/2106.01345v2",
+    "https://github.com/kzl/decision-transformer"
+  ],
+  "tags": [
+    "offline-rl",
+    "sequence-modeling",
+    "transformer",
+    "return-conditioning",
+    "credit-assignment",
+    "sparse-reward",
+    "grid-world"
+  ],
+  "music": {
+    "transpose": -4,
+    "bpm": 92,
+    "seed": 2106,
+    "mood": "A minor ninth that wanders like the random runs; a borrowed flat seventh darkens as the value light fades; the core climbs from the fourth to the fifth and lands on the tonic major as the path reaches the door; the result sits on a plain minor ninth; the close returns to the opening chord so the loop asks again.",
+    "chords": {
+      "hook": [
+        "Am9"
+      ],
+      "problem": [
+        "Bbmaj7"
+      ],
+      "core": [
+        "Fmaj9",
+        "Gmaj9",
+        "Cmaj9"
+      ],
+      "evidence": [
+        "Em9"
+      ],
+      "implication": [
+        "Fmaj9",
+        "Am9"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Key-to-Door success rate",
+    "sub": "Trained on 10,000 random runs; seeds and spread not reported",
+    "rows": [
+      {
+        "label": "Clone successful runs only (%BC)",
+        "value": 0.951,
+        "display": "95.1%",
+        "highlight": false
+      },
+      {
+        "label": "Decision Transformer",
+        "value": 0.946,
+        "display": "94.6%",
+        "highlight": true
+      },
+      {
+        "label": "CQL, TD learning",
+        "value": 0.133,
+        "display": "13.3%",
+        "highlight": false
+      },
+      {
+        "label": "Random actions",
+        "value": 0.031,
+        "display": "3.1%",
+        "highlight": false
+      },
+      {
+        "label": "Clone all runs (BC)",
+        "value": 0.016,
+        "display": "1.6%",
+        "highlight": false
+      }
+    ]
+  }
+}

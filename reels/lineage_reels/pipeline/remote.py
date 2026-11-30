@@ -27,6 +27,17 @@ def _config() -> dict:
     return cfg
 
 
+def rsync(src: str, dest: str, retries: int = 4) -> None:
+    """Copy from the login node; retries on dropped connections (exit 255), like ssh()."""
+    for attempt in range(retries):
+        done = subprocess.run(["rsync", "-a", src, dest])
+        if done.returncode == 0:
+            return
+        if done.returncode != 255 or attempt == retries - 1:
+            raise subprocess.CalledProcessError(done.returncode, ["rsync", "-a", src, dest])
+        time.sleep(5 * (attempt + 1))
+
+
 def ssh(cmd: str, retries: int = 4, **kw) -> str:
     """Run a command on the login node; retries because login nodes occasionally drop connections."""
     cfg = _config()
@@ -79,7 +90,7 @@ def fetch(snap: str, reel_id: str) -> Path:
     cfg = _config()
     out = out_dir(reel_id)
     remote = f"{cfg['ROOT']}/renders/{Path(snap).name}/{reel_id}/"
-    subprocess.run(["rsync", "-a", f"{cfg['REMOTE']}:{remote}", str(out) + "/"], check=True)
+    rsync(f"{cfg['REMOTE']}:{remote}", str(out) + "/")
     return out / "video.mp4"
 
 
@@ -114,4 +125,4 @@ def patch(targets: dict[str, list[int]]) -> None:
     for rid in targets:
         dest = out_dir(rid) / "patch"
         dest.mkdir(exist_ok=True)
-        subprocess.run(["rsync", "-a", f"{cfg['REMOTE']}:{cfg['ROOT']}/renders/{Path(snap).name}/{rid}/patch/", str(dest) + "/"], check=True)
+        rsync(f"{cfg['REMOTE']}:{cfg['ROOT']}/renders/{Path(snap).name}/{rid}/patch/", str(dest) + "/")

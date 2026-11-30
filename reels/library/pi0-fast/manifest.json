@@ -1,0 +1,257 @@
+{
+  "reel_id": "pi0-fast",
+  "lineage_id": "pi0-fast",
+  "title": "The motion, not the clock",
+  "archetype": "counterintuitive-result",
+  "paper": {
+    "source_id": "pertsch2025fast",
+    "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+    "authors": [
+      "Karl Pertsch",
+      "Kyle Stachowicz",
+      "Brian Ichter",
+      "Danny Driess",
+      "Suraj Nair",
+      "Quan Vuong",
+      "Oier Mees",
+      "Chelsea Finn",
+      "Sergey Levine"
+    ],
+    "venue": "arXiv",
+    "year": 2025,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2501.09747",
+      "https://pi.website/research/fast",
+      "https://github.com/Physical-Intelligence/openpi"
+    ]
+  },
+  "central_thesis": "Next-token prediction learns from what the earlier tokens do not already say. Per-step bins of a finely sampled motion say almost nothing new, so copying wins; FAST first compresses each second of motion into a few frequency coefficients, so the number of tokens follows the motion, not the sampling rate.",
+  "one_sentence": "Per-step bins make the number of tokens follow the clock, and a finely sampled motion becomes a string of near copies; FAST compresses each second into a few frequency coefficients first, so the tokens follow the motion and each one carries information worth predicting.",
+  "key_finding": {
+    "text": "On 1-second chunks of the bimanual T-shirt folding data (14 action dimensions at 50 Hz), per-step binning gives 700 tokens on average and FAST 53, a compression of 13.2.",
+    "evaluation_context": "Real-robot bimanual T-shirt folding dataset (ARX, 14 action dimensions, 50 Hz), 1-second chunks, default hyperparameters for both tokenizers, comparable reconstruction accuracy (Table I, p. 7). A property of the tokens, not a policy result; the policy comparison is Fig. 6 (c23, c24).",
+    "claim_id": "c17"
+  },
+  "material_limitation": "Fewer tokens are not free: π0-FAST, which matches diffusion π0 overall (c26), decodes about 30 to 60 tokens with its full 2B language model and needs about 750 ms per one-second chunk on an RTX 4090, against about 100 ms for diffusion π0 (c27), because it decodes token by token (c28); the authors found this acceptable only for the static tasks they tested and call for faster decoding for dynamic ones. The compression is slightly lossy (c29), and policies were tested only on static manipulators (c30).",
+  "duration_seconds": 29.6,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "action-tokenization",
+    "autoregressive",
+    "compression",
+    "counterintuitive-result",
+    "dexterous-manipulation",
+    "discrete-cosine-transform",
+    "high-frequency-control",
+    "vision-language-action"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 4968184,
+      "sha256": "414b5847252f6944837d703474b412fdcadf78df7702a2787b8553b3d7245185",
+      "site": null,
+      "release": "pi0-fast--master-414b5847.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 1354072,
+      "sha256": "eb25dc7a5011b88d387f15776f0da68b00de4a0a4d1f32925204b160338f0bfb",
+      "site": "/reels/pi0-fast/web-eb25dc7a.mp4",
+      "release": "pi0-fast--web-eb25dc7a.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 43667,
+      "sha256": "7d6c21302c8756e75529d564a0867dce4eac034d5d9c6f78f67c4cc52c98bae3",
+      "site": "/reels/pi0-fast/poster-7d6c2130.jpg",
+      "release": "pi0-fast--poster-7d6c2130.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 752,
+      "sha256": "32be52a829c3fc613686a4813279fb8dca8a8cbd93ea0b7db4e8324e96308d12",
+      "site": "/reels/pi0-fast/captions-32be52a8.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 744,
+      "sha256": "2144ba949352df642b4df1ec7a29ce35d2c19716036c3c8324c37a6fab9220ca",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "Sample a motion more finely, and the model gets worse. Binned per step, tokens nearly repeat. Copying the last one scores well. FAST compresses first. A cosine transform rewrites each joint as a few frequencies. Round away the rest, then merge repeats. Every token carries news. At 50 Hz, two arms, one second: 700 binned tokens. FAST: 53. Tokens count the motion, not the clock.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T12:28:14+00:00",
+    "storyboard_sha256": "e905810fd6e679a5fe8b13b20074a68251b917ea5ec2b8f66eeff698310c0529",
+    "video_sha256": "414b5847252f6944837d703474b412fdcadf78df7702a2787b8553b3d7245185"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 91,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.60s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.60s, plan 29.60s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.60s, video 29.60s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -20.9 dB vs music -28.3 dB before ducking (7.4 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 11 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.87% over 118 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.985; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "4.41% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi0-fast/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi0-fast/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "11 cues, last ends 28.61s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "11 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi0-fast/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi0-fast/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.61s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "1.35 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "44 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi0-fast/out/contact_sheet.png"
+      }
+    ]
+  }
+}

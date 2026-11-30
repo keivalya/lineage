@@ -1,0 +1,31 @@
+{
+  "source_id": "chen2021decisiontransformer",
+  "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+  "short_title": "Decision Transformer",
+  "authors": ["Lili Chen", "Kevin Lu", "Aravind Rajeswaran", "Kimin Lee", "Aditya Grover", "Michael Laskin", "Pieter Abbeel", "Aravind Srinivas", "Igor Mordatch"],
+  "attribution": "Chen et al., 2021",
+  "venue": "arXiv",
+  "year": 2021,
+  "arxiv": "2106.01345",
+  "version_used": "arXiv v1 (2021-06-02)",
+  "versions_checked": [
+    {
+      "version": "arXiv v1",
+      "url": "https://arxiv.org/pdf/2106.01345v1",
+      "accessed": "2026-11-30",
+      "note": "19 pages, submitted 2021-06-02: the version the Lineage records date (data/models/decision-transformer.ts, data/sources/chen2021decisiontransformer.ts). Every locator in evidence.json (section, page, figure, table) refers to this version. Authors and affiliations as printed: UC Berkeley, Facebook AI Research, Google Brain."
+    },
+    {
+      "version": "arXiv v2",
+      "url": "https://arxiv.org/pdf/2106.01345v2",
+      "accessed": "2026-11-30",
+      "note": "21 pages, submitted 2021-06-24. The versions differ in numbers and method details, so the reel pins v1 as the Lineage record does. v2 changes the Atari results (Table 1: Qbert DT 25.1 becomes 15.4, Seaquest 2.4 becomes 2.5, new QR-DQN and REM numbers; Tables 4, 5, 12 and 13 likewise) and the Atari return-to-go targets (1.5x or 1x CQL in v1, 1x or 5x the dataset maximum in v2, Table 8). It adds App. A.3 (the graph shortest-path example), two sentences to Section 5.4 (credit must cross the whole episode; Key-to-Door uses the entire episode as context), a note on the critic's first return token (Section 5.5) and related work on upside-down RL and Trajectory Transformer. Checked by script (reels/studio/out/decision-transformer/compare.py): Tables 2, 3, 6, 7 and 9 and the text of Sections 3 and 5.2 are identical in both versions, and every quote in evidence.json occurs in both. The reel uses no Atari number."
+    }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2106.01345",
+    "project": "https://sites.google.com/berkeley.edu/decision-transformer",
+    "code": "https://github.com/kzl/decision-transformer"
+  },
+  "related_sources": []
+}

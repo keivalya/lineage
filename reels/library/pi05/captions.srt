@@ -1,0 +1,43 @@
+1
+00:00:00,250 --> 00:00:02,700
+This robot has never seen this kitchen.
+
+2
+00:00:03,075 --> 00:00:05,645
+Practising in every home is impossible.
+
+3
+00:00:05,995 --> 00:00:08,535
+π0.5 learns mostly elsewhere.
+
+4
+00:00:08,595 --> 00:00:10,585
+Other robots teach it movement.
+
+5
+00:00:10,645 --> 00:00:12,765
+Web data, what objects are.
+
+6
+00:00:12,825 --> 00:00:16,075
+Annotated subtasks and coaching, what comes next.
+
+7
+00:00:16,135 --> 00:00:18,625
+One model writes each step, then acts.
+
+8
+00:00:18,975 --> 00:00:22,735
+In unseen mock homes, training elsewhere matched training there.
+
+9
+00:00:22,795 --> 00:00:25,945
+Without other robots' data, both scored far lower.
+
+10
+00:00:26,295 --> 00:00:27,415
+The kitchen is new.
+
+11
+00:00:27,475 --> 00:00:29,125
+Its knowledge is borrowed.

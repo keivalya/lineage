@@ -1,0 +1,135 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event). Spoken words inside cues (measured): hook.0 'from ten thousand random runs' from about +0.9; core.2 'success' at about +0.5; implication.1 'ask for' at about +0.55.",
+  "events": [
+    {
+      "name": "walk",
+      "at": "hook.0+0.95",
+      "until": "problem.0.end-0.1",
+      "sfx": "shimmer",
+      "gain": 0.3
+    },
+    {
+      "name": "rewind",
+      "at": "hook.0.end-0.3",
+      "until": "problem.0+0.55",
+      "sfx": "whoosh",
+      "gain": 0.35
+    },
+    {
+      "name": "reward",
+      "at": "problem.0+1.05",
+      "dur": 0.6,
+      "sfx": "pop",
+      "gain": 0.4
+    },
+    {
+      "name": "backup",
+      "at": "problem.1",
+      "until": "problem.end-0.05",
+      "sfx": "slide",
+      "gain": 0.28
+    },
+    {
+      "name": "tilt",
+      "at": "core.0",
+      "until": "core.0+2.5"
+    },
+    {
+      "name": "lift",
+      "at": "core.0+0.15",
+      "until": "core.0+1.8",
+      "sfx": "reveal",
+      "gain": 0.65
+    },
+    {
+      "name": "read",
+      "at": "core.1",
+      "until": "core.1.end-0.1",
+      "sfx": "shimmer",
+      "gain": 0.35
+    },
+    {
+      "name": "ask",
+      "at": "core.2",
+      "dur": 0.45,
+      "sfx": "pop",
+      "gain": 0.5
+    },
+    {
+      "name": "write1",
+      "at": "core.2+0.3",
+      "until": "core.2+1.1",
+      "sfx": "slide",
+      "gain": 0.28
+    },
+    {
+      "name": "glint",
+      "at": "core.2+1.1",
+      "dur": 0.35,
+      "sfx": "tick",
+      "gain": 0.5
+    },
+    {
+      "name": "write2",
+      "at": "core.2+1.1",
+      "until": "core.3.end-0.65",
+      "sfx": "slide",
+      "gain": 0.24
+    },
+    {
+      "name": "drop",
+      "at": "core.3.end-0.65",
+      "dur": 0.3,
+      "sfx": "settle",
+      "gain": 0.5
+    },
+    {
+      "name": "chart",
+      "at": "evidence.start",
+      "until": "evidence.end"
+    },
+    {
+      "name": "bars1",
+      "at": "evidence.0+0.15",
+      "dur": 1.0,
+      "sfx": "tick",
+      "gain": 0.5
+    },
+    {
+      "name": "bars2",
+      "at": "evidence.1+0.05",
+      "dur": 1.0,
+      "sfx": "tick",
+      "gain": 0.45
+    },
+    {
+      "name": "note",
+      "at": "evidence.2",
+      "dur": 0.5
+    },
+    {
+      "name": "back",
+      "at": "implication.start",
+      "until": "implication.start+0.4"
+    },
+    {
+      "name": "untilt",
+      "at": "implication.start+0.25",
+      "until": "implication.1-0.05",
+      "sfx": "slide",
+      "gain": 0.25
+    },
+    {
+      "name": "ask2",
+      "at": "implication.1+0.5",
+      "dur": 0.7,
+      "sfx": "reveal",
+      "gain": 0.55
+    },
+    {
+      "name": "loop",
+      "at": "implication.1.end",
+      "until": "implication.end-0.03"
+    }
+  ]
+}

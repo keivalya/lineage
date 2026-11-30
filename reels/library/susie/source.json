@@ -1,0 +1,24 @@
+{
+  "source_id": "black2023susie",
+  "title": "Zero-Shot Robotic Manipulation with Pretrained Image-Editing Diffusion Models",
+  "short_title": "SuSIE",
+  "authors": ["Kevin Black", "Mitsuhiko Nakamoto", "Pranav Atreya", "Homer Walke", "Chelsea Finn", "Aviral Kumar", "Sergey Levine"],
+  "attribution": "Black et al., 2023",
+  "venue": "arXiv",
+  "year": 2023,
+  "arxiv": "2310.10639",
+  "version_used": "arXiv v1 (2023-10-16)",
+  "versions_checked": [
+    {
+      "version": "arXiv v1",
+      "url": "https://arxiv.org/pdf/2310.10639v1",
+      "accessed": "2026-11-30",
+      "note": "The only version on arXiv (submission history lists v1 alone, 16 Oct 2023, 22 pages). Every locator in evidence.json refers to this PDF's sections, pages, figures and tables. It is also the version the Lineage model record dates (data/models/susie.ts, 'arXiv v1'). Author list and affiliations as printed: UC Berkeley, Stanford University, Google DeepMind; Black and Nakamoto equal contribution."
+    }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2310.10639",
+    "project": "https://rail-berkeley.github.io/susie"
+  },
+  "related_sources": []
+}

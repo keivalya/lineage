@@ -1,0 +1,43 @@
+1
+00:00:00,250 --> 00:00:02,340
+Thousands of hours of hands at work.
+
+2
+00:00:02,400 --> 00:00:03,980
+Not one motor command.
+
+3
+00:00:04,330 --> 00:00:07,550
+Humanoid demos record actions, but they're scarce.
+
+4
+00:00:07,900 --> 00:00:10,250
+GR00T N1 infers the rest.
+
+5
+00:00:10,310 --> 00:00:13,110
+From two frames, a model encodes the change:
+
+6
+00:00:13,170 --> 00:00:15,890
+one latent action, for hand or gripper.
+
+7
+00:00:15,950 --> 00:00:17,960
+Video becomes one more body.
+
+8
+00:00:18,310 --> 00:00:19,750
+A tenth of the demos:
+
+9
+00:00:19,810 --> 00:00:24,420
+42.6% pretrained, 10.2% from scratch.
+
+10
+00:00:24,770 --> 00:00:26,480
+No command was recorded.
+
+11
+00:00:26,540 --> 00:00:28,850
+The action was there, between the frames.

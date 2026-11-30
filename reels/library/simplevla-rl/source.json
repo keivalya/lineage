@@ -1,0 +1,24 @@
+{
+  "source_id": "li2025simplevlarl",
+  "title": "SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning",
+  "short_title": "SimpleVLA-RL",
+  "authors": ["Haozhan Li", "Yuxin Zuo", "Jiale Yu", "Yuhao Zhang", "Zhaohui Yang", "Kaiyan Zhang", "Xuekai Zhu", "Yuchen Zhang", "Tianxing Chen", "Ganqu Cui", "Dehui Wang", "Dingxiang Luo", "Yuchen Fan", "Youbang Sun", "Jia Zeng", "Jiangmiao Pang", "Shanghang Zhang", "Yu Wang", "Yao Mu", "Bowen Zhou", "Ning Ding"],
+  "attribution": "Li et al., 2025",
+  "venue": "arXiv",
+  "year": 2025,
+  "arxiv": "2509.09674",
+  "version_used": "arXiv v1 (2025-09-11)",
+  "versions_checked": [
+    {
+      "version": "arXiv v1",
+      "url": "https://arxiv.org/pdf/2509.09674v1",
+      "accessed": "2026-11-30",
+      "note": "Submitted 2025-09-11 (the date data/sources/li2025simplevlarl.ts and data/models/simplevla-rl.ts carry); the PDF's own header says 'Technical Report 2025-09-12'. PDF sha256 c3f9c608ba58bb274dc6d093e78836603edfe3475278be19ff96b91b0654a3e5, 24 pages. The arXiv abstract page lists only v1 as of the access date, so there is no other version to compare. Every locator in evidence.json refers to this PDF's page, section, table and figure numbers. Author list (21 names, in order) matches the data record."
+    }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2509.09674",
+    "code": "https://github.com/PRIME-RL/SimpleVLA-RL"
+  },
+  "related_sources": []
+}

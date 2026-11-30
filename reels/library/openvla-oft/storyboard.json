@@ -1,0 +1,381 @@
+{
+  "reel_id": "openvla-oft",
+  "lineage_id": "openvla-oft",
+  "paper_id": "kim2025openvlaoft",
+  "paper_version": "arXiv v1",
+  "title": "Fifty-six passes, or one",
+  "duration_seconds": 30.0,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that the change that made OpenVLA 26 times faster at generating actions, asking for a whole chunk of actions in one pass instead of spelling each action out token by token, also made it more successful: on the LIBERO simulation benchmark, with the same inputs, average success rose from 76.5% to 90.2% from that change, and to 95.3% once the values were continuous and trained with an L1 loss.",
+  "instead_of": "Instead of generating every action as seven discrete tokens, one decoder pass per token with each token fed back for the next, the researchers give the decoder empty slots for a whole chunk of future actions, let the slots attend to each other in both directions, fill all of them in one pass and read them out as continuous values trained with an L1 loss, which made the same 7B OpenVLA generate actions 26 times as fast on one A100 and raised its average success across four simulated LIBERO suites from 76.5% to 95.3%, with one camera image and the instruction as inputs in both cases.",
+  "central_thesis": "OpenVLA spells out each action one token at a time, so planning eight steps ahead would take 56 sequential passes; OpenVLA-OFT fills all 56 slots in one pass, as continuous values graded by distance, and the change that removed the wait also raised success.",
+  "learning_objective": "A viewer can explain why token-by-token decoding makes a chunk of actions slow (each token waits for the one before) and how parallel decoding fills every slot of a chunk in one pass, and can say that in this paper's simulated benchmark the faster recipe was also the more successful one.",
+  "narrative_archetype": "counterintuitive-result",
+  "hook_candidates": [
+    {
+      "text": "OpenVLA spells out each move, one token at a time.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. True of the base model (7 autoregressive tokens per step, each fed back for the next; §III, App. B1). The picture does the work: a finished grid of actions, seen face-on, turns and turns out to be a corridor of passes, one token deep each."
+    },
+    {
+      "text": "This plan looks finished. Turn it, and it is fifty-six moments deep.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 5,
+        "relevance": 4,
+        "specificity": 3,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "The best picture, used as the opening move. As narration it is a riddle before the viewer knows what a token is."
+    },
+    {
+      "text": "To plan eight steps ahead, this robot model needs fifty-six passes through seven billion parameters.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "The paper's own arithmetic (K x D passes, §III), but two numbers in the first second; kept for the problem beat."
+    },
+    {
+      "text": "Same model, 26 times faster, and more successful.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": true,
+      "note": "Joins two measurements (A100 throughput, LIBERO success) into one headline; the abstract does the same with 97.1%, which belongs to a variant running at 17x, not 26x."
+    },
+    {
+      "text": "Faster usually means sloppier.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 1,
+        "relevance": 4,
+        "specificity": 1,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": true,
+      "note": "The prediction the reel breaks, but a general claim about other systems, and nothing to see."
+    },
+    {
+      "text": "What if a robot wrote its next second of motion all at once?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 2,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "'A second of motion' depends on the control rate, which LIBERO's setup does not state; a chunk is 8 steps."
+    }
+  ],
+  "selected_hook": "OpenVLA spells out each move, one token at a time.",
+  "narration": "OpenVLA spells out each move, one token at a time. Eight steps ahead takes 56 passes, each waiting on the last. OFT asks for all 56 at once. Empty slots that see one another fill in one pass, as continuous values, graded by distance. In simulation: 26 times faster, and success up from 77 to 95%. Not spelled out. Written whole, in one pass.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.6,
+      "narration": "OpenVLA spells out each move, one token at a time.",
+      "caption_cues": [
+        "OpenVLA spells out each move,",
+        "one token at a time."
+      ],
+      "honesty": "illustration",
+      "visual_description": "Frame 0 is also the last frame: a luminous grid of action slots seen face-on, eight columns (the next eight steps) by seven rows (the seven numbers of one action), each row a fine mint curve of values across the steps, and above a table line a fine-line gripper with its eight-point path toward a coral object. It reads as a finished plan. The plan drains to empty cells, and OpenVLA spells the first step back in: seven blue tokens, top to bottom, each chosen from a small histogram of bins that collapses onto one, each with its own pass flashing at the border, a thread feeding each token into the next.",
+      "visual_elements": [
+        "action grid (8 steps x 7 numbers)",
+        "row curves",
+        "gripper and eight-point path",
+        "coral object",
+        "seven tokens of one step",
+        "bin histogram per token",
+        "pass flash",
+        "feedback thread"
+      ],
+      "animation_sequence": [
+        "frame 0 matches the closing frame: the plan face-on with the gripper above",
+        "the plan drains to empty cells",
+        "seven tokens are spelled into the first column, one per pass, each fed into the next"
+      ],
+      "on_screen_text": [
+        "Seven tokens per step, one per pass"
+      ],
+      "claim_ids": [
+        "c1",
+        "c8",
+        "c2"
+      ],
+      "viewer_question": "Why is the plan stretched out in depth?",
+      "viewer_understanding": "OpenVLA produces an action as seven tokens, each from its own pass through the model, each waiting for the previous token."
+    },
+    {
+      "id": "problem",
+      "start": 3.6,
+      "end": 7.6,
+      "narration": "Eight steps ahead takes 56 passes, each waiting on the last.",
+      "caption_cues": [
+        "Eight steps ahead takes 56 passes,",
+        "each waiting on the last."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The camera turns: the seven tokens were never on one plane. Each sits one pass deeper than the last, inside a corridor of 56 thin frames, one per pass. The writing runs on, step after step, faster and faster down the corridor; the feedback thread zig-zags from the bottom of each column to the top of the next, and the gripper waits at the front until the last token.",
+      "visual_elements": [
+        "corridor of 56 pass frames",
+        "token pulse",
+        "feedback thread",
+        "waiting gripper"
+      ],
+      "animation_sequence": [
+        "the camera turns and reveals that each token sits one pass deeper",
+        "the remaining 49 tokens are written along the corridor, accelerating",
+        "the camera drifts to show the corridor's full length; the gripper holds still"
+      ],
+      "on_screen_text": [
+        "Depth counts passes, one after another",
+        "56 passes for 8 steps"
+      ],
+      "claim_ids": [
+        "c1",
+        "c3",
+        "c4",
+        "c8",
+        "c29",
+        "c24"
+      ],
+      "viewer_question": "Why not plan several steps at a time?",
+      "viewer_understanding": "Token by token, an eight-step chunk costs 56 passes in a row, so chunking was impractical for the original model."
+    },
+    {
+      "id": "core",
+      "start": 7.6,
+      "end": 21.6,
+      "narration": "OFT asks for all 56 at once. Empty slots that see one another fill in one pass, as continuous values, graded by distance.",
+      "caption_cues": [
+        "OFT asks for all 56 at once.",
+        "Empty slots that see one another fill in one pass,",
+        "as continuous values, graded by distance."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The corridor folds flat: all 56 slots sit in one plane as identical empty rings, differing only in place. Fine filaments arc between every pair of slots, a string-art canopy over the grid: each slot can see every other one. A single pass frame sweeps through the plane and every slot fills at the same instant; the dots land anywhere on their scales, not on bin rungs, and each row becomes a smooth curve. Ghost markers of a demonstration appear beside the dots, joined to them by short distance segments; the segments shrink as the curves settle onto the demonstration. The eight columns hand their values up to the path, and the gripper runs all eight steps without waiting.",
+      "visual_elements": [
+        "corridor folding into one plane",
+        "56 empty slots",
+        "attention filaments between all slots",
+        "single pass frame",
+        "continuous values and smooth row curves",
+        "demonstration markers",
+        "L1 distance segments",
+        "gripper executing eight steps"
+      ],
+      "animation_sequence": [
+        "the corridor collapses into one plane of empty slots",
+        "filaments arc between every pair of slots",
+        "one pass sweeps through; every slot fills at once with a continuous value, and the path lights",
+        "demonstration markers and distance segments appear; the distances shrink",
+        "the gripper runs the eight steps without waiting"
+      ],
+      "on_screen_text": [
+        "Each slot sees every other",
+        "All 56 slots, one pass",
+        "Graded by distance to the demonstration"
+      ],
+      "claim_ids": [
+        "c6",
+        "c5",
+        "c7",
+        "c9",
+        "c2",
+        "c4",
+        "c23",
+        "c25",
+        "c20"
+      ],
+      "viewer_question": "How can 56 numbers come out of one pass?",
+      "viewer_understanding": "The decoder gets empty slots for the whole chunk, lets them attend to each other in both directions and fills them all at once; each slot gives a continuous value, and training only measures its distance from the demonstrated action."
+    },
+    {
+      "id": "evidence",
+      "start": 21.6,
+      "end": 27.0,
+      "narration": "In simulation: 26 times faster, and success up from 77 to 95%.",
+      "caption_cues": [
+        "In simulation: 26 times faster,",
+        "and success up from 77 to 95%."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing leaves completely. A three-row chart on one protocol, LIBERO in simulation, average of four task suites, the same inputs for every row: OpenVLA token by token, then with all eight steps in one pass, then with continuous values trained by L1, the full recipe. Each row has a success bar on a shared 0 to 100% scale and, on the right, its measured actions per second. A footnote gives the trials, the GPU and the source of the baseline row.",
+      "visual_elements": [
+        "0-100% success scale",
+        "three success bars",
+        "actions per second per row",
+        "protocol line",
+        "footnote"
+      ],
+      "animation_sequence": [
+        "drawing fades out before the chart appears",
+        "speeds count in on the right, then the success bars grow in order",
+        "footnote fades in"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "LIBERO simulation, four task suites",
+        "Mean success; one camera image and the instruction",
+        "OpenVLA, one token at a time 76.5%, 4.2 actions/s",
+        "+ all 8 steps in one pass 90.2%, 108.8 actions/s",
+        "+ continuous values, L1 (OFT) 95.3%, 109.7 actions/s",
+        "Success: 500 trials per suite; OpenVLA's row as reported in its own paper",
+        "Speed (one A100): OpenVLA 0.240 s per action, OFT 0.073 s per chunk of 8",
+        "Reported result, Tables I and II"
+      ],
+      "claim_ids": [
+        "c30",
+        "c13",
+        "c10",
+        "c11",
+        "c16",
+        "c17",
+        "c18",
+        "c19",
+        "c12",
+        "c14",
+        "c21",
+        "c22"
+      ],
+      "viewer_question": "Was the faster version cruder?",
+      "viewer_understanding": "No: in simulation, with the same inputs, the recipe that generated actions 26 times as fast also raised average success from 76.5% to 95.3%, most of it from filling the chunk in one pass."
+    },
+    {
+      "id": "implication",
+      "start": 27.0,
+      "end": 30.0,
+      "narration": "Not spelled out. Written whole, in one pass.",
+      "caption_cues": [
+        "Not spelled out.",
+        "Written whole, in one pass."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The world returns at an angle: the filled grid lies in one plane, no corridor behind it. On 'in one pass' a single pass frame sweeps once through the plane. The camera turns back to face-on with the gripper at its start: the opening frame, now read as a plan with no depth, written in one pass.",
+      "visual_elements": [
+        "filled grid in one plane",
+        "single pass frame",
+        "gripper and path",
+        "camera returning to face-on"
+      ],
+      "animation_sequence": [
+        "the grid returns at an angle, flat",
+        "one pass frame sweeps through the plane on 'in one pass'",
+        "the camera turns to face-on; the frame matches frame 0 (loop)"
+      ],
+      "on_screen_text": [],
+      "claim_ids": [
+        "c6",
+        "c30",
+        "c23"
+      ],
+      "viewer_question": "So how deep was the first picture?",
+      "viewer_understanding": "The same picture can hide 56 passes or one; OpenVLA-OFT's plan is one pass deep."
+    }
+  ],
+  "key_result": {
+    "value": 0.953,
+    "unit": "success rate",
+    "metric": "Average success over four LIBERO suites (Spatial, Object, Goal, Long), 500 trials per suite",
+    "baseline": "OpenVLA fine-tuned with its original token-by-token recipe 0.765 (row reported by the OpenVLA paper); with parallel decoding and 8-step chunks 0.902; with diffusion instead of L1 0.954",
+    "evaluation_context": "Simulated Franka arm in LIBERO, one third-person image and the instruction as inputs, filtered demonstrations, LoRA fine-tuning per suite, 8-step chunks executed in full (Table I). Throughput on one A100 over 100 queries: 4.2 actions per second for the baseline, 108.8 with parallel decoding and chunks, 109.7 for the full recipe, 26 times the baseline (Table II).",
+    "claim_id": "c13"
+  },
+  "material_limitation": "The result is simulation: LIBERO's four suites with a simulated Franka arm, one camera image and the instruction, and the 76.5% baseline row taken from the OpenVLA paper rather than rerun (c18, c19). Most of the gain came from parallel decoding with chunking, which the paper evaluates only together (+13.7 points), and continuous L1 added 5.1 (c12, c14); diffusion matched L1 (c15). The 26x is generation throughput on one A100; a query got 3.3 times shorter and returns 8 actions, and the passes saved (56 to 1) overstate it (c21, c22). The abstract's 97.1% adds a wrist camera and robot state and runs at 17x, not 26x (c26). Real-robot results use an augmented recipe with FiLM on a bimanual ALOHA, scored by rubric over 10 to 24 trials per task (c27). The authors note L1 regression may struggle when demonstrations hold several valid ways to act (c28).",
+  "simplifications": [
+    "The grid is drawn: eight columns for the eight steps of a chunk and seven rows for the seven numbers of an action (three position, three orientation, one gripper). Every value is illustrative, not a model output, and the path maps each column to one step of the gripper's motion; in LIBERO the actions are changes of end-effector pose.",
+    "Depth stands for the order of sequential passes, not for measured time. 56 passes against 1 is the paper's count for an eight-step chunk decoded token by token (§III); the measured throughput gain is 26x because passes differ in cost. The original OpenVLA does not chunk at all: it takes 7 passes per single step, which the hook shows as one column.",
+    "A pass is drawn as one thin frame sweeping through the slots; the decoder's layers (Llama 2 7B) and the image and instruction tokens the slots also attend to are not drawn.",
+    "The filaments show that every slot attends to every other (bidirectional attention); their pattern is not a set of attention weights.",
+    "Discrete bins are drawn as a handful of rungs per slot; OpenVLA uses 256 per dimension, far finer than the drawing can show.",
+    "Training by L1 is compressed into one move: predicted dots slide onto a demonstration's dots while the distances shrink. Real fine-tuning takes 50 to 150 thousand gradient steps on 500 demonstrations per suite.",
+    "The gripper, its path and the coral object are drawings, not LIBERO's scene, robot or tasks.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart) and the music and sound design are generated in code."
+  ],
+  "final_takeaway": "OpenVLA-OFT stops spelling actions out token by token and fills a whole chunk in one pass, as continuous values trained by L1 distance; in simulation that made the same model both 26 times faster at generating actions and more successful.",
+  "source_urls": [
+    "https://arxiv.org/abs/2502.19645",
+    "https://arxiv.org/pdf/2502.19645v1",
+    "https://arxiv.org/pdf/2502.19645v2",
+    "https://openvla-oft.github.io"
+  ],
+  "tags": [
+    "vision-language-action",
+    "fine-tuning",
+    "parallel-decoding",
+    "action-chunking",
+    "continuous-actions",
+    "inference-speed",
+    "simulation"
+  ],
+  "music": {
+    "transpose": -2,
+    "bpm": 96,
+    "seed": 2502,
+    "mood": "Clockwork patience turning into release: a minor-ninth question for the token-by-token wait, a heavier major-ninth under the corridor, a climb through III, v and VII as the slots fill in one pass, an open arrival for the result, and a fall back to the opening minor so the loop asks again.",
+    "chords": {
+      "hook": [
+        "Am9"
+      ],
+      "problem": [
+        "Fmaj9"
+      ],
+      "core": [
+        "Cmaj9",
+        "Em9",
+        "Gmaj9"
+      ],
+      "evidence": [
+        "Cmaj9"
+      ],
+      "implication": [
+        "Fmaj9",
+        "Am9"
+      ]
+    }
+  },
+  "chart": {
+    "head": "LIBERO simulation, four task suites",
+    "sub": "Mean success; one camera image and the instruction",
+    "rows": [
+      {
+        "label": "OpenVLA, one token at a time",
+        "value": 0.765,
+        "display": "76.5%",
+        "highlight": false
+      },
+      {
+        "label": "+ all 8 steps in one pass",
+        "value": 0.902,
+        "display": "90.2%",
+        "highlight": false
+      },
+      {
+        "label": "+ continuous values, L1 (OFT)",
+        "value": 0.953,
+        "display": "95.3%",
+        "highlight": true
+      }
+    ]
+  }
+}

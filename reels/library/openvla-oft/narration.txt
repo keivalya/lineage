@@ -1,0 +1,1 @@
+OpenVLA spells out each move, one token at a time. Eight steps ahead takes 56 passes, each waiting on the last. OFT asks for all 56 at once. Empty slots that see one another fill in one pass, as continuous values, graded by distance. In simulation: 26 times faster, and success up from 77 to 95%. Not spelled out. Written whole, in one pass.

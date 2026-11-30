@@ -1,0 +1,250 @@
+{
+  "reel_id": "openvla-oft",
+  "lineage_id": "openvla-oft",
+  "title": "Fifty-six passes, or one",
+  "archetype": "counterintuitive-result",
+  "paper": {
+    "source_id": "kim2025openvlaoft",
+    "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+    "authors": [
+      "Moo Jin Kim",
+      "Chelsea Finn",
+      "Percy Liang"
+    ],
+    "venue": "arXiv",
+    "year": 2025,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2502.19645",
+      "https://openvla-oft.github.io"
+    ]
+  },
+  "central_thesis": "OpenVLA spells out each action one token at a time, so planning eight steps ahead would take 56 sequential passes; OpenVLA-OFT fills all 56 slots in one pass, as continuous values graded by distance, and the change that removed the wait also raised success.",
+  "one_sentence": "OpenVLA-OFT stops spelling actions out token by token and fills a whole chunk in one pass, as continuous values trained by L1 distance; in simulation that made the same model both 26 times faster at generating actions and more successful.",
+  "key_finding": {
+    "text": "The full recipe (parallel decoding, 8-step chunks, continuous actions with L1 regression) reached 95.3% average LIBERO success with the same inputs as the 76.5% baseline: 96.2% Spatial, 98.3% Object, 96.2% Goal, 90.7% Long.",
+    "evaluation_context": "Simulated Franka arm in LIBERO, one third-person image and the instruction as inputs, filtered demonstrations, LoRA fine-tuning per suite, 8-step chunks executed in full (Table I). Throughput on one A100 over 100 queries: 4.2 actions per second for the baseline, 108.8 with parallel decoding and chunks, 109.7 for the full recipe, 26 times the baseline (Table II).",
+    "claim_id": "c13"
+  },
+  "material_limitation": "The result is simulation: LIBERO's four suites with a simulated Franka arm, one camera image and the instruction, and the 76.5% baseline row taken from the OpenVLA paper rather than rerun (c18, c19). Most of the gain came from parallel decoding with chunking, which the paper evaluates only together (+13.7 points), and continuous L1 added 5.1 (c12, c14); diffusion matched L1 (c15). The 26x is generation throughput on one A100; a query got 3.3 times shorter and returns 8 actions, and the passes saved (56 to 1) overstate it (c21, c22). The abstract's 97.1% adds a wrist camera and robot state and runs at 17x, not 26x (c26). Real-robot results use an augmented recipe with FiLM on a bimanual ALOHA, scored by rubric over 10 to 24 trials per task (c27). The authors note L1 regression may struggle when demonstrations hold several valid ways to act (c28).",
+  "duration_seconds": 29.43,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "action-chunking",
+    "continuous-actions",
+    "counterintuitive-result",
+    "fine-tuning",
+    "inference-speed",
+    "parallel-decoding",
+    "simulation",
+    "vision-language-action"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 10841325,
+      "sha256": "9fb1d37ac27a5ef11358b78dc1c8664899e3671b8b27310ce12ff6f67616c565",
+      "site": null,
+      "release": "openvla-oft--master-9fb1d37a.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 1882619,
+      "sha256": "da83820c7cc7f59bc99cdfdc04795e44ac633a5dcb8eb012e89c1f067f135575",
+      "site": "/reels/openvla-oft/web-da83820c.mp4",
+      "release": "openvla-oft--web-da83820c.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 66000,
+      "sha256": "fce3a4d344ad45660e5694357bac9d5109cd971a26ffff34f8efe5ffa6161a3d",
+      "site": "/reels/openvla-oft/poster-fce3a4d3.jpg",
+      "release": "openvla-oft--poster-fce3a4d3.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 714,
+      "sha256": "ad8eb18a1a22314e51a0de442bb22e06f04af330f4c3d0334b0a946110f86894",
+      "site": "/reels/openvla-oft/captions-ad8eb18a.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 706,
+      "sha256": "b19f7fbf4300a76f25d3a29d49d73d9f03dcdd8ba3623bc305414b660de86094",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "OpenVLA spells out each move, one token at a time. Eight steps ahead takes 56 passes, each waiting on the last. OFT asks for all 56 at once. Empty slots that see one another fill in one pass, as continuous values, graded by distance. In simulation: 26 times faster, and success up from 77 to 95%. Not spelled out. Written whole, in one pass.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T12:28:39+00:00",
+    "storyboard_sha256": "ba2929ca4bc725ea57d1d90ec1ab94eab90f9c600cb7c4e847bc3b16d8ed5b1d",
+    "video_sha256": "9fb1d37ac27a5ef11358b78dc1c8664899e3671b8b27310ce12ff6f67616c565"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 91,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.43s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.43s, plan 29.43s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.43s, video 29.43s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.3 dB vs music -30.2 dB before ducking (8.8 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 11 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.89% over 118 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.996; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "6.25% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/openvla-oft/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/openvla-oft/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "11 cues, last ends 28.88s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "11 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/openvla-oft/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/openvla-oft/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.44s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "1.88 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "66 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/openvla-oft/out/contact_sheet.png"
+      }
+    ]
+  }
+}

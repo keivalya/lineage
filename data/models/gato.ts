@@ -14,11 +14,11 @@ export default defineModel({
     actionRep: reported({ primary: 'discrete-bins', also: [] }, P('§2')),
     backbone: reported({ family: 'scratch', name: '1.2B decoder-only Transformer' }, P('§2.3')),
   },
-  summary: 'Multi-modal, multi-task 1.2B generalist agent serializing images, text, and robot actions into a single sequence of discrete tokens.',
+  summary: 'Multi-modal, multi-task 1.2B generalist agent serializing images, text, and robot actions into a single token sequence; text and actions are discrete, image patches are ResNet-embedded.',
   lineage: [
     { parent: 'transformer-2017', relation: 'built-on', delta: 'Instantiates a 1.18B decoder-only Transformer over serialized multimodal and control tokens.', sources: [P('§2.3')] },
     { parent: 'gpt-2', relation: 'inspired-by', delta: 'Follows the decoder-only autoregressive Transformer paradigm across text, vision, and control.', sources: [P('§2.3')] },
-    { parent: 'decision-transformer', relation: 'inspired-by', delta: 'Scales sequence-modeling control from single-domain RL to a single multi-task generalist policy.', sources: [P('§2')] },
+    { parent: 'decision-transformer', relation: 'inspired-by', delta: 'Scales sequence-modeling control from single-domain RL to a single multi-task generalist policy.', sources: [P('§6', 'The most closely related architectures to that of Gato are Decision Transformers')] },
   ],
   architecture: {
     components: [],

@@ -288,4 +288,21 @@
 .node:focus-visible .ring { opacity: 1; stroke: #fff; stroke-width: 3px; }
 .node:focus-visible .label, .node:focus-visible .foundationLabel { fill: white; }
 .close { min-height: 44px; }
+/* The reel mark takes the bottom-right corner; a YouTube mark, when present, sits just before it. */
+.cardLinks .reelIcon {
+  margin-left: auto;
+  justify-content: center;
+  min-width: 34px;
+  padding: 4px;
+  border-radius: 6px;
+  color: rgba(183, 220, 255, 0.85);
+  transition: color 160ms var(--ease-out), background 160ms var(--ease-out);
+}
+.cardLinks .videoIcon + .reelIcon { margin-left: -8px; }
+.cardLinks .reelIcon:hover,
+.cardLinks .reelIcon:focus-visible {
+  color: #ffffff;
+  background: rgba(142, 184, 240, 0.14);
+}
+.cardLinks .reelIcon:active { transform: scale(0.94); }
 .historySummary { margin: 0; color: #c5d4e8; line-height: 1.55; }

@@ -39,6 +39,7 @@ jobs:
       - run: pnpm build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          REELS_STRICT: '1'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

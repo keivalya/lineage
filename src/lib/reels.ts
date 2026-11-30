@@ -54,7 +54,7 @@ function load(): Map<string, Reel> {
     if (!r.shown || !video || !poster) continue
     const present = [video, poster].every((p) => existsSync(path.join(process.cwd(), 'public', p)))
     if (!present) {
-      if (process.env.CI) throw new Error(`reel ${r.reel_id} is shown but ${video} is missing; run the fetch step`)
+      if (process.env.REELS_STRICT) throw new Error(`reel ${r.reel_id} is shown but ${video} is missing; run \`pnpm reels:fetch\` first`)
       continue
     }
     if (out.has(r.lineage_id)) continue // first reel per paper is the primary one

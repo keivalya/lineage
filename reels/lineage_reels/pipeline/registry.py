@@ -5,7 +5,7 @@
   content-hashed assets each needs.
 - plan.json lists the papers that should get reels, in batches. `status` derives each one's
   stage from the files on disk, so the plan never goes stale.
-- Binaries live in one GitHub release (tag `reels`), never in git history. `upload` sends a
+- Binaries live in one GitHub release (tag `reel-assets`), never in git history. `upload` sends a
   reel's master, web copy and poster there; the deploy workflow's fetch step pulls the web copy
   and poster of every shown reel into public/reels/ and checks their sha256.
 """

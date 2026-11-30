@@ -133,7 +133,7 @@ Run these in order. Don't write animation code before the ledger and storyboard 
 ## Storage and registry
 
 - Each reel's folder holds text only: plan, ledger, storyboard, scene code, review and manifest. Renders go to `out/` (gitignored).
-- Binaries (master, web copy, poster) go to one GitHub release, tag `reels`, under content-hashed names (`<id>--web-<sha8>.mp4`). Video never enters git history.
+- Binaries (master, web copy, poster) go to one GitHub release, tag `reel-assets`, under content-hashed names (`<id>--web-<sha8>.mp4`). Video never enters git history.
 - `registry.json` (generated, committed) is the index the site and the deploy read. The deploy runs `pnpm reels:fetch`, which downloads every shown reel's web copy and poster into `public/reels/<id>/` and verifies their sha256 before building. GitHub Pages then serves them from the site's own origin.
 - Budget: web copy ≤ 3 MB and poster ≤ 250 KB, so 130 reels need about 300 MB of the 1 GB Pages limit. Masters (about 6 MB each) live only in the release.
 - `plan.json` lists the papers by batch; `pnpm reels status` derives each one's stage from disk.

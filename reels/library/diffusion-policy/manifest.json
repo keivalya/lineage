@@ -83,7 +83,7 @@
   "storage": {
     "kind": "github-release",
     "repo": "keivalya/lineage",
-    "tag": "reels"
+    "tag": "reel-assets"
   },
   "transcript": "Two demos, two good paths. What should the robot learn? Regression averages them, straight into the block. Diffusion Policy starts from noise and follows a learned field, refining a whole action sequence, guided by what it sees. Each run commits to one path. On a real robot: 95% success. Best baseline: 20%. The intelligence isn't in knowing one answer. It's in learning a distribution of answers.",
   "generation": {

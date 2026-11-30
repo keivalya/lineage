@@ -32,7 +32,7 @@ from . import storyboard as sb_mod
 from .validate import sha256
 
 PASS_SCORE = 85
-RELEASE_TAG = "reels"
+RELEASE_TAG = "reel-assets"  # not "reels": a tag must not share a name with a branch
 
 
 @cache

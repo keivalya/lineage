@@ -81,7 +81,7 @@
   "storage": {
     "kind": "github-release",
     "repo": "keivalya/lineage",
-    "tag": "reels"
+    "tag": "reel-assets"
   },
   "transcript": "Should a robot decide every single step? Each decision adds a small error. Over hundreds of steps, the errors compound. ACT decides a hundred steps at once: a hundred times fewer decisions, far less drift. It still re-plans every step, blending the overlapping chunks. In simulation, chunking alone took success from 1% to 44%. So yes, decide every step. Just never one step at a time.",
   "generation": {

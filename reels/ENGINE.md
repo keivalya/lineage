@@ -34,7 +34,8 @@ Python pipeline                        mux with mix.wav → reel.mp4 (master) �
 - [x] Diffusion Policy rendered on GPU and validated (loop SSIM 0.995); to be re-rendered in the batch with the caption-reveal tweak
 - [x] ACT, BeT, RT-1 and RT-2 composed in the new engine (reviewed; RT-1 fairness fix, RT-2 caption-band fix)
 - [x] Five-reel GPU batch (job 12243516, 12 min on one V100) with frame-integrity repair (19 corrupted frames re-rendered in patch job 12243895); reviews 85–91; registered; site built; screenshots
-- [ ] Owner review; GitHub release `reels` and push (waiting for approval)
+- [x] Pushed; PR #37; assets in the `reel-assets` pre-release
+- [ ] Owner review and merge (deploys)
 - [ ] Register all five; site build; screenshots; owner review
 
 ## Known issues

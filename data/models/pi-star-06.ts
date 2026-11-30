@@ -22,6 +22,14 @@ export default defineModel({
     }),
   },
   lineage: [{ parent: 'pi05', relation: 'successor', delta: 'Moves from PaliGemma 3B to Gemma 3 4B and adds RECAP reinforcement learning.', sources: [P('§1')] }],
-  links: { paper: 'https://arxiv.org/abs/2511.14759' },
+  links: {
+    paper: 'https://arxiv.org/abs/2511.14759',
+    video: {
+      url: "https://www.youtube.com/watch?v=-wPJ74eai70",
+      title: "PI * 0.6: Robot Learns from Its Mistakes with RECAP (Physical Intelligence)",
+      channel: "Kevin Wood | Robotics & AI",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

@@ -306,6 +306,12 @@ export default defineModel({
       sources: [W('header links')],
       note: 'No RT-2 code or weights were released; the project page links only the paper, blog post, demo, videos and RT-1.',
     }),
+    video: {
+      url: "https://www.youtube.com/watch?v=o5ONDdbReAA",
+      title: "Yevgen Chebotar: RT-2- Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+      channel: "Montreal Robotics",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

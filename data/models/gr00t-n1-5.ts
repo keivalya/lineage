@@ -47,6 +47,12 @@ export default defineModel({
       C('LICENSE §3.3', 'only may be used or intended for use non-commercially'),
       GH('n1.5-release: LICENSE', 'Apache License'),
     ]),
+    video: {
+      url: "https://www.youtube.com/watch?v=GuSbLBifzvc",
+      title: "Evaluating & Deploying Isaac GR00T N1.5 with LeRobot & Hugging Face | Robotics Office Hours",
+      channel: "NVIDIA Omniverse",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

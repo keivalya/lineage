@@ -32,6 +32,12 @@ export default defineModel({
     paper: 'https://arxiv.org/abs/2511.00917',
     code: 'https://github.com/penn-pal-lab/maestro',
     license: reported('MIT', C('LICENSE')),
+    video: {
+      url: "https://www.youtube.com/watch?v=vksXValCg6o",
+      title: "Maestro: Orchestrating Robotics Modules with Vision-Language Models for Zero-Shot Generalist Robots",
+      channel: "GRASP Lab",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

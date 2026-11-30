@@ -10,6 +10,14 @@ export default defineFoundation({
   params: reported(2_000_000_000, src('nvidia2025cosmosreason', '§2'), { asReported: '2B' }),
   summary: 'Second-generation 2B Cosmos physical reasoning VLM serving as System 2 in GR00T N1.7.',
   parents: [{ parent: 'cosmos-reason-2b', relation: 'successor', sources: [src('nvidia2025cosmosreason', '§1')] }],
-  links: { paper: 'https://arxiv.org/abs/2503.15558' },
+  links: {
+    paper: 'https://arxiv.org/abs/2503.15558',
+    video: {
+      url: "https://www.youtube.com/watch?v=TTLX1bJhae4",
+      title: "NVIDIA Cosmos Reason 2 Explained: The New Brain for Physical AI",
+      channel: "Foundation Models For Robotics",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

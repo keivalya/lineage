@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: "dit", relation: "inspired-by", sources: [src("wan2025wan", "Section 1: Introduction; core design inspired by Diffusion Transformers")] },
 { parent: 'umt5-xxl', relation: 'component', sources: [src('wan2025wan', '§3.1')] }],
-  links: { paper: 'https://arxiv.org/abs/2503.20314' },
+  links: {
+    paper: 'https://arxiv.org/abs/2503.20314',
+    video: {
+      url: "https://www.youtube.com/watch?v=DqRXDcslqf8",
+      title: "How an AI Video Model Works (Beginner Guide, Wan 2.1)",
+      channel: "Agent Shift",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

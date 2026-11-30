@@ -52,6 +52,12 @@ export default defineModel({
     code: 'https://github.com/real-stanford/diffusion_policy',
     weights: 'https://diffusion-policy.cs.columbia.edu/data/experiments/',
     license: reported('MIT', C('LICENSE', 'MIT License')),
+    video: {
+      url: "https://www.youtube.com/watch?v=Is2UBZIVDQQ",
+      title: "Diffusion Policy Controlling Robots - Part 1",
+      channel: "West Coast Machine Learning",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

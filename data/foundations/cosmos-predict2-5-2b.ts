@@ -20,6 +20,12 @@ export default defineFoundation({
     code: 'https://github.com/nvidia-cosmos/cosmos-predict2.5',
     weights: 'https://huggingface.co/nvidia/Cosmos-Predict2.5-2B',
     license: reported('NVIDIA Open Model License', P('Abstract', 'under the NVIDIA Open Model License')),
+    video: {
+      url: "https://www.youtube.com/watch?v=KRowhSaM9Mw",
+      title: "World Simulation with Video Foundation Models for Physical AI (Oct 2025)",
+      channel: "AI Paper Slop",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

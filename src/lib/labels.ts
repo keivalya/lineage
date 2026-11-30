@@ -1,5 +1,5 @@
 /** Human-readable labels for enum values. Sentence case, no jargon beyond the field's own terms. */
-import type { ActionRep, Control, ModelClass, StageKind } from '@/schema'
+import type { ActionRep, Control, ModelClass, StageKind, VideoKind } from '@/schema'
 
 export const ACTION_REP_LABEL: Record<ActionRep, string> = {
   'discrete-bins': 'binned tokens',
@@ -36,6 +36,13 @@ export const STAGE_LABEL: Record<StageKind, string> = {
   'fine-tune': 'fine-tuning',
   rl: 'RL',
   distill: 'distillation',
+}
+
+export const VIDEO_LINK_LABEL: Record<VideoKind, string> = {
+  talk: 'Watch talk',
+  lecture: 'Watch lecture',
+  spotlight: 'Watch spotlight',
+  explainer: 'Watch explainer',
 }
 
 /** "dual-system" when there are two systems, "three-system" for three. */

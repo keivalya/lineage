@@ -420,6 +420,12 @@ export default defineModel({
       confidence: 'medium',
       note: 'The repo is Apache-2.0 and also ships the Gemma Terms of Use. The released pi05_base is trained with knowledge insulation (openpi README), unlike the paper model.',
     }),
+    video: {
+      url: "https://www.youtube.com/watch?v=QgGhK1LaUe8",
+      title: "Controlling the robot with VLA policy: Pi0.5 explained (FAST, System 1/2, KI, RTC) (VLA Series Ep.3)",
+      channel: "Ilia",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

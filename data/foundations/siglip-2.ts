@@ -9,6 +9,14 @@ export default defineFoundation({
   family: 'vision-encoder',
   summary: 'Multilingual vision-language encoder extending SigLIP with captioning and self-distillation losses, used in Eagle-2 and MolmoAct-7B-D.',
   parents: [{ parent: 'siglip-so400m', relation: 'successor', sources: [src('tschannen2025siglip2', 'Section 1: Introduction')] }],
-  links: { paper: 'https://arxiv.org/abs/2502.14786' },
+  links: {
+    paper: 'https://arxiv.org/abs/2502.14786',
+    video: {
+      url: "https://www.youtube.com/watch?v=7dTAS2Y8M28",
+      title: "#308 SigLIP and SigLIP2",
+      channel: "Data Science Gems",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

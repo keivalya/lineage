@@ -35,6 +35,12 @@ export default defineModel({
     paper: 'https://arxiv.org/abs/2604.06168',
     code: 'https://github.com/UMass-Embodied-AGI/ActionImages',
     weights: 'https://huggingface.co/anyeZHY/ActionImages',
+    video: {
+      url: "https://www.youtube.com/watch?v=jyxjBFAHE38",
+      title: "[논문 리뷰] Action Images: End-to-End Policy Learning via Multiview Video Generation",
+      channel: "iRASC Lab: Intelligent Robotics at Gachon Univ",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

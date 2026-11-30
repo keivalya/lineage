@@ -22,6 +22,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/',
+    video: {
+      url: "https://www.youtube.com/watch?v=sIgfhHgHLbY",
+      title: "DeepMind Genie 2 - World Model for Generating Playable Environments",
+      channel: "Fahd Mirza",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

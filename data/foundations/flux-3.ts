@@ -16,6 +16,12 @@ export default defineFoundation({
   ],
   links: {
     paper: 'https://bfl.ai/blog/flux-3',
+    video: {
+      url: "https://www.youtube.com/watch?v=p149eV5DMv8",
+      title: "FLUX 3 Image Just Dropped: Deep Dive w/ Black Forest Labs",
+      channel: "Oxen",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

@@ -283,3 +283,27 @@ describe('precisionOf', () => {
     expect(precisionOf(s)).toBeCloseTo(v)
   })
 })
+
+describe('links.video', () => {
+  it('accepts canonical YouTube watch URLs and rejects non-YouTube or malformed URLs', () => {
+    const ok = run((f) => {
+      model(f).links.video = {
+        url: 'https://www.youtube.com/watch?v=CnnkU-9MWT4',
+        title: 'Example Talk',
+        channel: 'Example Channel',
+        kind: 'talk',
+      }
+    })
+    expect(ok.issues.filter((i) => i.level === 'error')).toEqual([])
+
+    const bad = run((f) => {
+      model(f).links.video = {
+        url: 'https://vimeo.com/123456',
+        title: 'Bad Host',
+        channel: 'Example Channel',
+        kind: 'talk',
+      }
+    })
+    expect(hasError(bad, /canonical YouTube watch URL/)).toBe(true)
+  })
+})

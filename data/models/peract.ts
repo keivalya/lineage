@@ -20,6 +20,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2209.05451',
+    video: {
+      url: "https://www.youtube.com/watch?v=TB0g52N-3_Y",
+      title: "Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation (CoRL 2022)",
+      channel: "mohito1905",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

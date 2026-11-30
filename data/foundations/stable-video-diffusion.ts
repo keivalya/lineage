@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: "latent-diffusion", relation: "built-on", sources: [src("blattmann2023svd", "Section 2: Latent Video Diffusion Models; Section 4.1: Pretrained Base Model")] },
   ],
-  links: { paper: "https://arxiv.org/abs/2311.15127" },
+  links: {
+    paper: "https://arxiv.org/abs/2311.15127",
+    video: {
+      url: "https://www.youtube.com/watch?v=TVcE1Ic05lw",
+      title: "Stable Video Diffusion (SVD) by Stability AI Explained",
+      channel: "What's AI by Louis-François Bouchard",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

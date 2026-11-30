@@ -14,6 +14,14 @@ export default defineFoundation({
     { parent: 'gemma-2-2b', relation: 'component', sources: [src('steiner2024paligemma2', '§2')] },
     { parent: 'siglip-so400m', relation: 'component', sources: [src('steiner2024paligemma2', '§2')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2412.03555' },
+  links: {
+    paper: 'https://arxiv.org/abs/2412.03555',
+    video: {
+      url: "https://www.youtube.com/watch?v=S2C5rZ9WG-U",
+      title: "PaliGemma – Making Gemma 2 see by adding a vision encoder",
+      channel: "Google for Developers",
+      kind: "talk",
+    },
+  },
   lastVerified: '2026-11-28',
 })

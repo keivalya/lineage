@@ -323,6 +323,12 @@ export default defineModel({
       confidence: 'medium',
       note: 'The repo is Apache-2.0 and also ships the Gemma Terms of Use; the README does not say which governs the pi0_base checkpoint.',
     }),
+    video: {
+      url: "https://www.youtube.com/watch?v=CnnkU-9MWT4",
+      title: "Pi.0 Deep Dive: Flow Matching in Vision-Language-Action Models",
+      channel: "Simons AI Stuff",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

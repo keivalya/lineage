@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: 'transformer-2017', relation: 'built-on', sources: [src('chameleon2024team', '§2')] },
     { parent: 'vqgan', relation: 'component', sources: [src('chameleon2024team', '§2.1')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2405.09818' },
+  links: {
+    paper: 'https://arxiv.org/abs/2405.09818',
+    video: {
+      url: "https://www.youtube.com/watch?v=JYMXlmSM_Ew",
+      title: "Mixed-modal Language Modeling: Chameleon, Transfusion, and Mixture of Transformers",
+      channel: "Simons Institute for the Theory of Computing",
+      kind: "talk",
+    },
+  },
   lastVerified: '2026-11-28',
 })

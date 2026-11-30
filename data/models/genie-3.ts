@@ -21,6 +21,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/',
+    video: {
+      url: "https://www.youtube.com/watch?v=n5x6yXDj0uo",
+      title: "Genie 3: An infinite world model | Shlomi Fruchter and Jack Parker-Holder",
+      channel: "Google DeepMind",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

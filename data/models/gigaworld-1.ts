@@ -21,6 +21,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2607.02642',
+    video: {
+      url: "https://www.youtube.com/watch?v=MbKCgiycgm4",
+      title: "机器人策略评估太烧钱？这个开源世界模型让机器人自己脑补",
+      channel: "AI每日推荐",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

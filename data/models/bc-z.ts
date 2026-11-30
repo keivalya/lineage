@@ -17,6 +17,12 @@ export default defineModel({
   summary: 'Large-scale multi-task behavioral cloning system conditioned on language or video embeddings, demonstrating zero-shot generalization across 100 manipulation tasks.',
   links: {
     paper: 'https://arxiv.org/abs/2202.02005',
+    video: {
+      url: "https://www.youtube.com/watch?v=f-9Jw3KvPJo",
+      title: "BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning",
+      channel: "Eric Jang",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

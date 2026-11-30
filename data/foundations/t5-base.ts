@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: "transformer-2017", relation: "built-on", sources: [src("raffel2020t5", "Section 2.1: Model")] },
     { parent: "bert", relation: "inspired-by", sources: [src("raffel2020t5", "Section 3.3.2: Simplifying the BERT Objective")] },
   ],
-  links: { paper: 'https://arxiv.org/abs/1910.10683' },
+  links: {
+    paper: 'https://arxiv.org/abs/1910.10683',
+    video: {
+      url: "https://www.youtube.com/watch?v=eKqWC577WlI",
+      title: "Colin Raffel: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+      channel: "Ai2",
+      kind: "talk",
+    },
+  },
   lastVerified: '2026-11-28',
 })

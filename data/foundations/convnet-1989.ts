@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: "backprop-1986", relation: "inspired-by", sources: [src("lecun1989digits", "Section 4: The Network; back-propagation and shared weights; cites the 1986 Parallel Distributed Processing chapter by Rumelhart, Hinton and Williams")] },
   ],
-  links: { paper: "https://papers.neurips.cc/paper/1989/hash/53c3bce66e43be4f209556518c2fcb54-Abstract.html" },
+  links: {
+    paper: "https://papers.neurips.cc/paper/1989/hash/53c3bce66e43be4f209556518c2fcb54-Abstract.html",
+    video: {
+      url: "https://www.youtube.com/watch?v=FwFduRA_L6Q",
+      title: "Convolutional Network Demo from 1989",
+      channel: "Yann LeCun",
+      kind: "spotlight",
+    },
+  },
   lastVerified: '2026-11-28',
 })

@@ -21,6 +21,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2603.12665',
+    video: {
+      url: "https://www.youtube.com/watch?v=n4lEuXLPj5E",
+      title: "TacVLA: Contact-Aware Tactile Fusionfor Robust Vision-Language-Action Manipulation",
+      channel: "Purdue MARS Lab",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

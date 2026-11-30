@@ -48,6 +48,12 @@ export default defineModel({
     code: 'https://github.com/roboterax/video-prediction-policy',
     weights: 'https://huggingface.co/yjguo/svd-robot',
     license: reported('MIT', C('LICENSE')),
+    video: {
+      url: "https://www.youtube.com/watch?v=Qr-egxyUToo",
+      title: "Video Prediction Policy A Generalist Robot Policy with Predictive Visual Representations（Tsinghua 20",
+      channel: "mardin mardin",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

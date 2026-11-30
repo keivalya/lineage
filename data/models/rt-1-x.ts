@@ -64,6 +64,12 @@ export default defineModel({
         note: 'The README licenses software under Apache 2.0 and all other materials under CC BY 4.0, without saying which covers the RT-1-X checkpoints.',
       },
     ),
+    video: {
+      url: "https://www.youtube.com/watch?v=2PVf3TMjLhE",
+      title: "EE89907 (Fall 2026): Open X-Embodiment: Robotic Learning Datasets and RT-X",
+      channel: "IVY & IVL Lab in KAIST",
+      kind: "lecture",
+    },
   },
   lastVerified: '2026-11-28',
 })

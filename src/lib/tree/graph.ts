@@ -1,5 +1,5 @@
 import type { ModelView } from '@/lib/derive'
-import type { Foundation, Source } from '@/schema'
+import type { Foundation, Source, VideoLink } from '@/schema'
 
 export type TreeKind = 'foundation' | 'vla' | 'wam' | 'policy' | 'latent'
 export type TreeRelation = 'backbone' | 'component' | 'successor' | 'variant' | 'built-on' | 'inspired-by' | 'other'
@@ -16,6 +16,7 @@ export type TreeNode = {
   href?: string
   source?: string
   reel?: string
+  video?: VideoLink
   weight: number
   x: number
   y: number
@@ -130,6 +131,7 @@ export function buildTreeGraph(models: ModelView[], sources: Source[], foundatio
       summary: f.summary,
       date: f.date.value,
       source: f.links.paper ?? f.links.project ?? urlFor(f.date.sources[0]?.id),
+      video: f.links.video,
       weight: 1,
       x: 0,
       y: 0,
@@ -184,6 +186,7 @@ export function buildTreeGraph(models: ModelView[], sources: Source[], foundatio
       date: model.date.value,
       href: `/m/${model.id}/`,
       source: model.links.paper ?? model.links.project ?? model.links.weights ?? urlFor(model.date.sources[0]?.id),
+      video: model.links.video,
       weight: 1,
       x: 0,
       y: 0,

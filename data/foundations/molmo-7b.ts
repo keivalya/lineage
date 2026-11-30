@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: 'qwen2-7b', relation: 'component', sources: [src('deitke2024molmo', 'Table 13')] },
     { parent: 'clip-vit', relation: 'component', sources: [src('deitke2024molmo', '§3')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2409.17146' },
+  links: {
+    paper: 'https://arxiv.org/abs/2409.17146',
+    video: {
+      url: "https://www.youtube.com/watch?v=gkhG_XGzf4Y",
+      title: "Molmo and PixMo: Building Open State-of-the-Art Vision Language Models",
+      channel: "Christopher Clark",
+      kind: "talk",
+    },
+  },
   lastVerified: '2026-11-28',
 })

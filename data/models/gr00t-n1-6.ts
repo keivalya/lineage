@@ -67,6 +67,12 @@ export default defineModel({
         note: 'The README License section at the same tag prints an Apache-2.0 SPDX header, and the repository main branch is Apache-2.0; the LICENSE file at n1.6-release is the non-commercial NVIDIA License.',
       },
     ),
+    video: {
+      url: "https://www.youtube.com/watch?v=VF7uTpnLzPo",
+      title: "NVIDIA Isaac GR00T N1.6: Building Generalist Humanoid Robots (Full Explainer)",
+      channel: "Foundation Models For Robotics",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

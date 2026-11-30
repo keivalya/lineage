@@ -18,6 +18,12 @@ export default defineModel({
   links: {
     paper: 'https://arxiv.org/abs/2204.01691',
     code: 'https://github.com/google-research/google-research/tree/master/saycan',
+    video: {
+      url: "https://www.youtube.com/watch?v=X4S8F3bwuuw",
+      title: "Author Interview: SayCan - Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+      channel: "Yannic Kilcher",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

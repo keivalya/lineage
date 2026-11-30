@@ -22,6 +22,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2505.12705',
+    video: {
+      url: "https://www.youtube.com/watch?v=lvhn21_cEh0",
+      title: "Ep#28: DreamGen: Unlocking Generalization in Robot Learning through Video World Models",
+      channel: "Chris Paxton",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

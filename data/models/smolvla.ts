@@ -55,6 +55,12 @@ export default defineModel({
     code: 'https://github.com/huggingface/lerobot',
     weights: 'https://huggingface.co/lerobot/smolvla_base',
     license: reported('Apache-2.0', M('model card: license', 'license: apache-2.0')),
+    video: {
+      url: "https://www.youtube.com/watch?v=bIlEsJQiBIo",
+      title: "SmolVLA: Affordable, Efficient Robotics with a 450M Parameter VLA Model",
+      channel: "Foundation Models For Robotics",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

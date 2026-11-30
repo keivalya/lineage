@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: "transformer-2017", relation: "built-on", sources: [src("dosovitskiy2020vit", "Section 3.1: Vision Transformer")] }
   ],
-  links: { paper: "https://arxiv.org/abs/2010.11929" },
+  links: {
+    paper: "https://arxiv.org/abs/2010.11929",
+    video: {
+      url: "https://www.youtube.com/watch?v=BP5CM0YxbP8",
+      title: "Stanford CS25: V1 I Transformers in Vision: Tackling problems in Computer Vision",
+      channel: "Stanford Online",
+      kind: "lecture",
+    },
+  },
   lastVerified: '2026-11-28',
 })

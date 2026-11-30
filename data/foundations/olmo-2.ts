@@ -16,6 +16,12 @@ export default defineFoundation({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2501.00656',
+    video: {
+      url: "https://www.youtube.com/watch?v=dS7QI99uJVc",
+      title: "OLMo leads on the secrets of training language models (w Dirk Groeneveld, Kyle Lo, & Luca Soldaini)",
+      channel: "Interconnects AI",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

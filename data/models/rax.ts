@@ -23,6 +23,12 @@ export default defineModel({
   links: {
     paper: 'https://arxiv.org/abs/2610.22496',
     code: 'https://github.com/robot-agent-exploration/rax',
+    video: {
+      url: "https://www.youtube.com/watch?v=_z9OTQGqeJI",
+      title: "RAX Learns Dexterous Manipulation on a Real Robot Hand | 11/12 Successful Runs",
+      channel: "Robotics Center of Silicon Valley",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

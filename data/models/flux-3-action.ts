@@ -42,6 +42,12 @@ export default defineModel({
     license: reported('FLUX Kommunity License', H('model card metadata: license_name', 'flux-kommunity-license'), {
       note: 'Weights are gated; the flux-action code repository is Apache-2.0.',
     }),
+    video: {
+      url: "https://www.youtube.com/watch?v=3GPM-fcqcFs",
+      title: "FLUX 3 Action GitHub Explained: Predictive Video and Action for Robot Control",
+      channel: "Alex Hitt",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

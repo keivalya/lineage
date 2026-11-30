@@ -89,4 +89,18 @@ describe('lineage tree', () => {
     const avgMs = (performance.now() - t0) / 60
     expect(avgMs).toBeLessThan(2)
   })
+
+  it('surfaces verified YouTube video metadata on model and foundation tree nodes', () => {
+    const withVideo = graph.nodes.filter((n) => n.video !== undefined)
+    expect(withVideo.length).toBeGreaterThanOrEqual(150)
+    const modelVideos = withVideo.filter((n) => n.kind !== 'foundation')
+    const foundationVideos = withVideo.filter((n) => n.kind === 'foundation')
+    expect(modelVideos.length).toBeGreaterThanOrEqual(90)
+    expect(foundationVideos.length).toBeGreaterThanOrEqual(60)
+    for (const node of withVideo) {
+      expect(node.video!.url).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}(?:&t=\d+s?)?$/)
+      expect(node.video!.title.length).toBeGreaterThan(0)
+      expect(node.video!.channel.length).toBeGreaterThan(0)
+    }
+  })
 })

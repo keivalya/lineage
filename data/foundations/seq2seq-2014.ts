@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: "lstm", relation: "built-on", sources: [src("sutskever2014seq2seq", "Section 2: The Model; LSTM encoder and decoder")] },
   ],
-  links: { paper: "https://arxiv.org/abs/1409.3215" },
+  links: {
+    paper: "https://arxiv.org/abs/1409.3215",
+    video: {
+      url: "https://www.youtube.com/watch?v=1yvBqasHLZs",
+      title: "Ilya Sutskever: \"Sequence to sequence learning with neural networks: what a decade\"",
+      channel: "João Tomé",
+      kind: "talk",
+    },
+  },
   lastVerified: '2026-11-28',
 })

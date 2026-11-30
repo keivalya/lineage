@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: 'ppo', relation: 'built-on', sources: [src('shao2024deepseekmath', '§4.1: Group Relative Policy Optimization')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2402.03300' },
+  links: {
+    paper: 'https://arxiv.org/abs/2402.03300',
+    video: {
+      url: "https://www.youtube.com/watch?v=bAWV_yrqx4w",
+      title: "[GRPO Explained] DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      channel: "Yannic Kilcher",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

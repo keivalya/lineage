@@ -35,6 +35,12 @@ export default defineModel({
     code: 'https://github.com/LatentActionPretraining/LAPA',
     weights: 'https://huggingface.co/latent-action-pretraining/LAPA-7B-openx',
     license: reported('MIT', M('model card: license', 'license: mit')),
+    video: {
+      url: "https://www.youtube.com/watch?v=gx039E-R2s8",
+      title: "Latent Action Pretraining from Videos",
+      channel: "AIDAS Lab",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

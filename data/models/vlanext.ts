@@ -34,6 +34,12 @@ export default defineModel({
     code: 'https://github.com/DravenALG/VLANeXt',
     weights: 'https://huggingface.co/DravenALG/VLANeXt',
     license: reported('NTU S-Lab License 1.0', M('License', 'This project is licensed under the NTU S-Lab License 1.0')),
+    video: {
+      url: "https://www.youtube.com/watch?v=bJNv9KkBVIw",
+      title: "VLANeXt：12条设计准则，从入门到精通的 VLA 终极“配方” ｜ 青稞Talk 120期",
+      channel: "青稞社区",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

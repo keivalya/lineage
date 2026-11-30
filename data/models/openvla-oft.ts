@@ -51,6 +51,12 @@ export default defineModel({
     code: 'https://github.com/moojink/openvla-oft',
     weights: 'https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial',
     license: reported('MIT', [M('model card: license', 'license: mit'), C('LICENSE', 'MIT License')]),
+    video: {
+      url: "https://www.youtube.com/watch?v=T3Zkkr_NTSA",
+      title: "Optimized Fine-Tuning Recipe for VLAs (OpenVLA-OFT) Summary Video",
+      channel: "Moo Jin Kim",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

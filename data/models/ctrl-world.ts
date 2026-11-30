@@ -19,6 +19,12 @@ export default defineModel({
   summary: 'Action-conditioned multi-view generative world model with frame-level memory retrieval for closed-loop policy evaluation and improvement in imagination.',
   links: {
     paper: 'https://arxiv.org/abs/2510.10125',
+    video: {
+      url: "https://www.youtube.com/watch?v=qypAUrVBFUw",
+      title: "【DL輪読会 #481 2/3】Ctrl-World: A Controllable Generative World Model for",
+      channel: "松尾・岩澤研究室 DL輪読会",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

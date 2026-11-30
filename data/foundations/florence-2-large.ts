@@ -19,6 +19,12 @@ export default defineFoundation({
     paper: 'https://arxiv.org/abs/2311.06242',
     weights: 'https://huggingface.co/microsoft/Florence-2-large',
     license: reported('MIT', M('model card: license', 'license: mit')),
+    video: {
+      url: "https://www.youtube.com/watch?v=myG465zTbsA",
+      title: "Florence-2 Explained: Inference, Fine-Tuning, and Paper Breakdown",
+      channel: "AI Anytime",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

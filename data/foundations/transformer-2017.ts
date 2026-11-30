@@ -14,6 +14,14 @@ export default defineFoundation({
     { parent: "bahdanau-attention", relation: "inspired-by", sources: [src("vaswani2017transformer", "Section 1: Introduction")] },
     { parent: "resnet", relation: "inspired-by", sources: [src("vaswani2017transformer", "Section 3.1: Encoder and Decoder Stacks; reference 11")] }
   ],
-  links: { paper: "https://arxiv.org/abs/1706.03762" },
+  links: {
+    paper: "https://arxiv.org/abs/1706.03762",
+    video: {
+      url: "https://www.youtube.com/watch?v=rBCqOTEfxvg",
+      title: "Attention is all you need; Attentional Neural Network Models | Łukasz Kaiser | Masterclass",
+      channel: "Pi School",
+      kind: "talk",
+    },
+  },
   lastVerified: '2026-11-28',
 })

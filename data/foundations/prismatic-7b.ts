@@ -14,6 +14,14 @@ export default defineFoundation({
     { parent: 'siglip-so400m', relation: 'component', sources: [src('karamcheti2024prismatic', '§4.1')] },
     { parent: 'dinov2-vit-l', relation: 'component', sources: [src('karamcheti2024prismatic', '§4.1')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2402.07865' },
+  links: {
+    paper: 'https://arxiv.org/abs/2402.07865',
+    video: {
+      url: "https://www.youtube.com/watch?v=kZuQdwpkiO8",
+      title: "Prismatic VLMs: Investigating the Design Space of Visually-Conditioned Language Models (Korean)",
+      channel: "UVLL : UNIST Vision&Learning Lab",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

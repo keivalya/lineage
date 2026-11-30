@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: "alexnet", relation: "inspired-by", sources: [src("he2015resnet", "Section 1: Introduction")] }
   ],
-  links: { paper: "https://arxiv.org/abs/1512.03385" },
+  links: {
+    paper: "https://arxiv.org/abs/1512.03385",
+    video: {
+      url: "https://www.youtube.com/watch?v=C6tLw-rPQ2o",
+      title: "Deep Residual Learning for Image Recognition",
+      channel: "ComputerVisionFoundation Videos",
+      kind: "spotlight",
+    },
+  },
   lastVerified: '2026-11-28',
 })

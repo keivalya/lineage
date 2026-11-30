@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: "vit", relation: "built-on", sources: [src("caron2021dino", "Section 3.2: Vision Transformer")] },
   ],
-  links: { paper: "https://arxiv.org/abs/2104.14294" },
+  links: {
+    paper: "https://arxiv.org/abs/2104.14294",
+    video: {
+      url: "https://www.youtube.com/watch?v=h3ij3F3cPIk",
+      title: "DINO: Emerging Properties in Self-Supervised Vision Transformers (Facebook AI Research Explained)",
+      channel: "Yannic Kilcher",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

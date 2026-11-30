@@ -9,6 +9,14 @@ export default defineFoundation({
   family: 'vlm',
   params: reported(12_000_000_000, src('driess2023palme', '§4'), { asReported: '12B' }),
   summary: '12B-parameter embodied multimodal language model trained on vision-language and robot planning tasks.',
-  links: { paper: 'https://arxiv.org/abs/2303.03378' },
+  links: {
+    paper: 'https://arxiv.org/abs/2303.03378',
+    video: {
+      url: "https://www.youtube.com/watch?v=fiLFF4RyyKQ",
+      title: "Google PaLM-E: An Embodied Multimodal Language Model",
+      channel: "Data Science Gems",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

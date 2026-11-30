@@ -39,6 +39,14 @@ export default defineModel({
     { parent: 'mem', relation: 'built-on', delta: 'Incorporates the MEM multi-scale video-history and language memory architecture.', sources: [P('§3')] },
     { parent: 'bagel', relation: 'built-on', delta: 'Uses a BAGEL-based world model to generate visual subgoal images for conditioning.', sources: [P('§3'), src('deng2025bagel', '§2')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2604.15483' },
+  links: {
+    paper: 'https://arxiv.org/abs/2604.15483',
+    video: {
+      url: "https://www.youtube.com/watch?v=pzolgvyWEFY",
+      title: "Quan Vuong: π0.7, A Generalist Model with Emergent Capabilities [ETHZ Robot Learning 2026]",
+      channel: "Oier Mees",
+      kind: "lecture",
+    },
+  },
   lastVerified: '2026-11-28',
 })

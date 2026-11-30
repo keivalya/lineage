@@ -18,6 +18,14 @@ export default defineModel({
   },
   summary: 'Asymmetric dual-VLM architecture pairing a frozen generalist VLM with a trainable embodied specialist VLM and a flow-matching DiT.',
   lineage: [{ parent: 'pi0', relation: 'inspired-by', delta: 'Preserves generalist VLM semantics via a frozen twin branch alongside a flow-matching expert.', sources: [P('§1')] }],
-  links: { paper: 'https://arxiv.org/abs/2601.14133', code: 'https://github.com/ZGC-EmbodyAI/TwinBrainVLA' },
+  links: {
+    paper: 'https://arxiv.org/abs/2601.14133', code: 'https://github.com/ZGC-EmbodyAI/TwinBrainVLA',
+    video: {
+      url: "https://www.youtube.com/watch?v=cAy8QbVXmmE",
+      title: "TwinBrainVLA: VLM 기반 비대칭 Mixture-of-Transformers로 일반화된 로봇 제어 강화",
+      channel: "CosmoX",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

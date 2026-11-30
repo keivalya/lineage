@@ -20,6 +20,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2109.12098',
+    video: {
+      url: "https://www.youtube.com/watch?v=UdzoagBgWTA",
+      title: "CLIPort (CoRL 2021)",
+      channel: "mohito1905",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

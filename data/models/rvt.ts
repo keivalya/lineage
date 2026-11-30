@@ -20,6 +20,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2306.14896',
+    video: {
+      url: "https://www.youtube.com/watch?v=E_vOQsXWA30",
+      title: "Ankit Goyal: View Transformers for 3D Manipulation in Robotics",
+      channel: "Montreal Robotics",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

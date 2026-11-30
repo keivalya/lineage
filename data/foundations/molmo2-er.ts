@@ -22,6 +22,12 @@ export default defineFoundation({
     paper: 'https://arxiv.org/abs/2605.02881',
     weights: 'https://huggingface.co/allenai/Molmo2-ER',
     license: reported('Apache-2.0', src('allenai2026molmo2ercard', 'model card metadata: license')),
+    video: {
+      url: "https://www.youtube.com/watch?v=wJN_QeZqAFs",
+      title: "Ep#87: MolmoAct 2: An open foundation for robots that work in the real world",
+      channel: "RoboPapers",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

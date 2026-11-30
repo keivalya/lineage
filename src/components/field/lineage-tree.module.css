@@ -202,9 +202,15 @@
 }
 .cardLinks {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 0 14px;
   padding-top: 8px;
   border-top: 1px solid rgba(142, 184, 240, 0.16);
+}
+.cardLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
 }
 
 @media (max-width: 720px) {
@@ -261,5 +267,5 @@
 .card .relLink:hover { color: #ffffff; text-decoration-color: #ffffff; }
 .node:focus-visible .ring { opacity: 1; stroke: #fff; stroke-width: 3px; }
 .node:focus-visible .label, .node:focus-visible .foundationLabel { fill: white; }
-.close, .cardLinks a { min-height: 44px; }
+.close { min-height: 44px; }
 .historySummary { margin: 0; color: #c5d4e8; line-height: 1.55; }

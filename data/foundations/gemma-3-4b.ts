@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: 'gemma-2-2b', relation: 'successor', sources: [src('gemmateam2025gemma3', '§1')] },
     { parent: 'siglip-so400m', relation: 'component', sources: [src('gemmateam2025gemma3', '§2')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2503.19786' },
+  links: {
+    paper: 'https://arxiv.org/abs/2503.19786',
+    video: {
+      url: "https://www.youtube.com/watch?v=ziPBCrNStdk",
+      title: "Gemma 3 technical report",
+      channel: "Xiaol.x",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

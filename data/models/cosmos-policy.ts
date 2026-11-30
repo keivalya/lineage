@@ -49,6 +49,12 @@ export default defineModel({
       CARD('README: License', 'NVIDIA One-Way Noncommercial License (NSCLv1)'),
       CODE('LICENSE', 'Apache License'),
     ]),
+    video: {
+      url: "https://www.youtube.com/watch?v=gUs8VjnpE8g",
+      title: "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
+      channel: "성균관대학교 스마트팩토리융합학과",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: "dino", relation: "built-on", sources: [src("oquab2023dinov2", "Section 4: Discriminative Self-supervised Pre-training; image-level objective")] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2304.07193' },
+  links: {
+    paper: 'https://arxiv.org/abs/2304.07193',
+    video: {
+      url: "https://www.youtube.com/watch?v=csEgtSh7jV4",
+      title: "DINOv2 from Meta AI - Finally a Foundational Model in Computer Vision?",
+      channel: "AI Papers Academy",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: "ddpm", relation: "built-on", sources: [src("rombach2021latentdiffusion", "Section 3.2: Latent Diffusion Models")] },
     { parent: "vqgan", relation: "built-on", sources: [src("rombach2021latentdiffusion", "Section 3.1: Perceptual Image Compression")] },
   ],
-  links: { paper: "https://arxiv.org/abs/2112.10752" },
+  links: {
+    paper: "https://arxiv.org/abs/2112.10752",
+    video: {
+      url: "https://www.youtube.com/watch?v=f6PtJKdey8E",
+      title: "Stable Diffusion: High-Resolution Image Synthesis with Latent Diffusion Models | ML Coding Series",
+      channel: "Aleksa Gordić - The AI Epiphany",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

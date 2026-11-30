@@ -14,6 +14,12 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2606.02800',
     weights: 'https://huggingface.co/nvidia/Cosmos3-Nano',
+    video: {
+      url: "https://www.youtube.com/watch?v=hKytn3m-rbQ",
+      title: "World Models: The Frontier of Physical AI | Physical AI Day at SIGGRAPH 2026",
+      channel: "NVIDIA Omniverse",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

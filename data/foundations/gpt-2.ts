@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: 'transformer-2017', relation: 'built-on', sources: [src('radford2019gpt2', '§2.3: Model')] },
   ],
-  links: { paper: 'https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf' },
+  links: {
+    paper: 'https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf',
+    video: {
+      url: "https://www.youtube.com/watch?v=BXv1m9Asl7I",
+      title: "L19.5.2.4 GPT-v2: Language Models are Unsupervised Multitask Learners",
+      channel: "Sebastian Raschka",
+      kind: "lecture",
+    },
+  },
   lastVerified: '2026-11-28',
 })

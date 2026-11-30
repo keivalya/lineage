@@ -19,6 +19,12 @@ export default defineFoundation({
     paper: 'https://arxiv.org/abs/2601.10611',
     weights: 'https://huggingface.co/allenai/Molmo2-4B',
     license: reported('Apache-2.0', src('allenai2025molmo24bcard', 'model card: license')),
+    video: {
+      url: "https://www.youtube.com/watch?v=Ej3Hb3kRiac",
+      title: "Molmo 2 | Complex video question answering",
+      channel: "Ai2",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

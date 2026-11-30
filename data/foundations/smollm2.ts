@@ -8,6 +8,14 @@ export default defineFoundation({
   date: reported('2024-11-01', src('allal2025smollm2', '§1')),
   family: 'llm',
   summary: 'Compact open-weights language model family used in NVIDIA Eagle-2 and Hugging Face SmolVLM2.',
-  links: { paper: 'https://arxiv.org/abs/2502.02737' },
+  links: {
+    paper: 'https://arxiv.org/abs/2502.02737',
+    video: {
+      url: "https://www.youtube.com/watch?v=Xahucu4HrfA",
+      title: "SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model",
+      channel: "Keyur",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

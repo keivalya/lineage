@@ -29,6 +29,12 @@ export default defineModel({
     paper: 'https://arxiv.org/abs/2209.07753',
     code: 'https://github.com/google-research/google-research/tree/master/code_as_policies',
     license: reported('Apache-2.0', C('LICENSE')),
+    video: {
+      url: "https://www.youtube.com/watch?v=MPOaoATMSpw",
+      title: "Can Robots Write Their Own Code ? Google Research Code as Policies",
+      channel: "AI WITH Rithesh",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

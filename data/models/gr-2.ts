@@ -36,6 +36,14 @@ export default defineModel({
       note: 'Rate of the joint actions that the whole-body controller derives from the Cartesian trajectory GR-2 generates; the rate of GR-2’s own trajectory steps is not stated.',
     }),
   },
-  links: { paper: 'https://arxiv.org/abs/2410.06158' },
+  links: {
+    paper: 'https://arxiv.org/abs/2410.06158',
+    video: {
+      url: "https://www.youtube.com/watch?v=FHH0r_QUmyo",
+      title: "GR-2: A Generative Video-Language-Action Model with Web-Scale Knowledge for Robot Manipulation",
+      channel: "TT KK",
+      kind: "spotlight",
+    },
+  },
   lastVerified: '2026-11-28',
 })

@@ -22,6 +22,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2403.03174',
+    video: {
+      url: "https://www.youtube.com/watch?v=L571UpVYenE",
+      title: "[RSS 2024] MOKA: Open-World Robotic Manipulation through Mark-Based Visual Prompting",
+      channel: "Kuan Fang",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

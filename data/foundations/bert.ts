@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: "transformer-2017", relation: "built-on", sources: [src("devlin2018bert", "Section 3: BERT; Model Architecture")] }
   ],
-  links: { paper: "https://arxiv.org/abs/1810.04805" },
+  links: {
+    paper: "https://arxiv.org/abs/1810.04805",
+    video: {
+      url: "https://www.youtube.com/watch?v=IIvgDRYdQko",
+      title: "Dissecting BERT paper",
+      channel: "Vizuara",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

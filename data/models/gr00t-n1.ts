@@ -501,6 +501,12 @@ export default defineModel({
       'NVIDIA License, non-commercial (weights); Apache-2.0 (code)',
       [HF('LICENSE §3.3', 'only may be used or intended for use non-commercially'), GH('LICENSE')],
     ),
+    video: {
+      url: "https://www.youtube.com/watch?v=mWKYvT9Lc50",
+      title: "What Is a Humanoid Foundation Model? An Introduction to GR00T N1 - Annika & Aastha",
+      channel: "AI Engineer",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

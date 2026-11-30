@@ -23,6 +23,12 @@ export default defineModel({
   links: {
     paper: 'https://arxiv.org/abs/2611.09892',
     code: 'https://github.com/apple-aiml-research/ml-amp',
+    video: {
+      url: "https://www.youtube.com/watch?v=YZNEO6_X9I8",
+      title: "On Agentic Manipulation Policies",
+      channel: "Appsofa",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

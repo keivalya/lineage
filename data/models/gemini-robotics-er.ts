@@ -21,6 +21,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2503.20020',
+    video: {
+      url: "https://www.youtube.com/watch?v=fXiKQk-IzqQ",
+      title: "Fall 2025 GRASP on Robotics - Jie Tan, Google DeepMind",
+      channel: "GRASP Lab",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

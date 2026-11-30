@@ -11,6 +11,14 @@ export default defineFoundation({
   parents: [
     { parent: "vit", relation: "built-on", sources: [src("radford2021clip", "Section 2.4: Choosing and Scaling a Model")] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2103.00020' },
+  links: {
+    paper: 'https://arxiv.org/abs/2103.00020',
+    video: {
+      url: "https://www.youtube.com/watch?v=fQyHEXZB-nM",
+      title: "OpenAI CLIP - Connecting Text and Images | Paper Explained",
+      channel: "Aleksa Gordić - The AI Epiphany",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

@@ -20,6 +20,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://pi.website/research/rlt',
+    video: {
+      url: "https://www.youtube.com/watch?v=ND_JtHCO5HI",
+      title: "RL Token: Bootstrapping Online RL with Vision-Language-Action Models (AI Podcast)",
+      channel: "Daily Papers AI",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

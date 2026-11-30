@@ -24,6 +24,14 @@ export default defineModel({
       note: 'App. A sizes modules, not the system: a 4.6B T5-XXL text encoder plus 1.7B first-frame video diffusion and 1.7B temporal super-resolution models in simulation; the real-world cascade uses 1.7B, 1.7B, 1.4B and 1.2B models.',
     }),
   },
-  links: { paper: 'https://arxiv.org/abs/2302.00111' },
+  links: {
+    paper: 'https://arxiv.org/abs/2302.00111',
+    video: {
+      url: "https://www.youtube.com/watch?v=4Q4mSg9ApUY",
+      title: "Learning Universal Policies via Text-Guided Video Generation - UniPi",
+      channel: "Sherry Yang",
+      kind: "spotlight",
+    },
+  },
   lastVerified: '2026-11-28',
 })

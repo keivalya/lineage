@@ -1,0 +1,391 @@
+{
+  "reel_id": "code-as-policies",
+  "lineage_id": "code-as-policies",
+  "paper_id": "liang2022cap",
+  "paper_version": "arXiv v4",
+  "title": "A bit to the right, in code",
+  "duration_seconds": 28.62,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that a language model trained to complete code, shown two examples, writes a robot's policy on the spot, turning a vague phrase like 'a bit to the right' into a number and a control call, with nothing trained for the task.",
+  "instead_of": "Instead of planning in words and mapping each step onto a pretrained skill, the researchers have a code-writing language model write the policy itself as Python that calls perception and control functions, which lets one few-shot prompt cover new instructions, magnitudes and spatial relations without new data, as demonstrated on real robots and measured in a simulated tabletop.",
+  "central_thesis": "A language model that writes the policy as code, rather than a plan in words, can compose perception calls, arithmetic and control primitives for an instruction it was never shown, so vague language like 'a bit' becomes an executable number without training a new skill.",
+  "learning_objective": "A viewer can explain why a plan in words needs a trained skill for every step, and how writing the policy as code turns an instruction into a perception call, a number and a control call.",
+  "narrative_archetype": "new-capability",
+  "hook_candidates": [
+    {
+      "text": "Move the red block a bit to the right. How far is a bit?",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. The paper's own instruction (§III-B); a fan of possible destinations makes the question readable muted, and the core answers it with the number the model wrote."
+    },
+    {
+      "text": "One example said left is minus 0.3. What is a bit to the right?",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "The reel's best moment, but it asks the viewer to read code in the first second. Used inside the core instead."
+    },
+    {
+      "text": "This robot's policy was written by a language model, in two lines.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Gives the answer first, and the paper prints the two lines without saying they ran on a robot."
+    },
+    {
+      "text": "Nobody trained this robot to move things a bit.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "'This robot' implies a real-robot experiment for this instruction; there is none."
+    },
+    {
+      "text": "80% on tasks it never saw. A policy trained on 30,000 demos: 0%.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Number-first hooks promise what the mechanism has to earn later; better as evidence."
+    },
+    {
+      "text": "Words can't move a robot. Code can.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 2,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "A slogan: vague on a muted first frame, and code alone moves nothing without perception and control functions."
+    }
+  ],
+  "selected_hook": "Move the red block a bit to the right. How far is a bit?",
+  "narration": "Move the red block a bit to the right. How far is a bit? Language models plan in words, but each step needs a trained skill. Code as Policies has the model write code instead. A perception call finds the block, a bit becomes plus 0.1, and a control call moves it. Unseen tasks, in simulation: code, 80%. Plans in words, 64%. Nothing new was trained. The policy was written.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.71,
+      "narration": "Move the red block a bit to the right. How far is a bit?",
+      "caption_cues": [
+        "Move the red block a bit to the right.",
+        "How far is a bit?"
+      ],
+      "honesty": "illustration",
+      "visual_description": "First frame, also the last: a dark tabletop drawn in fine light, gridded every 0.1, with a red block, a red bowl, a blue block and a blue bowl. The red block sits one grid cell right of a faint dashed outline. Above the table is the policy that moved it: the instruction as a comment and two lines of code, set in Roboto Flex, with three spindles of fine light running from its parts down to what they mean on the table (a cyan crosshair, a mint 0.1 dimension, an ember arc). The comment fades, then the code and its threads; the instruction stands alone as plain words while the block rewinds along its arc into its outline. To its right six ghost blocks fade in one after another and shimmer: distances 'a bit' could mean.",
+      "visual_elements": [
+        "tabletop grid at 0.1 spacing",
+        "red block, red bowl, blue block, blue bowl",
+        "dashed start outline",
+        "instruction (plain words)",
+        "comment and two code lines with their threads (opening frame)",
+        "six ghost destinations (noise colour)"
+      ],
+      "animation_sequence": [
+        "frame 0: the task already done, its policy written above it",
+        "the comment fades, then the code and threads",
+        "the instruction appears as plain words; the block rewinds along its arc",
+        "ghost destinations fade in to the right and shimmer"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "Move the red block a bit to the right."
+      ],
+      "claim_ids": [
+        "c6",
+        "c12"
+      ],
+      "viewer_question": "How could a robot know how far 'a bit' is?",
+      "viewer_understanding": "The instruction is vague; turning it into motion needs a definite number."
+    },
+    {
+      "id": "problem",
+      "start": 3.71,
+      "end": 8.08,
+      "narration": "Language models plan in words, but each step needs a trained skill.",
+      "caption_cues": [
+        "Language models plan in words,",
+        "but each step needs a trained skill."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The sentence becomes a three-step plan written in words, as earlier language-model planners would write it: pick up red block, move a bit right, place red block. A line runs from each step toward a column of trained skills. Steps 1 and 3 reach a lit ember point tagged pick-up skill and place skill; step 2 reaches an empty dashed slot, wavers, sags and frays into sparks, and its words dim. The block below does not move; the ghosts stay faintly in place.",
+      "visual_elements": [
+        "three-step word plan",
+        "skill points (pick-up skill, place skill) and an empty dashed slot",
+        "connecting lines, one fraying",
+        "unmoved block and faint ghosts"
+      ],
+      "animation_sequence": [
+        "the sentence splits into three numbered steps",
+        "steps 1 and 3 connect to lit skills",
+        "step 2 reaches an empty dashed slot; its thread frays",
+        "label"
+      ],
+      "on_screen_text": [
+        "A plan in words",
+        "No trained skill for this step"
+      ],
+      "data_labels": [
+        "1 Pick up red block",
+        "2 Move a bit right",
+        "3 Place red block",
+        "pick-up skill",
+        "place skill"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c13"
+      ],
+      "viewer_question": "Why can't a language model just plan it?",
+      "viewer_understanding": "A plan in words only works if every step matches a skill someone already trained, and 'a bit right' matches none."
+    },
+    {
+      "id": "core",
+      "start": 8.08,
+      "end": 18.24,
+      "narration": "Code as Policies has the model write code instead. A perception call finds the block, a bit becomes plus 0.1, and a control call moves it.",
+      "caption_cues": [
+        "Code as Policies has the model write code instead.",
+        "A perception call finds the block,",
+        "a bit becomes plus 0.1,",
+        "and a control call moves it."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The plan dissolves. Part of the prompt fades in above the table in muted grey: the example 'move the purple bowl toward the left' and its two lines, with get_pos plus [-0.3, 0]. The instruction returns as a comment beneath it and the model's answer types itself in, character by character with a caret: target_pos = get_pos('red block') + [0.1, 0], then put_first_on_second('red block', target_pos). Each acting token then fires, turning from ink to its colour with an underline, and sends a spindle of fine light down to the table. get_pos (cyan) reaches the red block and a crosshair locks on it, tagged red block. 0.1 (mint) draws a dimension line of exactly one grid cell from the crosshair, and the ghosts collapse onto a mint dashed target at its end. The camera tilts toward a plan view; the prompt's -0.3 turns white and a matching grey dimension of three cells appears on the same grid, pointing left: 0.3 against 0.1. put_first_on_second (ember) sends its light to a suction tool that descends, lifts the block along an arc and sets it on the target while the camera returns.",
+      "visual_elements": [
+        "part of the prompt: one example (muted)",
+        "instruction as a comment",
+        "written code, typed with a caret",
+        "fired tokens: colour, underline, thread spindle",
+        "crosshair and red block tag",
+        "0.1 dimension line, one grid cell",
+        "ghosts collapsing onto the dashed target",
+        "example's 0.3 dimension on the same grid (camera tilt)",
+        "suction tool and carry arc",
+        "block on target"
+      ],
+      "animation_sequence": [
+        "word plan dissolves; one prompt example fades in, muted",
+        "instruction becomes a comment; the answer types itself",
+        "get_pos fires: cyan spindle to the block; crosshair locks",
+        "0.1 fires: mint spindle; one-cell dimension grows; ghosts collapse onto the target",
+        "camera tilts; -0.3 lights; the 0.3 dimension appears beside the 0.1",
+        "put_first_on_second fires: ember spindle to the tool; the block is carried to the target; camera returns"
+      ],
+      "on_screen_text": [
+        "One of the prompt's two examples",
+        "Written by the model",
+        "Perception call",
+        "Smaller than the example's “toward”",
+        "Control call"
+      ],
+      "data_labels": [
+        "# move the purple bowl toward the left.",
+        "target_pos = get_pos('purple bowl') + [-0.3, 0]",
+        "put_first_on_second('purple bowl', target_pos)",
+        "# move the red block a bit to the right.",
+        "target_pos = get_pos('red block') + [0.1, 0]",
+        "put_first_on_second('red block', target_pos)",
+        "red block",
+        "0.1",
+        "0.3"
+      ],
+      "claim_ids": [
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12"
+      ],
+      "viewer_question": "How does writing code get around the missing skill?",
+      "viewer_understanding": "The model writes a small program: a perception function supplies the block's position, arithmetic turns 'a bit' into a number (smaller than the example's 'toward'), and one general pick-and-place call does the moving."
+    },
+    {
+      "id": "evidence",
+      "start": 18.24,
+      "end": 24.76,
+      "narration": "Unseen tasks, in simulation: code, 80%. Plans in words, 64%.",
+      "caption_cues": [
+        "Unseen tasks, in simulation:",
+        "code, 80%. Plans in words, 64%."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing leaves the screen completely. A heading and subhead name the evaluation; three bars grow from zero on one shared 0-100% scale, as Table III reports them: Code as Policies 80%, plans in words (the language planner) 64%, CLIPort trained on 30k demonstrations 0%. A note gives the trial count and CLIPort's score on seen tasks.",
+      "visual_elements": [
+        "evaluation heading",
+        "three result bars",
+        "note line"
+      ],
+      "animation_sequence": [
+        "the drawing fades out",
+        "heading and row labels appear",
+        "bars grow from zero, values appear",
+        "note fades in"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "Unseen tasks, simulated tabletop",
+        "Success rate, long-horizon tasks",
+        "Code as Policies 80%",
+        "Plans in words 64%",
+        "CLIPort, trained on 30k demos 0%",
+        "Unseen: not in the prompt or the training data. 50 trials per task. On seen tasks, CLIPort reached 79%.",
+        "Reported result, Table III"
+      ],
+      "claim_ids": [
+        "c14",
+        "c15",
+        "c16",
+        "c17",
+        "c18",
+        "c20"
+      ],
+      "viewer_question": "Does writing code actually beat the alternatives?",
+      "viewer_understanding": "On simulated tasks whose instructions and attributes were in no prompt or training set, written code succeeded more often than plans in words; the policy trained on demonstrations, strong on seen tasks, failed every unseen one."
+    },
+    {
+      "id": "implication",
+      "start": 24.76,
+      "end": 28.62,
+      "narration": "Nothing new was trained. The policy was written.",
+      "caption_cues": [
+        "Nothing new was trained.",
+        "The policy was written."
+      ],
+      "honesty": "illustration",
+      "visual_description": "After the chart has gone the table returns with the block on its target, the comment and the two lines above it. The three spindles grow again in the order the code runs, cyan, mint, ember, each token taking its colour as its light lands; the frame settles into the opening frame, so the reel loops.",
+      "visual_elements": [
+        "table, block on target",
+        "two code lines and threads",
+        "opening frame"
+      ],
+      "animation_sequence": [
+        "chart fades; the table, comment and code return",
+        "get_pos, 0.1 and put_first_on_second relight in order, threads to the table",
+        "settles into the opening frame"
+      ],
+      "on_screen_text": [],
+      "claim_ids": [
+        "c19",
+        "c3"
+      ],
+      "viewer_question": "So where did the skill come from?",
+      "viewer_understanding": "No new skill was trained: the language model wrote a policy for this instruction, out of perception and control functions that already existed."
+    }
+  ],
+  "key_result": {
+    "value": 0.8,
+    "unit": "success rate",
+    "metric": "Task success, long-horizon tasks with unseen instructions and unseen attributes",
+    "baseline": "NL Planner (plans in natural language) 0.64; CLIPort (imitation learning, 30k demonstrations) 0.00",
+    "evaluation_context": "Simulated tabletop (UR5e, Robotiq 2F85, 10 blocks and 10 bowls), 50 trials per task, three unseen long-horizon instruction templates; Codex code-davinci-002; author-reported (Table III, cf. Table VI). On seen long-horizon tasks the same methods scored 97.2, 86.4 and 78.8.",
+    "claim_id": "c14"
+  },
+  "material_limitation": "Every number comes from simulation; the real robots are demonstrated without quantitative evaluation (c20). The written policy can only use the perception and control functions it is given, it assumes every instruction is feasible, and there is no way to tell in advance whether the code it writes is correct (c21).",
+  "simplifications": [
+    "The table, objects, positions and suction tool are drawn to explain the idea. The instruction, the prompt example and the two lines of code are the paper's §III-B example as printed (prompt in App. B.2); the paper does not report running that example on a robot.",
+    "The word plan follows the plan style of the paper's §II comparison ('Pick up coke can, Move a bit right, Place coke can') with the object renamed to the red block of the §III-B example. The skill points stand for a fixed library of pretrained skills, not a specific system's skills.",
+    "Only one of the prompt's two examples is shown; its import line, its first example ('put the gray block on the gray bowl') and the object lists are left out. The answer is typed character by character for legibility; the model writes tokens.",
+    "get_pos is drawn as light from the code to the block. In the paper it calls an object detector (MDETR on the real tabletop, a scripted detector in simulation) through a camera, which is not drawn.",
+    "The grid is drawn at 0.1 spacing so the offset reads as one cell; the paper does not state the unit of the coordinates.",
+    "The example's 0.3 is drawn from the red block's position so both offsets share one scale; in the prompt it moved a purple bowl. The comparison of the two numbers is ours; the paper notes only that the output changes the magnitude for 'a bit'.",
+    "put_first_on_second is drawn as a suction tool lifting the block along an arc. The real tabletop primitive uses a suction gripper; the simulation uses a two-finger gripper.",
+    "Hierarchical code generation (the model defining functions it calls but has not got), the paper's second contribution, is not shown.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart); the music and sound design are generated in code."
+  ],
+  "final_takeaway": "A language model that writes the policy as code turns an instruction into perception calls, numbers and control calls, so nothing new has to be trained for it.",
+  "source_urls": [
+    "https://arxiv.org/abs/2209.07753",
+    "https://arxiv.org/pdf/2209.07753v4",
+    "https://code-as-policies.github.io"
+  ],
+  "tags": [
+    "language-models",
+    "code-generation",
+    "few-shot-prompting",
+    "generalization",
+    "manipulation"
+  ],
+  "music": {
+    "transpose": 2,
+    "bpm": 104,
+    "seed": 41,
+    "mood": "Curious and exact: an open minor-seventh question, a suspended pause where the plan stalls, a brightening walk while the code writes itself, a clean major arrival on the result, and the opening chord again so the loop closes in harmony as well as picture.",
+    "chords": {
+      "hook": [
+        "F#m7"
+      ],
+      "problem": [
+        "Bm9"
+      ],
+      "core": [
+        "Gmaj9",
+        "A6sus",
+        "Dmaj9"
+      ],
+      "evidence": [
+        "D/F#"
+      ],
+      "implication": [
+        "Gmaj9",
+        "F#m7"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Unseen tasks, simulated tabletop",
+    "sub": "Success rate, long-horizon tasks",
+    "rows": [
+      {
+        "label": "Code as Policies",
+        "value": 0.8,
+        "display": "80%",
+        "highlight": true
+      },
+      {
+        "label": "Plans in words",
+        "value": 0.64,
+        "display": "64%",
+        "highlight": false
+      },
+      {
+        "label": "CLIPort, trained on 30k demos",
+        "value": 0.0,
+        "display": "0%",
+        "highlight": false
+      }
+    ]
+  }
+}

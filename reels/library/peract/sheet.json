@@ -1,0 +1,22 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event).",
+  "events": [
+    { "name": "split", "at": "hook.1+0.1", "dur": 0.7, "sfx": "tick", "gain": 0.45 },
+    { "name": "push", "at": "problem.start", "until": "problem.0+0.6", "sfx": "slide", "gain": 0.4 },
+    { "name": "crops", "at": "problem.0+0.5", "until": "problem.1+0.2", "sfx": "whoosh", "gain": 0.4 },
+    { "name": "pull", "at": "core.start", "until": "core.0+0.9", "sfx": "whoosh", "gain": 0.4 },
+    { "name": "into", "at": "core.0+0.5", "until": "core.1+0.2", "sfx": "shimmer", "gain": 0.55 },
+    { "name": "outof", "at": "core.1+0.2", "until": "core.2+0.2", "sfx": "shimmer", "gain": 0.45 },
+    { "name": "score", "at": "core.2", "until": "core.3", "sfx": "rise", "gain": 0.5 },
+    { "name": "detect", "at": "core.3+0.1", "dur": 0.5, "sfx": "reveal", "gain": 0.75 },
+    { "name": "reach", "at": "core.3+0.5", "until": "core.4-0.1", "sfx": "slide", "gain": 0.35 },
+    { "name": "again", "at": "core.4", "dur": 0.4, "sfx": "pop", "gain": 0.45 },
+    { "name": "pull2", "at": "core.4+0.45", "until": "core.end-0.45", "sfx": "settle", "gain": 0.45 },
+    { "name": "chart", "at": "evidence.start", "until": "evidence.end" },
+    { "name": "base", "at": "evidence.0+0.2", "dur": 0.9, "sfx": "tick", "gain": 0.45 },
+    { "name": "ours", "at": "evidence.1-0.2", "dur": 1.0, "sfx": "tick", "gain": 0.55 },
+    { "name": "return", "at": "implication.start", "until": "implication.1", "sfx": "rise", "gain": 0.45 },
+    { "name": "wave", "at": "implication.1", "until": "implication.1+1.0", "sfx": "shimmer", "gain": 0.5 },
+    { "name": "loop", "at": "implication.1+1.0", "until": "implication.end-0.05", "sfx": "settle", "gain": 0.3 }
+  ]
+}

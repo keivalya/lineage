@@ -1,0 +1,20 @@
+{
+  "source_id": "shridhar2022peract",
+  "title": "Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation",
+  "short_title": "PerAct",
+  "authors": ["Mohit Shridhar", "Lucas Manuelli", "Dieter Fox"],
+  "attribution": "Shridhar et al., CoRL 2022",
+  "venue": "CoRL",
+  "year": 2022,
+  "arxiv": "2209.05451",
+  "version_used": "arXiv v2 (2022-11-11)",
+  "versions_checked": [
+    { "version": "arXiv v2", "url": "https://arxiv.org/pdf/2209.05451v2", "accessed": "2026-11-29", "note": "CoRL 2022 camera-ready (28 pages). Every locator in evidence.json refers to this version." },
+    { "version": "arXiv v1", "url": "https://arxiv.org/pdf/2209.05451v1", "accessed": "2026-11-29", "note": "Submitted 2022-09-12 (27 pages); the version the Lineage model record dates. A word-level diff of the extracted text against v2 differs in related-work citations, reference numbering, hyphenation and a few words of the introduction; every number, table value and quoted sentence used here is unchanged, except that reference numbers shift (c20 cites CLIP as [68] in v1, [76] in v2) and several locators fall one page earlier in v1." }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2209.05451",
+    "project": "https://peract.github.io"
+  },
+  "related_sources": []
+}

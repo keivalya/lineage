@@ -1,0 +1,1 @@
+Move the red block a bit to the right. How far is a bit? Language models plan in words, but each step needs a trained skill. Code as Policies has the model write code instead. A perception call finds the block, a bit becomes plus 0.1, and a control call moves it. Unseen tasks, in simulation: code, 80%. Plans in words, 64%. Nothing new was trained. The policy was written.

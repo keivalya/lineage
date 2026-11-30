@@ -1,0 +1,292 @@
+{
+  "reel_id": "saycan",
+  "lineage_id": "saycan",
+  "title": "Useful, times possible",
+  "archetype": "mechanism-discovery",
+  "paper": {
+    "source_id": "ichter2022saycan",
+    "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+    "authors": [
+      "Michael Ahn",
+      "Anthony Brohan",
+      "Noah Brown",
+      "Yevgen Chebotar",
+      "Omar Cortes",
+      "Byron David",
+      "Chelsea Finn",
+      "Chuyuan Fu",
+      "Keerthana Gopalakrishnan",
+      "Karol Hausman",
+      "Alex Herzog",
+      "Daniel Ho",
+      "Jasmine Hsu",
+      "Julian Ibarz",
+      "Brian Ichter",
+      "Alex Irpan",
+      "Eric Jang",
+      "Rosario Jauregui Ruano",
+      "Kyle Jeffrey",
+      "Sally Jesmonth",
+      "Nikhil J Joshi",
+      "Ryan Julian",
+      "Dmitry Kalashnikov",
+      "Yuheng Kuang",
+      "Kuang-Huei Lee",
+      "Sergey Levine",
+      "Yao Lu",
+      "Linda Luu",
+      "Carolina Parada",
+      "Peter Pastor",
+      "Jornell Quiambao",
+      "Kanishka Rao",
+      "Jarek Rettinghouse",
+      "Diego Reyes",
+      "Pierre Sermanet",
+      "Nicolas Sievers",
+      "Clayton Tan",
+      "Alexander Toshev",
+      "Vincent Vanhoucke",
+      "Fei Xia",
+      "Ted Xiao",
+      "Peng Xu",
+      "Sichun Xu",
+      "Mengyuan Yan",
+      "Andy Zeng"
+    ],
+    "venue": "arXiv",
+    "year": 2022,
+    "version": "arXiv v2",
+    "links": [
+      "https://arxiv.org/abs/2204.01691",
+      "https://say-can.github.io",
+      "https://github.com/google-research/google-research/tree/master/saycan"
+    ]
+  },
+  "central_thesis": "A language model knows what would help but cannot see the room; SayCan asks every skill two questions, does it help (the language model) and can I do it from here (a value function), multiplies the answers and runs the best, so the plan stays both useful and possible.",
+  "one_sentence": "A language model says what would help; a value function says what the robot can do from here; multiplying the two keeps every step of the plan both useful and possible.",
+  "key_finding": {
+    "text": "PaLM-SayCan planned 84% of the 101 instructions correctly in the mock kitchen.",
+    "evaluation_context": "Real mobile manipulator in a mock office kitchen, PaLM 540B, 101 instructions from 7 families, author-reported (Table 2). Execution success in the same runs 74%; in a real kitchen 81% planning and 60% execution.",
+    "claim_id": "c12"
+  },
+  "material_limitation": "Plans are not executions: 74% of instructions were carried out in the mock kitchen and 60% in a real kitchen (c17). The robot can only choose among skills it already has, whose range and reliability the authors name as the main bottleneck, and it cannot easily recover when a skill fails despite a high value (c18). Both halves can fail: 65% of planning errors came from the language model and 35% from the affordances (c19).",
+  "duration_seconds": 28.96,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "affordances",
+    "grounding",
+    "language-model-planning",
+    "long-horizon",
+    "mechanism-discovery",
+    "mobile-manipulation",
+    "value-functions"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 9857137,
+      "sha256": "721bff0cf1867d08b40d4f091be48db81ee013bde5002edf6cfbe269f8088295",
+      "site": null,
+      "release": "saycan--master-721bff0c.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 1682710,
+      "sha256": "c9aaad38329913412204cb6426b4187e4ce3dcff8a917c98b41e6664df4a9a01",
+      "site": "/reels/saycan/web-c9aaad38.mp4",
+      "release": "saycan--web-c9aaad38.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 92978,
+      "sha256": "275b20bc51405f924f9d3d1976142828072eb4c0ecd7581e159c3817c1f29115",
+      "site": "/reels/saycan/poster-275b20bc.jpg",
+      "release": "saycan--poster-275b20bc.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 788,
+      "sha256": "43762dda2fd661b470000491ea8b96aeaadbde267ca5ad9f6f805e78e8501144",
+      "site": "/reels/saycan/captions-43762dda.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 780,
+      "sha256": "dcd676362d38f3523bbb3ad934d77e81abfced280a852135703dc4e2241e4bcd",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "Bring me an apple. A language model answers: pick it up. But the apple is out of reach. And the model cannot see. SayCan asks every skill two questions. The language model: does it help? A value function: can I succeed from here? Multiply. Find an apple wins. Raters judged 84% of SayCan's plans correct. Without value functions, 67%. Then it asks again. Do as I can. Not as I say.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T08:27:06+00:00",
+    "storyboard_sha256": "ed108ab5c05bad832031a3993eab962d4f8f4d67fe815e74221b4b9fd8201638",
+    "video_sha256": "721bff0cf1867d08b40d4f091be48db81ee013bde5002edf6cfbe269f8088295"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 89,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "28.96s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 28.96s, plan 28.96s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 28.96s, video 28.96s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.1 dB vs music -30.3 dB before ducking (9.2 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 12 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 1.10% over 116 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.991; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 314 (held), 325 (held), 333-334 (held), 339 (held), 376-377 (held), 408 (held), 500 (held), 777 (held), 806 (held), 839 (held)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "7.56% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/saycan/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/saycan/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "12 cues, last ends 27.98s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "12 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/saycan/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/saycan/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 28.97s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "1.68 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "93 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/saycan/out/contact_sheet.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+1
+00:00:00,250 --> 00:00:03,720
+What should a robot policy do with a sensor that isn't there?
+
+2
+00:00:04,070 --> 00:00:06,310
+Earlier policies lock in their inputs;
+
+3
+00:00:06,370 --> 00:00:08,180
+new sensors mean rebuilding.
+
+4
+00:00:08,530 --> 00:00:12,510
+Octo turns every input into tokens and masks what's missing.
+
+5
+00:00:12,570 --> 00:00:14,340
+Readout tokens only listen,
+
+6
+00:00:14,400 --> 00:00:15,810
+feeding a small head.
+
+7
+00:00:15,870 --> 00:00:17,430
+New actions, new head.
+
+8
+00:00:17,490 --> 00:00:19,270
+New sensor, new tokens.
+
+9
+00:00:19,620 --> 00:00:21,480
+Fine-tuned with a new force sensor:
+
+10
+00:00:21,540 --> 00:00:23,560
+70% peg insertion.
+
+11
+00:00:23,620 --> 00:00:25,840
+Best baseline: 10%.
+
+12
+00:00:26,190 --> 00:00:29,340
+Making room for what's missing made room for what's new.

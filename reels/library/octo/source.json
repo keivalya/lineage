@@ -1,0 +1,24 @@
+{
+  "source_id": "octomodelteam2024octo",
+  "title": "Octo: An Open-Source Generalist Robot Policy",
+  "short_title": "Octo",
+  "authors": ["Octo Model Team", "Dibya Ghosh", "Homer Walke", "Karl Pertsch", "Kevin Black", "Oier Mees", "Sudeep Dasari", "Joey Hejna", "Tobias Kreiman", "Ria Doshi", "Charles Xu", "Jianlan Luo", "You Liang Tan", "Lawrence Yunliang Chen", "Pannag Sanketi", "Quan Vuong", "Ted Xiao", "Dorsa Sadigh", "Chelsea Finn", "Sergey Levine"],
+  "attribution": "Octo Model Team, arXiv 2024",
+  "venue": "arXiv",
+  "year": 2024,
+  "arxiv": "2405.12213",
+  "version_used": "arXiv v2 (2024-05-26)",
+  "versions_checked": [
+    { "version": "arXiv v2", "url": "https://arxiv.org/pdf/2405.12213v2", "accessed": "2026-11-29", "note": "Every locator in evidence.json refers to this version (17 pages; PDF figure numbering: Fig. 5 is the zero-shot chart, Table I the fine-tuning results). Author list as printed on v2, which includes Ria Doshi; the data/sources record omits her." },
+    { "version": "arXiv v1", "url": "https://arxiv.org/pdf/2405.12213v1", "accessed": "2026-11-29", "note": "Dated 2024-05-20, the date of the Lineage source record. A word-level diff of the extracted text against v2 differs only in one added author (Lawrence Yunliang Chen), his contribution line and one reference entry; every quote in evidence.json reads the same in v1." }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2405.12213",
+    "project": "https://octo-models.github.io",
+    "code": "https://github.com/octo-models/octo",
+    "weights": "https://huggingface.co/rail-berkeley/octo-base"
+  },
+  "related_sources": [
+    { "source_id": "octomodels2023octobasecard", "url": "https://huggingface.co/rail-berkeley/octo-base", "accessed": "2026-11-29", "used_for": "Octo-Base predicts 7-dimensional actions 4 steps ahead, and accepts any subset of its input keys (claim c15)." }
+  ]
+}

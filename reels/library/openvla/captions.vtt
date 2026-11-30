@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:02.600
+Seven billion weights. A new robot.
+
+2
+00:00:02.660 --> 00:00:03.970
+How many must change?
+
+3
+00:00:04.320 --> 00:00:07.620
+Retraining them all took eight GPUs, for hours.
+
+4
+00:00:07.970 --> 00:00:09.400
+LoRA freezes them.
+
+5
+00:00:09.460 --> 00:00:11.780
+Each layer learns two thin matrices;
+
+6
+00:00:11.840 --> 00:00:14.000
+their product covers the whole layer.
+
+7
+00:00:14.060 --> 00:00:15.750
+Every layer, even vision:
+
+8
+00:00:15.810 --> 00:00:18.380
+1.4% as many weights.
+
+9
+00:00:18.730 --> 00:00:21.160
+Real Franka tasks: 68%,
+
+10
+00:00:21.220 --> 00:00:23.020
+matching full fine-tuning.
+
+11
+00:00:23.080 --> 00:00:25.700
+Vision frozen: 47%.
+
+12
+00:00:26.050 --> 00:00:27.360
+Not more of the model.
+
+13
+00:00:27.420 --> 00:00:28.740
+A little of all of it.

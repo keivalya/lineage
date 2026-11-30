@@ -1,0 +1,372 @@
+{
+  "reel_id": "octo",
+  "lineage_id": "octo",
+  "paper_id": "octomodelteam2024octo",
+  "paper_version": "arXiv v2",
+  "title": "Room for what's missing",
+  "duration_seconds": 29,
+  "audience": "Robotics researchers, engineers, students and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that coping with sensors that are missing and accepting sensors that are new turn out to be the same design: every input is a block of tokens, absent blocks are masked out of attention, and actions are read by tokens that only listen, so after pretraining a new sensor is just new tokens and a new robot body is just a new head.",
+  "instead_of": "Instead of fusing a fixed set of encoders into a fixed output head, the researchers feed a transformer a sequence of token blocks under a block-wise attention mask, with readout tokens that read but are never read and a small diffusion head on top, which allows a policy pretrained on 800k mixed trajectories to be fine-tuned with new observation inputs and new action spaces from about 100 demonstrations, on real robots.",
+  "central_thesis": "Octo turns every input into a block of tokens and masks out the blocks an example lacks; readout tokens only listen and feed a small action head. The same design that tolerates missing sensors during pretraining lets fine-tuning add a new sensor as new tokens or a new action space as a new head.",
+  "learning_objective": "A viewer can explain how a token-based policy ignores a missing sensor, and why that same design lets a new sensor or a new action head be attached and fine-tuned.",
+  "narrative_archetype": "mechanism-discovery",
+  "hook_candidates": [
+    {
+      "text": "What should a robot policy do with a sensor that isn't there?",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. Its training data really lacks sensors in many examples (c2), the dark block in the first frame is the question, and the reel answers it twice: masked out (c3), then the same design makes room for a new sensor (c17)."
+    },
+    {
+      "text": "Twenty-five robot datasets that disagree about which sensors exist.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "True and specific, but a statement of context rather than a puzzle."
+    },
+    {
+      "text": "Pretrained on cameras. Fine-tuned with a sense of touch.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 3,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": true,
+      "note": "'Sense of touch' overstates a force-torque reading, and the pretraining also used language and goal images."
+    },
+    {
+      "text": "A model that only ever saw one arm, now driving two.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 4,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Single-arm pretraining is true (c14), but it reads as zero-shot when it took fine-tuning on demonstrations, and its trial count conflicts in the paper."
+    },
+    {
+      "text": "Add a sense. Swap the hands. Keep the brain.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 2,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": true,
+      "note": "'Keep the brain' implies a frozen transformer; the recipe fine-tunes the whole model (c10)."
+    },
+    {
+      "text": "70% with a new force sensor, where training from scratch managed 10%.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 2,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Number-first; better as the evidence beat with its protocol on screen."
+    }
+  ],
+  "selected_hook": "What should a robot policy do with a sensor that isn't there?",
+  "narration": "What should a robot policy do with a sensor that isn't there? Earlier policies lock in their inputs; new sensors mean rebuilding. Octo turns every input into tokens and masks what's missing. Readout tokens only listen, feeding a small head. New actions, new head. New sensor, new tokens. Fine-tuned with a new force sensor: 70% peg insertion. Best baseline: 10%. Making room for what's missing made room for what's new.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.6,
+      "narration": "What should a robot policy do with a sensor that isn't there?",
+      "caption_cues": [
+        "What should a robot policy do with a sensor that isn't there?"
+      ],
+      "honesty": "illustration",
+      "visual_description": "Near-black stage. A horizontal row of small luminous tokens in blocks: cream language tokens, blue camera tokens, and in each of two time steps a block of hollow, dark outlines where a wrist camera would be. Above the row, hundreds of fine arcs of light (string art) join tokens that may attend to each other; every arc that would touch the dark block is absent, so the light leaps over it. Two gold rings sit at the end of each time step, and from the last one a small head hangs, drawing seven fine gold traces. A slow wave of light flows along the arcs from left to right.",
+      "visual_elements": [
+        "token row in blocks (language, camera, missing wrist camera, readout)",
+        "attention arcs (string art) skipping the dark block",
+        "gold readout rings",
+        "small action head with seven output traces",
+        "light flowing left to right along the arcs"
+      ],
+      "animation_sequence": [
+        "frame 0 shows the full loom with the dark block",
+        "a wave of light travels along the arcs, leaping over the dark block",
+        "the dark block's outlines breathe once"
+      ],
+      "on_screen_text": [
+        "No wrist camera in this example"
+      ],
+      "claim_ids": [
+        "c2",
+        "c3"
+      ],
+      "viewer_question": "What happens to the part of the model that expects that sensor?",
+      "viewer_understanding": "Training examples do not all have the same sensors; here one is simply absent."
+    },
+    {
+      "id": "problem",
+      "start": 3.6,
+      "end": 7.6,
+      "narration": "Earlier policies lock in their inputs; new sensors mean rebuilding.",
+      "caption_cues": [
+        "Earlier policies lock in their inputs;",
+        "new sensors mean rebuilding."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The arcs straighten into rigid slate wires: every token slot is welded to one fused point that feeds a fixed head, inside a bracket with exactly one slot per expected input. An orange force token drifts in from the right; there is no slot for it. The bracket flashes and the wires scatter into lavender noise, as if re-initialised.",
+      "visual_elements": [
+        "fixed bracket of input slots",
+        "rigid wires fused into one point (slate)",
+        "fixed head",
+        "new force token (orange diamond) with no slot",
+        "wires scattering into noise"
+      ],
+      "animation_sequence": [
+        "arcs straighten into wires that converge on one fused point; bracket closes (slide)",
+        "force token drifts in and stops at the bracket edge",
+        "flash; wires scatter into noise (collide)"
+      ],
+      "on_screen_text": [
+        "Fixed slots, fixed order",
+        "New input: retrain large parts"
+      ],
+      "claim_ids": [
+        "c5",
+        "c6"
+      ],
+      "viewer_question": "Why can't a pretrained policy just take one more input?",
+      "viewer_understanding": "When inputs are fused into a fixed layout, a new sensor has nowhere to go, and large parts must be re-initialised or retrained."
+    },
+    {
+      "id": "core",
+      "start": 7.6,
+      "end": 18.6,
+      "narration": "Octo turns every input into tokens and masks what's missing. Readout tokens only listen, feeding a small head. New actions, new head. New sensor, new tokens.",
+      "caption_cues": [
+        "Octo turns every input into tokens and masks what's missing.",
+        "Readout tokens only listen,",
+        "feeding a small head.",
+        "New actions, new head.",
+        "New sensor, new tokens."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The noise clears. Small sensor glyphs below the row (a strip of words, an image cut into patches, a smaller wrist image) each emit their own block of tokens, which rise into the row; arcs of light grow between every pair the block-wise mask allows: each observation token reaches back to the task tokens and to observation tokens of its own and earlier time steps. The wrist block goes dark and every arc touching it withdraws; the rest re-weave around it. Gold readout rings light; light runs along arcs into them, and arcs from later tokens leap over them, because nothing reads a readout. Gold threads drop from the last readout into a small three-layer head, which draws a four-step chunk of seven fine traces. The head detaches and fades; a new head grows in its place and draws fourteen traces in two groups of seven, two arms. Then the original single-arm head returns and the row opens: in each time step the tokens slide apart and two orange force tokens, fed by a new small encoder, slot in; new arcs grow to them, and the readouts now read them too.",
+      "visual_elements": [
+        "sensor glyphs: words, image patches, wrist patches",
+        "tokens rising into blocks",
+        "attention arcs growing under the block-wise mask",
+        "masked wrist block, its arcs withdrawn",
+        "gold readout rings with inflowing light, arcs leaping over them",
+        "three-layer head with a seven-trace, four-step chunk",
+        "head swap to fourteen traces in two groups",
+        "row opening; orange force tokens and their encoder slotting in; new arcs"
+      ],
+      "animation_sequence": [
+        "noise clears; glyphs emit tokens into the row (pop)",
+        "arcs grow block by block (shimmer)",
+        "wrist block dims; its arcs withdraw; the rest re-weave (tick)",
+        "readouts light; light flows into them; arcs leap over them (rise)",
+        "threads drop to the head; seven traces draw a four-step chunk (tick)",
+        "head detaches; new head grows with fourteen traces (slide)",
+        "single-arm head returns; row opens; force tokens slot in; new arcs grow (reveal)"
+      ],
+      "on_screen_text": [
+        "Each input, its own tokenizer",
+        "Masked: no attention in or out",
+        "Readouts read but are never read",
+        "Head: a 4-step action chunk",
+        "New head: two arms, 14 joints",
+        "Force sensor: new encoder, new tokens"
+      ],
+      "claim_ids": [
+        "c1",
+        "c3",
+        "c4",
+        "c7",
+        "c8",
+        "c9",
+        "c11",
+        "c14",
+        "c15",
+        "c16"
+      ],
+      "viewer_question": "How can one model ignore a sensor, or gain one, without being rebuilt?",
+      "viewer_understanding": "Inputs are interchangeable blocks of tokens under a mask; readouts gather what is there and a small head turns it into actions, so a new sensor adds tokens and a new action space swaps the head."
+    },
+    {
+      "id": "evidence",
+      "start": 18.6,
+      "end": 24.4,
+      "narration": "Fine-tuned with a new force sensor: 70% peg insertion. Best baseline: 10%.",
+      "caption_cues": [
+        "Fine-tuned with a new force sensor:",
+        "70% peg insertion.",
+        "Best baseline: 10%."
+      ],
+      "honesty": "reported",
+      "visual_description": "The loom fades out completely. An editorial chart in the same light: the task and protocol above, then three bars on a shared zero: Octo, fine-tuned, 70% in gold; ResNet plus transformer trained from scratch, 10%; VC-1 encoder with an MLP head, 5%. A footnote states the shared data and that Octo's whole model was fine-tuned.",
+      "visual_elements": [
+        "protocol header",
+        "three result bars",
+        "shared zero axis",
+        "footnote on training data and fine-tuning"
+      ],
+      "animation_sequence": [
+        "stage fades out",
+        "header and sub appear",
+        "bars grow from zero in turn (tick)",
+        "footnote fades in"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "Peg insertion, real robot",
+        "New force-torque input; success over 20 trials",
+        "Octo, fine-tuned 70%",
+        "ResNet + transformer, from scratch 10%",
+        "VC-1 encoder + MLP 5%",
+        "Same 100 demos for each method; Octo's whole model fine-tuned",
+        "Reported result, Table I"
+      ],
+      "claim_ids": [
+        "c12",
+        "c13",
+        "c10"
+      ],
+      "viewer_question": "Does attaching a sensor after pretraining actually work on a robot?",
+      "viewer_understanding": "On a real 1.5 mm peg insertion that needs force sensing, fine-tuned Octo succeeded far more often than the same data used from scratch or with a pretrained visual encoder."
+    },
+    {
+      "id": "implication",
+      "start": 24.4,
+      "end": 29,
+      "narration": "Making room for what's missing made room for what's new.",
+      "caption_cues": [
+        "Making room for what's missing made room for what's new."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The chart leaves; the loom returns as it opened: language, camera, the dark wrist block, readouts and the seven-trace head. The dark block's outlines brighten as 'what's missing' is spoken. On 'what's new' the row breathes open where the force tokens slotted in, leaving empty dashed sockets, and closes again. The frame settles into the opening picture: the dark block now reads as room.",
+      "visual_elements": [
+        "token row",
+        "attention arcs",
+        "dark wrist block",
+        "readouts and seven-trace head",
+        "row breathing open with empty sockets"
+      ],
+      "animation_sequence": [
+        "chart fades; loom returns in the opening configuration",
+        "dark block brightens (shimmer)",
+        "row opens at the sockets and closes (slide)",
+        "last frame matches frame 0 (settle)"
+      ],
+      "on_screen_text": [],
+      "claim_ids": [
+        "c17",
+        "c3",
+        "c9"
+      ],
+      "viewer_question": "So what was the dark block?",
+      "viewer_understanding": "The mask that let Octo ignore a missing sensor is the same design that lets new sensors and heads be attached later."
+    }
+  ],
+  "key_result": {
+    "value": 0.7,
+    "unit": "success rate",
+    "metric": "Success over 20 trials (Table I, Berkeley Insertion)",
+    "baseline": "ResNet+Transformer from scratch 0.10 (best baseline); VC-1 0.05",
+    "evaluation_context": "Real robot peg insertion with 1.5 mm tolerance and a new force-torque observation input; every method trained on the same 100 human demonstrations; Octo's whole model fine-tuned with the shared recipe; 20 trials with randomized board positions; author-reported (Table I, App. F-C).",
+    "claim_id": "c12"
+  },
+  "material_limitation": "Accepting an input is not the same as using it well: Octo struggles with wrist camera input, and fine-tuning was often stronger with the third-person camera alone, which the authors attribute to wrist cameras in only 27% of the pretraining data (c18). Each kind of new input or action space is tested on one real task, with 10 to 20 trials.",
+  "simplifications": [
+    "The token row, arcs, glyphs, heads and traces are drawn to explain the architecture; they are not data from the paper. The fixed design in the problem beat is a generic drawing of encoders fused into an output head, not a specific model.",
+    "Token counts are reduced: 4 language tokens, 5 camera tokens and 3 wrist tokens per time step are drawn; Octo uses 16 language tokens, 256 tokens per third-person image and 64 per wrist image (App. D). The two drawn time steps match its 2-frame history (§III-D).",
+    "Arcs show which token pairs the block-wise mask allows (c11, c3, c7), each as a small bundle of hairlines; their heights are chosen for legibility and do not show attention weights. Task tokens' attention among themselves is not described in the paper and is not drawn.",
+    "The head is drawn as three layers of points (a 3-layer MLP, App. D) and its output as 7 traces over a 4-step chunk (model card, c15). Its 20-step diffusion denoising is not drawn; the Diffusion Policy reel covers it.",
+    "For a new action space, Fig. 2 also adds new readout tokens; the reel shows only the head being replaced on the existing readout. The 14-trace head follows the ALOHA setup (c14).",
+    "Two force tokens per time step are drawn; the paper does not give the token count of the force-torque encoder. The insertion setup also adds end-effector twist; the drawing shows force only.",
+    "The head swap and the new sensor are shown as separate moments on one drawing: the 14-trace head resolves back to the single-arm head before the force tokens arrive, matching the single-arm Berkeley Insertion setup in the chart; in the paper they are separate fine-tuning setups (Berkeley Bimanual, Berkeley Insertion).",
+    "Narration is synthesised (Kokoro-82M, voice af_heart); the music and sound design are generated in code."
+  ],
+  "final_takeaway": "Making room for what's missing made room for what's new.",
+  "source_urls": [
+    "https://arxiv.org/abs/2405.12213",
+    "https://arxiv.org/pdf/2405.12213v2",
+    "https://octo-models.github.io",
+    "https://huggingface.co/rail-berkeley/octo-base"
+  ],
+  "tags": [
+    "generalist-policy",
+    "transformers",
+    "fine-tuning",
+    "cross-embodiment",
+    "open-x-embodiment",
+    "modularity"
+  ],
+  "music": {
+    "transpose": 3,
+    "bpm": 108,
+    "seed": 2405,
+    "mood": "Modular and interlocking: a minor question in F over a brisk glassy pulse, a borrowed flat-six chord when the fixed design locks, a stepwise climb through the mechanism that lands on the tonic as the new sensor slots in, a steady arrival over the third for the result, and a return to the opening minor so the loop closes in harmony as well as picture.",
+    "chords": {
+      "hook": [
+        "Bm9"
+      ],
+      "problem": [
+        "Bbmaj7"
+      ],
+      "core": [
+        "Gmaj9",
+        "A6sus",
+        "Dmaj9"
+      ],
+      "evidence": [
+        "D/F#"
+      ],
+      "implication": [
+        "Gmaj9",
+        "Bm9"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Peg insertion, real robot",
+    "sub": "New force-torque input; success over 20 trials",
+    "rows": [
+      {
+        "label": "Octo, fine-tuned",
+        "value": 0.7,
+        "display": "70%",
+        "highlight": true
+      },
+      {
+        "label": "ResNet + transformer, from scratch",
+        "value": 0.1,
+        "display": "10%",
+        "highlight": false
+      },
+      {
+        "label": "VC-1 encoder + MLP",
+        "value": 0.05,
+        "display": "5%",
+        "highlight": false
+      }
+    ]
+  }
+}

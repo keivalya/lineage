@@ -1,0 +1,268 @@
+{
+  "reel_id": "octo",
+  "lineage_id": "octo",
+  "title": "Room for what's missing",
+  "archetype": "mechanism-discovery",
+  "paper": {
+    "source_id": "octomodelteam2024octo",
+    "title": "Octo: An Open-Source Generalist Robot Policy",
+    "authors": [
+      "Octo Model Team",
+      "Dibya Ghosh",
+      "Homer Walke",
+      "Karl Pertsch",
+      "Kevin Black",
+      "Oier Mees",
+      "Sudeep Dasari",
+      "Joey Hejna",
+      "Tobias Kreiman",
+      "Ria Doshi",
+      "Charles Xu",
+      "Jianlan Luo",
+      "You Liang Tan",
+      "Lawrence Yunliang Chen",
+      "Pannag Sanketi",
+      "Quan Vuong",
+      "Ted Xiao",
+      "Dorsa Sadigh",
+      "Chelsea Finn",
+      "Sergey Levine"
+    ],
+    "venue": "arXiv",
+    "year": 2024,
+    "version": "arXiv v2",
+    "links": [
+      "https://arxiv.org/abs/2405.12213",
+      "https://octo-models.github.io",
+      "https://github.com/octo-models/octo",
+      "https://huggingface.co/rail-berkeley/octo-base"
+    ]
+  },
+  "central_thesis": "Octo turns every input into a block of tokens and masks out the blocks an example lacks; readout tokens only listen and feed a small action head. The same design that tolerates missing sensors during pretraining lets fine-tuning add a new sensor as new tokens or a new action space as a new head.",
+  "one_sentence": "Making room for what's missing made room for what's new.",
+  "key_finding": {
+    "text": "On the real Berkeley Insertion task, which adds a force-torque observation input, fine-tuned Octo succeeded in 70% of trials; ResNet+Transformer trained from scratch reached 10% and VC-1 5%.",
+    "evaluation_context": "Real robot peg insertion with 1.5 mm tolerance and a new force-torque observation input; every method trained on the same 100 human demonstrations; Octo's whole model fine-tuned with the shared recipe; 20 trials with randomized board positions; author-reported (Table I, App. F-C).",
+    "claim_id": "c12"
+  },
+  "material_limitation": "Accepting an input is not the same as using it well: Octo struggles with wrist camera input, and fine-tuning was often stronger with the third-person camera alone, which the authors attribute to wrist cameras in only 27% of the pretraining data (c18). Each kind of new input or action space is tested on one real task, with 10 to 20 trials.",
+  "duration_seconds": 29.89,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "cross-embodiment",
+    "fine-tuning",
+    "generalist-policy",
+    "mechanism-discovery",
+    "modularity",
+    "open-x-embodiment",
+    "transformers"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 9395361,
+      "sha256": "c4ff40a48f576aa7a8cdab597b8fb25ab111270a1b72d64681392d9eeda39b40",
+      "site": null,
+      "release": "octo--master-c4ff40a4.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 1660726,
+      "sha256": "59e7d96793ff7dbf9f97a82aa37a9fc2d60d6f0287cbb8c6ad09fac59e2e233b",
+      "site": "/reels/octo/web-59e7d967.mp4",
+      "release": "octo--web-59e7d967.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 84752,
+      "sha256": "376f9806fcd423d1e9354c88423d20206b4e0bdd0c09ce5fd312fd395ed78f6f",
+      "site": "/reels/octo/poster-376f9806.jpg",
+      "release": "octo--poster-376f9806.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 826,
+      "sha256": "91d6464e64f815b982ab20264aa3557258de56ac46ae41be882e795fef18e12d",
+      "site": "/reels/octo/captions-91d6464e.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 818,
+      "sha256": "24748ac060bec46c87d4c4750ada78adf7d87953836904e33275832d0273c180",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "What should a robot policy do with a sensor that isn't there? Earlier policies lock in their inputs; new sensors mean rebuilding. Octo turns every input into tokens and masks what's missing. Readout tokens only listen, feeding a small head. New actions, new head. New sensor, new tokens. Fine-tuned with a new force sensor: 70% peg insertion. Best baseline: 10%. Making room for what's missing made room for what's new.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T08:28:21+00:00",
+    "storyboard_sha256": "20b4a4c8f45caaa821c5c17d77dba939304cd59d508d40e9d3d33fd382a174a0",
+    "video_sha256": "c4ff40a48f576aa7a8cdab597b8fb25ab111270a1b72d64681392d9eeda39b40"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 87,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.89s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.89s, plan 29.89s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.89s, video 29.89s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.1 dB vs music -30.6 dB before ducking (9.5 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 12 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.90% over 119 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.996; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 151 (held), 407 (held), 472 (held), 479 (held), 487 (held), 538 (held), 687 (held), 789 (held), 840 (held)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "12.29% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/octo/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/octo/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "12 cues, last ends 29.34s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "12 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/octo/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/octo/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.91s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "1.66 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "85 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/octo/out/contact_sheet.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "source_id": "kim2024openvla",
+  "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+  "short_title": "OpenVLA",
+  "authors": ["Moo Jin Kim", "Karl Pertsch", "Siddharth Karamcheti", "Ted Xiao", "Ashwin Balakrishna", "Suraj Nair", "Rafael Rafailov", "Ethan Foster", "Grace Lam", "Pannag Sanketi", "Quan Vuong", "Thomas Kollar", "Benjamin Burchfiel", "Russ Tedrake", "Dorsa Sadigh", "Sergey Levine", "Percy Liang", "Chelsea Finn"],
+  "attribution": "Kim, Pertsch, Karamcheti et al., 2024",
+  "venue": "arXiv",
+  "year": 2024,
+  "arxiv": "2406.09246",
+  "version_used": "arXiv v3 (2024-09-05)",
+  "versions_checked": [
+    {
+      "version": "arXiv v3",
+      "url": "https://arxiv.org/pdf/2406.09246v3",
+      "accessed": "2026-11-29",
+      "note": "Latest version (submission history: v1 2024-06-13, v2 2024-09-04, v3 2024-09-05). PDF sha256 353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be, 37 pages. Every locator in evidence.json refers to this PDF's printed page and table numbers. The first three authors contributed equally, so the credit names all three."
+    }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2406.09246",
+    "project": "https://openvla.github.io",
+    "code": "https://github.com/openvla/openvla"
+  },
+  "related_sources": [
+    {
+      "source_id": "hu2021lora",
+      "url": "https://arxiv.org/pdf/2106.09685v2",
+      "accessed": "2026-11-29",
+      "used_for": "How low-rank adaptation works: the pretrained weight matrix stays frozen and the update is the product of two thin trainable matrices with the matrix's full size (claim c5). OpenVLA cites it as [26] and does not restate the mechanism."
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "reel_id": "saycan",
+  "lineage_id": "saycan",
+  "paper_id": "ichter2022saycan",
+  "paper_version": "arXiv v2",
+  "title": "Useful, times possible",
+  "duration_seconds": 30.0,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that grounding a language model needs no new training of the language model at all: a robot's value functions, trained only to predict whether a skill will succeed, already are the answer to 'can I do this from here?', and multiplying that number into the language model's score turns fluent advice into a plan the robot can carry out.",
+  "instead_of": "Instead of letting a language model write a plan from text alone, the researchers have it score only the robot's own skills by usefulness and multiply each score by a learned affordance, the skill's value function, then repeat after every step, which lets one real mobile manipulator follow long, abstract requests in an office kitchen zero-shot, within the range of skills it already has.",
+  "central_thesis": "A language model knows what would help but cannot see the room; SayCan asks every skill two questions, does it help (the language model) and can I do it from here (a value function), multiplies the answers and runs the best, so the plan stays both useful and possible.",
+  "learning_objective": "A viewer can explain why a language model alone may choose a step the robot cannot do, and how multiplying its score by a value function's chance of success picks a step that is both useful and possible.",
+  "narrative_archetype": "mechanism-discovery",
+  "hook_candidates": [
+    {
+      "text": "Bring me an apple. A language model answers: pick it up.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. The paper's own example request (p. 4) and the pattern of its Figure 3 schematic, where the language model prefers picking up the apple. The viewer's own guess is the model's, and the next beat breaks it: no apple is in reach."
+    },
+    {
+      "text": "I spilled something. Can you help? A language model offers to vacuum.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 3,
+        "specificity": 5,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": false,
+      "note": "The paper's lead example (pp. 2, 8), but what removes the vacuum is scoring only the robot's skills, not the multiplication; and in the real trace for this request (Fig. 6) the affordances change no choice."
+    },
+    {
+      "text": "Same words, two kitchens, two different right first steps.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "The idea behind the Embodiment family (Table 1), but showing two states would mean drawing navigation and place affordances that the paper fixes or computes from distance (App. D.2)."
+    },
+    {
+      "text": "A language model knows what helps. It has never seen this kitchen.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "True and central, but abstract on a muted first frame."
+    },
+    {
+      "text": "84% of plans right. Remove one multiplication: 67%.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Number-first; 'one multiplication' compresses the No VF ablation, which removes the value functions altogether. Better as evidence."
+    },
+    {
+      "text": "Pick up the apple. There is no apple.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 4,
+        "relevance": 4,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Punchy, but 'no apple' overstates: the apple exists, out of reach."
+    }
+  ],
+  "selected_hook": "Bring me an apple. A language model answers: pick it up.",
+  "narration": "Bring me an apple. A language model answers: pick it up. But the apple is out of reach. And the model cannot see. SayCan asks every skill two questions. The language model: does it help? A value function: can I succeed from here? Multiply. Find an apple wins. Raters judged 84% of SayCan's plans correct. Without value functions, 67%. Then it asks again. Do as I can. Not as I say.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 3.0,
+      "narration": "Bring me an apple. A language model answers: pick it up.",
+      "caption_cues": [
+        "Bring me an apple.",
+        "A language model answers: pick it up."
+      ],
+      "honesty": "illustration",
+      "visual_description": "First frame, also the last: three layers down the frame. At the top, the request 'Bring me an apple.' and under it the robot's numbered plan. In the middle, a woven surface: warm threads (say) and cool threads (can) strung straight across a square, rising toward its far corner, the surface whose height is say times can; four white points sit on it, numbered 1 to 4, joined by one fine thread. At the bottom, a fine-line kitchen: a generic mobile manipulator holding a coral apple out toward 'you' at the left, a counter at the right. The plan unwrites, the points go out from 4 to 1 and the robot runs backwards to its start; the apple returns to the counter. The camera rises to look straight down and the square folds into its top edge: one warm line, centred on the stage, the skills on it as if every skill were certain to succeed, spread left to right by how useful they sound. A fan of fine warm threads runs from the request to every skill; 'pick up the apple' sits farthest right and lights in the language colour.",
+      "visual_elements": [
+        "request and numbered plan",
+        "woven say-times-can surface",
+        "four numbered plan points",
+        "fine-line kitchen, robot, apple, counter, 'you'",
+        "skill beads with names"
+      ],
+      "animation_sequence": [
+        "frame 0: the request already answered, the plan written, the robot handing over the apple",
+        "rewind: plan unwrites, points go out, robot runs back, apple returns to the counter",
+        "camera rises to look straight down; the square folds into one line, the language model's",
+        "a fan of warm threads from the words; 'pick up the apple' lights at the right end"
+      ],
+      "on_screen_text": [
+        "Say: does it help?"
+      ],
+      "data_labels": [
+        "Bring me an apple.",
+        "1. find an apple",
+        "2. pick up the apple",
+        "3. bring it to you",
+        "4. done",
+        "you",
+        "find an apple",
+        "pick up the apple",
+        "bring it to you",
+        "done"
+      ],
+      "claim_ids": [
+        "c6",
+        "c7",
+        "c2"
+      ],
+      "viewer_question": "Pick it up sounds right. Why wouldn't the robot just do that?",
+      "viewer_understanding": "A language model ranks the robot's skills by how useful they sound for the request, and here it favours picking up the apple."
+    },
+    {
+      "id": "problem",
+      "start": 3.0,
+      "end": 6.0,
+      "narration": "But the apple is out of reach. And the model cannot see.",
+      "caption_cues": [
+        "But the apple is out of reach.",
+        "And the model cannot see."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The robot follows the language model's favourite: its arm reaches forward and the gripper closes on empty air, where a dashed ghost apple flickers and fades. A dashed ring finds the real apple, far off on the counter. Warm threads run from the request down into the skills, but nothing runs up from the robot's camera, which stays dark: the model reads words only.",
+      "visual_elements": [
+        "arm reaching, gripper closing on air",
+        "dashed ghost apple",
+        "dashed ring around the real apple",
+        "warm threads from the request",
+        "dark robot camera"
+      ],
+      "animation_sequence": [
+        "arm reaches; gripper closes on nothing; ghost apple fades",
+        "a dashed ring closes around the distant apple",
+        "warm threads pulse from the words to the skills; the camera stays dark"
+      ],
+      "on_screen_text": [
+        "Say: does it help?"
+      ],
+      "data_labels": [
+        "you"
+      ],
+      "claim_ids": [
+        "c5",
+        "c6"
+      ],
+      "viewer_question": "If the language model can't see, how could the robot know what is possible right now?",
+      "viewer_understanding": "Scoring words alone can pick a step the robot cannot do from where it is."
+    },
+    {
+      "id": "core",
+      "start": 6.0,
+      "end": 19.0,
+      "narration": "SayCan asks every skill two questions. The language model: does it help? A value function: can I succeed from here? Multiply. Find an apple wins.",
+      "caption_cues": [
+        "SayCan asks every skill two questions.",
+        "The language model: does it help?",
+        "A value function: can I succeed from here?",
+        "Multiply. Find an apple wins."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The line unfolds downward into the square, can opening as a second dimension, with the robot's other skills as dim beads on its top edge. Warm threads from the request pulse into every bead: say, how useful each sounds. Then a fan of cool threads rises from the robot's camera into every bead and the beads fall from the top edge to their chance of success from here: 'pick up the apple' drops almost to the floor, its label staying with it, while the dashed ring still marks the distant apple; 'find an apple' and 'bring it to you' stay high, 'done' sits low. The camera tilts: the flat grid was the top of a surface all along, strung from straight warm and cool threads, whose height is say times can; its contour lines are the curves of equal product. Each bead rides up to its height on a fine stem. 'Find an apple' stands tallest; a white ring closes on it, its point stays, '1. find an apple' writes under the request, and the robot sets off toward the counter. The drawing fades out before the evidence beat begins.",
+      "visual_elements": [
+        "square with grid (say across, can up)",
+        "dim beads for the robot's other skills",
+        "warm threads from the request (say)",
+        "cool rays from the robot's camera (can)",
+        "beads falling to their can value",
+        "camera tilt revealing the say-times-can surface",
+        "string-art threads, contour curves of equal product",
+        "stems from beads to the floor",
+        "white selection ring and plan point 1",
+        "robot driving to the counter"
+      ],
+      "animation_sequence": [
+        "the line unfolds into the square; dim skill beads on its top edge",
+        "warm threads from the words pulse into every bead",
+        "cool threads rise from the camera; beads fall to their chance of success; 'pick up the apple' drops",
+        "camera tilts; the surface rises; beads ride up to say times can",
+        "'find an apple' stands tallest; ring, point 1, plan line; the robot sets off; the drawing fades"
+      ],
+      "on_screen_text": [
+        "Say: does it help?",
+        "Can: learned by trial and error",
+        "Height: say times can"
+      ],
+      "data_labels": [
+        "find an apple",
+        "pick up the apple",
+        "bring it to you",
+        "done",
+        "1. find an apple"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c8",
+        "c20",
+        "c21",
+        "c22",
+        "c23",
+        "c7"
+      ],
+      "viewer_question": "How does the robot's own experience enter a language model's choice?",
+      "viewer_understanding": "Each skill gets two numbers, one from the language model and one from a value function that predicts success from the current state; their product picks a skill that is both useful and possible."
+    },
+    {
+      "id": "evidence",
+      "start": 19.0,
+      "end": 24.0,
+      "narration": "Raters judged 84% of SayCan's plans correct. Without value functions, 67%.",
+      "caption_cues": [
+        "Raters judged 84% of SayCan's plans correct.",
+        "Without value functions, 67%."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing leaves the screen completely. A heading and subhead name the protocol: plans judged correct by raters, 101 instructions, real robot. Two groups of bars on one 0-100% scale, as Table 2 reports them. All 101 instructions: SayCan 84%, a generated plan matched to skills 74%, say only (no value functions) 67%. The 11 instructions that depend on the robot's state: 64%, 36%, 18%. A footnote separates planning from doing: carried out end to end, 74% in the mock kitchen, 60% in a real kitchen.",
+      "visual_elements": [
+        "protocol heading",
+        "two bar groups, three rows each",
+        "footnote on execution"
+      ],
+      "animation_sequence": [
+        "the drawing fades out",
+        "heading and first group appear; bars grow from zero",
+        "second group grows; footnote"
+      ],
+      "on_screen_text": [
+        "Plans judged correct by raters"
+      ],
+      "data_labels": [
+        "All 101 instructions",
+        "11 that depend on the robot's state",
+        "SayCan 84%",
+        "Generated plan, matched to skills 74%",
+        "Say only, no value functions 67%",
+        "SayCan 64%",
+        "Generated plan 36%",
+        "Say only 18%",
+        "Carried out end to end: 74% in the mock kitchen, 60% in a real kitchen",
+        "Reported result, Table 2"
+      ],
+      "claim_ids": [
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c16",
+        "c17",
+        "c10",
+        "c11"
+      ],
+      "viewer_question": "Does multiplying in the value functions actually change the plans a real robot makes?",
+      "viewer_understanding": "Across the same 101 instructions, plans were judged correct more often with the value functions (84%) than without (67%), most clearly where the right step depends on the robot's state; executing those plans succeeded less often (74%, 60% in a real kitchen)."
+    },
+    {
+      "id": "implication",
+      "start": 24.0,
+      "end": 30.0,
+      "narration": "Then it asks again. Do as I can. Not as I say.",
+      "caption_cues": [
+        "Then it asks again.",
+        "Do as I can. Not as I say."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The drawing returns once the chart has gone, with the robot at the counter. The beads move to their new scores: with the apple in front of it, 'pick up the apple' climbs near the top of the surface and wins; the gripper closes on the apple; point 2. Then 'bring it to you' wins and the robot turns and carries the apple to 'you'; point 3. Then 'done', low because nothing else is useful any more and its own score is small; point 4. The four points stand joined by one thread, the plan is written out, the robot holds the apple out: the opening frame, now read as four products of what helps and what is possible.",
+      "visual_elements": [
+        "say-times-can surface",
+        "beads moving to new scores",
+        "white rings and points 2, 3, 4",
+        "plan lines",
+        "robot grasping, carrying, handing over",
+        "opening frame"
+      ],
+      "animation_sequence": [
+        "chart fades; the surface and kitchen return",
+        "'pick up the apple' climbs and wins; grasp; point 2",
+        "'bring it to you' wins; the robot carries the apple left; point 3",
+        "'done' wins; point 4; the plan is complete: the opening frame"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "2. pick up the apple",
+        "3. bring it to you",
+        "4. done",
+        "you"
+      ],
+      "claim_ids": [
+        "c9",
+        "c24",
+        "c23",
+        "c1"
+      ],
+      "viewer_question": "How does one choice become a whole plan?",
+      "viewer_understanding": "After every step the robot's state changes, so both scores are asked again; the plan is a chain of choices that are each useful and possible at that moment."
+    }
+  ],
+  "key_result": {
+    "value": 0.84,
+    "unit": "planning success rate",
+    "metric": "Share of 101 instructions whose chosen skill sequence three human raters judged correct (2 of 3 agreeing)",
+    "baseline": "No VF (same system, language score only) 0.67; Generative (free-text plan matched to skills) 0.74. Embodiment family (11): 0.64 vs 0.18 (No VF) and 0.36 (Generative).",
+    "evaluation_context": "Real mobile manipulator in a mock office kitchen, PaLM 540B, 101 instructions from 7 families, author-reported (Table 2). Execution success in the same runs 74%; in a real kitchen 81% planning and 60% execution.",
+    "claim_id": "c12"
+  },
+  "material_limitation": "Plans are not executions: 74% of instructions were carried out in the mock kitchen and 60% in a real kitchen (c17). The robot can only choose among skills it already has, whose range and reliability the authors name as the main bottleneck, and it cannot easily recover when a skill fails despite a high value (c18). Both halves can fail: 65% of planning errors came from the language model and 35% from the affordances (c19).",
+  "simplifications": [
+    "The kitchen, the robot, the apple and 'you' are drawings. The request 'bring me an apple' is the paper's own explanatory example (p. 4), not one of the 101 evaluated instructions, and the robot is a generic mobile manipulator, not the Everyday Robots robot with a 7-DoF arm used in the experiments.",
+    "Every say and can value in the drawing is illustrative. The decisive pattern (the language model prefers picking up the apple, the out-of-reach pick has a low value, finding the apple wins) follows the paper's Figure 3 schematic and Figure 2(c), not measured numbers; Figure 3's own numbers are schematic and are not used.",
+    "The drawing gives every skill one 'can' score from 'a value function'. In the experiments only the pick skills use learned RL value functions (calibrated); navigation uses a distance-based score, placing is fixed at 1.0, 'done' at 0.1, and completed skills are capped (App. D.2). The beads of skills already done drop low for that reason.",
+    "Before the value functions enter, the beads sit on the square's top edge, as if every skill were certain to succeed: multiplying by 1 leaves the language model's ranking unchanged, which is what the No VF baseline does.",
+    "The surface whose height is say times can, its straight threads and its contour curves are a picture of multiplying two numbers; SayCan multiplies two probabilities per skill and takes the largest. Only four skills are named; the dim beads stand for the rest of the robot's skill set, whose exact size in the evaluation the paper does not state (551 skills were proposed).",
+    "The four white points mark each step's winning skill at the moment it was chosen, collected on one surface; each decision has its own scores.",
+    "The language model's score is the probability of a skill's text given the request and the steps chosen so far, from PaLM 540B with a 17-example prompt; the drawing shows it as a single number per skill. 'Learned by trial and error' paraphrases reinforcement learning in simulation with sim-to-real image transfer.",
+    "Decisions look instant and the robot moves quickly; in the experiments each skill's policy runs to completion before the models are queried again.",
+    "The chart's 74% and 36% row is the Generative baseline (free-text plan, each step mapped to the nearest skill); 'say only' is the No VF ablation. The No VF and Generative columns name no kitchen; SayCan's are the mock-kitchen runs, as the paper compares them.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart) and the music and sound design are generated in code."
+  ],
+  "final_takeaway": "A language model says what would help; a value function says what the robot can do from here; multiplying the two keeps every step of the plan both useful and possible.",
+  "source_urls": [
+    "https://arxiv.org/abs/2204.01691",
+    "https://arxiv.org/pdf/2204.01691v2",
+    "https://say-can.github.io"
+  ],
+  "tags": [
+    "language-model-planning",
+    "affordances",
+    "value-functions",
+    "long-horizon",
+    "mobile-manipulation",
+    "grounding"
+  ],
+  "music": {
+    "transpose": 2,
+    "bpm": 84,
+    "seed": 41,
+    "mood": "Two voices that settle on one note: a suspended opening that asks, a minor turn when the guess fails, a core that climbs and resolves on the tonic as the surface rises, a plain arrival for the result, and a return to the suspended chord so the loop closes in harmony as well as picture.",
+    "chords": {
+      "hook": [
+        "Asus2"
+      ],
+      "problem": [
+        "F#m7"
+      ],
+      "core": [
+        "Gmaj9",
+        "Em9",
+        "A6sus"
+      ],
+      "evidence": [
+        "Dmaj9"
+      ],
+      "implication": [
+        "Gmaj9",
+        "Asus2"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Plans judged correct by raters",
+    "sub": "Real robot, PaLM 540B, the same instructions in each group",
+    "rows": [
+      {
+        "label": "SayCan",
+        "value": 0.84,
+        "display": "84%",
+        "highlight": true
+      },
+      {
+        "label": "Generated plan, matched to skills",
+        "value": 0.74,
+        "display": "74%",
+        "highlight": false
+      },
+      {
+        "label": "Say only, no value functions",
+        "value": 0.67,
+        "display": "67%",
+        "highlight": false
+      },
+      {
+        "label": "SayCan",
+        "value": 0.64,
+        "display": "64%",
+        "highlight": true
+      },
+      {
+        "label": "Generated plan, matched to skills",
+        "value": 0.36,
+        "display": "36%",
+        "highlight": false
+      },
+      {
+        "label": "Say only, no value functions",
+        "value": 0.18,
+        "display": "18%",
+        "highlight": false
+      }
+    ]
+  }
+}

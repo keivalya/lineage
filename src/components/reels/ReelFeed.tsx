@@ -144,15 +144,19 @@ export function ReelFeed({ items }: { items: readonly FeedItem[] }) {
     })
   }, [order, active, activePlaying, muted])
 
-  // The address names the reel on screen, so a copied link opens on it.
+  // A link to one reel (?r=id) opens on it once, then the address drops the reel, so a reload or a
+  // remembered address shuffles again instead of always reopening the same reel.
   useEffect(() => {
-    if (!current) return
+    if (!order) return
     try {
-      window.history.replaceState(window.history.state, '', `?r=${encodeURIComponent(current.id)}`)
+      const url = new URL(window.location.href)
+      if (!url.searchParams.has('r')) return
+      url.searchParams.delete('r')
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
     } catch {
-      // history unavailable: nothing to update
+      // history unavailable: nothing to clean up
     }
-  }, [current])
+  }, [order])
 
   const goTo = useCallback(
     (i: number) => {
@@ -201,7 +205,7 @@ export function ReelFeed({ items }: { items: readonly FeedItem[] }) {
         const isPlaying = isActive && playing(item.id)
         const mine = voted[item.id]
         return (
-          <section key={item.id} className={styles.slide} data-index={i} aria-label={`${item.name}, a ${item.seconds}-second reel`}>
+          <section key={item.id} className={styles.slide} data-index={i} data-reel={item.id} aria-label={`${item.name}, a ${item.seconds}-second reel`}>
             <div className={styles.frame}>
               <div className={styles.screen}>
                 <video

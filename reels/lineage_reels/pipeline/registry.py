@@ -129,7 +129,7 @@ def upload(reel_id: str, *, confirm: bool) -> list[str]:
     staged = [(LIBRARY / reel_id / a["file"], a["release"]) for a in doc["assets"].values() if a["release"]]
     cmds = [
         ["gh", "release", "view", store["tag"], "--repo", store["repo"]],
-        ["gh", "release", "create", store["tag"], "--repo", store["repo"], "--title", "Reel assets", "--notes", "Binary assets for Lineage reels. Managed by the reel pipeline; names carry content hashes."],
+        ["gh", "release", "create", store["tag"], "--repo", store["repo"], "--prerelease", "--title", "Reel assets", "--notes", "Binary assets for Lineage reels (master video, web copy, poster). Managed by the reel pipeline; names carry content hashes."],
     ]
     upload_cmd = ["gh", "release", "upload", store["tag"], "--repo", store["repo"], "--clobber"]
     if not confirm:

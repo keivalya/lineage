@@ -21,10 +21,10 @@ export default defineModel({
   links: {
     paper: 'https://arxiv.org/abs/2602.00919',
     video: {
-      url: "https://www.youtube.com/watch?v=tOnyXqZrAZM",
-      title: "Green-VLA: Staged Training for Humanoid Robots",
-      channel: "AI Research Roundup",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=O8rEzLs_fhw",
+      title: "Полина Федотова | Green-VLA: A Universal Recipe for Pretraining Generalist Robot Policies",
+      channel: "ODS AI Ru",
+      kind: "talk",
     },
   },
   lastVerified: '2026-11-28',

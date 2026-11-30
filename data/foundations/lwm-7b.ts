@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: 'llama-2-7b', relation: 'built-on', sources: [src('liu2024lwm', 'Section 3: Model Architecture')] },
     { parent: 'vqgan', relation: 'component', sources: [src('liu2024lwm', 'Section 3: Model Architecture')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2402.08268' },
+  links: {
+    paper: 'https://arxiv.org/abs/2402.08268',
+    video: {
+      url: "https://www.youtube.com/watch?v=tCgX48cvuw4",
+      title: "L8 Large Language Models (LLMs) --- Guest Instructor Hao Liu",
+      channel: "Pieter Abbeel",
+      kind: "lecture",
+    },
+  },
   lastVerified: '2026-11-28',
 })

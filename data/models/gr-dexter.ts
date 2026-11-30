@@ -20,12 +20,6 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2512.24210',
-    video: {
-      url: "https://www.youtube.com/watch?v=VUfZVdLvYFM",
-      title: "GR-Dexter: Bimanual Dexterous VLA",
-      channel: "AI Research Roundup",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

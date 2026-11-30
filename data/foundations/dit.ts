@@ -16,10 +16,10 @@ export default defineFoundation({
   links: {
     paper: "https://arxiv.org/abs/2212.09748",
     video: {
-      url: "https://www.youtube.com/watch?v=aSLDXdc2hkk",
-      title: "Scalable Diffusion Models with Transformers | DiT Explanation and Implementation",
-      channel: "ExplainingAI",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=vXtapCFctTI",
+      title: "Stanford CS25: V5 I Transformers in Diffusion Models for Image Generation and Beyond",
+      channel: "Stanford Online",
+      kind: "lecture",
     },
   },
   lastVerified: '2026-11-28',

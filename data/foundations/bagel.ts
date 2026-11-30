@@ -17,12 +17,6 @@ export default defineFoundation({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2505.14683',
-    video: {
-      url: "https://www.youtube.com/watch?v=MX0Ytocc3Gk",
-      title: "Emerging Properties in Unified Multimodal Pretraining (May 2025)",
-      channel: "AI Paper Slop",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

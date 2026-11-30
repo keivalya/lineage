@@ -31,12 +31,6 @@ export default defineModel({
     code: 'https://github.com/InternRobotics/InternVLA-A-series',
     weights: 'https://huggingface.co/InternRobotics/InternVLA-A1.5-base',
     license: reported('CC-BY-NC-SA-4.0', H('model card metadata: license', 'cc-by-nc-sa-4.0')),
-    video: {
-      url: "https://www.youtube.com/watch?v=dMkR3pZ6UMI",
-      title: "InternVLA-A1.5: Unifying Understanding, Latent Foresight, and Action for Compositional Generalizatio",
-      channel: "AI Paper Slop",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

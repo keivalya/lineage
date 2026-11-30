@@ -41,12 +41,6 @@ export default defineModel({
     project: 'https://open-gigaai.github.io/giga-world-policy/',
     weights: 'https://huggingface.co/open-gigaai/Giga-World-Policy-0.5',
     license: reported('Apache-2.0', H('model card metadata: license', 'apache-2.0')),
-    video: {
-      url: "https://www.youtube.com/watch?v=9-XfFHFAq48",
-      title: "GigaWorld-Policy-0.5: A Faster and Stronger WAM Empowered by AutoResearch (Jul 2026)",
-      channel: "AI Paper Slop",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

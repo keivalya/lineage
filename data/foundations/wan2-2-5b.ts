@@ -13,10 +13,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2503.20314',
     video: {
-      url: "https://www.youtube.com/watch?v=qedhVs4RJro",
-      title: "🚀Wan2.2 Explained: The Ultimate Open-Source Video AI",
-      channel: "Prompt Engineer 48",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=ktDogWm7Hac",
+      title: "Wan 2.2, the generative AI model built for the language of film",
+      channel: "Alibaba Cloud",
+      kind: "spotlight",
     },
   },
   lastVerified: '2026-11-28',

@@ -22,10 +22,10 @@ export default defineModel({
   links: {
     paper: 'https://arxiv.org/abs/2509.09674',
     video: {
-      url: "https://www.youtube.com/watch?v=S-_tIn1fQ5Y",
-      title: "SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning",
-      channel: "LuxaK",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=a5NkPQ5_krI",
+      title: "SimpleVLA-RL：简单可拓展的VLA强化学习训练 ｜青稞talk84期",
+      channel: "青稞社区",
+      kind: "talk",
     },
   },
   lastVerified: '2026-11-28',

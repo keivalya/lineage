@@ -15,10 +15,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/1711.00937',
     video: {
-      url: "https://www.youtube.com/watch?v=1ZHzAOutcnw",
-      title: "VQ-VAE | Everything you need to know about it | Explanation and Implementation",
-      channel: "ExplainingAI",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=HqaIkq3qH40",
+      title: "SANE2017: Aäron van den Oord: Neural Discrete Representation Learning",
+      channel: "Speech and Audio in the Northeast (SANE)",
+      kind: "talk",
     },
   },
   lastVerified: '2026-11-28',

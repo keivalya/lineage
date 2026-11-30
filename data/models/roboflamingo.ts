@@ -39,12 +39,6 @@ export default defineModel({
     code: 'https://github.com/RoboFlamingo/RoboFlamingo',
     weights: 'https://huggingface.co/robovlms/RoboFlamingo',
     license: reported('MIT', M('model card: license', 'license: mit')),
-    video: {
-      url: "https://www.youtube.com/watch?v=RDFsZejAIm0",
-      title: "1일 1 논문 #85-RoboFlamingo",
-      channel: "hooney_skywalker",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

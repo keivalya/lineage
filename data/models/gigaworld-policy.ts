@@ -35,12 +35,6 @@ export default defineModel({
   links: {
     paper: 'https://arxiv.org/abs/2603.17240',
     code: 'https://github.com/open-gigaai/giga-world-policy',
-    video: {
-      url: "https://www.youtube.com/watch?v=oX9rqNIljkA",
-      title: "GigaWorld-Policy: An Efficient Action-Centered World--Action Model (Mar 2026)",
-      channel: "AI Paper Slop",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

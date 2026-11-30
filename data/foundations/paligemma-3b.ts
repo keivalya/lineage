@@ -16,10 +16,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2407.07726',
     video: {
-      url: "https://www.youtube.com/watch?v=R0Jw9Hfb1Lo",
-      title: "#214 PaliGemma: A versatile 3B VLM for transfer",
-      channel: "Data Science Gems",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=S2C5rZ9WG-U",
+      title: "PaliGemma – Making Gemma 2 see by adding a vision encoder",
+      channel: "Google for Developers",
+      kind: "talk",
     },
   },
   lastVerified: '2026-11-28',

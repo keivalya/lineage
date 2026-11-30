@@ -52,12 +52,6 @@ export default defineModel({
     code: 'https://github.com/XiaomiRobotics/Xiaomi-Robotics-1',
     weights: 'https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-1-5B',
     license: reported('Apache-2.0', H('model card: license', 'license: apache-2.0')),
-    video: {
-      url: "https://www.youtube.com/watch?v=ELwK2HGc56E",
-      title: "Xiaomi Robotics 1",
-      channel: "Vinh Nguyen",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

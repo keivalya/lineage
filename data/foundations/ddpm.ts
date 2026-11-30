@@ -12,10 +12,10 @@ export default defineFoundation({
   links: {
     paper: "https://arxiv.org/abs/2006.11239",
     video: {
-      url: "https://www.youtube.com/watch?v=H45lF4sUgiE",
-      title: "Diffusion Models | DDPM Explained",
-      channel: "ExplainingAI",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=DsEDMjdxOv4",
+      title: "L6 Diffusion Models (SP24)",
+      channel: "Pieter Abbeel",
+      kind: "lecture",
     },
   },
   lastVerified: '2026-11-28',

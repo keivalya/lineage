@@ -33,12 +33,6 @@ export default defineModel({
     code: 'https://github.com/open-gigaai/giga-brain-0',
     weights: 'https://huggingface.co/open-gigaai/GigaBrain-0.7-3.5B-Base',
     license: reported('Apache-2.0', H('model card: license', 'license: apache-2.0')),
-    video: {
-      url: "https://www.youtube.com/watch?v=U-EWgsOqCXM",
-      title: "GigaBrain-0.7: Scaling Embodied Foundation Models to Emergent Capabilities with a Three-System Archi",
-      channel: "AI Paper Slop",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

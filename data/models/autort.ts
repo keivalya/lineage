@@ -22,12 +22,6 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2401.12963',
-    video: {
-      url: "https://www.youtube.com/watch?v=0R9bUdXcLA8",
-      title: "AutoRT: Auto Robotics Transformers LEARN",
-      channel: "Discover AI",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

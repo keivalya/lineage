@@ -9,6 +9,14 @@ export default defineFoundation({
   family: 'unified-multimodal',
   summary: 'Thinking-capable Gemini multimodal foundation model series.',
   parents: [{ parent: 'gemini-2-0', relation: 'successor', sources: [src('gdm2025gemini2', 'Overview')] }],
-  links: { project: 'https://deepmind.google/models/gemini/' },
+  links: {
+    project: 'https://deepmind.google/models/gemini/',
+    video: {
+      url: "https://www.youtube.com/watch?v=KXiLPnZdcZI",
+      title: "Launching Gemini 2.5",
+      channel: "Google for Developers",
+      kind: "talk",
+    },
+  },
   lastVerified: '2026-11-28',
 })

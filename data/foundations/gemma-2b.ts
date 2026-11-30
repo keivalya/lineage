@@ -12,10 +12,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2403.08295',
     video: {
-      url: "https://www.youtube.com/watch?v=c7b4VZBaiDM",
-      title: "Google DeepMind's Gemma Models: Making Open Language Models at a Practical Size",
-      channel: "BuzzRobot",
-      kind: "talk",
+      url: "https://www.youtube.com/watch?v=gideh1qZrFo",
+      title: "Tris Warkentin - Introducing Gemma, Google's family of open models",
+      channel: "Google for Developers",
+      kind: "spotlight",
     },
   },
   lastVerified: '2026-11-28',

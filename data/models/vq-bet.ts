@@ -21,6 +21,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2403.03181',
+    video: {
+      url: "https://www.youtube.com/watch?v=jIB_joS7ww8",
+      title: "RSS 2024 Tutorial: Supervised Policy Learning for Real Robots",
+      channel: "Nur Muhammad “Mahi” Shafiullah",
+      kind: "lecture",
+    },
   },
   lastVerified: '2026-11-28',
 })

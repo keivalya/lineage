@@ -25,10 +25,10 @@ export default defineModel({
   links: {
     paper: 'https://arxiv.org/abs/2511.14759',
     video: {
-      url: "https://www.youtube.com/watch?v=-wPJ74eai70",
-      title: "PI * 0.6: Robot Learns from Its Mistakes with RECAP (Physical Intelligence)",
-      channel: "Kevin Wood | Robotics & AI",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=iG2fHqa6ohk",
+      title: "π*0.6: one hour of making espresso drinks",
+      channel: "Physical Intelligence",
+      kind: "spotlight",
     },
   },
   lastVerified: '2026-11-28',

@@ -22,12 +22,6 @@ export default defineModel({
   lineage: [{ parent: 'gemini-robotics', relation: 'variant', delta: 'Adapts Gemini Robotics for local onboard robot execution.', sources: [B('Overview')] }],
   links: {
     project: 'https://deepmind.google/blog/gemini-robotics-on-device-brings-ai-to-local-robotic-devices/',
-    video: {
-      url: "https://www.youtube.com/watch?v=zLGvHHkGzlk",
-      title: "Gemini Robotics On Device Bringing Real Time Robot Smarts to the Edge",
-      channel: "Binary Verse AI",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

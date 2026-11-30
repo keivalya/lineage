@@ -13,10 +13,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2408.00118',
     video: {
-      url: "https://www.youtube.com/watch?v=mjTIm7DH_eE",
-      title: "Google Gemma-2: Technical Report Deep Dive",
-      channel: "Prompt Engineering",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=ueACBZDrbTY",
+      title: "What's new in Gemma 2",
+      channel: "Google for Developers",
+      kind: "talk",
     },
   },
   lastVerified: '2026-11-28',

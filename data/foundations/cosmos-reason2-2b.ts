@@ -13,10 +13,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2503.15558',
     video: {
-      url: "https://www.youtube.com/watch?v=TTLX1bJhae4",
-      title: "NVIDIA Cosmos Reason 2 Explained: The New Brain for Physical AI",
-      channel: "Foundation Models For Robotics",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=kcrDwWgRoTo",
+      title: "Physical AI in Action With NVIDIA Cosmos Reason | Cosmos Labs",
+      channel: "NVIDIA Developer",
+      kind: "talk",
     },
   },
   lastVerified: '2026-11-28',

@@ -55,12 +55,6 @@ export default defineModel({
     code: 'https://github.com/thu-ml/RoboticsDiffusionTransformer',
     weights: 'https://huggingface.co/robotics-diffusion-transformer/rdt-1b',
     license: reported('MIT', [M('model card: license', 'license: mit'), C('LICENSE', 'MIT License')]),
-    video: {
-      url: "https://www.youtube.com/watch?v=8pGpCjjZZU0",
-      title: "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation",
-      channel: "AI Illuminated",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

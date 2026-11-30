@@ -428,6 +428,7 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
           <Relationships key={selectedNode.id} incoming={directIn} outgoing={directOut} nodes={nodeById} choose={choose} />
           <div className={styles.cardLinks}>
             {selectedNode.href && <Link href={selectedNode.href}>Open model</Link>}
+            {selectedNode.reel && <Link href={selectedNode.reel}>Watch the reel</Link>}
             {selectedNode.source && (
               <a href={selectedNode.source} target="_blank" rel="noreferrer">
                 Primary source

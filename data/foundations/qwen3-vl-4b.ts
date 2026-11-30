@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: 'qwen2-5-vl-7b', relation: 'successor', sources: [src('qwen2025qwen3vl', '§1')] },
     { parent: 'qwen3-1-7b', relation: 'built-on', sources: [src('qwen2025qwen3vl', '§2')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2511.21631' },
+  links: {
+    paper: 'https://arxiv.org/abs/2511.21631',
+    video: {
+      url: "https://www.youtube.com/watch?v=IKkumI9ZqUQ",
+      title: "Qwen3-VL Technical Report (Nov 2025)",
+      channel: "AI Paper Slop",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

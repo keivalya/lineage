@@ -22,6 +22,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2509.11766',
+    video: {
+      url: "https://www.youtube.com/watch?v=TCWIQF9cfBM",
+      title: "Introducing WALL-OSS-1.0: Understand More, Act Better",
+      channel: "X Square Robot",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

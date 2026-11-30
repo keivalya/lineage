@@ -42,6 +42,12 @@ export default defineModel({
     code: 'https://github.com/thu-ml/RDT2',
     weights: 'https://huggingface.co/robotics-diffusion-transformer/RDT2-VQ',
     license: reported('Apache-2.0', [M('model card: license', 'license: apache-2.0'), C('LICENSE', 'Apache License Version 2.0')]),
+    video: {
+      url: "https://www.youtube.com/watch?v=ot9K0mpbVgg",
+      title: "RDT2: Zero-Shot Generalization for Any Robot",
+      channel: "AI Research Roundup",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

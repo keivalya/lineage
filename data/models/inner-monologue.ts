@@ -22,6 +22,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2207.05608',
+    video: {
+      url: "https://www.youtube.com/watch?v=0sJjdxn5kcI",
+      title: "Supplementary video for Inner Monologue: Embodied Reasoning through Planning with Language Models",
+      channel: "Fei Xia",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

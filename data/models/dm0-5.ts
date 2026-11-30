@@ -42,6 +42,12 @@ export default defineModel({
     code: 'https://github.com/dexmal/opendm',
     weights: 'https://huggingface.co/Dexmal/DM05',
     license: reported('Gemma Terms of Use', H('model card: license', 'license: gemma'), { note: 'The OpenDM code repository is Apache-2.0.' }),
+    video: {
+      url: "https://www.youtube.com/watch?v=rD4IHc6o5oY",
+      title: "OpenDM GitHub Explained: DM0.5 Vision-Language-Action Inference",
+      channel: "Alex Hitt",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

@@ -345,6 +345,12 @@ export default defineModel({
     code: 'https://github.com/octo-models/octo',
     weights: 'https://huggingface.co/rail-berkeley/octo-base',
     license: reported('MIT', [C('LICENSE', 'MIT License'), M('Front matter', 'license: mit')]),
+    video: {
+      url: "https://www.youtube.com/watch?v=99667VDGWMg",
+      title: "Octo: An Open-Source Generalist Robot Policy",
+      channel: "RAIL",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

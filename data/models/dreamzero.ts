@@ -535,6 +535,12 @@ export default defineModel({
       'Apache-2.0 (code and DreamZero-AgiBot weights); CC BY-NC 4.0 (DreamZero-DROID weights)',
       [CODE('LICENSE'), DR('README: license', 'license: cc-by-nc-4.0'), AG('README: license', 'license: apache-2.0')],
     ),
+    video: {
+      url: "https://www.youtube.com/watch?v=MPZ35itWOOk",
+      title: "Ep#68: DreamZero: World Action Models are Zero-Shot Policies",
+      channel: "RoboPapers",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

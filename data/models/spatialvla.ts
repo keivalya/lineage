@@ -42,6 +42,12 @@ export default defineModel({
     code: 'https://github.com/SpatialVLA/SpatialVLA',
     weights: 'https://huggingface.co/IPEC-COMMUNITY/spatialvla-4b-224-pt',
     license: reported('MIT', M('model card: license', 'license: mit')),
+    video: {
+      url: "https://www.youtube.com/watch?v=9sIxndY79-M",
+      title: "[논문 리뷰] SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model",
+      channel: "iRASC Lab: Intelligent Robotics at Gachon Univ",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

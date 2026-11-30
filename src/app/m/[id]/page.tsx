@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ModelFigures } from '@/components/figures/ModelFigures'
 import { ReelFigure } from '@/components/figures/ReelFigure'
 import { formatDate } from '@/lib/format'
+import { VIDEO_LINK_LABEL } from '@/lib/labels'
 import { buildPageData } from '@/lib/model-page'
 import { getReel } from '@/lib/reels'
 import { getSite } from '@/lib/site-data'
@@ -49,6 +50,17 @@ export default async function ModelPage({ params }: { params: Promise<{ id: stri
       )}
       <nav className={styles.shortcuts} aria-label="Model sections">
         {reel && <a href="#reel">Watch in {Math.round(reel.durationSeconds)} seconds</a>}
+        {m.links.video && (
+          <a
+            href={m.links.video.url}
+            target="_blank"
+            rel="noreferrer"
+            title={`${m.links.video.title} (${m.links.video.channel})`}
+            aria-label={`${VIDEO_LINK_LABEL[m.links.video.kind]}: ${m.links.video.title} by ${m.links.video.channel}`}
+          >
+            {VIDEO_LINK_LABEL[m.links.video.kind]}
+          </a>
+        )}
         {data.layouts && <a href="#architecture">Architecture</a>}
         <a href="#lineage">Lineage</a>
         <a href="#sources">Sources ({data.sources.length})</a>

@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: 'gemma-2b', relation: 'component', sources: [src('beyer2024paligemma', '§2')] },
     { parent: 'siglip-so400m', relation: 'component', sources: [src('beyer2024paligemma', '§2')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2407.07726' },
+  links: {
+    paper: 'https://arxiv.org/abs/2407.07726',
+    video: {
+      url: "https://www.youtube.com/watch?v=R0Jw9Hfb1Lo",
+      title: "#214 PaliGemma: A versatile 3B VLM for transfer",
+      channel: "Data Science Gems",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

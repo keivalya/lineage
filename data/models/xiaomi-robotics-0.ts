@@ -46,6 +46,12 @@ export default defineModel({
     code: 'https://github.com/XiaomiRobotics/Xiaomi-Robotics-0',
     weights: 'https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-0-Pretrain',
     license: reported('Apache-2.0', M('model card: license', 'license: apache-2.0')),
+    video: {
+      url: "https://www.youtube.com/watch?v=xD7iw8cDpyE",
+      title: "Xiaomi-Robotics-0 - Live Demonstration | Based on VLA large model With 4.7 billion parameters",
+      channel: "Sparrows News",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

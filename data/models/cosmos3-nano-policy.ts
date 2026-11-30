@@ -43,6 +43,12 @@ export default defineModel({
     paper: 'https://arxiv.org/abs/2606.02800',
     weights: 'https://huggingface.co/nvidia/Cosmos3-Nano-Policy-DROID',
     license: reported('OpenMDW-1.1', H('model card metadata: license_name', 'openmdw1.1-license')),
+    video: {
+      url: "https://www.youtube.com/watch?v=9XZeMdnI79I",
+      title: "Getting Started with NVIDIA Cosmos 3 for Robotics and Physical AI | Cosmos Labs",
+      channel: "NVIDIA Developer",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

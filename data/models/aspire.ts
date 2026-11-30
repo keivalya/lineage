@@ -23,6 +23,12 @@ export default defineModel({
   links: {
     paper: 'https://arxiv.org/abs/2607.00272',
     code: 'https://github.com/NVlabs/ASPIRE',
+    video: {
+      url: "https://www.youtube.com/watch?v=nfn_Wytfjls",
+      title: "A robot debugs itself with text, not weights [ASPIRE]",
+      channel: "AI Papers: A Deep Dive",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

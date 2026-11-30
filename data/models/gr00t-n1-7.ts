@@ -53,6 +53,12 @@ export default defineModel({
         note: 'The NVIDIA Open Model License permits commercial use. The README overview also says N1.7 is "fully commercially licensable under Apache 2.0".',
       },
     ),
+    video: {
+      url: "https://www.youtube.com/watch?v=ZioTPoxEihg",
+      title: "After MicroDuck | NVIDIA GR00T N1.7 Explained | Isaac Lab, Humanoid Robots & GTC Berlin",
+      channel: "D' NanoVerse",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

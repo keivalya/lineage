@@ -21,6 +21,12 @@ export default defineModel({
   ],
   links: {
     project: 'https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/',
+    video: {
+      url: "https://www.youtube.com/watch?v=Ir557r0vckY",
+      title: "Gemini Robotics ER 2.0 Journal Club",
+      channel: "Google Researcher Groups",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

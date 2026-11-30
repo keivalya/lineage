@@ -21,6 +21,12 @@ export default defineModel({
   ],
   links: {
     project: 'https://1x.tech/discover/world-model-self-learning',
+    video: {
+      url: "https://www.youtube.com/watch?v=NL0DhIcfWNk",
+      title: "Ep#61: 1x World Model",
+      channel: "RoboPapers",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

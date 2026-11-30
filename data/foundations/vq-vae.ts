@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: 'vae', relation: 'built-on', sources: [src('vandenoord2017vqvae', '§3: VQ-VAE')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/1711.00937' },
+  links: {
+    paper: 'https://arxiv.org/abs/1711.00937',
+    video: {
+      url: "https://www.youtube.com/watch?v=1ZHzAOutcnw",
+      title: "VQ-VAE | Everything you need to know about it | Explanation and Implementation",
+      channel: "ExplainingAI",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

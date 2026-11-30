@@ -26,6 +26,14 @@ export default defineModel({
       note: 'Covers the VLA policy and the multi-task critic together; the paper does not split the count.',
     }),
   },
-  links: { paper: 'https://arxiv.org/abs/2512.01801' },
+  links: {
+    paper: 'https://arxiv.org/abs/2512.01801',
+    video: {
+      url: "https://www.youtube.com/watch?v=Nv0i_fQ457I",
+      title: "GR-RL: How a Robot Mastered Shoelacing | Dexterous & Precise Long-Horizon Manipulation",
+      channel: "Foundation Models For Robotics",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

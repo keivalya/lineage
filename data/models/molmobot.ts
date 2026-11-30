@@ -35,6 +35,12 @@ export default defineModel({
     code: 'https://github.com/allenai/MolmoBot',
     weights: 'https://huggingface.co/allenai/MolmoBot-DROID',
     license: reported('Apache-2.0', [H('model card: license', 'license: apache-2.0'), C('LICENSE')]),
+    video: {
+      url: "https://www.youtube.com/watch?v=hnShK_9inso",
+      title: "Ep#113: MolmoBOT: Large-Scale Simulation Enables Zero-Shot Manipulation",
+      channel: "RoboPapers",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

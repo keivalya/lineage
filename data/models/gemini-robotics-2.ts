@@ -20,6 +20,14 @@ export default defineModel({
   summary: 'Second-generation Gemini Robotics VLA paired with Embodied Reasoning 2 for whole-body humanoid control and multi-robot coordination.',
   delta: 'Extends Gemini Robotics from tabletop bimanual arms to whole-body humanoid loco-manipulation and simultaneous thinking.',
   lineage: [{ parent: 'gemini-robotics', relation: 'successor', delta: 'Upgrades Gemini Robotics to whole-body humanoid control and ER 2 planning.', sources: [B('Overview')] }],
-  links: { project: 'https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/' },
+  links: {
+    project: 'https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/',
+    video: {
+      url: "https://www.youtube.com/watch?v=4lSQnrMC6nY",
+      title: "Gemini Robotics 2 brings whole body intelligence to robots",
+      channel: "Google DeepMind",
+      kind: "spotlight",
+    },
+  },
   lastVerified: '2026-11-28',
 })

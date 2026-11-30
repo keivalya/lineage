@@ -21,6 +21,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2407.08693',
+    video: {
+      url: "https://www.youtube.com/watch?v=bWXUs9ngS7E",
+      title: "Embodied Chain-of-Thought Reasoning vision-language-action model to generate reasoning steps",
+      channel: "Mani rajan",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

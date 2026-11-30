@@ -41,6 +41,12 @@ export default defineModel({
     code: 'https://github.com/robbyant/lingbot-va',
     weights: 'https://huggingface.co/robbyant/lingbot-va-base',
     license: reported('Apache-2.0', C('LICENSE.txt')),
+    video: {
+      url: "https://www.youtube.com/watch?v=QbEcBujPojc",
+      title: "LingBot-VA: World's First Causal Video-Action World Model for Generalist Robot Control",
+      channel: "Robbyant",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

@@ -23,6 +23,14 @@ export default defineModel({
     systems: [],
     totalParams: reported(4e9, P('§2', 'In total, GR-3 contains 4B parameters'), { asReported: '4B' }),
   },
-  links: { paper: 'https://arxiv.org/abs/2507.15493' },
+  links: {
+    paper: 'https://arxiv.org/abs/2507.15493',
+    video: {
+      url: "https://www.youtube.com/watch?v=QF7aFj43wRE",
+      title: "字节跳动Seed团队最新推出Vision-Language-Action（VLA）模型Seed GR-3",
+      channel: "XRoboHub",
+      kind: "spotlight",
+    },
+  },
   lastVerified: '2026-11-28',
 })

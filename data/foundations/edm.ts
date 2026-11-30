@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: 'ddpm', relation: 'built-on', sources: [src('karras2022edm', '§2–3: Modular diffusion design space')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2206.00364' },
+  links: {
+    paper: 'https://arxiv.org/abs/2206.00364',
+    video: {
+      url: "https://www.youtube.com/watch?v=T0Qxzf0eaio",
+      title: "Miika Aittala: Elucidating the Design Space of Diffusion-Based Generative Models",
+      channel: "Finnish Center for Artificial Intelligence FCAI",
+      kind: "talk",
+    },
+  },
   lastVerified: '2026-11-28',
 })

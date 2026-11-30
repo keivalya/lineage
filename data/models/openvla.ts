@@ -419,6 +419,12 @@ export default defineModel({
       confidence: 'medium',
       note: 'The GitHub README says the weights derive from Llama 2 and may be subject to the Llama 2 Community License.',
     }),
+    video: {
+      url: "https://www.youtube.com/watch?v=-0s0v3q7mBk",
+      title: "OpenVLA: LeRobot Research Presentation #5 by Moo Jin Kim",
+      channel: "Hugging Face",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

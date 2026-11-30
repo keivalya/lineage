@@ -36,6 +36,12 @@ export default defineModel({
     code: 'https://github.com/Tencent-Hunyuan/Hy-Embodied-0.5-VLA',
     weights: 'https://huggingface.co/tencent/Hy-Embodied-0.5-VLA-UMI',
     license: reported('Apache-2.0', H('model card metadata: license', 'apache-2.0')),
+    video: {
+      url: "https://www.youtube.com/watch?v=rPFR8LO5oG8",
+      title: "Hy-Embodied-0.5-VLA: From Vision-Language-Action Models to a Real-World Robot Learning Stack (Jun 20",
+      channel: "AI Paper Slop",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

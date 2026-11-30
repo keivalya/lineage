@@ -37,6 +37,12 @@ export default defineModel({
     code: 'https://github.com/robbyant/lingbot-vla',
     weights: 'https://huggingface.co/robbyant/lingbot-vla-4b',
     license: reported('Apache-2.0', M('README: License Agreement', 'This project is licensed under the [Apache-2.0 License](LICENSE).')),
+    video: {
+      url: "https://www.youtube.com/watch?v=faWIeN_wffQ",
+      title: "LingBot-VLA: VLA with Depth! (Surpassing Pi 0.5, GR00T N1.6, and WALL-OSS)",
+      channel: "Kevin Wood | Robotics & AI",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

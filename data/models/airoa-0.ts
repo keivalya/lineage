@@ -40,6 +40,12 @@ export default defineModel({
     paper: 'https://arxiv.org/abs/2611.03815',
     weights: 'https://huggingface.co/airoa-org/AIRoA-0',
     license: reported('Gemma Terms of Use', H('model card metadata: license', 'gemma')),
+    video: {
+      url: "https://www.youtube.com/watch?v=AqZY1ESVRZQ",
+      title: "AIRoA-0 （A-0）A Robot Foundation Model by AIRoA【Short ver.】",
+      channel: "AIRoA",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

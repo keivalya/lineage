@@ -82,6 +82,12 @@ export default defineModel({
   links: {
     paper: 'https://arxiv.org/abs/2307.15818',
     project: 'https://robotics-transformer2.github.io/',
+    video: {
+      url: "https://www.youtube.com/watch?v=o5ONDdbReAA",
+      title: "Yevgen Chebotar: RT-2- Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+      channel: "Montreal Robotics",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

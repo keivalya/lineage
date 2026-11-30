@@ -39,6 +39,12 @@ export default defineModel({
     code: 'https://github.com/EvolvingLMMs-Lab/NEO',
     weights: 'https://huggingface.co/weepiess2383/NEO-VLA',
     license: reported('Apache-2.0', H('model card metadata: license', 'apache-2.0')),
+    video: {
+      url: "https://www.youtube.com/watch?v=fV2aDF2XNMM",
+      title: "NEO-VLA: Encoder-Free Robot Action Policies",
+      channel: "AI Research Roundup",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

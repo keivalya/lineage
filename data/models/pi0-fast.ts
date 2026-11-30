@@ -327,6 +327,12 @@ export default defineModel({
       confidence: 'medium',
       note: 'The repo is Apache-2.0 and also ships the Gemma Terms of Use; the README does not say which governs the pi0_fast_base checkpoint.',
     }),
+    video: {
+      url: "https://www.youtube.com/watch?v=v7-RSX24CGM",
+      title: "FAST: Efficient Action Tokenization for Vision-Language-Action Models (Paper Walkthrough)",
+      channel: "Ribbit Ribbit - Discover Research The Fun Way",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

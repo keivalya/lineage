@@ -36,6 +36,12 @@ export default defineModel({
     code: 'https://github.com/alibaba-damo-academy/WorldVLA',
     weights: 'https://huggingface.co/Alibaba-DAMO-Academy/WorldVLA',
     license: reported('Apache-2.0', M('model card: license', 'license: apache-2.0')),
+    video: {
+      url: "https://www.youtube.com/watch?v=LlkNpZYqOSY",
+      title: "WorldVLA: Towards Autoregressive Action World Model",
+      channel: "Xiaol.x",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

@@ -20,6 +20,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2312.01990',
+    video: {
+      url: "https://www.youtube.com/watch?v=5Y0H2twx7Q0",
+      title: "SARA-RT: Scaling up Robotics Transformers with Self-Adaptive Robust Attention",
+      channel: "Krzysztof Choromanski",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

@@ -30,6 +30,14 @@ export default defineModel({
       note: 'System 1 rate over a 35-DoF action space; System 2 runs at 7-9 Hz (section "System 1, System 2" VLA).',
     }),
   },
-  links: { project: 'https://www.figure.ai/news/helix' },
+  links: {
+    project: 'https://www.figure.ai/news/helix',
+    video: {
+      url: "https://www.youtube.com/watch?v=3glHOM6qvfw",
+      title: "How Figure's Robot Brain Helix Works",
+      channel: "Chris Wabs",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

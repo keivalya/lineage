@@ -10,6 +10,14 @@ export default defineFoundation({
   params: reported(7_000_000_000, src('qwen2024qwen25', '§2'), { asReported: '7B' }),
   summary: 'Open-weights multilingual language model series serving as the text backbone for Qwen2.5-VL and MolmoAct-7B-D.',
   parents: [{ parent: 'qwen2-7b', relation: 'successor', sources: [src('qwen2024qwen25', '§1')] }],
-  links: { paper: 'https://arxiv.org/abs/2412.15115' },
+  links: {
+    paper: 'https://arxiv.org/abs/2412.15115',
+    video: {
+      url: "https://www.youtube.com/watch?v=iWwN55gtrrE",
+      title: "Qwen 2.5: Underrated Open Source Model",
+      channel: "Genpakt",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

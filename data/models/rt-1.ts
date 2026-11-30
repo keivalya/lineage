@@ -50,6 +50,12 @@ export default defineModel({
     code: 'https://github.com/google-research/robotics_transformer',
     weights: 'https://github.com/google-research/robotics_transformer/tree/master/trained_checkpoints/rt1main',
     license: reported('Apache-2.0', GH('LICENSE; README: License', 'licensed under the terms of the Apache license')),
+    video: {
+      url: "https://www.youtube.com/watch?v=QHuTEmh_HyI",
+      title: "\"Google Robotics-Transformer (RT-1)\" - how far from reality?",
+      channel: "Anton Maltsev",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

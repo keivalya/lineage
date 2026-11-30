@@ -12,6 +12,14 @@ export default defineFoundation({
   parents: [
     { parent: 'backprop-1986', relation: 'built-on', sources: [src('schulman2017ppo', '§3: Clipped Surrogate Objective')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/1707.06347' },
+  links: {
+    paper: 'https://arxiv.org/abs/1707.06347',
+    video: {
+      url: "https://www.youtube.com/watch?v=xvRrgxcpaHY",
+      title: "Deep RL Bootcamp Lecture 5: Natural Policy Gradients, TRPO, PPO",
+      channel: "AI Prism",
+      kind: "lecture",
+    },
+  },
   lastVerified: '2026-11-28',
 })

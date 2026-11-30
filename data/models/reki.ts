@@ -47,6 +47,12 @@ export default defineModel({
     code: 'https://github.com/kyutai-labs/reki',
     weights: 'https://huggingface.co/kyutai/reki-2b',
     license: reported('CC-BY-NC-SA-4.0', H('model card metadata: license', 'cc-by-nc-sa-4.0')),
+    video: {
+      url: "https://www.youtube.com/watch?v=5TfUXMoEFwU",
+      title: "This 2.4B AI Model Makes Robots More Precise! 🤖 | Kyutai REKI",
+      channel: "Micro Learning",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

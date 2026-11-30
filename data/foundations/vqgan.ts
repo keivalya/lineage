@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: 'vq-vae', relation: 'built-on', sources: [src('esser2021vqgan', 'Section 3.1: Learning an Effective Codebook of Image Constituents')] },
     { parent: 'transformer-2017', relation: 'built-on', sources: [src('esser2021vqgan', 'Section 3.2: Learning the Composition of Images with Transformers')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2012.09841' },
+  links: {
+    paper: 'https://arxiv.org/abs/2012.09841',
+    video: {
+      url: "https://www.youtube.com/watch?v=fy153-yXSQk",
+      title: "TL#006 Robin Rombach Taming Transformers for High Resolution Image Synthesis",
+      channel: "Transfer Learning",
+      kind: "talk",
+    },
+  },
   lastVerified: '2026-11-28',
 })

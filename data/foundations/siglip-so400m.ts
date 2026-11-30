@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: 'vit', relation: 'built-on', sources: [src('zhai2023siglip', '§4.1')] },
     { parent: 'clip-vit', relation: 'inspired-by', sources: [src('zhai2023siglip', '§2')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2303.15343' },
+  links: {
+    paper: 'https://arxiv.org/abs/2303.15343',
+    video: {
+      url: "https://www.youtube.com/watch?v=Nk9YnMHB6hU",
+      title: "Lucas Beyer - Sigmoid Loss for Language Image Pre-Training",
+      channel: "Cohere",
+      kind: "talk",
+    },
+  },
   lastVerified: '2026-11-28',
 })

@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: "latent-diffusion", relation: "built-on", sources: [src("peebles2022dit", "Section 3.1: Latent diffusion models")] },
     { parent: "vit", relation: "built-on", sources: [src("peebles2022dit", "Section 3.2: Diffusion Transformer Design Space; Patchify")] },
   ],
-  links: { paper: "https://arxiv.org/abs/2212.09748" },
+  links: {
+    paper: "https://arxiv.org/abs/2212.09748",
+    video: {
+      url: "https://www.youtube.com/watch?v=aSLDXdc2hkk",
+      title: "Scalable Diffusion Models with Transformers | DiT Explanation and Implementation",
+      channel: "ExplainingAI",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

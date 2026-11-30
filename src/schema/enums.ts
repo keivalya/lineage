@@ -152,6 +152,7 @@ export const Relation = z.enum(['successor', 'variant', 'built-on', 'distilled-f
 export const FigureId = z.enum(['architecture', 'io', 'training', 'mixture', 'evaluation', 'lineage'])
 export const Tier = z.enum(['A', 'B', 'C'])
 export const ChangeKind = z.enum(['added', 'corrected', 'removed', 'reclassified'])
+export const VideoKind = z.enum(['talk', 'lecture', 'spotlight', 'explainer'])
 
 export type ModelClass = z.infer<typeof ModelClass>
 export type ActionRep = z.infer<typeof ActionRep>
@@ -174,3 +175,4 @@ export type Setting = z.infer<typeof Setting>
 export type Relation = z.infer<typeof Relation>
 export type FigureId = z.infer<typeof FigureId>
 export type Tier = z.infer<typeof Tier>
+export type VideoKind = z.infer<typeof VideoKind>

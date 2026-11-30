@@ -40,6 +40,12 @@ export default defineModel({
     code: 'https://github.com/2toinf/X-VLA',
     weights: 'https://huggingface.co/2toINF/X-VLA-Pt',
     license: reported('Apache-2.0', M('model card: license', 'license: apache-2.0')),
+    video: {
+      url: "https://www.youtube.com/watch?v=8vxNUtLWsZw",
+      title: "X-VLA: Continuous 120-min Autonomous Cloth-Folding Demonstration — No Human Intervention",
+      channel: "Zhihao Wang",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

@@ -21,6 +21,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2603.03596',
+    video: {
+      url: "https://www.youtube.com/watch?v=6QM1T0SvqD8",
+      title: "[PoD] MEM: Multi-Scale Embodied Memory",
+      channel: "HYU NLP Lab.",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

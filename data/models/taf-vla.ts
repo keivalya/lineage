@@ -20,6 +20,12 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2601.20321',
+    video: {
+      url: "https://www.youtube.com/watch?v=Kt_TOAwXVFk",
+      title: "[저널미팅] Tactile-Force Alignment in Vision-Language-Action Models for Force-aware Manipulation",
+      channel: "AIN Lab",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

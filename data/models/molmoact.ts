@@ -46,6 +46,12 @@ export default defineModel({
     code: 'https://github.com/allenai/molmoact',
     weights: 'https://huggingface.co/allenai/MolmoAct-7B-D-0812',
     license: reported('Apache-2.0', M('model card: license', 'license: apache-2.0')),
+    video: {
+      url: "https://www.youtube.com/watch?v=CJyL4V2Cx1A",
+      title: "Chris Matthieu Interviews the Team Behind MolmoAct (Physical AI)",
+      channel: "RealSense",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

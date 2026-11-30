@@ -15,6 +15,7 @@ import {
   Setting,
   SourceKind,
   Tier,
+  VideoKind,
 } from './enums'
 import { SourceRef, factOf } from './fact'
 import { FullDate, Id, IsoDate, ProtocolId, Url, plainText } from './primitives'
@@ -170,12 +171,26 @@ export const RLSpec = z
   })
   .strict()
 
+const YOUTUBE_WATCH_RE = /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}(?:&t=\d+s?)?$/
+
+export const VideoLink = z
+  .object({
+    url: Url.refine((u) => YOUTUBE_WATCH_RE.test(u), {
+      error: 'video url must be a canonical YouTube watch URL (https://www.youtube.com/watch?v=...)',
+    }),
+    title: z.string().min(1),
+    channel: z.string().min(1),
+    kind: VideoKind,
+  })
+  .strict()
+
 export const Links = z
   .object({
     paper: Url.optional(),
     project: Url.optional(),
     code: Url.optional(),
     weights: Url.optional(),
+    video: VideoLink.optional(),
     license: factOf(z.string().min(1)).optional(),
   })
   .strict()
@@ -286,6 +301,7 @@ export type Protocol = z.infer<typeof Protocol>
 export type Benchmark = z.infer<typeof Benchmark>
 export type Concept = z.infer<typeof Concept>
 export type RLSpec = z.infer<typeof RLSpec>
+export type VideoLink = z.infer<typeof VideoLink>
 export type Links = z.infer<typeof Links>
 export type Method = z.infer<typeof Method>
 export type FoundationParent = z.infer<typeof FoundationParent>

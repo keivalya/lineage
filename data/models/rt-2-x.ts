@@ -43,6 +43,14 @@ export default defineModel({
     }),
   },
   lineage: [{ parent: 'rt-2', relation: 'variant', delta: 'Co-fine-tunes RT-2-PaLI-X on the multi-robot Open X-Embodiment dataset.', sources: [P('§IV')] }],
-  links: { paper: 'https://arxiv.org/abs/2310.08864' },
+  links: {
+    paper: 'https://arxiv.org/abs/2310.08864',
+    video: {
+      url: "https://www.youtube.com/watch?v=2PVf3TMjLhE",
+      title: "EE89907 (Fall 2026): Open X-Embodiment: Robotic Learning Datasets and RT-X",
+      channel: "IVY & IVL Lab in KAIST",
+      kind: "lecture",
+    },
+  },
   lastVerified: '2026-11-28',
 })

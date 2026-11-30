@@ -13,6 +13,14 @@ export default defineFoundation({
     { parent: 'smollm2', relation: 'component', sources: [src('marafioti2025smolvlm', '§2')] },
     { parent: 'siglip-so400m', relation: 'component', sources: [src('marafioti2025smolvlm', '§2')] },
   ],
-  links: { paper: 'https://arxiv.org/abs/2504.05299' },
+  links: {
+    paper: 'https://arxiv.org/abs/2504.05299',
+    video: {
+      url: "https://www.youtube.com/watch?v=CMLIBjgK3vc",
+      title: "SmolVLM: Redefining small and efficient multimodal models (Apr 2025)",
+      channel: "AI Paper Slop",
+      kind: "explainer",
+    },
+  },
   lastVerified: '2026-11-28',
 })

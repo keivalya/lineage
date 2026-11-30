@@ -38,6 +38,12 @@ export default defineModel({
     paper: 'https://arxiv.org/abs/2304.13705',
     code: 'https://github.com/tonyzhaozh/act',
     license: reported('MIT', C('LICENSE', 'MIT License')),
+    video: {
+      url: "https://www.youtube.com/watch?v=VOpTZBwN7xs",
+      title: "The Genius of Action Chunking Transformers",
+      channel: "Robraintics",
+      kind: "explainer",
+    },
   },
   lastVerified: '2026-11-28',
 })

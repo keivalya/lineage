@@ -17,6 +17,12 @@ export default defineModel({
   summary: 'Casts offline reinforcement learning as return-conditioned autoregressive sequence modeling over trajectories with a causal GPT-style Transformer.',
   links: {
     paper: 'https://arxiv.org/abs/2106.01345',
+    video: {
+      url: "https://www.youtube.com/watch?v=w4Bw8WYL8Ps",
+      title: "Stanford CS25: V1 I Decision Transformer: Reinforcement Learning via Sequence Modeling",
+      channel: "Stanford Online",
+      kind: "lecture",
+    },
   },
   lastVerified: '2026-11-28',
 })

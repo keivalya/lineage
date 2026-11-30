@@ -33,6 +33,12 @@ export default defineModel({
   links: {
     paper: 'https://arxiv.org/abs/2409.01652',
     code: 'https://github.com/huangwl18/ReKep',
+    video: {
+      url: "https://www.youtube.com/watch?v=2S8YhBdLdww",
+      title: "ReKep | Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation",
+      channel: "Wenlong Huang",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

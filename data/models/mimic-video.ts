@@ -35,6 +35,12 @@ export default defineModel({
     code: 'https://github.com/mimic-video/mimic-video',
     weights: 'https://huggingface.co/jonpai/mimic-video',
     license: reported('Apache-2.0', C('LICENSE')),
+    video: {
+      url: "https://www.youtube.com/watch?v=X6gpdfwGZ1U",
+      title: "Ep#81: mimic-video: Video-Action Models for Generalizable Robot Control Beyond VLAs",
+      channel: "RoboPapers",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

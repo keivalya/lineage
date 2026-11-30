@@ -29,6 +29,12 @@ export default defineModel({
     paper: 'https://arxiv.org/abs/2307.05973',
     code: 'https://github.com/huangwl18/VoxPoser',
     license: reported('MIT', C('LICENSE')),
+    video: {
+      url: "https://www.youtube.com/watch?v=Yvn4eR05A3M",
+      title: "VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models",
+      channel: "Wenlong Huang",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

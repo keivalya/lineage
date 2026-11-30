@@ -318,6 +318,12 @@ export default defineModel({
     license: reported('Apache-2.0', C('README: License', 'This model is licensed under Apache 2.0.'), {
       note: 'The Hugging Face model card sets no license field; the repository LICENSE file is Apache-2.0.',
     }),
+    video: {
+      url: "https://www.youtube.com/watch?v=Mqvyffwguls",
+      title: "Jiafei Duan - MolmoAct2: Action Reasoning Models for Real-World Deployments",
+      channel: "Talking Robotics",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

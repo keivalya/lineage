@@ -38,6 +38,14 @@ export default defineModel({
       note: 'For real-robot evaluation Gato samples one action per inference step, with the context shortened to one timestep (App. G).',
     }),
   },
-  links: { paper: 'https://arxiv.org/abs/2205.06175' },
+  links: {
+    paper: 'https://arxiv.org/abs/2205.06175',
+    video: {
+      url: "https://www.youtube.com/watch?v=g8eAr0XCLC4",
+      title: "A Generalist Agent (GATO) - Scott Reed & Gabriel Barth-Maron & Jackie Kay",
+      channel: "Robot Learning Workshop",
+      kind: "talk",
+    },
+  },
   lastVerified: '2026-11-28',
 })

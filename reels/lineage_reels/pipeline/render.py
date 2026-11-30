@@ -169,6 +169,7 @@ def finish(reel_id: str) -> Path:
     cmd += ["-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-color_range", "tv", "-movflags", "+faststart", "-tag:v", "avc1", str(target)]
     subprocess.run(cmd, check=True)
     renditions.build(out)
+    (out / "render_error.txt").unlink(missing_ok=True)  # an earlier failed fetch no longer applies
     return target
 
 

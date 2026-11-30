@@ -11,6 +11,8 @@
 # the poster still. Batches reels so container start-up and bundling are paid once.
 # Concurrency 2: corrupted frames appeared at 4 tabs per GPU (job 12243023).
 # Sized from a measured run (job 12242289: 127 s per reel on a V100, 4.8 GB RSS, 18% of 8 cores).
+# --time here is only a default: remote.submit passes one sized to the batch, since a V100-PCIe node
+# took ~9 min per reel (job 12246389, 44 min for five).
 set -euo pipefail
 SNAP=${1:?snapshot path}; shift
 source "$SNAP/reels/hpc/config.sh"; source "$SNAP/reels/hpc/lib.sh"

@@ -25,7 +25,7 @@ data/        one file per entity: models/ methods/ datasets/ benchmarks/ orgs/ c
              embodiments/ lineages/ annotations/ changelog/ + lanes.ts capabilities.ts
 src/schema/  zod schemas (source of truth), inferred types, define helpers
 src/lib/     derive, diff, validation rules, format, search, layout
-src/components/ chrome/ search/ figures/ explainers/ primitives/
+src/components/ chrome/ search/ figures/ explainers/ primitives/ reels/ (feed)
 scripts/     validate, gen (layouts, search index, per-model JSON, OG), review, fonts
 reels/       explainer videos: lineage_reels/ (Manim pipeline), <id>/ (storyboard, ledger, scene), CONTRACT.md
 tests/ e2e/ research-logs/ generated/ (gitignored)

@@ -12,7 +12,9 @@ export default defineModel({
   facets: {
     class: { primary: 'generalist-policy', also: [] },
     actionRep: reported({ primary: 'discrete-bins', also: ['continuous-regression'] }, P('§3')),
-    backbone: reported({ family: 'llm', name: 'GPT-2', ref: 'gpt-2' }, P('§3.2')),
+    backbone: reported({ family: 'scratch', name: 'minGPT transformer decoder' }, P('§2.2', 'We use a transformer decoder model, namely minGPT [11], with minor modifications, as our backbone'), {
+      note: 'minGPT is a minimal re-implementation of the GPT architecture, trained here on demonstrations; no pretrained language-model weights are used. For visual observations BeT adds a frozen ImageNet-pretrained ResNet-18 encoder (§3.1).',
+    }),
   },
   summary: 'Models multimodal human demonstration distributions by predicting k-means action cluster centers plus continuous offsets with a causal GPT-style Transformer.',
   lineage: [
@@ -21,5 +23,5 @@ export default defineModel({
   links: {
     paper: 'https://arxiv.org/abs/2206.11251',
   },
-  lastVerified: '2026-11-28',
+  lastVerified: '2026-11-29',
 })

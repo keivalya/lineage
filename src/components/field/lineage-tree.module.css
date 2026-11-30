@@ -262,4 +262,10 @@
 .node:focus-visible .ring { opacity: 1; stroke: #fff; stroke-width: 3px; }
 .node:focus-visible .label, .node:focus-visible .foundationLabel { fill: white; }
 .close, .cardLinks a { min-height: 44px; }
+/* The reel mark sits in the card's bottom-right corner: an icon-only link with a 44 px target. */
+.cardLinks { align-items: center; }
+.cardLinks a { display: inline-flex; align-items: center; }
+.cardLinks .reelLink { margin-left: auto; margin-right: -10px; min-width: 44px; justify-content: center; display: inline-flex; align-items: center; color: #b7dcff; transition: color 160ms var(--ease-out); }
+.cardLinks .reelLink:hover { color: #ffffff; }
+.cardLinks .reelLink:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; border-radius: 6px; }
 .historySummary { margin: 0; color: #c5d4e8; line-height: 1.55; }

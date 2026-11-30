@@ -10,6 +10,7 @@ import { layoutStrands } from '@/lib/tree/strands'
 import { LineageTree2D } from './LineageTree2D'
 import styles from './lineage-tree.module.css'
 import { formatMonthYear, Relationships } from './Relationships'
+import { ReelIcon } from '@/components/primitives/ReelIcon'
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
 const KIND_LABEL: Record<TreeNode['kind'], string> = {
@@ -428,11 +429,15 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
           <Relationships key={selectedNode.id} incoming={directIn} outgoing={directOut} nodes={nodeById} choose={choose} />
           <div className={styles.cardLinks}>
             {selectedNode.href && <Link href={selectedNode.href}>Open model</Link>}
-            {selectedNode.reel && <Link href={selectedNode.reel}>Watch the reel</Link>}
             {selectedNode.source && (
               <a href={selectedNode.source} target="_blank" rel="noreferrer">
                 Primary source
               </a>
+            )}
+            {selectedNode.reel && (
+              <Link href={selectedNode.reel} className={styles.reelLink} aria-label={`Watch the ${selectedNode.name} reel`} title="Watch the reel">
+                <ReelIcon />
+              </Link>
             )}
           </div>
         </aside>

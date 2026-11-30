@@ -12,12 +12,6 @@ export default defineFoundation({
   parents: [{ parent: 'ddpm', relation: 'built-on', sources: [src('lu2022dpmsolverpp', 'Section 2: Background')] }],
   links: {
     paper: 'https://arxiv.org/abs/2211.01095',
-    video: {
-      url: "https://www.youtube.com/watch?v=owvFwhAOcko",
-      title: "[Stable Diffusion雜談] Stable Diffusion DPM-Solver++",
-      channel: "工gin師",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

@@ -15,10 +15,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2503.20314',
     video: {
-      url: "https://www.youtube.com/watch?v=DqRXDcslqf8",
-      title: "How an AI Video Model Works (Beginner Guide, Wan 2.1)",
-      channel: "Agent Shift",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=2CObXv_CLyY",
+      title: "✨ Introducing Wan2.1: A New Era in AI Video Generation ✨",
+      channel: "Alibaba Cloud",
+      kind: "spotlight",
     },
   },
   lastVerified: '2026-11-28',

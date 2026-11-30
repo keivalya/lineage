@@ -11,12 +11,6 @@ export default defineFoundation({
   summary: '32B-parameter encoder-decoder language model serving as the language backbone of PaLI-X 55B.',
   links: {
     paper: 'https://arxiv.org/abs/2305.18565',
-    video: {
-      url: "https://www.youtube.com/watch?v=WlmqAJe9hss",
-      title: "Google UL2 and Flan UL2",
-      channel: "Data Science Gems",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

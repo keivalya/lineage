@@ -15,12 +15,6 @@ export default defineFoundation({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2511.21631',
-    video: {
-      url: "https://www.youtube.com/watch?v=IKkumI9ZqUQ",
-      title: "Qwen3-VL Technical Report (Nov 2025)",
-      channel: "AI Paper Slop",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

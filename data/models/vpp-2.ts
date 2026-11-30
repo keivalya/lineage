@@ -53,12 +53,6 @@ export default defineModel({
     code: 'https://github.com/roboterax/video-prediction-policy-2',
     weights: 'https://huggingface.co/Haodong082399/VPP2',
     license: reported('MIT', C('LICENSE'), { note: 'Code license. Shared Wan2.1 assets in the weights repo keep their upstream license (model card: Licenses).' }),
-    video: {
-      url: "https://www.youtube.com/watch?v=FjHn53mfzpw",
-      title: "Video Prediction Policy 2: Predict Better, Act Better (Oct 2026)",
-      channel: "AI Paper Slop",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

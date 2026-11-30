@@ -15,12 +15,6 @@ export default defineFoundation({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2504.05299',
-    video: {
-      url: "https://www.youtube.com/watch?v=CMLIBjgK3vc",
-      title: "SmolVLM: Redefining small and efficient multimodal models (Apr 2025)",
-      channel: "AI Paper Slop",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

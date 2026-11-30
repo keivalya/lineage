@@ -16,10 +16,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2503.19786',
     video: {
-      url: "https://www.youtube.com/watch?v=ziPBCrNStdk",
-      title: "Gemma 3 technical report",
-      channel: "Xiaol.x",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=Qwfsj-oM_CE",
+      title: "Gemma 3 architecture and design",
+      channel: "Google for Developers",
+      kind: "talk",
     },
   },
   lastVerified: '2026-11-28',

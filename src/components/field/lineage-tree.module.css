@@ -203,7 +203,8 @@
 .cardLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 14px;
+  align-items: center;
+  gap: 0 16px;
   padding-top: 8px;
   border-top: 1px solid rgba(142, 184, 240, 0.16);
 }
@@ -211,6 +212,24 @@
   display: inline-flex;
   align-items: center;
   min-height: 32px;
+}
+.cardLinks .videoIcon {
+  margin-left: auto;
+  justify-content: center;
+  min-width: 34px;
+  padding: 4px;
+  border-radius: 6px;
+  color: rgba(183, 220, 255, 0.85);
+  text-decoration: none;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.cardLinks .videoIcon:hover,
+.cardLinks .videoIcon:focus-visible {
+  color: #ffffff;
+  background: rgba(142, 184, 240, 0.14);
+}
+.cardLinks .videoIcon:active {
+  transform: scale(0.94);
 }
 
 @media (max-width: 720px) {
@@ -258,6 +277,7 @@
   .card { bottom: calc(18px + env(safe-area-inset-bottom)); max-height: 38dvh; border-radius: 18px; }
   .close { min-width: 44px; min-height: 44px; margin-top: -8px; margin-right: -8px; }
   .cardLinks a { min-height: 44px; display: inline-flex; align-items: center; }
+  .cardLinks .videoIcon { min-width: 44px; }
 }
 
 .relationships { display: grid; gap: 6px; }

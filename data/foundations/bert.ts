@@ -15,10 +15,10 @@ export default defineFoundation({
   links: {
     paper: "https://arxiv.org/abs/1810.04805",
     video: {
-      url: "https://www.youtube.com/watch?v=IIvgDRYdQko",
-      title: "Dissecting BERT paper",
-      channel: "Vizuara",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=u91645MFytY",
+      title: "Kaggle Coffee Chat: Jacob Devlin (Google Researcher, BERT author) | Kaggle",
+      channel: "Kaggle",
+      kind: "talk",
     },
   },
   lastVerified: '2026-11-28',

@@ -15,12 +15,6 @@ export default defineFoundation({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2501.14818',
-    video: {
-      url: "https://www.youtube.com/watch?v=wUwf2W7x9Kk",
-      title: "Eagle 2: Building Post-Training Data Strategies from Scratch for Frontier Vision-Language Models",
-      channel: "Arxiv Papers",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

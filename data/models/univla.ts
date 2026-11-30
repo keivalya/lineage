@@ -47,12 +47,6 @@ export default defineModel({
     code: 'https://github.com/OpenDriveLab/UniVLA',
     weights: 'https://huggingface.co/qwbu/univla-7b',
     license: reported('Apache-2.0', M('model card: license', 'license: apache-2.0')),
-    video: {
-      url: "https://www.youtube.com/watch?v=1gY5IM1dYwo",
-      title: "UniVLA: Learning to Act Anywhere with Task-centric Latent Actions",
-      channel: "Xiaol.x",
-      kind: "spotlight",
-    },
   },
   lastVerified: '2026-11-28',
 })

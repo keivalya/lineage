@@ -39,12 +39,6 @@ export default defineModel({
     code: 'https://github.com/vimalabs/VIMA',
     weights: 'https://huggingface.co/VIMA/VIMA',
     license: reported('MIT', M('model card: license', 'license: mit')),
-    video: {
-      url: "https://www.youtube.com/watch?v=wkohxouy5F8",
-      title: "VIMA: Multi-Modal LLM Prompts for Robotics (Stanford, NVIDIA)",
-      channel: "Discover AI",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

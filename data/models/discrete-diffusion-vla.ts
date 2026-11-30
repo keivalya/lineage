@@ -33,12 +33,6 @@ export default defineModel({
     license: reported('All rights reserved', C('LICENSE', 'All Rights Reserved'), {
       note: 'Custom LICENSE on the libero branch restricts use to invited collaborators and forbids redistribution.',
     }),
-    video: {
-      url: "https://www.youtube.com/watch?v=TX8TypchN2g",
-      title: "Discrete Diffusion VLA (Aug 2025)",
-      channel: "AI Paper Slop",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

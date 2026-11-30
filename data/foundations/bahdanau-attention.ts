@@ -12,9 +12,9 @@ export default defineFoundation({
   links: {
     paper: "https://arxiv.org/abs/1409.0473",
     video: {
-      url: "https://www.youtube.com/watch?v=6yIe4ekER14",
-      title: "Additive Attention (Bahdanau Attention) | The Attention Family, Lecture 3",
-      channel: "Vizuara",
+      url: "https://www.youtube.com/watch?v=ZOgdRwM8fcs",
+      title: "DS-GA 1011 (Fall 2021) Lecture 6 - attention and masked language modeling",
+      channel: "KyungHyun Cho",
       kind: "lecture",
     },
   },

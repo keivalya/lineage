@@ -12,12 +12,6 @@ export default defineFoundation({
   parents: [{ parent: 'ul2-32b', relation: 'component', sources: [src('chen2023palix', '§2')] }],
   links: {
     paper: 'https://arxiv.org/abs/2305.18565',
-    video: {
-      url: "https://www.youtube.com/watch?v=wP0T1nbW9-w",
-      title: "PaLI-X: Vision+Language by Google",
-      channel: "hu-po",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

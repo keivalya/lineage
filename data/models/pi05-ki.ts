@@ -21,12 +21,6 @@ export default defineModel({
   ],
   links: {
     paper: 'https://arxiv.org/abs/2505.23705',
-    video: {
-      url: "https://www.youtube.com/watch?v=NMLeQm9DD-M",
-      title: "How to Train Smarter Robots: Knowledge Insulation in VLA Models",
-      channel: "Foundation Models For Robotics",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

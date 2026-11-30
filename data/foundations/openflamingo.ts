@@ -11,12 +11,6 @@ export default defineFoundation({
   parents: [{ parent: 'clip-vit', relation: 'component', sources: [src('awadalla2023openflamingo', '§2')] }],
   links: {
     paper: 'https://arxiv.org/abs/2308.01390',
-    video: {
-      url: "https://www.youtube.com/watch?v=4O6KjvafJx4",
-      title: "OpenFlamingo: An Open-Source Framework for Training Large Autoregressive Vision-Language Models",
-      channel: "Arxiv Papers",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

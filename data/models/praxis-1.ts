@@ -44,6 +44,12 @@ export default defineModel({
     code: 'https://github.com/runwayml/praxis-1-oss',
     weights: 'https://huggingface.co/runwayml/praxis-1-base',
     license: reported('Apache-2.0', N('body', 'is now available to everyone with open weights under the Apache 2.0 license')),
+    video: {
+      url: "https://www.youtube.com/watch?v=sXiLq_3TaAI",
+      title: "Introducing Praxis-1 | Runway",
+      channel: "Runway",
+      kind: "spotlight",
+    },
   },
   lastVerified: '2026-11-28',
 })

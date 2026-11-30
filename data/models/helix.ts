@@ -32,12 +32,6 @@ export default defineModel({
   },
   links: {
     project: 'https://www.figure.ai/news/helix',
-    video: {
-      url: "https://www.youtube.com/watch?v=3glHOM6qvfw",
-      title: "How Figure's Robot Brain Helix Works",
-      channel: "Chris Wabs",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

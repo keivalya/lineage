@@ -15,10 +15,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2304.07193',
     video: {
-      url: "https://www.youtube.com/watch?v=csEgtSh7jV4",
-      title: "DINOv2 from Meta AI - Finally a Foundational Model in Computer Vision?",
-      channel: "AI Papers Academy",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=mfXNi092n6o",
+      title: "Cohere Labs ML Summer School 2025 - Timothée Darcet - Scaling Self Supervised Learning for Vision",
+      channel: "Cohere",
+      kind: "lecture",
     },
   },
   lastVerified: '2026-11-28',

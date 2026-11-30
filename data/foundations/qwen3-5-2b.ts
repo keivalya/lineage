@@ -16,12 +16,6 @@ export default defineFoundation({
   ],
   links: {
     weights: 'https://huggingface.co/Qwen/Qwen3.5-2B',
-    video: {
-      url: "https://www.youtube.com/watch?v=hgGUAe4lPWo",
-      title: "How an LLM Actually Works: Qwen3.5 Explained Layer by Layer",
-      channel: "Unplugged Silicon",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

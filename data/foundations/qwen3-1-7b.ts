@@ -13,10 +13,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2505.09388',
     video: {
-      url: "https://www.youtube.com/watch?v=FUxay95hF18",
-      title: "Qwen3 - Paper Walkthrough",
-      channel: "DataMListic",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=y7qGprw0Ybs",
+      title: "QWEN: The Future of Multi-Modal AI",
+      channel: "Alibaba Group",
+      kind: "talk",
     },
   },
   lastVerified: '2026-11-28',

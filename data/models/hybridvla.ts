@@ -32,6 +32,12 @@ export default defineModel({
     code: 'https://github.com/PKU-HMI-Lab/Hybrid-VLA',
     weights: 'https://pan.baidu.com/s/134S9y8UwoNlyw3yUKozbRw?pwd=1spu',
     license: reported('MIT', C('LICENSE', 'MIT License')),
+    video: {
+      url: "https://www.youtube.com/watch?v=es-rDwG28bI",
+      title: "Talk | 北京大学刘家铭：机器人VLA新范式 - 融合自回归与扩散动作生成的统一大模型HybridVLA",
+      channel: "TechBeat人工智能社区",
+      kind: "talk",
+    },
   },
   lastVerified: '2026-11-28',
 })

@@ -12,10 +12,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2303.03378',
     video: {
-      url: "https://www.youtube.com/watch?v=fiLFF4RyyKQ",
-      title: "Google PaLM-E: An Embodied Multimodal Language Model",
-      channel: "Data Science Gems",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=d6U2L2Xr2Zw",
+      title: "EI Seminar - Danny Driess - Have Large Models Changed Robotics?",
+      channel: "MIT Embodied Intelligence",
+      kind: "lecture",
     },
   },
   lastVerified: '2026-11-28',

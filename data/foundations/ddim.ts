@@ -12,12 +12,6 @@ export default defineFoundation({
   parents: [{ parent: "ddpm", relation: "built-on", sources: [src("song2020ddim", "Section 3: Variational Inference for non-Markovian Forward Processes")] }],
   links: {
     paper: "https://arxiv.org/abs/2010.02502",
-    video: {
-      url: "https://www.youtube.com/watch?v=JRqJ20wb-1M",
-      title: "Diffusion Models Lecture 10: Denoising Diffusion Implicit Models",
-      channel: "Dhiraj Madan",
-      kind: "lecture",
-    },
   },
   lastVerified: "2026-11-28",
 })

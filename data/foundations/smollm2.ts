@@ -11,10 +11,10 @@ export default defineFoundation({
   links: {
     paper: 'https://arxiv.org/abs/2502.02737',
     video: {
-      url: "https://www.youtube.com/watch?v=Xahucu4HrfA",
-      title: "SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model",
-      channel: "Keyur",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=AjmdDy7Rzx0",
+      title: "Best of 2024: Synthetic Data / Smol Models, Loubna Ben Allal, HuggingFace [LS Live! @ NeurIPS 2024]",
+      channel: "Latent Space",
+      kind: "talk",
     },
   },
   lastVerified: '2026-11-28',

@@ -50,12 +50,6 @@ export default defineModel({
   links: {
     paper: 'https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf',
     project: 'https://research.nvidia.com/labs/gear/gr00t-2',
-    video: {
-      url: "https://www.youtube.com/watch?v=AftuizPLksQ",
-      title: "A robot model that imagines the future: NVIDIA GR00T 2 explained",
-      channel: "paper2video",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

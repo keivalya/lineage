@@ -15,10 +15,10 @@ export default defineFoundation({
   links: {
     paper: "https://arxiv.org/abs/2311.15127",
     video: {
-      url: "https://www.youtube.com/watch?v=TVcE1Ic05lw",
-      title: "Stable Video Diffusion (SVD) by Stability AI Explained",
-      channel: "What's AI by Louis-François Bouchard",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=0tsIbarSPLk",
+      title: "Text to Video: The Next Leap in AI Generation",
+      channel: "a16z",
+      kind: "talk",
     },
   },
   lastVerified: '2026-11-28',

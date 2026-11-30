@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
-import { VIDEO_LINK_LABEL } from '@/lib/labels'
 import type { TreeEdge, TreeGraph, TreeNode } from '@/lib/tree/graph'
 import { computeDegrees, placeLabels, type ProjectedPoint } from '@/lib/tree/labels'
 import type { LineageScene, Projected } from '@/lib/tree/scene'
@@ -11,6 +10,7 @@ import { layoutStrands } from '@/lib/tree/strands'
 import { LineageTree2D } from './LineageTree2D'
 import styles from './lineage-tree.module.css'
 import { formatMonthYear, Relationships } from './Relationships'
+import { YouTubeCardLink } from './YouTubeCardLink'
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
 const KIND_LABEL: Record<TreeNode['kind'], string> = {
@@ -430,22 +430,12 @@ export function LineageTree({ graph }: { graph: TreeGraph }) {
           <div className={styles.cardLinks}>
             {selectedNode.href && <Link href={selectedNode.href}>Open model</Link>}
             {selectedNode.reel && <Link href={selectedNode.reel}>Watch the reel</Link>}
-            {selectedNode.video && (
-              <a
-                href={selectedNode.video.url}
-                target="_blank"
-                rel="noreferrer"
-                title={`${selectedNode.video.title} (${selectedNode.video.channel})`}
-                aria-label={`${VIDEO_LINK_LABEL[selectedNode.video.kind]}: ${selectedNode.video.title} by ${selectedNode.video.channel}`}
-              >
-                {VIDEO_LINK_LABEL[selectedNode.video.kind]}
-              </a>
-            )}
             {selectedNode.source && (
               <a href={selectedNode.source} target="_blank" rel="noreferrer">
                 Primary source
               </a>
             )}
+            {selectedNode.video && <YouTubeCardLink video={selectedNode.video} />}
           </div>
         </aside>
       )}

@@ -12,10 +12,10 @@ export default defineFoundation({
   links: {
     paper: "https://doi.org/10.1038/323533a0",
     video: {
-      url: "https://www.youtube.com/watch?v=rldD7JP4Lvc",
-      title: "Learning representations by back-propagating errors — David E. Rumelhart et al.",
-      channel: "Neural Casts",
-      kind: "explainer",
+      url: "https://www.youtube.com/watch?v=LOc_y67AzCA",
+      title: "Lecture 3.4 — The backpropagation algorithm [Neural Networks for Machine Learning]",
+      channel: "Colin McDonnell",
+      kind: "lecture",
     },
   },
   lastVerified: '2026-11-28',

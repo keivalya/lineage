@@ -42,12 +42,6 @@ export default defineModel({
       confidence: 'medium',
       note: 'Mixed licensing: code adapted from Diffusers, LTX-Video, Cosmos and openpi stays Apache-2.0, and the GE-Base weights follow the ltx-video-2b-v0.9 license.',
     }),
-    video: {
-      url: "https://www.youtube.com/watch?v=EiCwyq6H808",
-      title: "Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation (Aug 2025)",
-      channel: "AI Paper Slop",
-      kind: "explainer",
-    },
   },
   lastVerified: '2026-11-28',
 })

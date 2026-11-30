@@ -2,16 +2,16 @@ import { expect, test } from '@playwright/test'
 
 const reel = 'section[aria-label$="-second reel"]'
 
-test('the reels icon opens the feed; votes stay in the browser and links reopen a reel', async ({ page }) => {
+test('the reels icon opens the feed; votes stay in the browser', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.getByRole('link', { name: 'Reels', exact: true }).click()
-  await expect(page).toHaveURL(/\/reels\/\?r=/)
+  await expect(page).toHaveURL(/\/reels\/$/)
   await expect(page.getByRole('link', { name: 'Reels', exact: true })).toHaveAttribute('aria-current', 'page')
 
   const first = page.locator(reel).first()
   await expect(first).toBeVisible()
-  const id = new URL(page.url()).searchParams.get('r')
+  const id = await first.getAttribute('data-reel')
   expect(id).toBeTruthy()
 
   const like = first.getByRole('button', { name: /^Like the / })
@@ -24,22 +24,23 @@ test('the reels icon opens the feed; votes stay in the browser and links reopen 
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('lineage.reels.votes') ?? '{}'))
   expect(stored).toEqual({ [id as string]: 'down' })
 
-  // A copied link opens on its reel, and the vote is still there after a reload.
-  await page.reload()
-  await expect(page.locator(reel).first().getByRole('button', { name: /^Dislike the / })).toHaveAttribute('aria-pressed', 'true')
-  expect(new URL(page.url()).searchParams.get('r')).toBe(id)
+  // A link to one reel opens on it, even a disliked one, and then the address drops it so a reload shuffles.
+  await page.goto(`/reels/?r=${id}`)
+  const linked = page.locator(reel).first()
+  await expect(linked).toHaveAttribute('data-reel', id as string)
+  await expect(linked.getByRole('button', { name: /^Dislike the / })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page).toHaveURL(/\/reels\/$/)
 })
 
-test('arrow keys move between reels and Space plays the one on screen', async ({ page }) => {
+test('arrow keys move between reels without pinning one in the address, and Space plays', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/reels/')
   const slides = page.locator(reel)
   await expect(slides.first()).toBeVisible()
   test.skip((await slides.count()) < 2, 'needs two reels')
-  const start = new URL(page.url()).searchParams.get('r')
   await page.keyboard.press('ArrowDown')
   await expect(slides.nth(1)).toBeInViewport({ ratio: 0.9 })
-  await expect.poll(() => new URL(page.url()).searchParams.get('r')).not.toBe(start)
+  await expect(page).toHaveURL(/\/reels\/$/)
 
   // Reduced motion: nothing autoplays until asked.
   const name = (await slides.nth(1).getAttribute('aria-label'))?.split(',')[0]

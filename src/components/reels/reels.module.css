@@ -1,0 +1,254 @@
+/*
+ * Reels feed. Desktop: each reel is a 9:16 card centred on the ground, its actions in a column
+ * to the right. Phones: the reel spans the width under the top bar and the actions sit inside its
+ * empty bottom band, below the burned-in captions (which end at about 78% of the frame).
+ */
+
+.feed {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  background: var(--ground);
+  scrollbar-width: none;
+}
+.feed::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  position: relative;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(calc(100dvh - 32px), calc((100vw - 240px) * 16 / 9));
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-panel);
+  background: #000;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hit {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.hit:focus-visible {
+  outline-offset: -4px;
+}
+
+.paused {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.sound {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(14 18 24 / 0.6);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.info {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.name {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 650;
+  font-stretch: 110%;
+  text-decoration: none;
+}
+.name:hover {
+  text-decoration-line: underline;
+}
+
+.sentence {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+.sentence[data-open] {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  padding: 6px 8px;
+  margin: -6px -8px;
+  border-radius: var(--radius-popover);
+  background: rgb(14 18 24 / 0.88);
+  color: var(--ink);
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgb(227 231 237 / 0.14);
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.rail {
+  position: absolute;
+  left: calc(100% + 16px);
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--ink);
+  cursor: pointer;
+}
+.action:hover {
+  border-color: var(--muted);
+}
+.action[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+.action:active {
+  transform: scale(0.94);
+}
+.action:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+.nav {
+  position: fixed;
+  top: 50%;
+  right: var(--gutter);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  transform: translateY(-50%);
+}
+
+.empty {
+  padding: var(--s-9) var(--gutter);
+  color: var(--muted);
+}
+
+/* Phones: full width under the 56 px top bar; actions in the reel's own bottom band. */
+@media (max-width: 600px) {
+  .slide {
+    display: block;
+  }
+  .frame {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    height: min(calc(100dvh - 56px), calc(100vw * 16 / 9));
+    border-radius: 0;
+    transform: translateX(-50%);
+  }
+  .screen {
+    box-shadow: none;
+  }
+  .rail {
+    left: auto;
+    right: 8px;
+    bottom: 14px;
+    gap: 6px;
+  }
+  .action {
+    width: 44px;
+    height: 44px;
+    border-color: transparent;
+    background: rgb(14 18 24 / 0.6);
+  }
+  .action[aria-pressed='true'] {
+    border-color: var(--ink);
+  }
+  .info {
+    left: 12px;
+    right: 64px;
+    bottom: 14px;
+  }
+  .sound {
+    top: 8px;
+    right: 8px;
+  }
+  .nav {
+    display: none;
+  }
+}

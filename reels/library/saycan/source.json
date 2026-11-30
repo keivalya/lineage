@@ -1,0 +1,31 @@
+{
+  "source_id": "ichter2022saycan",
+  "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+  "short_title": "SayCan",
+  "authors": ["Michael Ahn", "Anthony Brohan", "Noah Brown", "Yevgen Chebotar", "Omar Cortes", "Byron David", "Chelsea Finn", "Chuyuan Fu", "Keerthana Gopalakrishnan", "Karol Hausman", "Alex Herzog", "Daniel Ho", "Jasmine Hsu", "Julian Ibarz", "Brian Ichter", "Alex Irpan", "Eric Jang", "Rosario Jauregui Ruano", "Kyle Jeffrey", "Sally Jesmonth", "Nikhil J Joshi", "Ryan Julian", "Dmitry Kalashnikov", "Yuheng Kuang", "Kuang-Huei Lee", "Sergey Levine", "Yao Lu", "Linda Luu", "Carolina Parada", "Peter Pastor", "Jornell Quiambao", "Kanishka Rao", "Jarek Rettinghouse", "Diego Reyes", "Pierre Sermanet", "Nicolas Sievers", "Clayton Tan", "Alexander Toshev", "Vincent Vanhoucke", "Fei Xia", "Ted Xiao", "Peng Xu", "Sichun Xu", "Mengyuan Yan", "Andy Zeng"],
+  "attribution": "Ahn et al., 2022",
+  "venue": "arXiv",
+  "year": 2022,
+  "arxiv": "2204.01691",
+  "version_used": "arXiv v2 (2022-08-16)",
+  "versions_checked": [
+    {
+      "version": "arXiv v2",
+      "url": "https://arxiv.org/pdf/2204.01691v2",
+      "accessed": "2026-11-30",
+      "note": "Every locator in evidence.json refers to this version's PDF pages, sections, figures and tables. Adds PaLM 540B (PaLM-SayCan), the language-model size ablation, drawers, chain of thought, multilingual queries and the open-source tabletop (App. A). Authors listed in alphabetical order (footnote 1); author list above as printed on v2."
+    },
+    {
+      "version": "arXiv v1",
+      "url": "https://arxiv.org/pdf/2204.01691v1",
+      "accessed": "2026-11-30",
+      "note": "First version (2022-04-04), built on FLAN: 70% planning, 61% execution; its ablation table gives No VF 38% and Generative 43% overall. Not used for locators. Its Embodiment row (SayCan 64%, No VF 18%) matches v2's Table 2."
+    }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2204.01691",
+    "project": "https://say-can.github.io",
+    "code": "https://github.com/google-research/google-research/tree/master/saycan"
+  },
+  "related_sources": []
+}

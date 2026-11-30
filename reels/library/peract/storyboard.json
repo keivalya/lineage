@@ -1,0 +1,376 @@
+{
+  "reel_id": "peract",
+  "lineage_id": "peract",
+  "paper_id": "shridhar2022peract",
+  "paper_version": "arXiv v2",
+  "title": "The next best voxel",
+  "duration_seconds": 28.8,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that a robot's next move can be posed as finding one cell in a 3D grid of the scene it sees, and that what makes the right cell findable is not looking closer but looking at everything at once: three identical drawer handles become distinguishable only to a model that reads the whole scene and the instruction together.",
+  "instead_of": "Instead of mapping camera images straight to arm motion, or detecting voxel actions with a convolutional network that sees only part of the scene at a time, the researchers feed the whole voxelized scene, cut into patches, together with the instruction's words through a Perceiver Transformer and score every voxel as a candidate next keyframe position, which lets one agent pick the middle drawer of three identical ones, in simulated RLBench tasks with 100 demonstrations, where every local-view baseline stayed at chance.",
+  "central_thesis": "PerAct turns acting into detecting: the next keyframe position is one voxel in a 3D grid of the scene, scored by a Transformer that reads all of the scene's voxel patches and the instruction's words at once, which is what tells the middle drawer from two identical ones.",
+  "learning_objective": "A viewer can explain what 'detecting the next best voxel' means, and why reading the whole scene at once, rather than a local window, lets the agent pick the right one of three identical handles.",
+  "narrative_archetype": "mechanism-discovery",
+  "hook_candidates": [
+    {
+      "text": "Open the middle drawer. Three identical handles. Which one?",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. The task's real variants (top, middle, bottom) and the paper's own observation that the handles are visually identical (§4.3). The picture is the question, muted or not, and Fig. 4 answers it."
+    },
+    {
+      "text": "Of a million points in this space, one is where the hand should go next.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "True of the translation (one voxel of 100³), but abstract on a muted first frame and it hides the drawer puzzle the evidence resolves."
+    },
+    {
+      "text": "This robot doesn't compute a motion. It picks a point.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "A motion planner still computes the motion (c14, c19); the claim needs that caveat."
+    },
+    {
+      "text": "Transformers are data-hungry. This one learned real tasks from 53 demos.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 4,
+        "specificity": 4,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": false,
+      "note": "The paper's own framing, but 'learned' oversells 20-90% success over 10 trials with no baseline (Table 2), and the reel's evidence is simulated."
+    },
+    {
+      "text": "Look closer and the robot gets it wrong. Look at everything and it gets it right.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 2,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "The right paradox, too vague to picture; 'gets it wrong' turns chance (about 33%) into failure."
+    },
+    {
+      "text": "What if a robot's next move were something it could see?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 2,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Kept as the idea behind the closing line, not the opening."
+    }
+  ],
+  "selected_hook": "Open the middle drawer. Three identical handles. Which one?",
+  "narration": "Open the middle drawer. Three identical handles. Which one? Up close, they're indistinguishable. A local view can only guess. PerAct reads the entire scene at once, every voxel and every word. Each voxel receives a score. The brightest becomes the next move. Then, it looks again. In simulation, local-view agents stayed at chance. PerAct passed 70%. The next move was a location all along. Seen whole, it lights up.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.6,
+      "narration": "Open the middle drawer. Three identical handles. Which one?",
+      "caption_cues": [
+        "Open the middle drawer.",
+        "Three identical handles. Which one?"
+      ],
+      "honesty": "illustration",
+      "visual_description": "A cubic lattice of light floats in the dark: the 20 x 20 x 20 grid of patch centres, faint hairline edges of a one-metre cube. Inside it, a three-drawer cabinet built of small shaded coral voxels, three identical handles. A single blue voxel burns at the middle handle with fine crosshair hairlines running to the cube's faces, and a parallel gripper drawn in fine ink lines waits in front. The instruction sits under the header in quotes. On 'Three identical handles' the one light divides into three equal lights, one at each handle.",
+      "visual_elements": [
+        "patch lattice (20³ points)",
+        "cube frame",
+        "voxel cabinet with three drawers",
+        "three identical handles",
+        "detected voxel with crosshair",
+        "gripper outline",
+        "instruction label"
+      ],
+      "animation_sequence": [
+        "frame 0 is the closing frame: the lattice, the cabinet and one lit voxel at the middle handle",
+        "slow orbit",
+        "the light divides into three equal candidate lights, one per handle"
+      ],
+      "on_screen_text": [
+        "“open the middle drawer”"
+      ],
+      "claim_ids": [
+        "c16",
+        "c8",
+        "c2"
+      ],
+      "viewer_question": "Three handles look exactly alike. How would a robot know which is the middle?",
+      "viewer_understanding": "The task is one of three variants; the scene alone gives three identical candidates."
+    },
+    {
+      "id": "problem",
+      "start": 3.6,
+      "end": 7.7,
+      "narration": "Up close, they're indistinguishable. A local view can only guess.",
+      "caption_cues": [
+        "Up close, they're indistinguishable.",
+        "A local view can only guess."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The camera pushes in. A small wireframe window, a local receptive field, closes around each handle in turn; what is inside each window lifts forward and the three crops line up side by side, voxel for voxel identical. The three candidate lights hold at equal strength: a one-in-three guess.",
+      "visual_elements": [
+        "local windows (wire cubes)",
+        "three lifted crops",
+        "three equal candidate lights"
+      ],
+      "animation_sequence": [
+        "camera pushes toward the cabinet",
+        "a local window closes around each handle",
+        "the crops lift out and align; they match",
+        "candidate lights stay equal"
+      ],
+      "on_screen_text": [
+        "Local window, as in earlier voxel agents"
+      ],
+      "claim_ids": [
+        "c8",
+        "c7",
+        "c6"
+      ],
+      "viewer_question": "If every crop looks the same, how could any detector choose?",
+      "viewer_understanding": "A detector that looks at a local window sees the same handle three times; only the rest of the scene says which is the middle."
+    },
+    {
+      "id": "core",
+      "start": 7.7,
+      "end": 18.6,
+      "narration": "PerAct reads the entire scene at once, every voxel and every word. Each voxel receives a score. The brightest becomes the next move. Then, it looks again.",
+      "caption_cues": [
+        "PerAct reads the entire scene at once,",
+        "every voxel and every word.",
+        "Each voxel receives a score.",
+        "The brightest becomes the next move.",
+        "Then, it looks again."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The crops return and the camera rises and pulls back until the whole cube sits low in the frame. Every patch of the lattice brightens. Above it a loose ring of lavender latents appears; a filigree of fine lines runs from every patch, and from the four words of the instruction, up into the latents, the latents turn, and the lines fall back into every patch. Then the score: a cloud of translucent blue voxels condenses over the cabinet, faint everywhere, stronger at all three handles, strongest at the middle one, where one voxel ignites with crosshairs to the cube's faces. The gripper glides along a planner path to it and closes. The cloud re-forms and lights a voxel in empty space in front of the cabinet; the gripper pulls the middle drawer out to it.",
+      "visual_elements": [
+        "camera rise",
+        "patch lattice",
+        "instruction tokens",
+        "latent ring",
+        "attention filigree in and out",
+        "score cloud (blue voxels)",
+        "detected voxel with crosshair",
+        "planner path",
+        "gripper",
+        "second detection in empty space",
+        "opening drawer"
+      ],
+      "animation_sequence": [
+        "crops return; camera rises and pulls back",
+        "lattice patches brighten; words appear beside the latents",
+        "filigree into the latents, latents turn, filigree back to every patch",
+        "score cloud condenses; three handle peaks, the middle strongest",
+        "the brightest voxel ignites; gripper follows a planner path to it and closes",
+        "score cloud re-forms; a voxel lights in empty space; drawer slides out with the gripper"
+      ],
+      "on_screen_text": [
+        "8,000 voxel patches + 77 word tokens",
+        "Through 2,048 latents, all at once",
+        "A score for every voxel",
+        "Next best voxel",
+        "Next keyframe"
+      ],
+      "claim_ids": [
+        "c4",
+        "c5",
+        "c6",
+        "c2",
+        "c20",
+        "c12",
+        "c3",
+        "c1",
+        "c13",
+        "c14",
+        "c15",
+        "c21"
+      ],
+      "viewer_question": "How does looking at everything pick out one voxel?",
+      "viewer_understanding": "The words and every part of the scene meet in one small set of latents, so each voxel's score can depend on the whole cabinet and the instruction; the action is simply the best-scoring voxel, reached by a planner, and the loop repeats at the next keyframe."
+    },
+    {
+      "id": "evidence",
+      "start": 18.6,
+      "end": 24.0,
+      "narration": "In simulation, local-view agents stayed at chance. PerAct passed 70%.",
+      "caption_cues": [
+        "In simulation, local-view agents stayed at chance.",
+        "PerAct passed 70%."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing leaves completely. Fine editorial bars on a 0 to 100% scale with a dashed chance line at one in three: seven slim slate bars, the seven C2FARM-BC variants, stop at the chance line together under one label, 'about 33%, chance'; then one blue bar for PerAct grows past 70% and its end stays open, a dotted run beyond the 70% tick, because the paper gives a threshold, not a value. Task, simulator and demonstration count above.",
+      "visual_elements": [
+        "0-100% scale",
+        "chance line at 33%",
+        "seven C2FARM-BC variant bars (one value)",
+        "PerAct bar, open-ended past 70%",
+        "protocol line"
+      ],
+      "animation_sequence": [
+        "drawing fades out",
+        "scale and chance line draw in",
+        "seven baseline bars grow to the chance line together",
+        "PerAct bar grows past 70% with an open end"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "Simulated open drawer (RLBench), 100 demos",
+        "Success rate; chance is 1 of 3 drawers",
+        "C2FARM-BC, 7 local-view variants",
+        "About 33%, chance",
+        "PerAct, whole-scene view",
+        "Over 70%",
+        "Reported result, Fig. 4"
+      ],
+      "claim_ids": [
+        "c9",
+        "c10",
+        "c11",
+        "c17"
+      ],
+      "viewer_question": "Does reading the whole scene actually make the difference?",
+      "viewer_understanding": "On this simulated task, with the same 100 demonstrations, every local-view voxel agent stayed at chance while PerAct cleared 70%; it is one task, in simulation, with the result stated as thresholds."
+    },
+    {
+      "id": "implication",
+      "start": 24.0,
+      "end": 28.8,
+      "narration": "The next move was a location all along. Seen whole, it lights up.",
+      "caption_cues": [
+        "The next move was a location all along.",
+        "Seen whole, it lights up."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The cube returns; the drawer slides home and the gripper backs to its waiting pose while the camera settles to the opening angle. On 'Seen whole', a wave of light runs through every patch of the lattice and converges on the middle handle, leaving one lit voxel and the instruction: the opening frame, now read as an action found by seeing everything.",
+      "visual_elements": [
+        "drawer closing",
+        "gripper returning",
+        "camera to the opening pose",
+        "lattice wave",
+        "single detected voxel",
+        "instruction label"
+      ],
+      "animation_sequence": [
+        "stage returns; drawer closes; gripper returns",
+        "camera settles to the opening pose",
+        "light sweeps through the lattice and converges on the middle handle",
+        "the frame matches frame 0 (loop)"
+      ],
+      "on_screen_text": [
+        "“open the middle drawer”"
+      ],
+      "claim_ids": [
+        "c1",
+        "c22",
+        "c6"
+      ],
+      "viewer_question": "So what was the light in the first frame?",
+      "viewer_understanding": "It was the action: the voxel where the hand goes next, found because the whole scene and the words were read together."
+    }
+  ],
+  "key_result": {
+    "value": 0.7,
+    "unit": "success rate (lower bound)",
+    "metric": "Task success on open drawer; the text states PerAct is the only agent above 70%",
+    "baseline": "Seven C2FARM-BC variants (local receptive field), all at chance, about 33%",
+    "evaluation_context": "Simulated RLBench open drawer (top, middle or bottom drawer, identical handles), agents trained with 100 demonstrations, author-reported thresholds from §4.3 and Fig. 4.",
+    "claim_id": "c9"
+  },
+  "material_limitation": "The key comparison is one simulated task (open drawer, 100 demonstrations) and is stated as thresholds (above 70% versus about 33%), not exact values (c9, c10). The voxel-and-keyframe formulation follows earlier work (C2FARM); PerAct's addition is a Transformer that reads the whole scene with the instruction (c7). Across 18 simulated tasks PerAct is not uniformly ahead, and the paper's headline multipliers cannot be reproduced from its Table 1 (evidence notes). On a real Franka, one agent trained from 53 demonstrations across 7 tasks reached 20% to 90% per task in small evaluations of 10 trials, with no baseline (c18). Actions are discrete keyframes executed by a sampling-based motion planner, which does not suit dynamic or dexterous control (c19).",
+  "simplifications": [
+    "The cabinet, gripper and lattice are drawn to explain the task; they are not the RLBench scene or data from the paper. The occupied voxels are drawn at half the grid's resolution (50 per side for 100), and the patch lattice is the real 20³ count of 5³ patches.",
+    "The score cloud is drawn, not a network output: a falloff around each handle, strongest at the middle one, standing in for the translation Q-function (c12). The three equal lights in the problem beat illustrate the paper's explanation of chance (c8, c10), not a C2FARM-BC prediction.",
+    "The local window is drawn as one fixed wire cube; C2FARM-BC's real coarse-to-fine scheme sees the whole scene coarsely and a zoomed-in region finely, and its receptive field is also limited by convolutions (c6, c7).",
+    "The latent ring shows 256 points for 2048 latents, and the filigree samples a fraction of the 8000 patches; attention weights are not drawn as data.",
+    "Only translation is drawn. Rotation (5-degree bins per axis), gripper open and collision avoidance are predicted alongside it (c3) and are left out of the picture.",
+    "Open drawer averages 3.0 keyframes (c15); the reel shows two detections, at the handle and in empty space in front of it, and which poses the real keyframes are is not given.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart) and the music and sound design are generated in code."
+  ],
+  "final_takeaway": "PerAct poses a robot's next move as one voxel of the scene, a location, and finds it by reading the whole scene and the instruction at once.",
+  "source_urls": [
+    "https://arxiv.org/abs/2209.05451",
+    "https://arxiv.org/pdf/2209.05451v2",
+    "https://arxiv.org/pdf/2209.05451v1"
+  ],
+  "tags": [
+    "imitation-learning",
+    "manipulation",
+    "transformer",
+    "voxels",
+    "3d-perception",
+    "language-conditioned",
+    "simulation"
+  ],
+  "music": {
+    "transpose": 1,
+    "bpm": 88,
+    "seed": 2209,
+    "mood": "A minor-seventh question voiced three ways for the three handles; a darker ii under the local guess; the core climbs IV to V to I as the whole scene is read and one voxel locks on; the result rests on a suspended ii; the close falls back to the opening minor seventh so the loop asks again.",
+    "chords": {
+      "hook": [
+        "F#m7"
+      ],
+      "problem": [
+        "Bm9"
+      ],
+      "core": [
+        "Gmaj9",
+        "A6sus",
+        "Dmaj9"
+      ],
+      "evidence": [
+        "Em9"
+      ],
+      "implication": [
+        "Gmaj9",
+        "F#m7"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Simulated open drawer (RLBench), 100 demos",
+    "sub": "Success rate; chance is 1 of 3 drawers",
+    "rows": [
+      {
+        "label": "C2FARM-BC, 7 local-view variants",
+        "value": 0.33,
+        "display": "About 33%, chance",
+        "highlight": false
+      },
+      {
+        "label": "PerAct, whole-scene view",
+        "value": 0.7,
+        "display": "Over 70%",
+        "highlight": true
+      }
+    ]
+  }
+}

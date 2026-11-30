@@ -1,0 +1,265 @@
+{
+  "reel_id": "openvla",
+  "lineage_id": "openvla",
+  "title": "A little of every layer",
+  "archetype": "counterintuitive-result",
+  "paper": {
+    "source_id": "kim2024openvla",
+    "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+    "authors": [
+      "Moo Jin Kim",
+      "Karl Pertsch",
+      "Siddharth Karamcheti",
+      "Ted Xiao",
+      "Ashwin Balakrishna",
+      "Suraj Nair",
+      "Rafael Rafailov",
+      "Ethan Foster",
+      "Grace Lam",
+      "Pannag Sanketi",
+      "Quan Vuong",
+      "Thomas Kollar",
+      "Benjamin Burchfiel",
+      "Russ Tedrake",
+      "Dorsa Sadigh",
+      "Sergey Levine",
+      "Percy Liang",
+      "Chelsea Finn"
+    ],
+    "venue": "arXiv",
+    "year": 2024,
+    "version": "arXiv v3",
+    "links": [
+      "https://arxiv.org/abs/2406.09246",
+      "https://openvla.github.io",
+      "https://github.com/openvla/openvla"
+    ]
+  },
+  "central_thesis": "A new robot does not need all seven billion of OpenVLA's weights retrained, but every layer, vision included, has to adapt a little: thin low-rank updates in every layer matched full fine-tuning, while training everything except the vision encoder did not.",
+  "one_sentence": "Adapting OpenVLA to a new robot took a little change in every layer, vision included, not a large change to part of it.",
+  "key_finding": {
+    "text": "On real Franka-Tabletop tasks, LoRA fine-tuning (rank 32) reached 68.2% success, matching full fine-tuning at 69.7%; sandwich fine-tuning reached 62.1%, frozen vision 47.0% and last layer only 30.3%.",
+    "evaluation_context": "Real Franka Emika Panda arm (Franka-Tabletop, 5 Hz). LoRA rank 32 trains 97.6M parameters, 1.4% of the model. OpenVLA variant with a SigLIP-only vision encoder and Octo's pretraining mixture; standard errors about 7 points; author-reported (Table 1, per-task details Table 8).",
+    "claim_id": "c8"
+  },
+  "material_limitation": "Table 1 tests an OpenVLA variant with a SigLIP-only vision encoder on two real Franka tasks, 33 rollouts per strategy, with standard errors of about 7 points (c11). LoRA cuts compute, not hardware: one new task still took 10-15 hours on a single A100 (c15). OpenVLA typically stays under 90% success on the tasks it was tested on (c16).",
+  "duration_seconds": 29.35,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "counterintuitive-result",
+    "fine-tuning",
+    "low-rank-adaptation",
+    "manipulation",
+    "open-source",
+    "parameter-efficiency",
+    "vision-language-action"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 19033949,
+      "sha256": "bd7aff91d1fac510e664c785a08db3fd4354b35c035bf676cd738d3b295673ca",
+      "site": null,
+      "release": "openvla--master-bd7aff91.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 2126113,
+      "sha256": "138440efffda872bc17cbce2513b57a678cb2bd89011552e1d7cbfd0bf6cc85a",
+      "site": "/reels/openvla/web-138440ef.mp4",
+      "release": "openvla--web-138440ef.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 102850,
+      "sha256": "c5e1e5b8c7cef585ea5ceb0113222e42d414c8f6f05b9582232064030b6ca57f",
+      "site": "/reels/openvla/poster-c5e1e5b8.jpg",
+      "release": "openvla--poster-c5e1e5b8.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 805,
+      "sha256": "7c75c1459db2dcd6b3525c38246b3e573abee62da7934ea4daeb2e9cdafee7fd",
+      "site": "/reels/openvla/captions-7c75c145.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 797,
+      "sha256": "1b51e81eb46916a52d752c51fe06db05afd24be48f91670bfeaa6757922f1dac",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "Seven billion weights. A new robot. How many must change? Retraining them all took eight GPUs, for hours. LoRA freezes them. Each layer learns two thin matrices; their product covers the whole layer. Every layer, even vision: 1.4% as many weights. Real Franka tasks: 68%, matching full fine-tuning. Vision frozen: 47%. Not more of the model. A little of all of it.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T08:37:47+00:00",
+    "storyboard_sha256": "6b968b574e827090a443fe8f6a77d79a472ecd942216dbe1bf2bff915a52824f",
+    "video_sha256": "bd7aff91d1fac510e664c785a08db3fd4354b35c035bf676cd738d3b295673ca"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 89,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.35s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.35s, plan 29.35s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.35s, video 29.35s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.0 dB vs music -29.9 dB before ducking (8.9 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 13 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.83% over 117 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.997; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 6 (re-rendered), 60 (re-rendered), 75 (re-rendered), 77 (re-rendered), 91 (re-rendered), 99 (re-rendered), 103 (re-rendered), 106 (re-rendered), 109 (re-rendered), 120 (re-rendered), 124 (re-rendered), 159 (re-rendered), 196 (re-rendered), 199 (re-rendered), 207-208 (re-rendered), 216 (re-rendered), 219 (re-rendered), 264 (re-rendered), 289 (re-rendered), 303 (re-rendered), 324 (re-rendered), 351 (re-rendered), 440 (re-rendered), 788 (re-rendered)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "16.10% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/openvla/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/openvla/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "13 cues, last ends 28.74s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "13 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/openvla/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/openvla/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.35s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "2.13 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "103 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/openvla/out/contact_sheet.png"
+      }
+    ]
+  }
+}

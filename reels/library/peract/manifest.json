@@ -1,0 +1,250 @@
+{
+  "reel_id": "peract",
+  "lineage_id": "peract",
+  "title": "The next best voxel",
+  "archetype": "mechanism-discovery",
+  "paper": {
+    "source_id": "shridhar2022peract",
+    "title": "Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation",
+    "authors": [
+      "Mohit Shridhar",
+      "Lucas Manuelli",
+      "Dieter Fox"
+    ],
+    "venue": "CoRL",
+    "year": 2022,
+    "version": "arXiv v2",
+    "links": [
+      "https://arxiv.org/abs/2209.05451",
+      "https://peract.github.io"
+    ]
+  },
+  "central_thesis": "PerAct turns acting into detecting: the next keyframe position is one voxel in a 3D grid of the scene, scored by a Transformer that reads all of the scene's voxel patches and the instruction's words at once, which is what tells the middle drawer from two identical ones.",
+  "one_sentence": "PerAct poses a robot's next move as one voxel of the scene, a location, and finds it by reading the whole scene and the instruction at once.",
+  "key_finding": {
+    "text": "In the simulated open drawer task, with agents trained on 100 demonstrations, PerAct was the only agent above 70% success.",
+    "evaluation_context": "Simulated RLBench open drawer (top, middle or bottom drawer, identical handles), agents trained with 100 demonstrations, author-reported thresholds from §4.3 and Fig. 4.",
+    "claim_id": "c9"
+  },
+  "material_limitation": "The key comparison is one simulated task (open drawer, 100 demonstrations) and is stated as thresholds (above 70% versus about 33%), not exact values (c9, c10). The voxel-and-keyframe formulation follows earlier work (C2FARM); PerAct's addition is a Transformer that reads the whole scene with the instruction (c7). Across 18 simulated tasks PerAct is not uniformly ahead, and the paper's headline multipliers cannot be reproduced from its Table 1 (evidence notes). On a real Franka, one agent trained from 53 demonstrations across 7 tasks reached 20% to 90% per task in small evaluations of 10 trials, with no baseline (c18). Actions are discrete keyframes executed by a sampling-based motion planner, which does not suit dynamic or dexterous control (c19).",
+  "duration_seconds": 29.43,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "3d-perception",
+    "imitation-learning",
+    "language-conditioned",
+    "manipulation",
+    "mechanism-discovery",
+    "simulation",
+    "transformer",
+    "voxels"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 27285888,
+      "sha256": "a6ec7f795cedf03fe1575b8d439d2d98927b59ba6d69e8cc34b9c06ab8bf2ea4",
+      "site": null,
+      "release": "peract--master-a6ec7f79.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 2918345,
+      "sha256": "27819c6465f3395b826173cfdd118b86b350222177ecc198bb57c7e718f04a36",
+      "site": "/reels/peract/web-27819c64.mp4",
+      "release": "peract--web-27819c64.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 99298,
+      "sha256": "993f607cf64b5b55f8e05a116fdac019f99337c44f4e90c7b6cae045789ee928",
+      "site": "/reels/peract/poster-993f607c.jpg",
+      "release": "peract--poster-993f607c.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 857,
+      "sha256": "068717f64ed6faec647782a0410383a1762877276c179d2e163eb683bc26a326",
+      "site": "/reels/peract/captions-068717f6.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 849,
+      "sha256": "82605ddb7d6c76a73b06c7771e03ed0ce907c81bf3b0bf9d3053c6c6c48cdb7a",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "Open the middle drawer. Three identical handles. Which one? Up close, they're indistinguishable. A local view can only guess. PerAct reads the entire scene at once, every voxel and every word. Each voxel receives a score. The brightest becomes the next move. Then, it looks again. In simulation, local-view agents stayed at chance. PerAct passed 70%. The next move was a location all along. Seen whole, it lights up.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T08:37:03+00:00",
+    "storyboard_sha256": "89bc9a1e20640522d56e8fd1de5e416cba04cc1f5d0697c2c9a2a938768f2b71",
+    "video_sha256": "a6ec7f795cedf03fe1575b8d439d2d98927b59ba6d69e8cc34b9c06ab8bf2ea4"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 89,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.43s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.43s, plan 29.43s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.43s, video 29.43s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.3 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.2 dB vs music -31.2 dB before ducking (10.0 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 13 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.72% over 118 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.981; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 16 (re-rendered), 20 (re-rendered), 118 (re-rendered), 121 (re-rendered), 123 (re-rendered), 140 (re-rendered), 182 (re-rendered), 214 (re-rendered), 456 (re-rendered), 475 (re-rendered), 486 (re-rendered), 595 (re-rendered), 669-670 (re-rendered), 749 (re-rendered), 798 (re-rendered), 807 (re-rendered), 826 (re-rendered), 842 (re-rendered), 872 (re-rendered)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "10.76% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/peract/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/peract/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "13 cues, last ends 28.88s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "13 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/peract/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/peract/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.44s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "2.92 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "99 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/peract/out/contact_sheet.png"
+      }
+    ]
+  }
+}

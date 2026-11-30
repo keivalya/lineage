@@ -1,0 +1,376 @@
+{
+  "reel_id": "openvla",
+  "lineage_id": "openvla",
+  "paper_id": "kim2024openvla",
+  "paper_version": "arXiv v3",
+  "title": "A little of every layer",
+  "duration_seconds": 29.4,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that adapting a seven-billion-parameter robot model to a new arm worked as well when it trained 1.4% as many parameters, spread as thin low-rank updates through every layer, as when it retrained everything, while training 94% of it with the vision encoder frozen fell far short.",
+  "instead_of": "Instead of retraining all 7.2 billion weights for each new robot setup, the researchers freeze them and train a low-rank update in every linear layer, vision encoder included, which matched full fine-tuning on real Franka tasks (68.2% vs 69.7%, 33 rollouts per strategy) with 1.4% as many trained parameters, for an OpenVLA variant with a SigLIP-only vision encoder.",
+  "central_thesis": "A new robot does not need all seven billion of OpenVLA's weights retrained, but every layer, vision included, has to adapt a little: thin low-rank updates in every layer matched full fine-tuning, while training everything except the vision encoder did not.",
+  "learning_objective": "A viewer can explain what a low-rank update is (two thin matrices whose product covers a whole layer) and why, for OpenVLA, spreading one through every layer beat training most of the model with its vision frozen.",
+  "narrative_archetype": "counterintuitive-result",
+  "hook_candidates": [
+    {
+      "text": "Seven billion weights. A new robot. How many must change?",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. The tower of layers is the question; the viewer guesses 'all' or 'just the top', and both guesses break: the answer is a little of every layer."
+    },
+    {
+      "text": "Training 94% of a robot model did worse than training 1.4%.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "True (Table 1: frozen vision trains 94% for 47.0%, LoRA 1.4% for 68.2%), but it puts two reported numbers on an illustrated first frame and gives the evidence away."
+    },
+    {
+      "text": "An open 7B model beat a closed 55B one.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 4,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": false,
+      "note": "The headline 16.5 points pools two robots and two protocols; on the Google robot the two are comparable, and part of the WidowX gap comes from RT-2-X's uncleaned data (App. C)."
+    },
+    {
+      "text": "Freeze its eyes and it struggles. Change a sliver of everything and it learns.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Vivid but 'struggles' and 'learns' compress 47% and 68%, and 'eyes' anthropomorphises the vision encoder."
+    },
+    {
+      "text": "Teaching a robot model a new task used to take eight GPUs.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 4,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "'Used to' implies a field-wide norm; the eight GPUs are this paper's own full fine-tuning runs."
+    },
+    {
+      "text": "Which part of a robot brain do you retrain for a new arm?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "'Robot brain' is promotional shorthand for a network."
+    }
+  ],
+  "selected_hook": "Seven billion weights. A new robot. How many must change?",
+  "narration": "Seven billion weights. A new robot. How many must change? Retraining them all took eight GPUs, for hours. LoRA freezes them. Each layer learns two thin matrices; their product covers the whole layer. Every layer, even vision: 1.4% as many weights. Real Franka tasks: 68%, matching full fine-tuning. Vision frozen: 47%. Not more of the model. A little of all of it.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.4,
+      "narration": "Seven billion weights. A new robot. How many must change?",
+      "caption_cues": [
+        "Seven billion weights. A new robot.",
+        "How many must change?"
+      ],
+      "honesty": "illustration",
+      "visual_description": "First frame, also the last: an exploded axonometric tower of seven luminous weight planes, cool blue hairline grids stacked over black, two at the bottom tinted as the vision encoder. Every plane carries two thin ember grid ribbons along its two front edges and a faint smooth swell across its surface. Below the tower a fine-line arm stands at a table with a carrot and a bowl; threads of camera light rise into the bottom planes, and seven token cells sit above the top plane. The strips fade and the swells relax flat: the pretrained model. The arm brightens, a new robot; a scan of light climbs the tower, plane by plane, asking the question.",
+      "visual_elements": [
+        "tower of seven weight planes",
+        "vision planes at the bottom",
+        "thin ember strips on plane edges",
+        "smooth low-rank swells",
+        "fine-line arm, table, carrot, bowl",
+        "camera light threads",
+        "seven action token cells"
+      ],
+      "animation_sequence": [
+        "frame 0: the adapted tower, identical to the last frame",
+        "strips fade and swells relax: the pretrained model",
+        "the arm and its scene brighten; label",
+        "a scan of light climbs the planes"
+      ],
+      "on_screen_text": [
+        "New robot: a Franka arm"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c13",
+        "c14"
+      ],
+      "viewer_question": "To teach this model a new robot, how much of it has to change?",
+      "viewer_understanding": "The model is a stack of large weight layers, and adapting it to a new robot means changing some of them."
+    },
+    {
+      "id": "problem",
+      "start": 3.4,
+      "end": 7.0,
+      "narration": "Retraining them all took eight GPUs, for hours.",
+      "caption_cues": [
+        "Retraining them all took eight GPUs, for hours."
+      ],
+      "honesty": "illustration",
+      "visual_description": "Full fine-tuning: every plane, bottom to top, turns ember and breaks into a rough, grainy relief, every entry moving on its own. The whole tower runs hot and restless.",
+      "visual_elements": [
+        "tower of planes",
+        "rough full-rank relief on every plane",
+        "ember heat"
+      ],
+      "animation_sequence": [
+        "heat climbs the tower from the vision planes to the top",
+        "each plane roughens into an arbitrary relief",
+        "the tower shimmers, every weight changing"
+      ],
+      "on_screen_text": [
+        "Full fine-tuning: every weight changes"
+      ],
+      "claim_ids": [
+        "c3",
+        "c4"
+      ],
+      "viewer_question": "Is there a cheaper way than changing everything?",
+      "viewer_understanding": "Retraining all seven billion weights for every new robot is expensive."
+    },
+    {
+      "id": "core",
+      "start": 7.0,
+      "end": 17.4,
+      "narration": "LoRA freezes them. Each layer learns two thin matrices; their product covers the whole layer. Every layer, even vision: 1.4% as many weights.",
+      "caption_cues": [
+        "LoRA freezes them.",
+        "Each layer learns two thin matrices;",
+        "their product covers the whole layer.",
+        "Every layer, even vision:",
+        "1.4% as many weights."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The heat drains and every plane settles flat and cool: frozen. The view closes on one plane. Along its front-left edge a thin ember grid ribbon draws in, two lanes wide, carrying a profile of values down the rows; along its front-right edge a second ribbon carries a profile across the columns. Their product sweeps from the front corner where they meet over the whole plane, lifting it into a smooth, structured ember swell: an update the size of the layer, made from two thin matrices. The view pulls back and the same thing happens on every plane, the vision planes last.",
+      "visual_elements": [
+        "frozen planes",
+        "one plane close up",
+        "row strip B",
+        "column strip A",
+        "product surface BA sweeping across the plane",
+        "every plane with its own strips",
+        "vision encoder tag",
+        "language model tag"
+      ],
+      "animation_sequence": [
+        "rough relief drains to flat cool planes",
+        "camera closes on one plane",
+        "ribbon B draws along the front-left edge, ribbon A along the front-right edge",
+        "their product sweeps across the plane as a smooth swell",
+        "camera pulls back; ribbons and swells appear on every plane, top to bottom, vision last"
+      ],
+      "on_screen_text": [
+        "LoRA: low-rank adaptation",
+        "Drawn at rank 2; OpenVLA used 32",
+        "Vision encoder",
+        "Language model"
+      ],
+      "claim_ids": [
+        "c5",
+        "c6",
+        "c7",
+        "c12"
+      ],
+      "viewer_question": "How can a tiny number of weights change a whole layer?",
+      "viewer_understanding": "Two thin matrices multiply into an update as large as the layer; put one in every layer and the whole model, vision included, adapts while training very few parameters."
+    },
+    {
+      "id": "evidence",
+      "start": 17.4,
+      "end": 24.6,
+      "narration": "Real Franka tasks: 68%, matching full fine-tuning. Vision frozen: 47%.",
+      "caption_cues": [
+        "Real Franka tasks: 68%,",
+        "matching full fine-tuning.",
+        "Vision frozen: 47%."
+      ],
+      "honesty": "reported",
+      "visual_description": "The tower fades out completely. A heading and subhead name the evaluation. Five bars grow from zero on one shared scale, each with the number of parameters it trained: full fine-tuning 69.7%, LoRA rank 32 68.2% (highlighted), sandwich 62.1%, frozen vision 47.0%, last layer only 30.3%. A footnote names the model variant and the error bars.",
+      "visual_elements": [
+        "evaluation heading",
+        "five result bars",
+        "trained-parameter counts",
+        "variant footnote"
+      ],
+      "animation_sequence": [
+        "the tower fades out",
+        "heading and rows appear",
+        "bars grow from zero, values appear",
+        "footnote"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "Fine-tuning on a real Franka arm",
+        "Success rate, 2 tasks, 33 rollouts per method",
+        "Full fine-tuning 69.7%, 7,188M trained",
+        "LoRA, rank 32 68.2%, 97.6M trained",
+        "Sandwich 62.1%, 914M trained",
+        "Frozen vision 47.0%, 6,760M trained",
+        "Last layer only 30.3%, 465M trained",
+        "OpenVLA variant with a SigLIP-only vision encoder. Standard error about 7 points.",
+        "Reported result, Table 1"
+      ],
+      "claim_ids": [
+        "c8",
+        "c9",
+        "c11"
+      ],
+      "viewer_question": "Does the thin update really work on a robot, and was it just about training fewer weights?",
+      "viewer_understanding": "On the same real tasks and metric, LoRA matched full fine-tuning, while strategies that left the vision encoder or most layers untouched did much worse, even when they trained far more parameters."
+    },
+    {
+      "id": "implication",
+      "start": 24.6,
+      "end": 29.4,
+      "narration": "Not more of the model. A little of all of it.",
+      "caption_cues": [
+        "Not more of the model.",
+        "A little of all of it."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The tower returns cool and frozen. On 'a little of all of it' thin ember strips light on every plane at once and smooth swells rise across them, vision planes included, and the camera light and tokens return: the opening frame, now read as the 1.4% that adapts every layer.",
+      "visual_elements": [
+        "tower of planes",
+        "strips and swells on every plane",
+        "arm and scene",
+        "token cells",
+        "opening frame"
+      ],
+      "animation_sequence": [
+        "chart fades; the frozen tower returns",
+        "strips light on every plane at once; swells rise",
+        "the composition settles into the opening frame (loop)"
+      ],
+      "on_screen_text": [],
+      "claim_ids": [
+        "c6",
+        "c7",
+        "c10"
+      ],
+      "viewer_question": "So what was the answer to how many must change?",
+      "viewer_understanding": "Adapting the model to a new robot took a small change spread through every layer, not a big change to part of it."
+    }
+  ],
+  "key_result": {
+    "value": 0.682,
+    "unit": "success rate",
+    "metric": "Mean success over 33 real-robot rollouts per strategy (two Franka-Tabletop tasks, in and out of distribution)",
+    "baseline": "Full fine-tuning 0.697 (7,188.1M parameters trained); sandwich 0.621; frozen vision 0.470; last layer only 0.303",
+    "evaluation_context": "Real Franka Emika Panda arm (Franka-Tabletop, 5 Hz). LoRA rank 32 trains 97.6M parameters, 1.4% of the model. OpenVLA variant with a SigLIP-only vision encoder and Octo's pretraining mixture; standard errors about 7 points; author-reported (Table 1, per-task details Table 8).",
+    "claim_id": "c8"
+  },
+  "material_limitation": "Table 1 tests an OpenVLA variant with a SigLIP-only vision encoder on two real Franka tasks, 33 rollouts per strategy, with standard errors of about 7 points (c11). LoRA cuts compute, not hardware: one new task still took 10-15 hours on a single A100 (c15). OpenVLA typically stays under 90% success on the tasks it was tested on (c16).",
+  "simplifications": [
+    "The tower stands for OpenVLA's layers. Its seven planes, their square shape and their grid density are illustrative: the real model has many linear layers of different shapes inside a vision encoder, a projector and Llama 2 7B. The two lowest planes stand for the vision encoder, drawn as one encoder because Table 1 used a SigLIP-only variant.",
+    "Each plane's surface shows a weight update as height. Full fine-tuning is drawn as an arbitrary, rough change of every entry; LoRA as the smooth product of two thin edge profiles. All values are generated to show the shape of a low-rank update, not read from the model.",
+    "The thin matrices are drawn at rank 2 so each one is visible; OpenVLA's default rank is 32, still thin next to layers thousands of entries wide (c5, c7).",
+    "The arm, table, carrot and bowl stand for a new real robot setup. The arm is generic, not a model of the Franka Emika Panda, and the scene is not a reproduction of the paper's Franka-Tabletop tasks, although 'Put Carrot in Bowl' is one of the two tasks behind Table 1.",
+    "Light rising from the camera into the bottom planes and seven cells above the top plane stand for the image input and the 7-dimensional action written as bin tokens (c13, c14); the reel does not explain action tokens, which the RT-2 reel covers.",
+    "'1.4% as many weights' counts LoRA's trained parameters against the model's 7,188.1M (Table 1); the frozen-vision strategy's 94% is derived from the same table.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart); the music and sound design are generated in code."
+  ],
+  "final_takeaway": "Adapting OpenVLA to a new robot took a little change in every layer, vision included, not a large change to part of it.",
+  "source_urls": [
+    "https://arxiv.org/abs/2406.09246",
+    "https://arxiv.org/pdf/2406.09246v3",
+    "https://openvla.github.io",
+    "https://arxiv.org/abs/2106.09685"
+  ],
+  "tags": [
+    "vision-language-action",
+    "fine-tuning",
+    "low-rank-adaptation",
+    "parameter-efficiency",
+    "open-source",
+    "manipulation"
+  ],
+  "music": {
+    "transpose": 2,
+    "bpm": 78,
+    "seed": 41,
+    "mood": "Glassy and patient: an airy minor question, weight under the full retrain, a lift as the thin strips spread, a clear arrival on the result, and a return to the opening chord so the loop closes in harmony as well as picture.",
+    "chords": {
+      "hook": [
+        "F#m7"
+      ],
+      "problem": [
+        "Bm9"
+      ],
+      "core": [
+        "Gmaj9",
+        "Asus2"
+      ],
+      "evidence": [
+        "D/F#"
+      ],
+      "implication": [
+        "Gmaj9",
+        "F#m7"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Fine-tuning on a real Franka arm",
+    "sub": "Success rate, 2 tasks, 33 rollouts per method",
+    "rows": [
+      {
+        "label": "Full fine-tuning",
+        "value": 0.697,
+        "display": "69.7%",
+        "highlight": false
+      },
+      {
+        "label": "LoRA, rank 32",
+        "value": 0.682,
+        "display": "68.2%",
+        "highlight": true
+      },
+      {
+        "label": "Sandwich",
+        "value": 0.621,
+        "display": "62.1%",
+        "highlight": false
+      },
+      {
+        "label": "Frozen vision",
+        "value": 0.47,
+        "display": "47.0%",
+        "highlight": false
+      },
+      {
+        "label": "Last layer only",
+        "value": 0.303,
+        "display": "30.3%",
+        "highlight": false
+      }
+    ]
+  }
+}

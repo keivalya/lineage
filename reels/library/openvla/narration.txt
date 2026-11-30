@@ -1,0 +1,1 @@
+Seven billion weights. A new robot. How many must change? Retraining them all took eight GPUs, for hours. LoRA freezes them. Each layer learns two thin matrices; their product covers the whole layer. Every layer, even vision: 1.4% as many weights. Real Franka tasks: 68%, matching full fine-tuning. Vision frozen: 47%. Not more of the model. A little of all of it.

@@ -12,7 +12,9 @@ export default defineModel({
   facets: {
     class: { primary: 'hierarchical-system', also: [] },
     actionRep: reported({ primary: 'continuous-regression', also: [] }, P('§3')),
-    backbone: reported({ family: 'llm', name: 'PaLM 540B' }, P('§4')),
+    backbone: reported({ family: 'llm', name: 'PaLM 540B' }, src('ichter2022saycan', 'arXiv v2, §5, p. 6', 'The LLM used is 540B PaLM'), {
+      note: 'PaLM-SayCan arrived in arXiv v2 (2022-08); the first version (2022-04) used FLAN.',
+    }),
   },
   summary: 'Hierarchical robot planner multiplying LLM skill probabilities with learned affordance value functions to ground language in real-world skills.',
   links: {

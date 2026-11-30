@@ -1,0 +1,47 @@
+1
+00:00:00,250 --> 00:00:01,230
+Bring me an apple.
+
+2
+00:00:01,290 --> 00:00:03,740
+A language model answers: pick it up.
+
+3
+00:00:04,090 --> 00:00:05,690
+But the apple is out of reach.
+
+4
+00:00:05,750 --> 00:00:07,340
+And the model cannot see.
+
+5
+00:00:07,690 --> 00:00:10,300
+SayCan asks every skill two questions.
+
+6
+00:00:10,360 --> 00:00:12,120
+The language model: does it help?
+
+7
+00:00:12,180 --> 00:00:14,630
+A value function: can I succeed from here?
+
+8
+00:00:14,690 --> 00:00:17,240
+Multiply. Find an apple wins.
+
+9
+00:00:17,590 --> 00:00:21,460
+Raters judged 84% of SayCan's plans correct.
+
+10
+00:00:21,520 --> 00:00:24,410
+Without value functions, 67%.
+
+11
+00:00:24,760 --> 00:00:25,890
+Then it asks again.
+
+12
+00:00:25,950 --> 00:00:27,980
+Do as I can. Not as I say.

@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:01.430
+Open the middle drawer.
+
+2
+00:00:01.490 --> 00:00:03.870
+Three identical handles. Which one?
+
+3
+00:00:04.220 --> 00:00:06.190
+Up close, they're indistinguishable.
+
+4
+00:00:06.250 --> 00:00:08.170
+A local view can only guess.
+
+5
+00:00:08.520 --> 00:00:10.870
+PerAct reads the entire scene at once,
+
+6
+00:00:10.930 --> 00:00:13.050
+every voxel and every word.
+
+7
+00:00:13.110 --> 00:00:15.190
+Each voxel receives a score.
+
+8
+00:00:15.250 --> 00:00:17.240
+The brightest becomes the next move.
+
+9
+00:00:17.300 --> 00:00:18.960
+Then, it looks again.
+
+10
+00:00:19.310 --> 00:00:22.420
+In simulation, local-view agents stayed at chance.
+
+11
+00:00:22.480 --> 00:00:24.510
+PerAct passed 70%.
+
+12
+00:00:24.860 --> 00:00:27.140
+The next move was a location all along.
+
+13
+00:00:27.200 --> 00:00:28.880
+Seen whole, it lights up.

@@ -1,0 +1,254 @@
+{
+  "reel_id": "code-as-policies",
+  "lineage_id": "code-as-policies",
+  "title": "A bit to the right, in code",
+  "archetype": "new-capability",
+  "paper": {
+    "source_id": "liang2022cap",
+    "title": "Code as Policies: Language Model Programs for Embodied Control",
+    "authors": [
+      "Jacky Liang",
+      "Wenlong Huang",
+      "Fei Xia",
+      "Peng Xu",
+      "Karol Hausman",
+      "Brian Ichter",
+      "Pete Florence",
+      "Andy Zeng"
+    ],
+    "venue": "ICRA",
+    "year": 2023,
+    "version": "arXiv v4",
+    "links": [
+      "https://arxiv.org/abs/2209.07753",
+      "https://code-as-policies.github.io",
+      "https://github.com/google-research/google-research/tree/master/code_as_policies"
+    ]
+  },
+  "central_thesis": "A language model that writes the policy as code, rather than a plan in words, can compose perception calls, arithmetic and control primitives for an instruction it was never shown, so vague language like 'a bit' becomes an executable number without training a new skill.",
+  "one_sentence": "A language model that writes the policy as code turns an instruction into perception calls, numbers and control calls, so nothing new has to be trained for it.",
+  "key_finding": {
+    "text": "In simulation, on long-horizon tasks with unseen instructions and unseen attributes, Code as Policies succeeded 80% of the time, the natural-language planner 64% and CLIPort 0%.",
+    "evaluation_context": "Simulated tabletop (UR5e, Robotiq 2F85, 10 blocks and 10 bowls), 50 trials per task, three unseen long-horizon instruction templates; Codex code-davinci-002; author-reported (Table III, cf. Table VI). On seen long-horizon tasks the same methods scored 97.2, 86.4 and 78.8.",
+    "claim_id": "c14"
+  },
+  "material_limitation": "Every number comes from simulation; the real robots are demonstrated without quantitative evaluation (c20). The written policy can only use the perception and control functions it is given, it assumes every instruction is feasible, and there is no way to tell in advance whether the code it writes is correct (c21).",
+  "duration_seconds": 28.62,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "code-generation",
+    "few-shot-prompting",
+    "generalization",
+    "language-models",
+    "manipulation",
+    "new-capability"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 5831339,
+      "sha256": "57f1cf90ca497eed20db054609557830d1ff9e97f030896ea59516e697612ddc",
+      "site": null,
+      "release": "code-as-policies--master-57f1cf90.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 1323088,
+      "sha256": "3ef53ab790a2d5660fc2a4c79263763721ce5f848879169bd9def0c3238fdcd2",
+      "site": "/reels/code-as-policies/web-3ef53ab7.mp4",
+      "release": "code-as-policies--web-3ef53ab7.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 73975,
+      "sha256": "fcc0e2030665a9bc742ec23d09a60f1a5d4a87ddac723807202e4434458269bb",
+      "site": "/reels/code-as-policies/poster-fcc0e203.jpg",
+      "release": "code-as-policies--poster-fcc0e203.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 780,
+      "sha256": "f8942787017128d02e3ef14f0707a9eb3d9d5f3a282c9ab16b609ef44f080135",
+      "site": "/reels/code-as-policies/captions-f8942787.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 772,
+      "sha256": "c2817cc9004ebed62976976619a59c67b12cbac4e27510510e27ac5ac3ec371b",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "Move the red block a bit to the right. How far is a bit? Language models plan in words, but each step needs a trained skill. Code as Policies has the model write code instead. A perception call finds the block, a bit becomes plus 0.1, and a control call moves it. Unseen tasks, in simulation: code, 80%. Plans in words, 64%. Nothing new was trained. The policy was written.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T08:27:26+00:00",
+    "storyboard_sha256": "5be50975446a509cbb0704964bd8ba73b1d73b7acb83365af8293c33295d763e",
+    "video_sha256": "57f1cf90ca497eed20db054609557830d1ff9e97f030896ea59516e697612ddc"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 90,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "28.62s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 28.62s, plan 28.62s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 28.62s, video 28.62s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.2 dB vs music -30.1 dB before ducking (9.0 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 12 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.86% over 114 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.973; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 20 (held), 27 (held), 63 (held), 176 (held), 225 (held), 328 (held), 336 (held), 341 (held), 347 (held), 392 (held), 405 (held), 410 (held), 474 (held), 479 (held), 492 (held)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "4.47% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/code-as-policies/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/code-as-policies/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "12 cues, last ends 28.07s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "12 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/code-as-policies/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/code-as-policies/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 28.63s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "1.32 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "74 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/code-as-policies/out/contact_sheet.png"
+      }
+    ]
+  }
+}

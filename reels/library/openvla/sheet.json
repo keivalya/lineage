@@ -1,0 +1,24 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer and rise last the event).",
+  "events": [
+    { "name": "relax", "at": "hook.start+0.45", "until": "hook.0+1.35", "sfx": "shimmer", "gain": 0.3 },
+    { "name": "robot", "at": "hook.0+1.15", "dur": 0.7, "sfx": "tick", "gain": 0.45 },
+    { "name": "scan", "at": "hook.1-0.05", "until": "hook.end-0.05", "sfx": "rise", "gain": 0.35 },
+    { "name": "heat", "at": "problem.0-0.1", "dur": 1.3, "sfx": "whoosh", "gain": 0.55 },
+    { "name": "rough", "at": "problem.0+0.5", "until": "problem.end", "sfx": "shimmer", "gain": 0.35 },
+    { "name": "freeze", "at": "core.0-0.05", "dur": 1.0, "sfx": "settle", "gain": 0.65 },
+    { "name": "zoom", "at": "core.0.end-0.25", "dur": 1.0, "sfx": "slide", "gain": 0.35 },
+    { "name": "stripB", "at": "core.1+0.25", "dur": 0.9, "sfx": "tick", "gain": 0.45 },
+    { "name": "stripA", "at": "core.1+1.15", "dur": 0.9, "sfx": "tick", "gain": 0.45 },
+    { "name": "product", "at": "core.2-0.05", "until": "core.2.end", "sfx": "shimmer", "gain": 0.6 },
+    { "name": "pullback", "at": "core.3-0.15", "dur": 1.0, "sfx": "whoosh", "gain": 0.4 },
+    { "name": "spread", "at": "core.3+0.35", "until": "core.4+0.9", "sfx": "rise", "gain": 0.4 },
+    { "name": "vision", "at": "core.4+0.25", "dur": 0.7, "sfx": "reveal", "gain": 0.6 },
+    { "name": "out", "at": "evidence.start", "dur": 0.4 },
+    { "name": "chart", "at": "evidence.start", "until": "evidence.end" },
+    { "name": "bars", "at": "evidence.0+0.55", "dur": 1.6, "sfx": "tick", "gain": 0.5 },
+    { "name": "back", "at": "evidence.end-0.1", "until": "implication.start+0.55" },
+    { "name": "relight", "at": "implication.1-0.1", "dur": 1.0, "sfx": "reveal", "gain": 0.65 },
+    { "name": "loop", "at": "implication.1+0.9", "until": "implication.end-0.05", "sfx": "settle", "gain": 0.35 }
+  ]
+}

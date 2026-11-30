@@ -1,0 +1,47 @@
+1
+00:00:00,250 --> 00:00:02,260
+Move the red block a bit to the right.
+
+2
+00:00:02,320 --> 00:00:03,660
+How far is a bit?
+
+3
+00:00:04,010 --> 00:00:05,890
+Language models plan in words,
+
+4
+00:00:05,950 --> 00:00:08,030
+but each step needs a trained skill.
+
+5
+00:00:08,380 --> 00:00:11,900
+Code as Policies has the model write code instead.
+
+6
+00:00:11,960 --> 00:00:13,710
+A perception call finds the block,
+
+7
+00:00:13,770 --> 00:00:16,380
+a bit becomes plus 0.1,
+
+8
+00:00:16,440 --> 00:00:18,190
+and a control call moves it.
+
+9
+00:00:18,540 --> 00:00:20,640
+Unseen tasks, in simulation:
+
+10
+00:00:20,700 --> 00:00:24,710
+code, 80%. Plans in words, 64%.
+
+11
+00:00:25,060 --> 00:00:26,580
+Nothing new was trained.
+
+12
+00:00:26,640 --> 00:00:28,070
+The policy was written.

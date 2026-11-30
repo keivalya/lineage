@@ -6,11 +6,11 @@
     "tag": "reel-assets"
   },
   "totals": {
-    "reels": 5,
-    "shown": 5,
-    "web_bytes": 11496630,
-    "poster_bytes": 385149,
-    "master_bytes": 82543208
+    "reels": 10,
+    "shown": 10,
+    "web_bytes": 21207612,
+    "poster_bytes": 839002,
+    "master_bytes": 153946882
   },
   "reels": [
     {
@@ -126,6 +126,62 @@
       }
     },
     {
+      "reel_id": "code-as-policies",
+      "lineage_id": "code-as-policies",
+      "source_id": "liang2022cap",
+      "title": "A bit to the right, in code",
+      "paper_title": "Code as Policies: Language Model Programs for Embodied Control",
+      "year": 2023,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 28.62,
+      "archetype": "new-capability",
+      "tags": [
+        "code-generation",
+        "few-shot-prompting",
+        "generalization",
+        "language-models",
+        "manipulation",
+        "new-capability"
+      ],
+      "one_sentence": "A language model that writes the policy as code turns an instruction into perception calls, numbers and control calls, so nothing new has to be trained for it.",
+      "key_finding": "In simulation, on long-horizon tasks with unseen instructions and unseen attributes, Code as Policies succeeded 80% of the time, the natural-language planner 64% and CLIPort 0%.",
+      "evaluation_context": "Simulated tabletop (UR5e, Robotiq 2F85, 10 blocks and 10 bowls), 50 trials per task, three unseen long-horizon instruction templates; Codex code-davinci-002; author-reported (Table III, cf. Table VI). On seen long-horizon tasks the same methods scored 97.2, 86.4 and 78.8.",
+      "limitation": "Every number comes from simulation; the real robots are demonstrated without quantitative evaluation (c20). The written policy can only use the perception and control functions it is given, it assumes every instruction is feasible, and there is no way to tell in advance whether the code it writes is correct (c21).",
+      "transcript": "Move the red block a bit to the right. How far is a bit? Language models plan in words, but each step needs a trained skill. Code as Policies has the model write code instead. A perception call finds the block, a bit becomes plus 0.1, and a control call moves it. Unseen tasks, in simulation: code, 80%. Plans in words, 64%. Nothing new was trained. The policy was written.",
+      "has_audio": true,
+      "review_score": 90,
+      "rendered_at": "2026-11-30T08:27:26+00:00",
+      "assets": {
+        "master": {
+          "sha256": "57f1cf90ca497eed20db054609557830d1ff9e97f030896ea59516e697612ddc",
+          "bytes": 5831339,
+          "site": null,
+          "release": "code-as-policies--master-57f1cf90.mp4"
+        },
+        "web": {
+          "sha256": "3ef53ab790a2d5660fc2a4c79263763721ce5f848879169bd9def0c3238fdcd2",
+          "bytes": 1323088,
+          "site": "/reels/code-as-policies/web-3ef53ab7.mp4",
+          "release": "code-as-policies--web-3ef53ab7.mp4"
+        },
+        "poster": {
+          "sha256": "fcc0e2030665a9bc742ec23d09a60f1a5d4a87ddac723807202e4434458269bb",
+          "bytes": 73975,
+          "site": "/reels/code-as-policies/poster-fcc0e203.jpg",
+          "release": "code-as-policies--poster-fcc0e203.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "f8942787017128d02e3ef14f0707a9eb3d9d5f3a282c9ab16b609ef44f080135",
+          "bytes": 780,
+          "site": "/reels/code-as-policies/captions-f8942787.vtt",
+          "release": null,
+          "git": "reels/library/code-as-policies/captions.vtt"
+        }
+      }
+    },
+    {
       "reel_id": "diffusion-policy",
       "lineage_id": "diffusion-policy",
       "source_id": "chi2023diffusionpolicy",
@@ -177,6 +233,178 @@
           "site": "/reels/diffusion-policy/captions-1fdf284e.vtt",
           "release": null,
           "git": "reels/library/diffusion-policy/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "octo",
+      "lineage_id": "octo",
+      "source_id": "octomodelteam2024octo",
+      "title": "Room for what's missing",
+      "paper_title": "Octo: An Open-Source Generalist Robot Policy",
+      "year": 2024,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.89,
+      "archetype": "mechanism-discovery",
+      "tags": [
+        "cross-embodiment",
+        "fine-tuning",
+        "generalist-policy",
+        "mechanism-discovery",
+        "modularity",
+        "open-x-embodiment",
+        "transformers"
+      ],
+      "one_sentence": "Making room for what's missing made room for what's new.",
+      "key_finding": "On the real Berkeley Insertion task, which adds a force-torque observation input, fine-tuned Octo succeeded in 70% of trials; ResNet+Transformer trained from scratch reached 10% and VC-1 5%.",
+      "evaluation_context": "Real robot peg insertion with 1.5 mm tolerance and a new force-torque observation input; every method trained on the same 100 human demonstrations; Octo's whole model fine-tuned with the shared recipe; 20 trials with randomized board positions; author-reported (Table I, App. F-C).",
+      "limitation": "Accepting an input is not the same as using it well: Octo struggles with wrist camera input, and fine-tuning was often stronger with the third-person camera alone, which the authors attribute to wrist cameras in only 27% of the pretraining data (c18). Each kind of new input or action space is tested on one real task, with 10 to 20 trials.",
+      "transcript": "What should a robot policy do with a sensor that isn't there? Earlier policies lock in their inputs; new sensors mean rebuilding. Octo turns every input into tokens and masks what's missing. Readout tokens only listen, feeding a small head. New actions, new head. New sensor, new tokens. Fine-tuned with a new force sensor: 70% peg insertion. Best baseline: 10%. Making room for what's missing made room for what's new.",
+      "has_audio": true,
+      "review_score": 87,
+      "rendered_at": "2026-11-30T08:28:21+00:00",
+      "assets": {
+        "master": {
+          "sha256": "c4ff40a48f576aa7a8cdab597b8fb25ab111270a1b72d64681392d9eeda39b40",
+          "bytes": 9395361,
+          "site": null,
+          "release": "octo--master-c4ff40a4.mp4"
+        },
+        "web": {
+          "sha256": "59e7d96793ff7dbf9f97a82aa37a9fc2d60d6f0287cbb8c6ad09fac59e2e233b",
+          "bytes": 1660726,
+          "site": "/reels/octo/web-59e7d967.mp4",
+          "release": "octo--web-59e7d967.mp4"
+        },
+        "poster": {
+          "sha256": "376f9806fcd423d1e9354c88423d20206b4e0bdd0c09ce5fd312fd395ed78f6f",
+          "bytes": 84752,
+          "site": "/reels/octo/poster-376f9806.jpg",
+          "release": "octo--poster-376f9806.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "91d6464e64f815b982ab20264aa3557258de56ac46ae41be882e795fef18e12d",
+          "bytes": 826,
+          "site": "/reels/octo/captions-91d6464e.vtt",
+          "release": null,
+          "git": "reels/library/octo/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "openvla",
+      "lineage_id": "openvla",
+      "source_id": "kim2024openvla",
+      "title": "A little of every layer",
+      "paper_title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "year": 2024,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.35,
+      "archetype": "counterintuitive-result",
+      "tags": [
+        "counterintuitive-result",
+        "fine-tuning",
+        "low-rank-adaptation",
+        "manipulation",
+        "open-source",
+        "parameter-efficiency",
+        "vision-language-action"
+      ],
+      "one_sentence": "Adapting OpenVLA to a new robot took a little change in every layer, vision included, not a large change to part of it.",
+      "key_finding": "On real Franka-Tabletop tasks, LoRA fine-tuning (rank 32) reached 68.2% success, matching full fine-tuning at 69.7%; sandwich fine-tuning reached 62.1%, frozen vision 47.0% and last layer only 30.3%.",
+      "evaluation_context": "Real Franka Emika Panda arm (Franka-Tabletop, 5 Hz). LoRA rank 32 trains 97.6M parameters, 1.4% of the model. OpenVLA variant with a SigLIP-only vision encoder and Octo's pretraining mixture; standard errors about 7 points; author-reported (Table 1, per-task details Table 8).",
+      "limitation": "Table 1 tests an OpenVLA variant with a SigLIP-only vision encoder on two real Franka tasks, 33 rollouts per strategy, with standard errors of about 7 points (c11). LoRA cuts compute, not hardware: one new task still took 10-15 hours on a single A100 (c15). OpenVLA typically stays under 90% success on the tasks it was tested on (c16).",
+      "transcript": "Seven billion weights. A new robot. How many must change? Retraining them all took eight GPUs, for hours. LoRA freezes them. Each layer learns two thin matrices; their product covers the whole layer. Every layer, even vision: 1.4% as many weights. Real Franka tasks: 68%, matching full fine-tuning. Vision frozen: 47%. Not more of the model. A little of all of it.",
+      "has_audio": true,
+      "review_score": 89,
+      "rendered_at": "2026-11-30T08:37:47+00:00",
+      "assets": {
+        "master": {
+          "sha256": "bd7aff91d1fac510e664c785a08db3fd4354b35c035bf676cd738d3b295673ca",
+          "bytes": 19033949,
+          "site": null,
+          "release": "openvla--master-bd7aff91.mp4"
+        },
+        "web": {
+          "sha256": "138440efffda872bc17cbce2513b57a678cb2bd89011552e1d7cbfd0bf6cc85a",
+          "bytes": 2126113,
+          "site": "/reels/openvla/web-138440ef.mp4",
+          "release": "openvla--web-138440ef.mp4"
+        },
+        "poster": {
+          "sha256": "c5e1e5b8c7cef585ea5ceb0113222e42d414c8f6f05b9582232064030b6ca57f",
+          "bytes": 102850,
+          "site": "/reels/openvla/poster-c5e1e5b8.jpg",
+          "release": "openvla--poster-c5e1e5b8.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "7c75c1459db2dcd6b3525c38246b3e573abee62da7934ea4daeb2e9cdafee7fd",
+          "bytes": 805,
+          "site": "/reels/openvla/captions-7c75c145.vtt",
+          "release": null,
+          "git": "reels/library/openvla/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "peract",
+      "lineage_id": "peract",
+      "source_id": "shridhar2022peract",
+      "title": "The next best voxel",
+      "paper_title": "Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation",
+      "year": 2022,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.43,
+      "archetype": "mechanism-discovery",
+      "tags": [
+        "3d-perception",
+        "imitation-learning",
+        "language-conditioned",
+        "manipulation",
+        "mechanism-discovery",
+        "simulation",
+        "transformer",
+        "voxels"
+      ],
+      "one_sentence": "PerAct poses a robot's next move as one voxel of the scene, a location, and finds it by reading the whole scene and the instruction at once.",
+      "key_finding": "In the simulated open drawer task, with agents trained on 100 demonstrations, PerAct was the only agent above 70% success.",
+      "evaluation_context": "Simulated RLBench open drawer (top, middle or bottom drawer, identical handles), agents trained with 100 demonstrations, author-reported thresholds from §4.3 and Fig. 4.",
+      "limitation": "The key comparison is one simulated task (open drawer, 100 demonstrations) and is stated as thresholds (above 70% versus about 33%), not exact values (c9, c10). The voxel-and-keyframe formulation follows earlier work (C2FARM); PerAct's addition is a Transformer that reads the whole scene with the instruction (c7). Across 18 simulated tasks PerAct is not uniformly ahead, and the paper's headline multipliers cannot be reproduced from its Table 1 (evidence notes). On a real Franka, one agent trained from 53 demonstrations across 7 tasks reached 20% to 90% per task in small evaluations of 10 trials, with no baseline (c18). Actions are discrete keyframes executed by a sampling-based motion planner, which does not suit dynamic or dexterous control (c19).",
+      "transcript": "Open the middle drawer. Three identical handles. Which one? Up close, they're indistinguishable. A local view can only guess. PerAct reads the entire scene at once, every voxel and every word. Each voxel receives a score. The brightest becomes the next move. Then, it looks again. In simulation, local-view agents stayed at chance. PerAct passed 70%. The next move was a location all along. Seen whole, it lights up.",
+      "has_audio": true,
+      "review_score": 89,
+      "rendered_at": "2026-11-30T08:37:03+00:00",
+      "assets": {
+        "master": {
+          "sha256": "a6ec7f795cedf03fe1575b8d439d2d98927b59ba6d69e8cc34b9c06ab8bf2ea4",
+          "bytes": 27285888,
+          "site": null,
+          "release": "peract--master-a6ec7f79.mp4"
+        },
+        "web": {
+          "sha256": "27819c6465f3395b826173cfdd118b86b350222177ecc198bb57c7e718f04a36",
+          "bytes": 2918345,
+          "site": "/reels/peract/web-27819c64.mp4",
+          "release": "peract--web-27819c64.mp4"
+        },
+        "poster": {
+          "sha256": "993f607cf64b5b55f8e05a116fdac019f99337c44f4e90c7b6cae045789ee928",
+          "bytes": 99298,
+          "site": "/reels/peract/poster-993f607c.jpg",
+          "release": "peract--poster-993f607c.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "068717f64ed6faec647782a0410383a1762877276c179d2e163eb683bc26a326",
+          "bytes": 857,
+          "site": "/reels/peract/captions-068717f6.vtt",
+          "release": null,
+          "git": "reels/library/peract/captions.vtt"
         }
       }
     },
@@ -290,6 +518,63 @@
           "site": "/reels/rt-2/captions-511ddb9c.vtt",
           "release": null,
           "git": "reels/library/rt-2/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "saycan",
+      "lineage_id": "saycan",
+      "source_id": "ichter2022saycan",
+      "title": "Useful, times possible",
+      "paper_title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+      "year": 2022,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 28.96,
+      "archetype": "mechanism-discovery",
+      "tags": [
+        "affordances",
+        "grounding",
+        "language-model-planning",
+        "long-horizon",
+        "mechanism-discovery",
+        "mobile-manipulation",
+        "value-functions"
+      ],
+      "one_sentence": "A language model says what would help; a value function says what the robot can do from here; multiplying the two keeps every step of the plan both useful and possible.",
+      "key_finding": "PaLM-SayCan planned 84% of the 101 instructions correctly in the mock kitchen.",
+      "evaluation_context": "Real mobile manipulator in a mock office kitchen, PaLM 540B, 101 instructions from 7 families, author-reported (Table 2). Execution success in the same runs 74%; in a real kitchen 81% planning and 60% execution.",
+      "limitation": "Plans are not executions: 74% of instructions were carried out in the mock kitchen and 60% in a real kitchen (c17). The robot can only choose among skills it already has, whose range and reliability the authors name as the main bottleneck, and it cannot easily recover when a skill fails despite a high value (c18). Both halves can fail: 65% of planning errors came from the language model and 35% from the affordances (c19).",
+      "transcript": "Bring me an apple. A language model answers: pick it up. But the apple is out of reach. And the model cannot see. SayCan asks every skill two questions. The language model: does it help? A value function: can I succeed from here? Multiply. Find an apple wins. Raters judged 84% of SayCan's plans correct. Without value functions, 67%. Then it asks again. Do as I can. Not as I say.",
+      "has_audio": true,
+      "review_score": 89,
+      "rendered_at": "2026-11-30T08:27:06+00:00",
+      "assets": {
+        "master": {
+          "sha256": "721bff0cf1867d08b40d4f091be48db81ee013bde5002edf6cfbe269f8088295",
+          "bytes": 9857137,
+          "site": null,
+          "release": "saycan--master-721bff0c.mp4"
+        },
+        "web": {
+          "sha256": "c9aaad38329913412204cb6426b4187e4ce3dcff8a917c98b41e6664df4a9a01",
+          "bytes": 1682710,
+          "site": "/reels/saycan/web-c9aaad38.mp4",
+          "release": "saycan--web-c9aaad38.mp4"
+        },
+        "poster": {
+          "sha256": "275b20bc51405f924f9d3d1976142828072eb4c0ecd7581e159c3817c1f29115",
+          "bytes": 92978,
+          "site": "/reels/saycan/poster-275b20bc.jpg",
+          "release": "saycan--poster-275b20bc.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "43762dda2fd661b470000491ea8b96aeaadbde267ca5ad9f6f805e78e8501144",
+          "bytes": 788,
+          "site": "/reels/saycan/captions-43762dda.vtt",
+          "release": null,
+          "git": "reels/library/saycan/captions.vtt"
         }
       }
     }

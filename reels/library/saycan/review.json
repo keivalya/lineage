@@ -1,0 +1,55 @@
+{
+  "reel_id": "saycan",
+  "reviewed_render": "721bff0cf1867d08b40d4f091be48db81ee013bde5002edf6cfbe269f8088295",
+  "reviewer": "Production pass: every frame scanned for corruption, styleframes, review stills, contact sheet, poster, measured audio and validation report checked; audio not listened to by ear",
+  "scores": {
+    "scientific_accuracy": 22,
+    "conceptual_clarity": 22,
+    "visual_storytelling": 14,
+    "hook": 9,
+    "retention": 9,
+    "design": 9,
+    "narration_sync": 4
+  },
+  "hard_gates": {
+    "unsupported_claim": false,
+    "misrepresented_result": false,
+    "fiction_as_evidence": false,
+    "material_caveat_omitted": false,
+    "hook_unresolved": false,
+    "mechanism_unintelligible": false,
+    "unreadable_or_clipped": false,
+    "wrong_attribution": false,
+    "render_or_sync_failure": false
+  },
+  "critiques": {
+    "researcher": [
+      "Table 2 on one protocol (rater-judged plans, PaLM 540B, same 101 instructions), with the 11 embodiment instructions as a second group and the execution caveat (74% mock kitchen, 60% real kitchen) on screen.",
+      "The v1 'nearly doubles' sentence is not used; v2's own numbers are.",
+      "Say and can values are illustrative and the frame is tagged as a conceptual illustration throughout."
+    ],
+    "student": [
+      "The arm grabbing air makes 'language alone does not know what is reachable' concrete before the product is introduced."
+    ],
+    "mobile_viewer": [
+      "Skill labels and the chart clear the caption band; chart rows are large enough at phone size."
+    ],
+    "motion_designer": [
+      "The square of threads tilting into a surface whose height is say times can is the reel's one idea, and the tallest point wins.",
+      "Loop: the finished plan in frame 0 is the plan the last frame completes."
+    ]
+  },
+  "weakest_dimension": "visual_storytelling",
+  "revisions": [
+    {
+      "round": 2,
+      "problem": "Headless GPU rendering corrupted scattered frames (tiled mosaics)",
+      "change": "Every frame scanned; corrupted frames re-rendered as stills on the GPU, or held on the previous frame where the scene is near-static (out/repairs.json)"
+    }
+  ],
+  "open_questions": [
+    "Listen to narration, music and sound design: voice (af_heart), pace and levels were checked by measurement only.",
+    "The plan line (say only) passes quickly; is it readable on first viewing?"
+  ],
+  "approved_by": null
+}

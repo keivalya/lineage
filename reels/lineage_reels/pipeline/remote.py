@@ -47,8 +47,17 @@ def snapshot() -> str:
     return done.stdout.strip().splitlines()[-1]
 
 
+MINUTES_PER_REEL = 11  # slowest measured: ~9.5 min per reel on a V100-PCIe node (about 2 min on SXM2, T4, H200)
+
+
+def time_limit(n_reels: int) -> str:
+    """A wall-clock request that fits the batch on the slowest GPU type seen, within the partition's 8 h."""
+    minutes = min(5 + MINUTES_PER_REEL * n_reels, 8 * 60)
+    return f"{minutes // 60:02d}:{minutes % 60:02d}:00"
+
+
 def submit(snap: str, reel_ids: list[str]) -> str:
-    return ssh(f"sbatch --parsable {snap}/reels/hpc/render.sbatch {snap} {' '.join(reel_ids)}").split(";")[0]
+    return ssh(f"sbatch --parsable --time={time_limit(len(reel_ids))} {snap}/reels/hpc/render.sbatch {snap} {' '.join(reel_ids)}").split(";")[0]
 
 
 def wait(job: str, poll: int = 30, limit: int = 3 * 3600) -> str:

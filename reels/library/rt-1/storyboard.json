@@ -1,0 +1,389 @@
+{
+  "reel_id": "rt-1",
+  "lineage_id": "rt-1",
+  "paper_id": "brohan2022rt1",
+  "paper_version": "arXiv v1",
+  "title": "Breadth beats bulk",
+  "duration_seconds": 29,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that dropping a quarter of RT-1's tasks, the ones with the fewest demonstrations and only 3% of the data, hurt generalization about as much as throwing away half of all the data.",
+  "instead_of": "Instead of treating a robot dataset as a pile of demonstrations where more is better, the researchers separated how much data RT-1 gets from how many different tasks it covers, which showed that task breadth drives generalization to new instructions and scenes, under real-world evaluation of one model on one dataset.",
+  "central_thesis": "For generalization, what a robot dataset covers matters more than how much of it there is: in RT-1's real-world tests, cutting the rarest quarter of tasks (3% of the demos) cost about as much as cutting half the demos, because new tasks are new combinations of the skills and objects it has seen.",
+  "learning_objective": "A viewer can explain why removing a few rare tasks can hurt a robot's generalization as much as removing half its demonstrations.",
+  "narrative_archetype": "counterintuitive-result",
+  "hook_candidates": [
+    {
+      "text": "Cut half a robot's demos, or just three percent. Which hurts more?",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. Invites a confident prediction (half, obviously) that the evidence overturns. It asserts nothing; the answer names its metric (generalization) and follows the paper's 'equivalent'."
+    },
+    {
+      "text": "One robot saw almost twice the demos. It generalized about as well.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Gives the answer away in the first breath and needs the 97% versus 51% setup to make sense."
+    },
+    {
+      "text": "The rarest quarter of tasks held 3% of the data, and mattered as much as half of it.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "'Mattered as much' is true only for generalization (54% vs 50%), not for seen tasks (86% vs 71%)."
+    },
+    {
+      "text": "What matters more for a robot: more demos, or more kinds of task?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Names both axes, so the twist is gone; hard to picture on a muted first frame."
+    },
+    {
+      "text": "130,000 demos. Which ones can you afford to lose?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": false,
+      "note": "Implies a per-demo ranking the paper never makes."
+    },
+    {
+      "text": "Breadth beats bulk.",
+      "scores": {
+        "curiosity": 2,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 2,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "A conclusion, not a question; kept for the ending."
+    }
+  ],
+  "selected_hook": "Cut half a robot's demos, or just three percent. Which hurts more?",
+  "narration": "Cut half a robot's demos, or just three percent. Which hurts more? Half: cap every task at 200 demos. Every task survives. New tasks are crossings: a skill seen here, an object there. Three percent: drop the rarest quarter of tasks. Crossings thin. Generalization fell from 73% to 50%, and to 54%. Nearly equal. Breadth beats bulk. New tasks live between the old ones.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.6,
+      "narration": "Cut half a robot's demos, or just three percent. Which hurts more?",
+      "caption_cues": [
+        "Cut half a robot's demos,",
+        "or just three percent.",
+        "Which hurts more?"
+      ],
+      "honesty": "illustration",
+      "visual_description": "A skyline of light on a dark lattice floor, seen at an angle through a faint haze: one pillar of twisted cyan strands per task, its height the number of demonstrations, with demos rising through it as small streaks, a pool of light where it meets the floor and a dim reflection below. Twelve pillars tower at the back, most are low, a quarter are tiny stubs; faint dashed cells between them are tasks never trained. On 'half', a glass plane slides down to the cap height and every strand above it turns to ghost light: half of all the light. On 'three percent', the stubs flare with ripples on the floor: a few sparks. Both options hold while the camera drifts.",
+      "visual_elements": [
+        "task lattice floor with a far grid fading into haze",
+        "light pillars (twisted strand bundles, height = demos)",
+        "rising demo streaks",
+        "floor pools and reflection",
+        "dashed unseen cells",
+        "glass cap plane",
+        "ghosted tops",
+        "stub flares and ripples"
+      ],
+      "animation_sequence": [
+        "frame 0 shows the whole skyline (same as the last frame)",
+        "label: one tower per task, height its demos",
+        "glass plane slides down; filaments above it ghost",
+        "stubs flare with floor ripples",
+        "both options hold while the camera drifts"
+      ],
+      "on_screen_text": [
+        "One tower per task",
+        "Height: its demos"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c5"
+      ],
+      "viewer_question": "Half the demos is obviously worse than three percent, isn't it?",
+      "viewer_understanding": "Each tower is a task and its height is the number of demonstrations; two cuts are on the table, one huge and one tiny."
+    },
+    {
+      "id": "problem",
+      "start": 3.6,
+      "end": 7.4,
+      "narration": "Half: cap every task at 200 demos. Every task survives.",
+      "caption_cues": [
+        "Half: cap every task at 200 demos.",
+        "Every task survives."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The plane holds at the 200-demo height; the ghosted tops flash and break into sparks that drift up and fade, and bright rings mark where every tall pillar was cut. Two meters fade in under the label, measured from the drawing: a demos bar drains to 51% (the lost half outlined) and a row of 52 task ticks stays lit at 100%. On 'Every task survives', a wave of light runs across every floor pool and along the ticks.",
+      "visual_elements": [
+        "cap plane with cut rings",
+        "tops dissolving into dust",
+        "demos meter (bar)",
+        "tasks meter (52 ticks)",
+        "footprint wave"
+      ],
+      "animation_sequence": [
+        "meters fade in at 100% and 100%",
+        "tops flash, break into sparks and drift away; demos bar drains to 51%",
+        "wave across every floor pool and tick; tasks stay at 100%"
+      ],
+      "on_screen_text": [
+        "Capped at 200 demos"
+      ],
+      "data_labels": [
+        "Demos 51%",
+        "Tasks 100%"
+      ],
+      "claim_ids": [
+        "c2",
+        "c3"
+      ],
+      "viewer_question": "Half the data is gone. Surely that is the bigger loss?",
+      "viewer_understanding": "Capping takes away about half of the demonstrations but leaves every task in place."
+    },
+    {
+      "id": "core",
+      "start": 7.4,
+      "end": 19.4,
+      "narration": "New tasks are crossings: a skill seen here, an object there. Three percent: drop the rarest quarter of tasks. Crossings thin.",
+      "caption_cues": [
+        "New tasks are crossings:",
+        "a skill seen here, an object there.",
+        "Three percent: drop the rarest quarter of tasks.",
+        "Crossings thin."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The tops regrow, the plane lifts away and the camera rises while its lens lengthens, until the skyline flattens into a map: rows of skills, columns of objects. A dashed cell second from the front lights: never trained, place pepsi can upright. Its row lights white along the floor and its tasks turn white; its column lights coral; the other pillars recede. From each of those tasks a bundle of fine arcs (white from the row, coral from the column, turning gold as they land) carries beads of light into the empty cell, where a gold pool forms and motes rise. Then the rarest quarter of tasks flares and sinks into the floor, leaving dashed holes; the meters read demos 97%, tasks 75%. On 'Crossings thin', the arcs from the three dropped tasks in that row and column flash, break in the middle and fall away as sparks, the floor threads break at the holes, and the gold pool dims only partway, to about 67/76 of its light (the narrow set's unseen-task success relative to the full set's); nothing goes dark.",
+      "visual_elements": [
+        "camera rise with a lengthening lens (skyline to map)",
+        "lattice rows (skills, white) and columns (objects, coral)",
+        "dashed unseen cell with leader label",
+        "floor threads",
+        "arc bundles with travelling beads",
+        "gold pool and rising motes at the crossing",
+        "stubs flaring and sinking",
+        "dashed holes",
+        "demos meter 97%",
+        "tasks meter 75%",
+        "breaking arcs and sparks"
+      ],
+      "animation_sequence": [
+        "tops regrow, plane lifts away, camera rises into a map view",
+        "unseen cell lights with its label",
+        "row threads and arcs light white toward the cell",
+        "column threads and arcs light coral; gold pool forms",
+        "rarest quarter flares, sinks; meters move to 97% and 75%",
+        "arcs from the dropped tasks break into sparks; threads break at holes; pool dims partway (67/76)",
+        "skyline sinks into the floor and fades before the chart"
+      ],
+      "on_screen_text": [
+        "Rows: skills. Columns: objects.",
+        "Never trained: place pepsi can upright",
+        "Rarest quarter of tasks"
+      ],
+      "data_labels": [
+        "Demos 97%",
+        "Tasks 75%"
+      ],
+      "claim_ids": [
+        "c6",
+        "c7",
+        "c4",
+        "c5",
+        "c10"
+      ],
+      "viewer_question": "How can losing a few tiny tasks matter so much?",
+      "viewer_understanding": "A new instruction is a new combination of a seen skill and a seen object; every task is one such combination, so dropping tasks removes some of the combinations to learn from even when it removes little data."
+    },
+    {
+      "id": "evidence",
+      "start": 19.4,
+      "end": 24.4,
+      "narration": "Generalization fell from 73% to 50%, and to 54%. Nearly equal.",
+      "caption_cues": [
+        "Generalization fell from 73% to 50%,",
+        "and to 54%.",
+        "Nearly equal."
+      ],
+      "honesty": "reported",
+      "visual_description": "The frame is dark. Fine hairline axes draw in: share of demos kept from 0 to 100% along the bottom, generalization success from 0 to 100% up the side. A gold node at 100% of demos sits at 73%, ringed by 52 ticks (every task kept), and a dotted gold line marks that level across the plot. A cyan bar grows along the axis to 51%, the demos the cap kept, like the demos meter; above its end a gold node drops from the 73% line and lands at 50%, leaving a gold column for what was lost, its ring full. A second cyan bar grows to 97%; there a node drops and lands at 54%, its ring missing a quarter. A soft gold band joins the two landing heights for 'Nearly equal'. Under the axis, muted, a small table puts each cut's per-test results under its own column, from the full-data value: trained tasks from 97% to 71% and 86% (the other way round), unseen tasks from 76% to 52% and 67%, distractors from 83% to 39% and 42%, backgrounds from 59% to 59% and 53%. The band appears as soon as the second cut lands, so it holds through 'Nearly equal'.",
+      "visual_elements": [
+        "hairline axes and grid (0-100% both ways)",
+        "full-data node and dotted 73% level",
+        "demos-kept bars under the x axis (51%, 97%)",
+        "two falls leaving loss columns",
+        "task-tick rings (52, or 39 of 52)",
+        "equal-level band",
+        "per-test table under the axis (muted)"
+      ],
+      "animation_sequence": [
+        "axes draw; full node at 73% with its level line",
+        "a cyan bar grows to 51%; a node falls from 73% to 50% above it",
+        "a cyan bar grows to 97%; a node falls from 73% to 54%",
+        "band joins 50% and 54% as the second cut lands; per-test table fills column by column as each cut lands"
+      ],
+      "on_screen_text": [
+        "RT-1, real-world tests"
+      ],
+      "data_labels": [
+        "Generalization success",
+        "Unseen tasks, distractors, backgrounds",
+        "Share of demos kept",
+        "All demos, all tasks 73%",
+        "51% of demos, all tasks 50%",
+        "97% of demos, 75% of tasks 54%",
+        "0",
+        "100%",
+        "Trained tasks, from 97%: 71%, 86%",
+        "Unseen tasks, from 76%: 52%, 67%",
+        "Distractors, from 83%: 39%, 42%",
+        "Backgrounds, from 59%: 59%, 53%"
+      ],
+      "claim_ids": [
+        "c8",
+        "c11",
+        "c13"
+      ],
+      "viewer_question": "Did dropping 3% of the data really cost as much as dropping half?",
+      "viewer_understanding": "On the same real-world tests, the two cuts left RT-1's overall generalization about equal though one removed sixteen times more data; test by test they differ, and on trained tasks the larger, narrower set did better."
+    },
+    {
+      "id": "implication",
+      "start": 24.4,
+      "end": 29.0,
+      "narration": "Breadth beats bulk. New tasks live between the old ones.",
+      "caption_cues": [
+        "Breadth beats bulk.",
+        "New tasks live between the old ones."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The skyline rises back out of the floor, every pillar including the stubs, while the camera glides down from a wide angle to the opening one. On 'New tasks live between the old ones', triple arcs bloom from every task into all four dashed unseen cells at once, a filigree of white and coral light landing in four gold pools. The arcs thin away and the pools fade to the faint dashed outlines: the last frame is the first frame, read now as tasks and the gaps between them.",
+      "visual_elements": [
+        "pillars rising from the floor",
+        "camera glide to the opening pose",
+        "arcs into all four unseen cells",
+        "gold pools",
+        "dashed unseen cells settling"
+      ],
+      "animation_sequence": [
+        "stage returns; pillars rise, staggered",
+        "camera glides to the opening angle",
+        "arcs bloom into the four unseen cells",
+        "arcs and pools fade; frame matches frame 0 (loop)"
+      ],
+      "on_screen_text": [],
+      "claim_ids": [
+        "c9",
+        "c6",
+        "c12"
+      ],
+      "viewer_question": "So what should a robot dataset optimise for?",
+      "viewer_understanding": "Covering many different tasks gives a robot more combinations to recombine; new tasks are found between the ones it was shown, never outside them."
+    }
+  ],
+  "key_result": {
+    "value": 0.54,
+    "unit": "success rate",
+    "metric": "Generalization success, all tests (unseen tasks, distractors, backgrounds), Table 7 'All' column",
+    "baseline": "Full dataset 0.73; every task with 51% of the demos 0.50",
+    "evaluation_context": "RT-1 trained on 97% of the demos but only 75% of the tasks (the tasks with the least data removed), evaluated in real-world trials; author-reported, same model and protocol for every row (Table 7, §6.5).",
+    "claim_id": "c8"
+  },
+  "material_limitation": "One ablation of one model on one dataset, with no trial counts or error bars per cell, so 54% versus 50% is 'equivalent' only in the paper's words. The near tie holds for Table 7's composite 'All' column, not test by test: dropping the rarest quarter cost unseen tasks 9 points (76% to 67%) where capping cost 24 (to 52%), most of the narrow set's loss is in distractors (83% to 42%), and on trained tasks the narrow set did better (86% versus 71%). The evidence beat shows every one of these values under the chart, and the core's unseen cell dims only to 67/76 (c13). RT-1 generalizes only to new combinations of skills and objects it has seen, not to new motions (c12).",
+  "simplifications": [
+    "The lattice, pillars, plane, arcs and pools are drawn to explain the ablation; they are not data from the paper. It shows 52 trained tasks and 4 unseen cells standing in for over 700 instructions.",
+    "The paper publishes no per-task demonstration counts. Pillar heights are invented, constrained to reproduce every fraction §6.5 reports: caps of 200, 100 and 50 demos keep 51%, 37% and 22.5% of the data, and the 25% of tasks with the least data hold 3%. The on-screen meters are measured from the drawing, so they show exactly the reported 51% and 97%; only the 200 cap and the 3% are shown.",
+    "Real skills and objects do not form a full grid (for example, only elongated objects are placed upright, and 'move near' involves two objects). The reel draws a complete skills by objects lattice.",
+    "Which tasks the narrow set removed is not listed in the paper; the positions of the dropped stubs, including the ones in the lit row and column, are drawn. The arcs give every task an equal share in a crossing, illustrating the authors' 'well-connected' argument (c10). The gold pool at the unseen cell dims to about 67/76 of its light, keyed to the narrow set's unseen-task success relative to the full set's (Table 7, c13); the paper reports no per-instruction result for 'place pepsi can upright'.",
+    "The chart shows three of Table 7's rows; the 37% and 22% subsets (46% and 29% generalization) are left out. The falls start from the full-data level to show the loss; they are not trajectories, and nothing between the plotted rows is implied. 'Generalization, all tests' is Table 7's 'All' column, which matches the mean of the unseen-task, distractor and background columns.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart) and the music is generated in code."
+  ],
+  "final_takeaway": "For generalization, the breadth of tasks a robot is shown matters more than the bulk of demonstrations: new tasks are found between the ones it has seen.",
+  "source_urls": [
+    "https://arxiv.org/abs/2212.06817",
+    "https://arxiv.org/pdf/2212.06817v1",
+    "https://arxiv.org/pdf/2212.06817v2"
+  ],
+  "tags": [
+    "data-diversity",
+    "generalization",
+    "imitation-learning",
+    "manipulation",
+    "real-world",
+    "transformer"
+  ],
+  "music": {
+    "transpose": -2,
+    "bpm": 96,
+    "seed": 2212,
+    "chords": {
+      "hook": [
+        "Am9"
+      ],
+      "problem": [
+        "Fmaj9"
+      ],
+      "core": [
+        "Cmaj9",
+        "Bbmaj7"
+      ],
+      "evidence": [
+        "Em9"
+      ],
+      "implication": [
+        "Fmaj9",
+        "Cmaj9"
+      ]
+    },
+    "mood": "Patient and counting: an eighth-note pulse like demos piling up, a minor question that falls through IV, a flat-seven turn when the tiny cut appears, a suspended iii for the result and a plagal close that hands the loop back to the opening minor chord."
+  },
+  "chart": {
+    "head": "RT-1, real-world tests",
+    "sub": "Generalization success: unseen tasks, distractors, backgrounds",
+    "rows": [
+      {
+        "label": "All demos, all tasks",
+        "value": 0.73,
+        "display": "73%",
+        "highlight": false
+      },
+      {
+        "label": "51% of demos, all tasks",
+        "value": 0.5,
+        "display": "50%",
+        "highlight": false
+      },
+      {
+        "label": "97% of demos, 75% of tasks",
+        "value": 0.54,
+        "display": "54%",
+        "highlight": true
+      }
+    ]
+  }
+}

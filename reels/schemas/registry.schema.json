@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lineage.keivalya.com/reels/schemas/registry.schema.json",
+  "title": "Reel registry",
+  "description": "Generated from reels/library/*/manifest.json by `pnpm reels index`. The site and the deploy step read only this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "storage",
+    "totals",
+    "reels"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "repo",
+        "tag"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "github-release"
+          ]
+        },
+        "repo": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reels",
+        "shown",
+        "web_bytes",
+        "poster_bytes",
+        "master_bytes"
+      ],
+      "properties": {
+        "reels": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "web_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "poster_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "master_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "reels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reel_id",
+          "lineage_id",
+          "source_id",
+          "title",
+          "paper_title",
+          "year",
+          "status",
+          "editorial_review",
+          "shown",
+          "duration_seconds",
+          "archetype",
+          "tags",
+          "one_sentence",
+          "key_finding",
+          "evaluation_context",
+          "limitation",
+          "transcript",
+          "has_audio",
+          "review_score",
+          "rendered_at",
+          "assets"
+        ],
+        "properties": {
+          "reel_id": {
+            "type": "string"
+          },
+          "lineage_id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "paper_title": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "render_failed",
+              "needs_review",
+              "validated",
+              "published"
+            ]
+          },
+          "editorial_review": {
+            "enum": [
+              "pending",
+              "changes_requested",
+              "approved"
+            ]
+          },
+          "shown": {
+            "type": "boolean",
+            "description": "validated or published: the site shows it."
+          },
+          "duration_seconds": {
+            "type": "number"
+          },
+          "archetype": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "one_sentence": {
+            "type": "string"
+          },
+          "key_finding": {
+            "type": "string"
+          },
+          "evaluation_context": {
+            "type": "string"
+          },
+          "limitation": {
+            "type": "string"
+          },
+          "transcript": {
+            "type": "string"
+          },
+          "has_audio": {
+            "type": "boolean"
+          },
+          "review_score": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "rendered_at": {
+            "type": "string"
+          },
+          "assets": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "master",
+              "web",
+              "poster",
+              "captions_vtt"
+            ],
+            "properties": {
+              "master": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sha256",
+                  "bytes",
+                  "site",
+                  "release"
+                ],
+                "properties": {
+                  "sha256": {
+                    "type": "string"
+                  },
+                  "bytes": {
+                    "type": "integer"
+                  },
+                  "site": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "release": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "git": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "web": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sha256",
+                  "bytes",
+                  "site",
+                  "release"
+                ],
+                "properties": {
+                  "sha256": {
+                    "type": "string"
+                  },
+                  "bytes": {
+                    "type": "integer"
+                  },
+                  "site": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "release": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "git": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "poster": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sha256",
+                  "bytes",
+                  "site",
+                  "release"
+                ],
+                "properties": {
+                  "sha256": {
+                    "type": "string"
+                  },
+                  "bytes": {
+                    "type": "integer"
+                  },
+                  "site": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "release": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "git": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "captions_vtt": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sha256",
+                  "bytes",
+                  "site",
+                  "release"
+                ],
+                "properties": {
+                  "sha256": {
+                    "type": "string"
+                  },
+                  "bytes": {
+                    "type": "integer"
+                  },
+                  "site": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "release": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "git": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

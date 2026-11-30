@@ -1,0 +1,58 @@
+{
+  "reel_id": "rt-2",
+  "reviewed_render": "e68c82d98375428ebed2483257b27dd1d949cbb667dcde12bcf32675f563141a",
+  "reviewer": "Production pass: every frame scanned for corruption, caption-cue frames, contact sheet, poster, measured audio and validation report checked; audio not listened to by ear",
+  "scores": {
+    "scientific_accuracy": 23,
+    "conceptual_clarity": 22,
+    "visual_storytelling": 15,
+    "hook": 9,
+    "retention": 9,
+    "design": 9,
+    "narration_sync": 4
+  },
+  "hard_gates": {
+    "unsupported_claim": false,
+    "misrepresented_result": false,
+    "fiction_as_evidence": false,
+    "material_caveat_omitted": false,
+    "hook_unresolved": false,
+    "mechanism_unintelligible": false,
+    "unreadable_or_clipped": false,
+    "wrong_attribution": false,
+    "render_or_sync_failure": false
+  },
+  "critiques": {
+    "researcher": [
+      "Action tokenisation is shown exactly as the paper specifies: eight integers, 256 bins per axis, robot-frame field names.",
+      "Table 5 on one protocol (symbol tasks, real robot, same conditions, 10 instructions × 5 runs); the limitation that web data adds no new motions is narrated."
+    ],
+    "student": [
+      "The '3' condensing out of the web cloud makes 'where to aim came from the web' concrete."
+    ],
+    "mobile_viewer": [
+      "After revision every world element clears the caption band (lowest point 1297 px); training text is 30–31 px."
+    ],
+    "motion_designer": [
+      "Three strata (cloud, token line, table) give the frame a clear architecture; the loop line '1 128 … 198' reads as release on the second viewing."
+    ]
+  },
+  "weakest_dimension": "conceptual_clarity",
+  "revisions": [
+    {
+      "round": 2,
+      "problem": "Card row and arm overlapped captions; training text too small",
+      "change": "World reframed above 1320 px; Q/A at 30–31 px"
+    },
+    {
+      "round": 3,
+      "problem": "Dark dip when the chart left",
+      "change": "World returns as the chart finishes (no overlap with the reported result)"
+    }
+  ],
+  "open_questions": [
+    "Listen to narration, music and sound design: voice (af_heart), pace and levels were checked by measurement only.",
+    "Steps 2–4 last about 0.48 s each; are they too quick?"
+  ],
+  "approved_by": null
+}

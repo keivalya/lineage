@@ -1,0 +1,28 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event).",
+  "events": [
+    { "name": "round", "at": "hook.1+0.2", "dur": 0.75, "sfx": "settle", "gain": 0.7 },
+    { "name": "unround", "at": "problem.start+0.02", "dur": 0.55, "sfx": "slide", "gain": 0.35 },
+    { "name": "fork", "at": "problem.0", "dur": 0.6 },
+    { "name": "average", "at": "problem.0+0.55", "dur": 1.3, "sfx": "whoosh", "gain": 0.55 },
+    { "name": "empty", "at": "problem.1+0.15", "dur": 0.5, "sfx": "tick", "gain": 0.6 },
+    { "name": "drop", "at": "core.0-0.15", "dur": 0.9, "sfx": "pop", "gain": 0.5 },
+    { "name": "ripple", "at": "core.0+0.3", "until": "core.1-0.05", "sfx": "shimmer", "gain": 0.45 },
+    { "name": "lloyd", "at": "core.1-0.25", "dur": 1.0, "sfx": "slide", "gain": 0.35 },
+    { "name": "vocab", "at": "core.1+0.55", "until": "core.2-0.1", "sfx": "tick", "gain": 0.4 },
+    { "name": "offsets", "at": "core.2", "dur": 0.9, "sfx": "shimmer", "gain": 0.4 },
+    { "name": "fold", "at": "core.2+1.15", "dur": 0.9, "sfx": "settle", "gain": 0.6 },
+    { "name": "tilt", "at": "core.3-0.45", "dur": 1.3 },
+    { "name": "score", "at": "core.3+0.15", "until": "core.3.end", "sfx": "rise", "gain": 0.7 },
+    { "name": "sample", "at": "core.4", "dur": 0.5, "sfx": "tick", "gain": 0.6 },
+    { "name": "offset", "at": "core.4+0.65", "dur": 0.6, "sfx": "settle", "gain": 0.5 },
+    { "name": "move", "at": "core.4+1.15", "until": "core.end-0.4", "sfx": "slide", "gain": 0.4 },
+    { "name": "chart", "at": "evidence.start", "until": "evidence.end" },
+    { "name": "bars", "at": "evidence.1-0.15", "dur": 1.1, "sfx": "rise", "gain": 0.6 },
+    { "name": "zeros", "at": "evidence.2-0.1", "dur": 1.0, "sfx": "tick", "gain": 0.5 },
+    { "name": "return", "at": "implication.start", "dur": 0.55 },
+    { "name": "runs", "at": "implication.0", "dur": 1.2, "sfx": "reveal", "gain": 0.7 },
+    { "name": "unfold", "at": "implication.1-0.1", "until": "implication.end-0.6", "sfx": "shimmer", "gain": 0.55 },
+    { "name": "loop", "at": "implication.end-0.6", "until": "implication.end-0.1", "sfx": "settle", "gain": 0.3 }
+  ]
+}

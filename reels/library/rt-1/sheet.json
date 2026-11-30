@@ -1,0 +1,27 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event).",
+  "events": [
+    { "name": "plane", "at": "hook.0+0.15", "until": "hook.0.end-0.1", "sfx": "slide", "gain": 0.45 },
+    { "name": "stubs", "at": "hook.1+0.3", "dur": 1.0, "sfx": "tick", "gain": 0.5 },
+    { "name": "cut", "at": "problem.0+0.4", "until": "problem.0.end-0.4", "sfx": "whoosh", "gain": 0.6 },
+    { "name": "survive", "at": "problem.1", "dur": 1.3, "sfx": "settle", "gain": 0.45 },
+    { "name": "restore", "at": "core.start", "until": "core.0+0.6", "sfx": "whoosh", "gain": 0.4 },
+    { "name": "cell", "at": "core.0+0.2", "dur": 0.6, "sfx": "pop", "gain": 0.45 },
+    { "name": "row", "at": "core.1", "until": "core.1+0.9", "sfx": "shimmer", "gain": 0.4 },
+    { "name": "column", "at": "core.1+0.9", "until": "core.1.end-0.4", "sfx": "shimmer", "gain": 0.4 },
+    { "name": "crossing", "at": "core.1.end-0.5", "dur": 0.8, "sfx": "reveal", "gain": 0.6 },
+    { "name": "flare", "at": "core.2+0.85", "dur": 0.45, "sfx": "tick", "gain": 0.45 },
+    { "name": "drop", "at": "core.2+1.2", "until": "core.2.end-0.35", "sfx": "slide", "gain": 0.45 },
+    { "name": "vanish", "at": "core.3", "dur": 0.9, "sfx": "collide", "gain": 0.35 },
+    { "name": "chart", "at": "evidence.start", "until": "evidence.end" },
+    { "name": "full", "at": "evidence.0+0.15", "dur": 0.5, "sfx": "pop", "gain": 0.4 },
+    { "name": "dropA", "at": "evidence.0+2.6", "dur": 0.65 },
+    { "name": "landA", "at": "evidence.0+3.25", "dur": 0.3, "sfx": "tick", "gain": 0.5 },
+    { "name": "dropB", "at": "evidence.1+0.3", "dur": 0.6 },
+    { "name": "landB", "at": "evidence.1+0.9", "dur": 0.3, "sfx": "tick", "gain": 0.5 },
+    { "name": "level", "at": "evidence.2+0.05", "dur": 0.9, "sfx": "reveal", "gain": 0.55 },
+    { "name": "rise", "at": "implication.start+0.05", "until": "implication.0.end", "sfx": "rise", "gain": 0.6 },
+    { "name": "bridges", "at": "implication.1", "until": "implication.1+1.2", "sfx": "shimmer", "gain": 0.5 },
+    { "name": "loop", "at": "implication.1+1.3", "until": "implication.end-0.05", "sfx": "settle", "gain": 0.3 }
+  ]
+}

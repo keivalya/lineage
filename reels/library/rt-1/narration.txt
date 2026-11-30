@@ -1,0 +1,1 @@
+Cut half a robot's demos, or just three percent. Which hurts more? Half: cap every task at 200 demos. Every task survives. New tasks are crossings: a skill seen here, an object there. Three percent: drop the rarest quarter of tasks. Crossings thin. Generalization fell from 73% to 50%, and to 54%. Nearly equal. Breadth beats bulk. New tasks live between the old ones.

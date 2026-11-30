@@ -1,0 +1,21 @@
+{
+  "source_id": "shafiullah2022bet",
+  "title": "Behavior Transformers: Cloning k modes with one stone",
+  "short_title": "Behavior Transformers",
+  "authors": ["Nur Muhammad Shafiullah", "Zichen Jeff Cui", "Ariuntuya Altanzaya", "Lerrel Pinto"],
+  "attribution": "Shafiullah et al., NeurIPS 2022",
+  "venue": "NeurIPS",
+  "year": 2022,
+  "arxiv": "2206.11251",
+  "version_used": "arXiv v1 (2022-06-22)",
+  "versions_checked": [
+    { "version": "arXiv v1", "url": "https://arxiv.org/pdf/2206.11251v1", "accessed": "2026-11-29", "note": "Every locator in evidence.json refers to this version (21 pages). Matches the date of the Lineage source record." },
+    { "version": "arXiv v2", "url": "https://arxiv.org/pdf/2206.11251v2", "accessed": "2026-11-29", "note": "NeurIPS 2022 camera-ready (2022-10-11). Tables 1 and 2 are identical to v1; Table 3 adds GPT-MDN and uniform-quantisation ablation rows; the project page moved to mahis.life/bet. Not used for locators." }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2206.11251",
+    "project": "https://mahis.life/bet",
+    "code": "https://github.com/notmahi/bet"
+  },
+  "related_sources": []
+}

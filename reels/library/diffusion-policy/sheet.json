@@ -1,0 +1,99 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer and rise last the event).",
+  "events": [
+    {
+      "name": "ghosts",
+      "at": "hook.start+0.2",
+      "until": "hook.end-0.35",
+      "sfx": "slide",
+      "gain": 0.5
+    },
+    {
+      "name": "average",
+      "at": "problem.0+0.1",
+      "dur": 1.3,
+      "sfx": "whoosh",
+      "gain": 0.6
+    },
+    {
+      "name": "collide",
+      "at": "problem.1+0.55",
+      "dur": 0.4,
+      "sfx": "collide",
+      "gain": 0.9
+    },
+    {
+      "name": "noise",
+      "at": "core.start+0.15",
+      "dur": 0.9,
+      "sfx": "pop",
+      "gain": 0.4
+    },
+    {
+      "name": "field",
+      "at": "core.0+0.4",
+      "until": "core.1+0.3",
+      "sfx": "shimmer",
+      "gain": 0.7
+    },
+    {
+      "name": "runA",
+      "at": "core.1",
+      "until": "core.3-0.4",
+      "sfx": "shimmer",
+      "gain": 0.5
+    },
+    {
+      "name": "inset",
+      "at": "core.2",
+      "dur": 0.6,
+      "sfx": "tick",
+      "gain": 0.6
+    },
+    {
+      "name": "commitA",
+      "at": "core.3-0.4",
+      "dur": 0.4,
+      "sfx": "settle",
+      "gain": 0.7
+    },
+    {
+      "name": "runB",
+      "at": "core.3",
+      "until": "core.end-0.6"
+    },
+    {
+      "name": "commitB",
+      "at": "core.end-0.6",
+      "dur": 0.5,
+      "sfx": "reveal",
+      "gain": 0.8
+    },
+    {
+      "name": "chart",
+      "at": "evidence.start",
+      "until": "evidence.end"
+    },
+    {
+      "name": "bars",
+      "at": "evidence.1-0.3",
+      "dur": 1.2,
+      "sfx": "tick",
+      "gain": 0.5
+    },
+    {
+      "name": "bloom",
+      "at": "implication.start+0.1",
+      "until": "implication.1",
+      "sfx": "rise",
+      "gain": 0.7
+    },
+    {
+      "name": "loop",
+      "at": "implication.1+0.4",
+      "until": "implication.end-0.05",
+      "sfx": "settle",
+      "gain": 0.4
+    }
+  ]
+}

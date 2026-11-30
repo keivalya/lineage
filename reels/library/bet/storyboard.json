@@ -1,0 +1,415 @@
+{
+  "reel_id": "bet",
+  "lineage_id": "bet",
+  "paper_id": "shafiullah2022bet",
+  "paper_version": "arXiv v1",
+  "title": "Round the move, keep every mode",
+  "duration_seconds": 30,
+  "audience": "Robotics researchers, engineers, students and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that the way to copy smooth, many-minded human motion with a transformer is to round each move off: snapping actions to k cluster centres turns them into a vocabulary, and a categorical choice over that vocabulary can hold several good answers at once, while a learned offset puts back the precision the rounding took.",
+  "instead_of": "Instead of regressing one continuous action, which averages demonstrations that split, the researchers snap each action to its nearest k-means centre plus a residual offset, let a GPT-style transformer predict a probability for every centre from recent observations, then sample a centre and add its offset, which allows one policy to keep several behaviour modes and act precisely, in simulated driving, block pushing and kitchen tasks.",
+  "central_thesis": "BeT rounds every continuous action to its nearest k-means centre plus an offset; a transformer scores the centres like a vocabulary, so probability can sit on several modes at once, and the offset of the sampled centre restores the exact action.",
+  "learning_objective": "A viewer can explain why rounding actions to cluster centres lets a transformer keep several behaviour modes, and what the offset is for.",
+  "narrative_archetype": "mechanism-discovery",
+  "hook_candidates": [
+    {
+      "text": "To copy smooth motion, BeT first rounds it off.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. A paradox (rounding should lose detail) that is literally the method's first step; the reel answers why it helps and how the detail comes back."
+    },
+    {
+      "text": "Transformers predict tokens. Robot moves are continuous.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "True and on point, but a statement rather than a picture; it lives inside the core as 'a vocabulary of moves'."
+    },
+    {
+      "text": "Two good moves. Why would a robot pick neither?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 4,
+        "relevance": 4,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Retells the averaging problem the Diffusion Policy reel already opens with, and 'neither' fits only regression."
+    },
+    {
+      "text": "Every baseline scored zero. One model scored 71%.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Strong, but it hides that this is one metric in one simulated task; better as the evidence beat with its protocol on screen."
+    },
+    {
+      "text": "Cloning k modes with one stone.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 2,
+        "relevance": 4,
+        "specificity": 2,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "The paper's own pun. The reel draws the stones instead of saying it."
+    },
+    {
+      "text": "A robot that speaks in words.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": false,
+      "note": "Misleading: no language is involved, only a discrete vocabulary of actions."
+    }
+  ],
+  "selected_hook": "To copy smooth motion, BeT first rounds it off.",
+  "narration": "To copy smooth motion, BeT first rounds it off. Regression averages two good moves, into one nobody made. k-means drops k stones, a vocabulary of moves. Each move is a stone plus an offset. A transformer scores every stone, samples one, and adds its offset. Simulated block pushing: both blocks in squares, 71% of runs. Every baseline: zero. Rounding gave it choices. The offset gave back the motion.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.2,
+      "narration": "To copy smooth motion, BeT first rounds it off.",
+      "caption_cues": [
+        "To copy smooth motion,",
+        "BeT first rounds it off."
+      ],
+      "honesty": "illustration",
+      "visual_description": "Near-black stage, a tilted disc of possible moves around a small robot puck: direction from the centre is a move's direction, distance is its size. Every demonstrated move is a point of pale light joined to the robot by a hairline, so the data reads as a dandelion of moves in several soft clusters. Faint stones and a hairline lattice sit among them, unexplained. On 'rounds it off' every point slides into its nearest stone; the dandelion collapses into eight bright bundles and the stones flare.",
+      "visual_elements": [
+        "move disc with faint polar grid",
+        "robot puck with forward tick",
+        "demonstrated moves as points of light",
+        "hairline move vectors from the robot",
+        "faint stones",
+        "faint cell lattice"
+      ],
+      "animation_sequence": [
+        "frame 0: the dandelion, faint stones and lattice, slow camera drift",
+        "every point slides along its line into its nearest stone; stones flare (settle sound)"
+      ],
+      "on_screen_text": [
+        "Demonstrated moves",
+        "Each move, rounded"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2"
+      ],
+      "viewer_question": "Why would rounding help you copy something smooth?",
+      "viewer_understanding": "BeT starts by snapping every continuous move to one of a few points."
+    },
+    {
+      "id": "problem",
+      "start": 3.2,
+      "end": 7.4,
+      "narration": "Regression averages two good moves, into one nobody made.",
+      "caption_cues": [
+        "Regression averages two good moves,",
+        "into one nobody made."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The points slide back out and the stones and lattice fade. The camera leans toward the front of the disc: two fans of move vectors stay bright, forward-left and forward-right, what demonstrators did in this one situation; every other move dims. Mint copies of the two fans converge, trailing hairlines, onto their mean: one mint point straight ahead, inside a dashed mint ring, with a dashed mint vector from the robot. No demonstrated move is anywhere near it.",
+      "visual_elements": [
+        "two bright fans of fork moves",
+        "dimmed other moves",
+        "mint copies converging (regression colour)",
+        "mint mean point in a dashed empty ring",
+        "dashed mint move vector",
+        "tag: no demonstration here"
+      ],
+      "animation_sequence": [
+        "points return to their places; stones and lattice fade (slide)",
+        "camera leans in; the two fork fans brighten, the rest dims",
+        "mint copies converge on the mean (whoosh)",
+        "dashed ring and dashed vector mark the empty average (tick)"
+      ],
+      "on_screen_text": [
+        "Demos here split two ways",
+        "Regression: their average"
+      ],
+      "claim_ids": [
+        "c8"
+      ],
+      "viewer_question": "If both moves are good, why not average them?",
+      "viewer_understanding": "A regression policy outputs one mean move, and the mean of two separate clusters lies where no demonstrator went."
+    },
+    {
+      "id": "core",
+      "start": 7.4,
+      "end": 18.3,
+      "narration": "k-means drops k stones, a vocabulary of moves. Each move is a stone plus an offset. A transformer scores every stone, samples one, and adds its offset.",
+      "caption_cues": [
+        "k-means drops k stones,",
+        "a vocabulary of moves.",
+        "Each move is a stone plus an offset.",
+        "A transformer scores every stone,",
+        "samples one, and adds its offset."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The camera rises over the disc. Eight glowing stones fall onto it and each sends out rings of light like a stone dropped in water; where two rings meet, a hairline wall stays, so every wall is the set of points equidistant from two stones. Lloyd steps follow: each stone hops to the mean of the moves in its cell and the filigree of walls re-forms around it, until nothing moves. The cells light one after another, each the set of moves nearest one stone. The camera leans into the forward-left cell: fine hairlines grow from every stone to each of its moves, one tagged 'stone' and 'offset', and the moves fold into their stones along them, so each stone becomes a starburst of offsets. The camera drops low across the disc: shafts of fine light rise from the stones, tall over the two fork stones and almost nothing elsewhere, and light pools in those two cells as concentric ripples that stop at the walls. The seam between the two pools stays dark, and regression's mint mean sits on it. One shaft flares and drains into its stone while the other dims; the camera swings side-on so a bright offset reads across the frame from that stone to an exact move inside the cluster, and an ember vector carries the robot there.",
+      "visual_elements": [
+        "falling stones",
+        "ripples clipped to each cell",
+        "cell walls where ripples meet (Voronoi filigree)",
+        "Lloyd steps",
+        "cells lighting in turn",
+        "offset hairlines with stone and offset tags",
+        "moves folding into stones",
+        "light shafts (probability per stone)",
+        "light pooled in two cells",
+        "dark seam with the remembered mint mean",
+        "sampled shaft",
+        "offset to the exact move",
+        "ember move vector and puck"
+      ],
+      "animation_sequence": [
+        "mint marks fade; camera rises to look down on the disc",
+        "stones drop in turn (pop) and ripple outward (shimmer); walls appear where ripples meet",
+        "Lloyd steps: stones hop to their cells' means, walls follow (slide)",
+        "cells light one after another, each with its moves (tick)",
+        "camera leans into one cell; offset hairlines grow from every stone to its moves (shimmer); one example tagged",
+        "moves fold into their stones along the hairlines (settle)",
+        "camera drops low; shafts rise, tall over the two fork stones; pools fill those two cells; the mint mean waits in the dark seam (rise)",
+        "one shaft flares and drains into its stone, the other dims (tick)",
+        "camera swings side-on; the sampled stone's offset reaches the exact move (settle); an ember vector carries the robot there (slide)"
+      ],
+      "on_screen_text": [
+        "k-means centres",
+        "Cells: moves nearest each stone",
+        "Move = stone + offset",
+        "Probability per stone, given recent observations",
+        "Sampled stone + its offset"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c13"
+      ],
+      "viewer_question": "How can one model keep both good moves and still be precise?",
+      "viewer_understanding": "Rounding turns moves into a small vocabulary; the transformer puts probability on every word that fits, so both clusters stay possible and the gap gets none; sampling picks one word and its offset makes the move exact."
+    },
+    {
+      "id": "evidence",
+      "start": 18.3,
+      "end": 25.4,
+      "narration": "Simulated block pushing: both blocks in squares, 71% of runs. Every baseline: zero.",
+      "caption_cues": [
+        "Simulated block pushing:",
+        "both blocks in squares, 71% of runs.",
+        "Every baseline: zero."
+      ],
+      "honesty": "reported",
+      "visual_description": "The disc fades to black. An editorial chart in the same light: the task and metric above, BeT's bar drawn as a bundle of fine tokens-blue lines growing to 71% on a shared zero, then six baselines appearing in turn, each a bare tick at that zero with 0% and its name. The training data is noted underneath.",
+      "visual_elements": [
+        "protocol header",
+        "BeT bar of fine lines",
+        "shared zero axis",
+        "six zero ticks",
+        "training-data note",
+        "honesty tag: Reported result, Table 1"
+      ],
+      "animation_sequence": [
+        "stage fades out",
+        "header and sub appear",
+        "BeT bar grows to 71% (rise)",
+        "six zero rows appear in turn (tick)",
+        "training-data note fades in"
+      ],
+      "on_screen_text": [
+        "Trained on 1,000 scripted demonstrations"
+      ],
+      "data_labels": [
+        "Both blocks pushed into squares",
+        "1,000 rollouts, scripted demonstrations",
+        "BeT 71%",
+        "Implicit BC 0%",
+        "MSE regression 0%",
+        "Nearest neighbour 0%",
+        "Weighted k-NN (LWR) 0%",
+        "VAE 0%",
+        "Normalizing flow 0%",
+        "Reported result, Table 1"
+      ],
+      "claim_ids": [
+        "c9",
+        "c10"
+      ],
+      "viewer_question": "Does it matter on a hard task?",
+      "viewer_understanding": "On a simulated task that needs one behaviour held over a long horizon, BeT finished often and every baseline never did, on the same metric."
+    },
+    {
+      "id": "implication",
+      "start": 25.4,
+      "end": 30,
+      "narration": "Rounding gave it choices. The offset gave back the motion.",
+      "caption_cues": [
+        "Rounding gave it choices.",
+        "The offset gave back the motion."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The disc returns as the core left it: stones, both shafts standing, both pools lit. Two ember vectors leave the robot at once, one into each fork cluster, each ending at its stone plus its offset, while the other stones dim: two runs, two modes. Then the shafts sink, the pools drain and every move streams back out of its stone along its offset; the hairline vectors from the robot return, the stones and lattice fade to faint, the camera settles, and the frame becomes the opening picture. On a second viewing the faint stones and lattice in that first frame are the vocabulary, and every point is a stone plus an offset.",
+      "visual_elements": [
+        "move disc",
+        "two shafts and pools",
+        "two ember move vectors with pucks",
+        "offsets of both fork stones",
+        "moves streaming out along their offsets",
+        "faint stones and lattice"
+      ],
+      "animation_sequence": [
+        "chart fades; disc returns",
+        "two ember vectors, one per mode (reveal)",
+        "shafts sink, pools drain; moves stream out along their offsets (shimmer)",
+        "camera returns to the opening pose; the last frame matches frame 0 (settle)"
+      ],
+      "on_screen_text": [
+        "Two runs, two modes",
+        "Demonstrated moves"
+      ],
+      "claim_ids": [
+        "c11",
+        "c12",
+        "c14"
+      ],
+      "viewer_question": "So what did the rounding buy?",
+      "viewer_understanding": "Discrete choices let the policy keep every mode; the offset keeps each chosen move as precise as the demonstrations."
+    }
+  ],
+  "key_result": {
+    "value": 0.71,
+    "unit": "probability",
+    "metric": "Probability of pushing two blocks into squares (Table 1, Block push P2)",
+    "baseline": "All six baselines 0 (MSE regression, nearest neighbour, LWR, VAE, normalizing flow, implicit BC)",
+    "evaluation_context": "Simulated multi-modal Block push (XArm in PyBullet), trained on 1,000 scripted demonstrations, 1,000 unconditional rollouts; author-reported (Table 1).",
+    "claim_id": "c10"
+  },
+  "material_limitation": "Every result is in simulation, and the Block push demonstrations come from a scripted controller; like the baselines, BeT fails once observations leave the training distribution, and its mode frequencies do not always match the demonstrations (CARLA left 0.34, right 0.64 against 0.50 each, Table 2) (c15).",
+  "simplifications": [
+    "The disc, clusters, stones, cells, shafts and moves are drawn to explain the mechanism; they are not data from the paper. A two-dimensional move space matches the paper's point-mass actions; the Block push and Kitchen action spaces are larger (Kitchen is 9-dimensional).",
+    "Eight stones are drawn. The paper uses k = 24 in Block push, 32 in CARLA and 64 in Kitchen (Table 4), picked with a Bayesian GMM as a guide.",
+    "k-means is shown as stones dropping, ripples meeting at nearest-stone walls, and the Lloyd steps from a fixed start, computed exactly on the drawn moves. In BeT the centres are fit once on all dataset actions before training and then fixed.",
+    "Each shaft's height is the share of this situation's demonstrated moves that round to that stone, plus a little mass everywhere, which is what an ideal classifier would output. The real minGPT, trained with a focal loss, approximates it.",
+    "The added offset is the mean residual of this situation's moves in the sampled cell, the target of the masked MSE offset loss. BeT predicts a k x dim(A) offset matrix and uses the sampled bin's row.",
+    "'A vocabulary of moves' refers to the discrete bins a transformer can score like tokens. BeT's transformer reads observations, not its own past actions, and predicts a bin distribution for each observation in its context window.",
+    "Recent-observation context appears only as a label; BeT conditions on the last h observations (h = 5 in Block push).",
+    "The two runs in the closing are drawn side by side to show two outcomes of one policy; in the paper they are separate rollouts.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart) and the music is generated in code."
+  ],
+  "final_takeaway": "Rounding actions into a vocabulary lets one policy keep several modes; an offset per word keeps it precise.",
+  "source_urls": [
+    "https://arxiv.org/abs/2206.11251",
+    "https://arxiv.org/pdf/2206.11251v1",
+    "https://mahis.life/bet",
+    "https://github.com/notmahi/bet"
+  ],
+  "tags": [
+    "imitation-learning",
+    "multimodality",
+    "transformers",
+    "action-tokenization",
+    "behavior-cloning"
+  ],
+  "chart": {
+    "head": "Simulated block pushing, XArm",
+    "sub": "Both blocks pushed into squares, over 1,000 rollouts",
+    "rows": [
+      {
+        "label": "BeT",
+        "value": 0.71,
+        "display": "71%",
+        "highlight": true
+      },
+      {
+        "label": "MSE regression",
+        "value": 0.0,
+        "display": "0%",
+        "highlight": false
+      },
+      {
+        "label": "Nearest neighbour",
+        "value": 0.0,
+        "display": "0%",
+        "highlight": false
+      },
+      {
+        "label": "Weighted k-NN (LWR)",
+        "value": 0.0,
+        "display": "0%",
+        "highlight": false
+      },
+      {
+        "label": "VAE",
+        "value": 0.0,
+        "display": "0%",
+        "highlight": false
+      },
+      {
+        "label": "Normalizing flow",
+        "value": 0.0,
+        "display": "0%",
+        "highlight": false
+      },
+      {
+        "label": "Implicit BC",
+        "value": 0.0,
+        "display": "0%",
+        "highlight": false
+      }
+    ]
+  },
+  "music": {
+    "transpose": -3,
+    "bpm": 100,
+    "seed": 2206,
+    "chords": {
+      "hook": [
+        "Em9"
+      ],
+      "problem": [
+        "Cmaj9"
+      ],
+      "core": [
+        "Gmaj9",
+        "Bm9",
+        "A6sus"
+      ],
+      "evidence": [
+        "Dmaj9"
+      ],
+      "implication": [
+        "Gmaj9",
+        "Asus2"
+      ]
+    },
+    "mood": "Crystalline and quantised: a brisk glassy arpeggio that snaps to the grid, a borrowed chord under the bad average, a suspended climb through the mechanism, arrival on the result, and an open suspension that loops back to the start."
+  }
+}

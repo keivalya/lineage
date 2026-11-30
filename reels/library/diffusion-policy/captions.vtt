@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:02.100
+Two demos, two good paths.
+
+2
+00:00:02.160 --> 00:00:03.600
+What should the robot learn?
+
+3
+00:00:03.950 --> 00:00:05.500
+Regression averages them,
+
+4
+00:00:05.560 --> 00:00:06.990
+straight into the block.
+
+5
+00:00:07.340 --> 00:00:11.050
+Diffusion Policy starts from noise and follows a learned field,
+
+6
+00:00:11.110 --> 00:00:13.180
+refining a whole action sequence,
+
+7
+00:00:13.240 --> 00:00:15.020
+guided by what it sees.
+
+8
+00:00:15.080 --> 00:00:16.960
+Each run commits to one path.
+
+9
+00:00:17.310 --> 00:00:18.430
+On a real robot:
+
+10
+00:00:18.490 --> 00:00:22.720
+95% success. Best baseline: 20%.
+
+11
+00:00:23.070 --> 00:00:25.900
+The intelligence isn't in knowing one answer.
+
+12
+00:00:25.960 --> 00:00:28.380
+It's in learning a distribution of answers.

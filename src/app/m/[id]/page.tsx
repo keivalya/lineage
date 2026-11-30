@@ -2,8 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ModelFigures } from '@/components/figures/ModelFigures'
+import { ReelFigure } from '@/components/figures/ReelFigure'
 import { formatDate } from '@/lib/format'
 import { buildPageData } from '@/lib/model-page'
+import { getReel } from '@/lib/reels'
 import { getSite } from '@/lib/site-data'
 import styles from './page.module.css'
 
@@ -26,6 +28,7 @@ export default async function ModelPage({ params }: { params: Promise<{ id: stri
   const m = data.model
   const parent = data.relatives.parents[0]
   const parentName = parent?.name
+  const reel = getReel(m.id)
   return (
     <article className={styles.page}>
       <header className={styles.head}>
@@ -45,11 +48,13 @@ export default async function ModelPage({ params }: { params: Promise<{ id: stri
         </p>
       )}
       <nav className={styles.shortcuts} aria-label="Model sections">
+        {reel && <a href="#reel">Watch in {Math.round(reel.durationSeconds)} seconds</a>}
         {data.layouts && <a href="#architecture">Architecture</a>}
         <a href="#lineage">Lineage</a>
         <a href="#sources">Sources ({data.sources.length})</a>
         {(m.links.paper ?? m.links.project) && <a href={m.links.paper ?? m.links.project} target="_blank" rel="noreferrer">{m.links.paper ? 'Read paper' : 'Project website'} ↗</a>}
       </nav>
+      {reel && <ReelFigure reel={reel} name={m.name} />}
       <ModelFigures data={data} />
     </article>
   )

@@ -1,0 +1,24 @@
+{
+  "source_id": "brohan2023rt2",
+  "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+  "short_title": "RT-2",
+  "authors": ["Anthony Brohan", "Noah Brown", "Justice Carbajal", "Yevgen Chebotar", "Xi Chen", "Krzysztof Choromanski", "Tianli Ding", "Danny Driess", "Avinava Dubey", "Chelsea Finn", "Pete Florence", "Chuyuan Fu", "Montse Gonzalez Arenas", "Keerthana Gopalakrishnan", "Kehang Han", "Karol Hausman", "Alexander Herzog", "Jasmine Hsu", "Brian Ichter", "Alex Irpan", "Nikhil Joshi", "Ryan Julian", "Dmitry Kalashnikov", "Yuheng Kuang", "Isabel Leal", "Lisa Lee", "Tsang-Wei Edward Lee", "Sergey Levine", "Yao Lu", "Henryk Michalewski", "Igor Mordatch", "Karl Pertsch", "Kanishka Rao", "Krista Reymann", "Michael Ryoo", "Grecia Salazar", "Pannag Sanketi", "Pierre Sermanet", "Jaspiar Singh", "Anikait Singh", "Radu Soricut", "Huong Tran", "Vincent Vanhoucke", "Quan Vuong", "Ayzaan Wahid", "Stefan Welker", "Paul Wohlhart", "Jialin Wu", "Fei Xia", "Ted Xiao", "Peng Xu", "Sichun Xu", "Tianhe Yu", "Brianna Zitkovich"],
+  "attribution": "Brohan et al., 2023",
+  "venue": "arXiv",
+  "year": 2023,
+  "arxiv": "2307.15818",
+  "version_used": "arXiv v1 (2023-07-28)",
+  "versions_checked": [
+    {
+      "version": "arXiv v1",
+      "url": "https://arxiv.org/pdf/2307.15818v1",
+      "accessed": "2026-11-29",
+      "note": "The only version on arXiv (submission history lists v1 alone). Every locator in evidence.json refers to its PDF page and table numbers; the arXiv HTML view numbers the appendix tables differently (PDF Table 3, 4, 5 are HTML Table 5, 6, 7)."
+    }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2307.15818",
+    "project": "https://robotics-transformer2.github.io"
+  },
+  "related_sources": []
+}

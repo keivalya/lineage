@@ -1,0 +1,298 @@
+{
+  "reel_id": "rt-1",
+  "lineage_id": "rt-1",
+  "title": "Breadth beats bulk",
+  "archetype": "counterintuitive-result",
+  "paper": {
+    "source_id": "brohan2022rt1",
+    "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+    "authors": [
+      "Anthony Brohan",
+      "Noah Brown",
+      "Justice Carbajal",
+      "Yevgen Chebotar",
+      "Joseph Dabis",
+      "Chelsea Finn",
+      "Keerthana Gopalakrishnan",
+      "Karol Hausman",
+      "Alex Herzog",
+      "Jasmine Hsu",
+      "Julian Ibarz",
+      "Brian Ichter",
+      "Alex Irpan",
+      "Tomas Jackson",
+      "Sally Jesmonth",
+      "Nikhil J Joshi",
+      "Ryan Julian",
+      "Dmitry Kalashnikov",
+      "Yuheng Kuang",
+      "Isabel Leal",
+      "Kuang-Huei Lee",
+      "Sergey Levine",
+      "Yao Lu",
+      "Utsav Malla",
+      "Deeksha Manjunath",
+      "Igor Mordatch",
+      "Ofir Nachum",
+      "Carolina Parada",
+      "Jodilyn Peralta",
+      "Emily Perez",
+      "Karl Pertsch",
+      "Jornell Quiambao",
+      "Kanishka Rao",
+      "Michael Ryoo",
+      "Grecia Salazar",
+      "Pannag Sanketi",
+      "Kevin Sayed",
+      "Jaspiar Singh",
+      "Sumedh Sontakke",
+      "Austin Stone",
+      "Clayton Tan",
+      "Huong Tran",
+      "Vincent Vanhoucke",
+      "Steve Vega",
+      "Quan Vuong",
+      "Fei Xia",
+      "Ted Xiao",
+      "Peng Xu",
+      "Sichun Xu",
+      "Tianhe Yu",
+      "Brianna Zitkovich"
+    ],
+    "venue": "arXiv",
+    "year": 2022,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2212.06817",
+      "https://robotics-transformer1.github.io/",
+      "https://github.com/google-research/robotics_transformer"
+    ]
+  },
+  "central_thesis": "For generalization, what a robot dataset covers matters more than how much of it there is: in RT-1's real-world tests, cutting the rarest quarter of tasks (3% of the demos) cost about as much as cutting half the demos, because new tasks are new combinations of the skills and objects it has seen.",
+  "one_sentence": "For generalization, the breadth of tasks a robot is shown matters more than the bulk of demonstrations: new tasks are found between the ones it has seen.",
+  "key_finding": {
+    "text": "On real robots, RT-1's generalization success (all tests) was 73% with the full dataset, 50% with 51% of the data and every task, and 54% with 97% of the data and 75% of the tasks.",
+    "evaluation_context": "RT-1 trained on 97% of the demos but only 75% of the tasks (the tasks with the least data removed), evaluated in real-world trials; author-reported, same model and protocol for every row (Table 7, §6.5).",
+    "claim_id": "c8"
+  },
+  "material_limitation": "One ablation of one model on one dataset, with no trial counts or error bars per cell, so 54% versus 50% is 'equivalent' only in the paper's words. The near tie holds for Table 7's composite 'All' column, not test by test: dropping the rarest quarter cost unseen tasks 9 points (76% to 67%) where capping cost 24 (to 52%), most of the narrow set's loss is in distractors (83% to 42%), and on trained tasks the narrow set did better (86% versus 71%). The evidence beat shows every one of these values under the chart, and the core's unseen cell dims only to 67/76 (c13). RT-1 generalizes only to new combinations of skills and objects it has seen, not to new motions (c12).",
+  "duration_seconds": 29.36,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "counterintuitive-result",
+    "data-diversity",
+    "generalization",
+    "imitation-learning",
+    "manipulation",
+    "real-world",
+    "transformer"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 17836177,
+      "sha256": "299c8c4dad26376612c8fc7d45fe007dfd3c61f347181dcb23512e02972bfdf1",
+      "site": null,
+      "release": "rt-1--master-299c8c4d.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 2875193,
+      "sha256": "63229f71166c196d111e31dc88582e0bea656428bdc066e1285bd6e7810ab630",
+      "site": "/reels/rt-1/web-63229f71.mp4",
+      "release": "rt-1--web-63229f71.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 79825,
+      "sha256": "233d24da161e04891e50921f9791ceafdf63b9d5cb3c216fb0ffa6360134efb2",
+      "site": "/reels/rt-1/poster-233d24da.jpg",
+      "release": "rt-1--poster-233d24da.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 843,
+      "sha256": "3c2f34cd9bbf878604756777958bbb4e34471cc11a38b06e36c703acf6b22869",
+      "site": "/reels/rt-1/captions-3c2f34cd.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 835,
+      "sha256": "42fc1e73cd12e41c5651929fa838100f168ff261018c5f4faf3a72b287b3512c",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "Cut half a robot's demos, or just three percent. Which hurts more? Half: cap every task at 200 demos. Every task survives. New tasks are crossings: a skill seen here, an object there. Three percent: drop the rarest quarter of tasks. Crossings thin. Generalization fell from 73% to 50%, and to 54%. Nearly equal. Breadth beats bulk. New tasks live between the old ones.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T03:56:39+00:00",
+    "storyboard_sha256": "21891e7c7d445028bc5e5fc54623633f45d24289fec84361f1835d0807fb4937",
+    "video_sha256": "299c8c4dad26376612c8fc7d45fe007dfd3c61f347181dcb23512e02972bfdf1"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 90,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.36s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.36s, plan 29.36s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.36s, video 29.36s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-15.9 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.1 dB vs music -30.4 dB before ducking (9.2 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 14 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.56% over 117 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.972; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 93 (re-rendered)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "29.70% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/rt-1/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/rt-1/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "14 cues, last ends 28.81s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "14 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/rt-1/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/rt-1/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.38s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "2.88 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "80 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/rt-1/out/contact_sheet.png"
+      }
+    ]
+  }
+}

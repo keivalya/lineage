@@ -30,11 +30,16 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v6
       - run: pnpm install --frozen-lockfile
+      # Reel video lives in a GitHub release, not in git; pull the shown reels' assets and verify them.
+      - run: pnpm reels:fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: pnpm validate
       - run: pnpm test
       - run: pnpm build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          REELS_STRICT: '1'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

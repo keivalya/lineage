@@ -1,0 +1,3 @@
+# Separate install root for the reel studio, so the site's dependencies stay untouched.
+allowBuilds:
+  esbuild: true

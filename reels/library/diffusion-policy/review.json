@@ -1,0 +1,66 @@
+{
+  "reel_id": "diffusion-policy",
+  "reviewed_render": "078ab2ac5f84766c4ab4c54716ac4f2aae419d01d2220c31980c57e89ecd095f",
+  "reviewer": "Production pass: every frame scanned for corruption, caption-cue frames, contact sheet, poster, measured audio and validation report checked; audio not listened to by ear",
+  "scores": {
+    "scientific_accuracy": 23,
+    "conceptual_clarity": 22,
+    "visual_storytelling": 14,
+    "hook": 8,
+    "retention": 9,
+    "design": 9,
+    "narration_sync": 4
+  },
+  "hard_gates": {
+    "unsupported_claim": false,
+    "misrepresented_result": false,
+    "fiction_as_evidence": false,
+    "material_caveat_omitted": false,
+    "hook_unresolved": false,
+    "mechanism_unintelligible": false,
+    "unreadable_or_clipped": false,
+    "wrong_attribution": false,
+    "render_or_sync_failure": false
+  },
+  "critiques": {
+    "researcher": [
+      "Fair to the paper: the multimodality story is its own (Fig. 4, §IV-A); Table V shown with protocol, metric and variant.",
+      "The streamlines are the exact score of the two demo paths at a falling noise level, drawn in 2D; the real field lives over 16-step sequences (listed in simplifications).",
+      "Closing line follows the paper's own framing: it learns the action distribution (c8)."
+    ],
+    "student": [
+      "The field splitting along the average makes 'why regression fails' visible without words.",
+      "The 16-step chain untangling onto one path shows refinement of a whole sequence."
+    ],
+    "mobile_viewer": [
+      "Captions 46 px, at most two lines, clear of all graphics; web copy about 2 MB."
+    ],
+    "motion_designer": [
+      "One continuous visual language (lines of force, lines of possibility); filigree bloom resolves into the opening frame (loop SSIM 0.995).",
+      "Sound design and a reveal accent mark each run's commitment."
+    ]
+  },
+  "weakest_dimension": "hook",
+  "revisions": [
+    {
+      "round": 5,
+      "problem": "Owner's new art direction (cinematic computational art) and engine (Remotion)",
+      "change": "Three styleframes; score field chosen with filigree closing; rebuilt in Remotion and Three.js, rendered on an Explorer V100"
+    },
+    {
+      "round": 5,
+      "problem": "Transparent WebGL canvas let unlit lines punch dark streaks; second run landed on the same side",
+      "change": "Opaque stage ground; seed search verifies the mode"
+    },
+    {
+      "round": 6,
+      "problem": "Headless GPU rendering corrupted scattered frames (tiled mosaics)",
+      "change": "Every frame scanned; corrupted frames re-rendered as stills on the GPU and spliced in"
+    }
+  ],
+  "open_questions": [
+    "Listen to narration, music and sound design: voice (af_heart), pace and levels were checked by measurement only.",
+    "Is 'follows a learned field' the clearest phrasing for score-following?"
+  ],
+  "approved_by": null
+}

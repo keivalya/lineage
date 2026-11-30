@@ -5,7 +5,7 @@ import nextTs from 'eslint-config-next/typescript'
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores(['.next/**', 'out/**', 'generated/**', 'next-env.d.ts', 'coverage/**', 'test-results/**']),
+  globalIgnores(['.next/**', 'out/**', 'generated/**', 'next-env.d.ts', 'coverage/**', 'test-results/**', 'reels/.venv/**', 'reels/.cache/**', 'reels/library/*/out/**', 'reels/studio/**', 'reels/library/*/studio/**']),
   {
     rules: {
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', destructuredArrayIgnorePattern: '^_' }],

@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "description": "Which papers get reels, in which batch. Archetypes are first guesses; research may change them. Status is derived by `pnpm reels status`, never stored here.",
+  "batches": [
+    {
+      "id": "batch-1",
+      "goal": "20 foundational reels across archetypes, deployed to the site",
+      "reels": [
+        {
+          "reel_id": "diffusion-policy",
+          "lineage_id": "diffusion-policy",
+          "archetype": "mechanism-discovery",
+          "story": "Multimodal demos: regression averages, diffusion samples one mode",
+          "needs": [
+            "planar",
+            "world",
+            "diffusion"
+          ]
+        },
+        {
+          "reel_id": "act",
+          "lineage_id": "act",
+          "archetype": "mechanism-discovery",
+          "story": "Predicting action chunks curbs compounding error; temporal ensembling smooths execution",
+          "needs": [
+            "robot-arm",
+            "trajectories"
+          ]
+        },
+        {
+          "reel_id": "bet",
+          "lineage_id": "bet",
+          "archetype": "mechanism-discovery",
+          "story": "k-means bins plus residual offsets capture several behaviour modes",
+          "needs": [
+            "planar",
+            "distributions"
+          ]
+        },
+        {
+          "reel_id": "rt-1",
+          "lineage_id": "rt-1",
+          "archetype": "dataset-or-infrastructure",
+          "story": "Tokenised actions and a large real-robot dataset make one transformer handle many tasks",
+          "needs": [
+            "robot-arm",
+            "tokens"
+          ]
+        },
+        {
+          "reel_id": "rt-2",
+          "lineage_id": "rt-2",
+          "archetype": "new-capability",
+          "story": "Actions written as text tokens let a web-trained VLM act, carrying web knowledge to robots",
+          "needs": [
+            "tokens",
+            "robot-arm"
+          ]
+        },
+        {
+          "reel_id": "saycan",
+          "lineage_id": "saycan",
+          "archetype": "mechanism-discovery",
+          "story": "A language model proposes, learned affordances say what is feasible; multiply the two",
+          "needs": [
+            "tokens",
+            "bars"
+          ]
+        },
+        {
+          "reel_id": "code-as-policies",
+          "lineage_id": "code-as-policies",
+          "archetype": "new-capability",
+          "story": "A language model writes the policy as code, composing perception and control calls",
+          "needs": [
+            "tokens",
+            "robot-arm"
+          ]
+        },
+        {
+          "reel_id": "peract",
+          "lineage_id": "peract",
+          "archetype": "mechanism-discovery",
+          "story": "Actions as next-best voxels in a 3D grid make few-demo manipulation tractable",
+          "needs": [
+            "voxels",
+            "robot-arm"
+          ]
+        },
+        {
+          "reel_id": "octo",
+          "lineage_id": "octo",
+          "archetype": "dataset-or-infrastructure",
+          "story": "A generalist policy trained on Open X-Embodiment that adapts to new robots",
+          "needs": [
+            "tokens",
+            "diffusion"
+          ]
+        },
+        {
+          "reel_id": "openvla",
+          "lineage_id": "openvla",
+          "archetype": "dataset-or-infrastructure",
+          "story": "An open 7B VLA on 970k episodes, fine-tunable on consumer hardware",
+          "needs": [
+            "tokens"
+          ]
+        },
+        {
+          "reel_id": "pi0",
+          "lineage_id": "pi0",
+          "archetype": "mechanism-discovery",
+          "story": "Flow matching turns noise into smooth high-frequency action chunks beside a VLM",
+          "needs": [
+            "world",
+            "flow-field"
+          ]
+        },
+        {
+          "reel_id": "pi0-fast",
+          "lineage_id": "pi0-fast",
+          "archetype": "mechanism-discovery",
+          "story": "Compress action chunks with a DCT before tokenising, so autoregression works at high rates",
+          "needs": [
+            "signals",
+            "tokens"
+          ]
+        },
+        {
+          "reel_id": "pi05",
+          "lineage_id": "pi05",
+          "archetype": "new-capability",
+          "story": "Co-training on varied data lets a robot clean homes it has never seen",
+          "needs": [
+            "tokens",
+            "robot-arm"
+          ]
+        },
+        {
+          "reel_id": "gr00t-n1",
+          "lineage_id": "gr00t-n1",
+          "archetype": "mechanism-discovery",
+          "story": "A slow reasoning system and a fast action system run at different rates",
+          "needs": [
+            "timelines",
+            "flow-field"
+          ]
+        },
+        {
+          "reel_id": "openvla-oft",
+          "lineage_id": "openvla-oft",
+          "archetype": "counterintuitive-result",
+          "story": "A fine-tuning recipe (parallel decoding, chunks, L1) beats the original VLA by wide margins",
+          "needs": [
+            "tokens",
+            "bars"
+          ]
+        },
+        {
+          "reel_id": "decision-transformer",
+          "lineage_id": "decision-transformer",
+          "archetype": "counterintuitive-result",
+          "story": "Reinforcement learning as sequence modelling: condition on the return you want",
+          "needs": [
+            "tokens",
+            "timelines"
+          ]
+        },
+        {
+          "reel_id": "gato",
+          "lineage_id": "gato",
+          "archetype": "scaling-or-empirical-law",
+          "story": "One network, one set of weights, hundreds of tasks across games, chat and robots",
+          "needs": [
+            "tokens"
+          ]
+        },
+        {
+          "reel_id": "susie",
+          "lineage_id": "susie",
+          "archetype": "new-capability",
+          "story": "An image-editing model imagines the next subgoal; a small policy reaches it",
+          "needs": [
+            "world-rollout"
+          ]
+        },
+        {
+          "reel_id": "dreamzero",
+          "lineage_id": "dreamzero",
+          "archetype": "mechanism-discovery",
+          "story": "A world action model predicts video and actions together",
+          "needs": [
+            "world-rollout"
+          ]
+        },
+        {
+          "reel_id": "simplevla-rl",
+          "lineage_id": "simplevla-rl",
+          "archetype": "mechanism-discovery",
+          "story": "Reinforcement learning on top of a VLA lifts long-horizon success from sparse rewards",
+          "needs": [
+            "state-transitions",
+            "bars"
+          ]
+        }
+      ]
+    }
+  ]
+}

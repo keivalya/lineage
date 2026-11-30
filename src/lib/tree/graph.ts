@@ -15,6 +15,7 @@ export type TreeNode = {
   date?: string
   href?: string
   source?: string
+  reel?: string
   weight: number
   x: number
   y: number

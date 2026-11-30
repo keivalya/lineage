@@ -1,0 +1,23 @@
+{
+  "source_id": "chi2023diffusionpolicy",
+  "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+  "short_title": "Diffusion Policy",
+  "authors": ["Cheng Chi", "Siyuan Feng", "Yilun Du", "Zhenjia Xu", "Eric Cousineau", "Benjamin Burchfiel", "Shuran Song"],
+  "attribution": "Chi et al., RSS 2023",
+  "venue": "RSS",
+  "year": 2023,
+  "arxiv": "2303.04137",
+  "version_used": "arXiv v1 (2023-03-07)",
+  "versions_checked": [
+    { "version": "arXiv v1", "url": "https://arxiv.org/pdf/2303.04137v1", "accessed": "2026-11-29", "note": "Every locator in evidence.json refers to this version. Author list as printed on v1." },
+    { "version": "arXiv v5", "url": "https://arxiv.org/pdf/2303.04137v5", "accessed": "2026-11-29", "note": "Journal extension. Abstract reports 15 tasks instead of 11; same 46.9% average. Not used for locators." }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2303.04137",
+    "project": "https://diffusion-policy.cs.columbia.edu",
+    "code": "https://github.com/real-stanford/diffusion_policy"
+  },
+  "related_sources": [
+    { "source_id": "shafiullah2022bet", "url": "https://arxiv.org/pdf/2206.11251v1", "accessed": "2026-11-29", "used_for": "Mean-squared-error behaviour cloning averages modes (claim c1)." }
+  ]
+}

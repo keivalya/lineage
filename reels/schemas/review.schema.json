@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lineage.keivalya.com/reels/schemas/review.schema.json",
+  "title": "Reel editorial review",
+  "description": "Rubric scores, hard gates and persona critiques. A heuristic, not a measure of viewer comprehension.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reel_id",
+    "reviewed_render",
+    "reviewer",
+    "scores",
+    "hard_gates",
+    "critiques",
+    "weakest_dimension",
+    "revisions",
+    "approved_by"
+  ],
+  "properties": {
+    "reel_id": {
+      "type": "string"
+    },
+    "reviewed_render": {
+      "type": "string",
+      "description": "sha256 of the reel.mp4 that was reviewed."
+    },
+    "reviewer": {
+      "type": "string",
+      "description": "Who scored it: the production pass, or a named person."
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scientific_accuracy",
+        "conceptual_clarity",
+        "visual_storytelling",
+        "hook",
+        "retention",
+        "design",
+        "narration_sync"
+      ],
+      "properties": {
+        "scientific_accuracy": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "conceptual_clarity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "visual_storytelling": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "hook": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "retention": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "design": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "narration_sync": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    },
+    "hard_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unsupported_claim",
+        "misrepresented_result",
+        "fiction_as_evidence",
+        "material_caveat_omitted",
+        "hook_unresolved",
+        "mechanism_unintelligible",
+        "unreadable_or_clipped",
+        "wrong_attribution",
+        "render_or_sync_failure"
+      ],
+      "properties": {
+        "unsupported_claim": {
+          "type": "boolean"
+        },
+        "misrepresented_result": {
+          "type": "boolean"
+        },
+        "fiction_as_evidence": {
+          "type": "boolean"
+        },
+        "material_caveat_omitted": {
+          "type": "boolean"
+        },
+        "hook_unresolved": {
+          "type": "boolean"
+        },
+        "mechanism_unintelligible": {
+          "type": "boolean"
+        },
+        "unreadable_or_clipped": {
+          "type": "boolean"
+        },
+        "wrong_attribution": {
+          "type": "boolean"
+        },
+        "render_or_sync_failure": {
+          "type": "boolean"
+        }
+      }
+    },
+    "critiques": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "researcher",
+        "student",
+        "mobile_viewer",
+        "motion_designer"
+      ],
+      "properties": {
+        "researcher": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "student": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mobile_viewer": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "motion_designer": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "weakest_dimension": {
+      "type": "string"
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "round",
+          "problem",
+          "change"
+        ],
+        "properties": {
+          "round": {
+            "type": "integer"
+          },
+          "problem": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approved_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name of the person who approved this render for the site. Null until a person signs off."
+    }
+  }
+}

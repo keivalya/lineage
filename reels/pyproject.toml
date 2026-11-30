@@ -1,0 +1,23 @@
+[project]
+name = "lineage-reels"
+version = "0.1.0"
+description = "Short, sourced explainer videos for Lineage, rendered with Manim."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "brotli==1.2.1",
+    "fonttools==4.68.0",
+    "jsonschema==4.26.0",
+    "kokoro-onnx>=0.6.1",
+    "manim==0.22.1",
+    "soundfile>=0.14.0",
+]
+
+[tool.uv]
+# Resolve only releases that are at least two weeks old.
+exclude-newer = "2026-11-15T00:00:00Z"
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]

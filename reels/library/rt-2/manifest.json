@@ -1,0 +1,299 @@
+{
+  "reel_id": "rt-2",
+  "lineage_id": "rt-2",
+  "title": "Motion, written as words",
+  "archetype": "new-capability",
+  "paper": {
+    "source_id": "brohan2023rt2",
+    "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+    "authors": [
+      "Anthony Brohan",
+      "Noah Brown",
+      "Justice Carbajal",
+      "Yevgen Chebotar",
+      "Xi Chen",
+      "Krzysztof Choromanski",
+      "Tianli Ding",
+      "Danny Driess",
+      "Avinava Dubey",
+      "Chelsea Finn",
+      "Pete Florence",
+      "Chuyuan Fu",
+      "Montse Gonzalez Arenas",
+      "Keerthana Gopalakrishnan",
+      "Kehang Han",
+      "Karol Hausman",
+      "Alexander Herzog",
+      "Jasmine Hsu",
+      "Brian Ichter",
+      "Alex Irpan",
+      "Nikhil Joshi",
+      "Ryan Julian",
+      "Dmitry Kalashnikov",
+      "Yuheng Kuang",
+      "Isabel Leal",
+      "Lisa Lee",
+      "Tsang-Wei Edward Lee",
+      "Sergey Levine",
+      "Yao Lu",
+      "Henryk Michalewski",
+      "Igor Mordatch",
+      "Karl Pertsch",
+      "Kanishka Rao",
+      "Krista Reymann",
+      "Michael Ryoo",
+      "Grecia Salazar",
+      "Pannag Sanketi",
+      "Pierre Sermanet",
+      "Jaspiar Singh",
+      "Anikait Singh",
+      "Radu Soricut",
+      "Huong Tran",
+      "Vincent Vanhoucke",
+      "Quan Vuong",
+      "Ayzaan Wahid",
+      "Stefan Welker",
+      "Paul Wohlhart",
+      "Jialin Wu",
+      "Fei Xia",
+      "Ted Xiao",
+      "Peng Xu",
+      "Sichun Xu",
+      "Tianhe Yu",
+      "Brianna Zitkovich"
+    ],
+    "venue": "arXiv",
+    "year": 2023,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2307.15818",
+      "https://robotics-transformer2.github.io"
+    ]
+  },
+  "central_thesis": "Writing robot actions as text tokens lets one vision-language model, trained on web data and robot data together, answer an instruction with motion, so concepts it learned from the web, like what a 3 looks like, can direct skills it learned from robots.",
+  "one_sentence": "Writing actions as words lets a robot borrow what a web-trained model knows, to aim the motions it already has.",
+  "key_finding": {
+    "text": "On real-robot symbol-understanding instructions, RT-2-PaLI-X-55B averaged 82% success, RT-2-PaLM-E-12B 36%, RT-1 16% and VC-1 11%.",
+    "evaluation_context": "Real-world emergent evaluation on a 7-DoF mobile manipulator, RT-2-PaLI-X-55B, A/B tested against baselines in the same conditions, 10 instructions run 5 times each; author-reported (Table 5).",
+    "claim_id": "c14"
+  },
+  "material_limitation": "Web knowledge adds no new motions: the robot's physical skills stay within those in its robot data, and it learns only to use them in new ways (c16). The 55B model is also expensive, running at 1-3 Hz from a multi-TPU cloud service (c18).",
+  "duration_seconds": 29.54,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "action-tokens",
+    "generalization",
+    "manipulation",
+    "new-capability",
+    "vision-language-action",
+    "web-knowledge"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 29553258,
+      "sha256": "e68c82d98375428ebed2483257b27dd1d949cbb667dcde12bcf32675f563141a",
+      "site": null,
+      "release": "rt-2--master-e68c82d9.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 2729311,
+      "sha256": "e8cf1f38f3c82c7d4501e28a13d895c0fc462b25098bcb170bce30b622076ba5",
+      "site": "/reels/rt-2/web-e8cf1f38.mp4",
+      "release": "rt-2--web-e8cf1f38.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 98686,
+      "sha256": "6a85f41de7e83c8cfb174ab9e7341779a76aabf0fd05879222f61a1733c1a16d",
+      "site": "/reels/rt-2/poster-6a85f41d.jpg",
+      "release": "rt-2--poster-6a85f41d.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 778,
+      "sha256": "511ddb9cfc9e4b039c51a656f88af169a3e35af7025e936c98f029b166743853",
+      "site": "/reels/rt-2/captions-511ddb9c.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 770,
+      "sha256": "a84afe927396e28983ed4d66a4ff0c270ba1a693bc61024eb25b6e762fe23094",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reels"
+  },
+  "transcript": "Move the can near the 3. Its robot data never showed one. The web did. But web models answer in words, not motion. So RT-2 writes motion as text: eight numbers, each a word it already knows. Trained on robot and web data together, one model does both. Real-robot symbol tests: RT-2, 82%. RT-1, 16%. Its motions came from robot data. Where to point them came from the web.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T03:57:25+00:00",
+    "storyboard_sha256": "d466b345517e6361a9d533acc40438d1dce69ff26c05e280abbfca19e4e2c206",
+    "video_sha256": "e68c82d98375428ebed2483257b27dd1d949cbb667dcde12bcf32675f563141a"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 91,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.53s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.53s, plan 29.54s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.52s, video 29.53s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.8 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.2 dB vs music -29.4 dB before ducking (8.2 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 12 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.94% over 118 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.938; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 278 (re-rendered), 368 (re-rendered), 746 (re-rendered), 752 (re-rendered), 762 (re-rendered)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "4.48% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/rt-2/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/rt-2/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "12 cues, last ends 28.99s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "12 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/rt-2/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/rt-2/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.53s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "2.73 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "99 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/rt-2/out/contact_sheet.png"
+      }
+    ]
+  }
+}

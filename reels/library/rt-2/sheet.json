@@ -1,0 +1,241 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer and rise last the event). s1..s9 are the nine actions of the drawn task, one query each.",
+  "events": [
+    {
+      "name": "dissolve",
+      "at": "hook.0+0.55",
+      "dur": 0.8,
+      "sfx": "shimmer",
+      "gain": 0.3
+    },
+    {
+      "name": "rewind",
+      "at": "hook.1-0.15",
+      "dur": 1.25,
+      "sfx": "whoosh",
+      "gain": 0.5
+    },
+    {
+      "name": "ring",
+      "at": "hook.1+0.7",
+      "dur": 0.7,
+      "sfx": "tick",
+      "gain": 0.55
+    },
+    {
+      "name": "rise",
+      "at": "problem.start-0.1",
+      "until": "problem.0+0.55",
+      "sfx": "rise",
+      "gain": 0.55
+    },
+    {
+      "name": "glyph",
+      "at": "problem.0",
+      "until": "problem.0.end+0.1",
+      "sfx": "reveal",
+      "gain": 0.6
+    },
+    {
+      "name": "words",
+      "at": "problem.1",
+      "until": "problem.1.end-0.75",
+      "sfx": "slide",
+      "gain": 0.4
+    },
+    {
+      "name": "bounce",
+      "at": "problem.1.end-0.75",
+      "dur": 0.6,
+      "sfx": "collide",
+      "gain": 0.45
+    },
+    {
+      "name": "axes",
+      "at": "core.start",
+      "dur": 0.7,
+      "sfx": "pop",
+      "gain": 0.4
+    },
+    {
+      "name": "s1",
+      "at": "core.0+0.4",
+      "until": "core.0.end-0.45",
+      "sfx": "slide",
+      "gain": 0.3
+    },
+    {
+      "name": "snap",
+      "at": "core.0.end-0.45",
+      "dur": 0.35,
+      "sfx": "settle",
+      "gain": 0.6
+    },
+    {
+      "name": "type",
+      "at": "core.1",
+      "dur": 1.0
+    },
+    {
+      "name": "key0",
+      "at": "core.1+0.0",
+      "sfx": "tick",
+      "gain": 0.22
+    },
+    {
+      "name": "key1",
+      "at": "core.1+0.12",
+      "sfx": "tick",
+      "gain": 0.22
+    },
+    {
+      "name": "key2",
+      "at": "core.1+0.24",
+      "sfx": "tick",
+      "gain": 0.22
+    },
+    {
+      "name": "key3",
+      "at": "core.1+0.36",
+      "sfx": "tick",
+      "gain": 0.22
+    },
+    {
+      "name": "key4",
+      "at": "core.1+0.48",
+      "sfx": "tick",
+      "gain": 0.22
+    },
+    {
+      "name": "key5",
+      "at": "core.1+0.6",
+      "sfx": "tick",
+      "gain": 0.22
+    },
+    {
+      "name": "key6",
+      "at": "core.1+0.72",
+      "sfx": "tick",
+      "gain": 0.22
+    },
+    {
+      "name": "key7",
+      "at": "core.1+0.84",
+      "sfx": "tick",
+      "gain": 0.22
+    },
+    {
+      "name": "vocab",
+      "at": "core.1+1.1",
+      "until": "core.1.end",
+      "sfx": "shimmer",
+      "gain": 0.55
+    },
+    {
+      "name": "train",
+      "at": "core.2",
+      "until": "core.2.end",
+      "sfx": "rise",
+      "gain": 0.45
+    },
+    {
+      "name": "answer",
+      "at": "core.3",
+      "until": "core.end-0.05",
+      "sfx": "reveal",
+      "gain": 0.6
+    },
+    {
+      "name": "s2",
+      "at": "core.3-0.03",
+      "dur": 0.48,
+      "sfx": "tick",
+      "gain": 0.3
+    },
+    {
+      "name": "s3",
+      "at": "core.3+0.5",
+      "dur": 0.48,
+      "sfx": "tick",
+      "gain": 0.3
+    },
+    {
+      "name": "s4",
+      "at": "core.3+1.01",
+      "dur": 0.46,
+      "sfx": "tick",
+      "gain": 0.3
+    },
+    {
+      "name": "chart",
+      "at": "evidence.start",
+      "until": "evidence.end"
+    },
+    {
+      "name": "bars",
+      "at": "evidence.1-0.3",
+      "dur": 1.2,
+      "sfx": "tick",
+      "gain": 0.5
+    },
+    {
+      "name": "back",
+      "at": "evidence.end-0.05",
+      "until": "implication.start+0.5"
+    },
+    {
+      "name": "carry",
+      "at": "implication.0",
+      "until": "implication.0.end",
+      "sfx": "slide",
+      "gain": 0.4
+    },
+    {
+      "name": "s5",
+      "at": "implication.0+0.05",
+      "dur": 0.5,
+      "sfx": "tick",
+      "gain": 0.28
+    },
+    {
+      "name": "s6",
+      "at": "implication.0+0.6",
+      "dur": 0.5,
+      "sfx": "tick",
+      "gain": 0.28
+    },
+    {
+      "name": "s7",
+      "at": "implication.0+1.15",
+      "dur": 0.5,
+      "sfx": "tick",
+      "gain": 0.28
+    },
+    {
+      "name": "aim",
+      "at": "implication.1-0.45",
+      "dur": 1.6,
+      "sfx": "shimmer",
+      "gain": 0.6
+    },
+    {
+      "name": "s8",
+      "at": "implication.1+0.75",
+      "dur": 0.55,
+      "sfx": "tick",
+      "gain": 0.3
+    },
+    {
+      "name": "s9",
+      "at": "implication.1+1.45",
+      "dur": 0.4,
+      "sfx": "settle",
+      "gain": 0.6
+    },
+    {
+      "name": "loop",
+      "at": "implication.1+1.9",
+      "until": "implication.end-0.05"
+    }
+  ]
+}

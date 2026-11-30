@@ -1,0 +1,402 @@
+{
+  "reel_id": "rt-2",
+  "lineage_id": "rt-2",
+  "paper_id": "brohan2023rt2",
+  "paper_version": "arXiv v1",
+  "title": "Motion, written as words",
+  "duration_seconds": 29.5,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that a robot can follow an instruction about a symbol its robot data never contained, simply because its actions are written in the same vocabulary as the words a web-trained model already uses.",
+  "instead_of": "Instead of bolting a vision-language model onto a separate low-level controller, the researchers write each robot action as eight number tokens from the model's own vocabulary and co-fine-tune it on robot and web data together, which lets web-learned concepts steer low-level actions in real-robot tests, within the motions the robot data already contains.",
+  "central_thesis": "Writing robot actions as text tokens lets one vision-language model, trained on web data and robot data together, answer an instruction with motion, so concepts it learned from the web, like what a 3 looks like, can direct skills it learned from robots.",
+  "learning_objective": "A viewer can explain how a robot action becomes a short line of number tokens, and why that lets knowledge from web data reach a robot's actions.",
+  "narrative_archetype": "new-capability",
+  "hook_candidates": [
+    {
+      "text": "Move the can near the 3. Its robot data never showed one.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. A real evaluation instruction (Table 3) and a fact the paper states (c2); the puzzle reads muted, and the core and ending answer it."
+    },
+    {
+      "text": "This robot writes its moves as sentences.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Gives the mechanism away before the viewer has a question for it."
+    },
+    {
+      "text": "1 128 91 241 5 101 127. That's a robot arm moving.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Strong pull, but it reuses the paper's example string, which has seven numbers where the format has eight; the numbers alone don't read on a muted first frame."
+    },
+    {
+      "text": "How does a robot know which bowl a strawberry belongs in?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 4,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": false,
+      "note": "Fig. 2 example is qualitative only, with no success rate; leans toward reasoning claims the reel should not make."
+    },
+    {
+      "text": "82% on symbols its robot data never contained. RT-1: 16%.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Number-first hooks promise what the mechanism must earn later; better as evidence."
+    },
+    {
+      "text": "A web model knows what a 3 is. A robot arm doesn't.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Sets up the gap, but 'doesn't' is vague about which arm or policy."
+    }
+  ],
+  "selected_hook": "Move the can near the 3. Its robot data never showed one.",
+  "narration": "Move the can near the 3. Its robot data never showed one. The web did. But web models answer in words, not motion. So RT-2 writes motion as text: eight numbers, each a word it already knows. Trained on robot and web data together, one model does both. Real-robot symbol tests: RT-2, 82%. RT-1, 16%. Its motions came from robot data. Where to point them came from the web.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.7,
+      "narration": "Move the can near the 3. Its robot data never showed one.",
+      "caption_cues": [
+        "Move the can near the 3.",
+        "Its robot data never showed one."
+      ],
+      "honesty": "illustration",
+      "visual_description": "First frame, also the last: three layers stacked down the frame. At the top, the web's concepts as a faint luminous particle cloud; in the middle, the action line 1 128 128 128 128 128 128 198 in the token colour; below, a fine-line tabletop with cards X, 3 and Y, a coral can standing just behind the 3, and a generic arm, mounted at the right and seen in profile, whose gripper has just opened around the can. The line lifts into the cloud and fades; the task rewinds, the can gliding back to its start; ember arcs, the pick-and-place motions its robot data holds, rise over the table, and a dashed ring closes around the 3 card.",
+      "visual_elements": [
+        "particle cloud (web concepts)",
+        "action line, eight integers",
+        "tabletop grid",
+        "cards X, 3, Y",
+        "coral can",
+        "arm and gripper in profile",
+        "ember demonstration arcs",
+        "dashed ring around the 3"
+      ],
+      "animation_sequence": [
+        "frame 0: the task already done, its last action written above it",
+        "the action line lifts toward the cloud and fades",
+        "the task rewinds: can and gripper glide back to their start",
+        "ember arcs of robot-data motions rise over the table; a ring closes around the 3 card; label"
+      ],
+      "on_screen_text": [
+        "No 3 in its robot data"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2"
+      ],
+      "viewer_question": "If it never saw a 3 in its training, how did it know where to put the can?",
+      "viewer_understanding": "The robot followed an instruction about something its robot data didn't contain."
+    },
+    {
+      "id": "problem",
+      "start": 3.7,
+      "end": 7.5,
+      "narration": "The web did. But web models answer in words, not motion.",
+      "caption_cues": [
+        "The web did.",
+        "But web models answer in words, not motion."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The camera rises into the cloud. A cluster of its particles condenses into a 3, set in Roboto Flex: a concept learned from web images and text. Its answer appears beneath it as words, 'put it by the 3', which fall as a row onto the gripper and break apart; the arm does not move.",
+      "visual_elements": [
+        "particle cloud",
+        "the cloud's 3",
+        "word answer",
+        "gripper at rest"
+      ],
+      "animation_sequence": [
+        "camera rises toward the cloud",
+        "a cluster of particles condenses into a 3",
+        "a word answer types out beneath it",
+        "the words fall onto the gripper and scatter; nothing moves"
+      ],
+      "on_screen_text": [
+        "Learned from web images and text",
+        "Words, not motor commands"
+      ],
+      "claim_ids": [
+        "c3",
+        "c4",
+        "c19"
+      ],
+      "viewer_question": "So the knowledge exists. Why can't it move the arm?",
+      "viewer_understanding": "Web-trained models output text; a robot needs motor commands, and the two don't speak the same language.",
+      "data_labels": [
+        "put it by the 3"
+      ]
+    },
+    {
+      "id": "core",
+      "start": 7.5,
+      "end": 19.8,
+      "narration": "So RT-2 writes motion as text: eight numbers, each a word it already knows. Trained on robot and web data together, one model does both.",
+      "caption_cues": [
+        "So RT-2 writes motion as text:",
+        "eight numbers, each a word it already knows.",
+        "Trained on robot and web data together,",
+        "one model does both."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The camera closes on the gripper. Three rulers of 256 bins each, for Δx, Δy and Δz, draw through its fingertips. One approach step is measured: a marker on each ruler follows the move, then snaps into a bin, and the bin numbers appear (178, 144, 125). They fly up into the action line while the other five integers type in (terminate 1, three rotation bins at 128 because the drawn gripper never turns, gripper 198), each over its field name. Threads then run from every integer up into the cloud, to a luminous line of the integers 0 to 255 that were already tokens in its vocabulary. A web question ('What number is on this card?' A: 3) and the robot's question in the paper's format stream into the same cloud as white and ember light and meet in one point; light falls back onto both answers and, one action per query, the gripper steps to the can and closes on it.",
+      "visual_elements": [
+        "three 256-bin rulers through the fingertips",
+        "measured move and snapped bin",
+        "action line with field names",
+        "integer tokens 0 to 255 inside the cloud",
+        "threads from each integer to its token",
+        "web question and answer",
+        "robot question in the paper's format",
+        "web (white) and robot (ember) streams meeting in one point",
+        "gripper stepping in closed loop"
+      ],
+      "animation_sequence": [
+        "rulers draw through the fingertips",
+        "step 1: markers follow the move, then snap to bins",
+        "the three numbers fly into the line; the other five type in with their field names",
+        "threads tie each integer to its token in the cloud",
+        "web and robot examples stream into the one cloud",
+        "light falls back onto both answers; three more actions bring the gripper onto the can"
+      ],
+      "on_screen_text": [
+        "Each axis of motion: 256 bins",
+        "Eight numbers, one action",
+        "Integers already in its vocabulary",
+        "Web and robot data, one model"
+      ],
+      "data_labels": [
+        "178",
+        "144",
+        "125",
+        "terminate, Δx, Δy, Δz, Δrotx, Δroty, Δrotz, gripper",
+        "0",
+        "128",
+        "255",
+        "Q: What number is on this card?",
+        "A: 3",
+        "Q: what action should the robot take to move coke can near 3?"
+      ],
+      "claim_ids": [
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c19"
+      ],
+      "viewer_question": "How can a language model produce a motion?",
+      "viewer_understanding": "Each motion axis is binned and each bin is an ordinary number token, so an action is just another answer the same model can write, and it learns robot answers alongside web answers."
+    },
+    {
+      "id": "evidence",
+      "start": 19.8,
+      "end": 24.6,
+      "narration": "Real-robot symbol tests: RT-2, 82%. RT-1, 16%.",
+      "caption_cues": [
+        "Real-robot symbol tests:",
+        "RT-2, 82%. RT-1, 16%."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing leaves the screen completely. A heading and subhead name the evaluation; four bars grow from zero on one shared 0-100% scale, as Table 5 reports them: RT-2 with PaLI-X 55B 82% (token colour), RT-2 with PaLM-E 12B 36%, RT-1 16%, VC-1 11%. A footnote gives the protocol.",
+      "visual_elements": [
+        "evaluation heading",
+        "four result bars",
+        "protocol footnote"
+      ],
+      "animation_sequence": [
+        "the drawing fades out",
+        "heading and row labels appear",
+        "bars grow from zero, values appear"
+      ],
+      "on_screen_text": [
+        "Symbol tasks on a real robot",
+        "Success rate, mean of three symbol groups"
+      ],
+      "data_labels": [
+        "RT-2, PaLI-X 55B 82%",
+        "RT-2, PaLM-E 12B 36%",
+        "RT-1 16%",
+        "VC-1 11%",
+        "10 instructions, 5 runs each, same conditions",
+        "Reported result, Table 5"
+      ],
+      "claim_ids": [
+        "c14",
+        "c15"
+      ],
+      "viewer_question": "Does this actually work on a real robot?",
+      "viewer_understanding": "On real-robot instructions built around symbols the robot data lacked, RT-2 succeeded far more often than RT-1 trained on the same robot data."
+    },
+    {
+      "id": "implication",
+      "start": 24.6,
+      "end": 29.5,
+      "narration": "Its motions came from robot data. Where to point them came from the web.",
+      "caption_cues": [
+        "Its motions came from robot data.",
+        "Where to point them came from the web."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The table returns with the can in the gripper. The ember arcs of its robot data rise again and the arm carries the can along one more arc of the same kind, the action line changing with every step. In the cloud the 3 forms again and pours down as light onto the 3 card, which flares; a ring closes around it. The can is set down beside the 3 and the gripper opens: the line reads 1 128 128 128 128 128 128 198 while three faint rulers show every move at its zero bin. The overlays fade and the frame becomes the opening frame, so the reel loops.",
+      "visual_elements": [
+        "table, arm holding the can",
+        "ember demonstration arcs",
+        "carry path (ember)",
+        "action line",
+        "the cloud's 3 pouring onto the card",
+        "ring around the 3",
+        "rulers at the zero bin",
+        "opening frame"
+      ],
+      "animation_sequence": [
+        "chart fades; the table returns, can in the gripper",
+        "ember arcs rise; the arm carries the can along one more arc, the line updating per step",
+        "the cloud's 3 forms and pours onto the 3 card; ring closes",
+        "can set down beside the 3; gripper opens; rulers show the zero bins",
+        "overlays fade into the opening frame"
+      ],
+      "on_screen_text": [
+        "Motion: from robot data",
+        "Where to aim it: from the web"
+      ],
+      "claim_ids": [
+        "c16",
+        "c17",
+        "c12"
+      ],
+      "viewer_question": "So what did the web add, and what didn't it?",
+      "viewer_understanding": "Web knowledge didn't teach new motions; it let familiar motions be directed by concepts the robot data never contained."
+    }
+  ],
+  "key_result": {
+    "value": 0.82,
+    "unit": "success rate",
+    "metric": "Average success on symbol-understanding instructions (mean of three task groups)",
+    "baseline": "RT-1 0.16 (same robot data); VC-1 0.11; RT-2-PaLM-E-12B 0.36",
+    "evaluation_context": "Real-world emergent evaluation on a 7-DoF mobile manipulator, RT-2-PaLI-X-55B, A/B tested against baselines in the same conditions, 10 instructions run 5 times each; author-reported (Table 5).",
+    "claim_id": "c14"
+  },
+  "material_limitation": "Web knowledge adds no new motions: the robot's physical skills stay within those in its robot data, and it learns only to use them in new ways (c16). The 55B model is also expensive, running at 1-3 Hz from a multi-TPU cloud service (c18).",
+  "simplifications": [
+    "The table, cards, can and arm are drawn to explain the idea. The instruction 'move coke can near 3' is one of the paper's evaluation instructions (Table 3), but the scene is not the paper's kitchen setup, and the arm is a generic arm, not the 7-DoF mobile manipulator used in the experiments.",
+    "Token values are computed from the drawn motion in a robot frame (x right, y away, z up) with uniform 256-bin discretization over assumed ranges; the paper does not give the ranges, and its own example values are not reused. The first token, the episode flag, is shown as 1 as in the paper's Fig. 7 examples. Field names follow the paper's order (§3.2).",
+    "Rulers show the three position axes being binned; the rotation and gripper values are binned the same way but not drawn. The drawn gripper never rotates, so its rotation tokens are the zero bin, 128.",
+    "The particle cloud stands for what the web-trained model knows. Its clusters, the 3 that forms in it and the line of integer tokens inside it are drawings, not the model's embedding space or vocabulary layout.",
+    "The ember arcs are drawn pick-and-place motions standing for the kind of motion its robot data holds; they are not trajectories from the dataset.",
+    "'Each a word it already knows' describes RT-2-PaLI-X, whose vocabulary already has a token for each integer up to 1000. RT-2-PaLM-E instead repurposes its 256 least-used tokens.",
+    "The web question 'What number is on this card?', its answer, the word answer 'put it by the 3' and the streams of light are drawn examples of the kinds of data used (visual question answering, captioning) and of a text-only answer, not samples from WebLI or outputs of a real model.",
+    "The arm takes a few large steps per second in the drawing; the real 55B model issues one action per query at 1-3 Hz, and many small steps make up a move.",
+    "Training is shown as two streams meeting in one point; real co-fine-tuning mixes batches that are about half robot data for RT-2-PaLI-X.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart) and the music and sound design are generated in code."
+  ],
+  "final_takeaway": "Writing actions as words lets a robot borrow what a web-trained model knows, to aim the motions it already has.",
+  "source_urls": [
+    "https://arxiv.org/abs/2307.15818",
+    "https://arxiv.org/pdf/2307.15818v1",
+    "https://robotics-transformer2.github.io"
+  ],
+  "tags": [
+    "vision-language-action",
+    "action-tokens",
+    "web-knowledge",
+    "generalization",
+    "manipulation"
+  ],
+  "music": {
+    "transpose": -1,
+    "bpm": 96,
+    "seed": 23,
+    "mood": "Curious and typewritten: an open E-minor question, a clear C-major arrival on the result, and a return to the opening chord so the loop closes in harmony as well as picture.",
+    "chords": {
+      "hook": [
+        "Em9"
+      ],
+      "problem": [
+        "Cmaj9"
+      ],
+      "core": [
+        "Am9",
+        "Fmaj9",
+        "Gmaj9"
+      ],
+      "evidence": [
+        "Cmaj9"
+      ],
+      "implication": [
+        "Am9",
+        "Em9"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Symbol tasks on a real robot",
+    "sub": "Success rate, mean of three symbol groups",
+    "rows": [
+      {
+        "label": "RT-2, PaLI-X 55B",
+        "value": 0.82,
+        "display": "82%",
+        "highlight": true
+      },
+      {
+        "label": "RT-2, PaLM-E 12B",
+        "value": 0.36,
+        "display": "36%",
+        "highlight": false
+      },
+      {
+        "label": "RT-1",
+        "value": 0.16,
+        "display": "16%",
+        "highlight": false
+      },
+      {
+        "label": "VC-1",
+        "value": 0.11,
+        "display": "11%",
+        "highlight": false
+      }
+    ]
+  }
+}

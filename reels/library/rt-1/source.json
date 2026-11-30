@@ -1,0 +1,21 @@
+{
+  "source_id": "brohan2022rt1",
+  "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+  "short_title": "RT-1",
+  "authors": ["Anthony Brohan", "Noah Brown", "Justice Carbajal", "Yevgen Chebotar", "Joseph Dabis", "Chelsea Finn", "Keerthana Gopalakrishnan", "Karol Hausman", "Alex Herzog", "Jasmine Hsu", "Julian Ibarz", "Brian Ichter", "Alex Irpan", "Tomas Jackson", "Sally Jesmonth", "Nikhil J Joshi", "Ryan Julian", "Dmitry Kalashnikov", "Yuheng Kuang", "Isabel Leal", "Kuang-Huei Lee", "Sergey Levine", "Yao Lu", "Utsav Malla", "Deeksha Manjunath", "Igor Mordatch", "Ofir Nachum", "Carolina Parada", "Jodilyn Peralta", "Emily Perez", "Karl Pertsch", "Jornell Quiambao", "Kanishka Rao", "Michael Ryoo", "Grecia Salazar", "Pannag Sanketi", "Kevin Sayed", "Jaspiar Singh", "Sumedh Sontakke", "Austin Stone", "Clayton Tan", "Huong Tran", "Vincent Vanhoucke", "Steve Vega", "Quan Vuong", "Fei Xia", "Ted Xiao", "Peng Xu", "Sichun Xu", "Tianhe Yu", "Brianna Zitkovich"],
+  "attribution": "Brohan et al., 2022",
+  "venue": "arXiv",
+  "year": 2022,
+  "arxiv": "2212.06817",
+  "version_used": "arXiv v1 (2022-12-13)",
+  "versions_checked": [
+    { "version": "arXiv v1", "url": "https://arxiv.org/pdf/2212.06817v1", "accessed": "2026-11-29", "note": "Every locator in evidence.json refers to this version (31 pages). Same version the Lineage model record cites." },
+    { "version": "arXiv v2", "url": "https://arxiv.org/pdf/2212.06817v2", "accessed": "2026-11-29", "note": "Revised 2023-08-11. A word-level diff of the extracted text against v1 differs only in the project URL (robotics-transformer1.github.io), the arXiv stamp and math spacing; every quoted sentence, table value and page used here is unchanged." }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2212.06817",
+    "project": "https://robotics-transformer1.github.io/",
+    "code": "https://github.com/google-research/robotics_transformer"
+  },
+  "related_sources": []
+}

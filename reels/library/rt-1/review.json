@@ -1,0 +1,55 @@
+{
+  "reel_id": "rt-1",
+  "reviewed_render": "299c8c4dad26376612c8fc7d45fe007dfd3c61f347181dcb23512e02972bfdf1",
+  "reviewer": "Production pass: every frame scanned for corruption, caption-cue frames, contact sheet, poster, measured audio and validation report checked; audio not listened to by ear",
+  "scores": {
+    "scientific_accuracy": 22,
+    "conceptual_clarity": 22,
+    "visual_storytelling": 15,
+    "hook": 9,
+    "retention": 9,
+    "design": 9,
+    "narration_sync": 4
+  },
+  "hard_gates": {
+    "unsupported_claim": false,
+    "misrepresented_result": false,
+    "fiction_as_evidence": false,
+    "material_caveat_omitted": false,
+    "hook_unresolved": false,
+    "mechanism_unintelligible": false,
+    "unreadable_or_clipped": false,
+    "wrong_attribution": false,
+    "render_or_sync_failure": false
+  },
+  "critiques": {
+    "researcher": [
+      "Table 7 composite on screen with all four per-test results beneath it, including backgrounds, where capping did better.",
+      "'Crossings thin', not 'vanish': on unseen tasks dropping the rarest quarter cost 9 points (76 to 67); the visual dims proportionally.",
+      "Per-task demo heights are an illustration fitted to §6.5's fractions; the paper gives no per-task counts."
+    ],
+    "student": [
+      "The hook poses a real question ('half or three percent: which hurts more?') that the chart answers."
+    ],
+    "mobile_viewer": [
+      "Meters and labels are large; the evidence table is 27–30 px and clears the caption band."
+    ],
+    "motion_designer": [
+      "Pillars of light, a glass cap, and a camera rise from skyline to skills-by-objects map: one continuous space.",
+      "Loop: the last frame returns to the opening skyline."
+    ]
+  },
+  "weakest_dimension": "scientific_accuracy",
+  "revisions": [
+    {
+      "round": 2,
+      "problem": "'Crossings vanish' overstated the unseen-task effect",
+      "change": "'Crossings thin', proportional dimming, per-test Table 7 values on screen (claim c13)"
+    }
+  ],
+  "open_questions": [
+    "Listen to narration, music and sound design: voice (af_heart), pace and levels were checked by measurement only.",
+    "Should the trial counts (not reported in Table 7) be noted on screen?"
+  ],
+  "approved_by": null
+}

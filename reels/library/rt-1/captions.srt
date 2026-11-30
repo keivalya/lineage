@@ -1,0 +1,55 @@
+1
+00:00:00,250 --> 00:00:01,730
+Cut half a robot's demos,
+
+2
+00:00:01,790 --> 00:00:03,140
+or just three percent.
+
+3
+00:00:03,200 --> 00:00:04,370
+Which hurts more?
+
+4
+00:00:04,720 --> 00:00:07,230
+Half: cap every task at 200 demos.
+
+5
+00:00:07,290 --> 00:00:08,900
+Every task survives.
+
+6
+00:00:09,250 --> 00:00:10,680
+New tasks are crossings:
+
+7
+00:00:10,740 --> 00:00:12,940
+a skill seen here, an object there.
+
+8
+00:00:13,000 --> 00:00:15,830
+Three percent: drop the rarest quarter of tasks.
+
+9
+00:00:15,890 --> 00:00:17,160
+Crossings thin.
+
+10
+00:00:18,250 --> 00:00:22,030
+Generalization fell from 73% to 50%,
+
+11
+00:00:22,090 --> 00:00:23,680
+and to 54%.
+
+12
+00:00:23,740 --> 00:00:24,910
+Nearly equal.
+
+13
+00:00:25,260 --> 00:00:26,560
+Breadth beats bulk.
+
+14
+00:00:26,620 --> 00:00:28,810
+New tasks live between the old ones.

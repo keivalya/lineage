@@ -22,7 +22,9 @@
     "gen": "tsx scripts/gen.ts",
     "e2e": "playwright test",
     "shots": "playwright test e2e/screenshots.spec.ts",
-    "serve": "tsx scripts/serve.ts"
+    "serve": "tsx scripts/serve.ts",
+    "reels": "uv run --directory reels python -m lineage_reels",
+    "reels:fetch": "tsx scripts/reels-fetch.ts"
   },
   "dependencies": {
     "cmdk": "1.1.1",

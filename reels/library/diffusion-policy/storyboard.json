@@ -1,0 +1,347 @@
+{
+  "reel_id": "diffusion-policy",
+  "lineage_id": "diffusion-policy",
+  "paper_id": "chi2023diffusionpolicy",
+  "paper_version": "arXiv v1",
+  "title": "Two good paths, one bad average",
+  "duration_seconds": 29,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that the way an image generator turns noise into a picture also fixes a basic failure of copying human demonstrations: averaging two good choices into a bad one.",
+  "instead_of": "Instead of regressing one action per observation, the researchers sample a whole action sequence by iterative denoising, following the learned gradient of the action distribution's score and conditioned on the camera image, which lets one policy represent several valid behaviours and commit to one, in simulated and real manipulation tasks.",
+  "central_thesis": "When demonstrations show several valid ways to act, regression averages them into a motion nobody demonstrated; Diffusion Policy instead refines noise into a whole action sequence, so it can represent both ways and commit to one per run.",
+  "learning_objective": "A viewer can explain why averaging two good demonstrations can fail, and how sampling a full action sequence from noise avoids it.",
+  "narrative_archetype": "mechanism-discovery",
+  "hook_candidates": [
+    {
+      "text": "Two demos, two good paths. What should the robot learn?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 5,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. The picture is the question; it is understandable muted and the payoff answers it."
+    },
+    {
+      "text": "What happens when a robot averages two good actions?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Gives the answer away before the picture does."
+    },
+    {
+      "text": "Left works. Right works. The average crashes.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 5,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Strongest pull, but 'crashes' overstates: only regression-style policies average, and the collision is our drawing."
+    },
+    {
+      "text": "Image generators can drive robots.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 3,
+        "specificity": 2,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": false,
+      "note": "Generic and misleading: the paper uses the diffusion formulation, not an image generator."
+    },
+    {
+      "text": "95% on a real robot, where the best baseline managed 20%.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Number-first hooks make a promise the mechanism has to earn later; better as evidence."
+    },
+    {
+      "text": "This robot never learned the one right way to move.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 4,
+        "specificity": 2,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Intriguing but vague on a muted first frame."
+    }
+  ],
+  "selected_hook": "Two demos, two good paths. What should the robot learn?",
+  "narration": "Two demos, two good paths. What should the robot learn? Regression averages them, straight into the block. Diffusion Policy starts from noise and follows a learned field, refining a whole action sequence, guided by what it sees. Each run commits to one path. On a real robot: 95% success. Best baseline: 20%. The intelligence isn't in knowing one answer. It's in learning a distribution of answers.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.5,
+      "narration": "Two demos, two good paths. What should the robot learn?",
+      "caption_cues": [
+        "Two demos, two good paths.",
+        "What should the robot learn?"
+      ],
+      "honesty": "illustration",
+      "visual_description": "Fine light on black: a T-shaped block between a start ring and a goal ring, two luminous demonstration paths curving around it, ghost particles travelling both.",
+      "visual_elements": [
+        "floor grid",
+        "t-block (extruded)",
+        "puck",
+        "goal ring",
+        "demo path left",
+        "demo path right",
+        "ghost pucks"
+      ],
+      "animation_sequence": [
+        "frame 0 shows the full scene",
+        "ghost pushers travel both demo paths",
+        "the real pusher waits at the start"
+      ],
+      "on_screen_text": [
+        "Two demos"
+      ],
+      "claim_ids": [
+        "c5"
+      ],
+      "viewer_question": "If both paths are right, what does the robot copy?",
+      "viewer_understanding": "There is more than one good way to do this task."
+    },
+    {
+      "id": "problem",
+      "start": 3.5,
+      "end": 7.5,
+      "narration": "Regression averages them, straight into the block.",
+      "caption_cues": [
+        "Regression averages them,",
+        "straight into the block."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The light of both paths migrates point by point to their mean, a dashed mint line that drives into the block; a flash on the block's edge.",
+      "visual_elements": [
+        "demo paths",
+        "average path (regression colour, dashed)",
+        "pusher",
+        "collision mark"
+      ],
+      "animation_sequence": [
+        "copies of both paths transform into the pointwise mean",
+        "pusher follows the mean",
+        "collision mark at the block"
+      ],
+      "on_screen_text": [
+        "Average of both demos",
+        "Collision"
+      ],
+      "claim_ids": [
+        "c1"
+      ],
+      "viewer_question": "Why would averaging two good answers give a bad one?",
+      "viewer_understanding": "Regression returns the mean of what it saw, and the mean of left and right goes straight ahead."
+    },
+    {
+      "id": "core",
+      "start": 7.5,
+      "end": 19.5,
+      "narration": "Diffusion Policy starts from noise and follows a learned field, refining a whole action sequence, guided by what it sees. Each run commits to one path.",
+      "caption_cues": [
+        "Diffusion Policy starts from noise and follows a learned field,",
+        "refining a whole action sequence,",
+        "guided by what it sees.",
+        "Each run commits to one path."
+      ],
+      "honesty": "illustration",
+      "visual_description": "Noise fills the stage. Thousands of fine streamlines flow along the learned score field and pile up into two luminous paths; the field splits exactly along the mean, where the two pulls cancel. One 16-step sequence emerges from the noise and follows the field onto one path; a camera inset appears for 'guided by what it sees'; new noise follows the field onto the other path.",
+      "visual_elements": [
+        "density landscape (two ridges, valley)",
+        "action sequence (dots joined in order)",
+        "denoising progress",
+        "camera view",
+        "run 1 path",
+        "run 2 path"
+      ],
+      "animation_sequence": [
+        "noise particles appear across the stage",
+        "streamlines grow along the field as the noise level falls; the mean becomes the line where the field splits",
+        "a 16-step chain refines onto one path",
+        "camera inset",
+        "new noise refines onto the other path"
+      ],
+      "on_screen_text": [
+        "Score field",
+        "Random noise",
+        "Refined step by step",
+        "New noise, other path"
+      ],
+      "claim_ids": [
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c8"
+      ],
+      "viewer_question": "How can one policy produce either path without averaging them?",
+      "viewer_understanding": "Diffusion sampling moves a whole noisy sequence toward high-density behaviour; different noise lands on different ridges, so both options survive and none is averaged."
+    },
+    {
+      "id": "evidence",
+      "start": 19.5,
+      "end": 24.8,
+      "narration": "On a real robot: 95% success. Best baseline: 20%.",
+      "caption_cues": [
+        "On a real robot:",
+        "95% success. Best baseline: 20%."
+      ],
+      "honesty": "reported",
+      "visual_description": "The field fades out completely. Three luminous editorial bars grow from zero: Diffusion Policy 95%, LSTM-GMM 20%, IBC 0%, with the task and protocol above.",
+      "visual_elements": [
+        "shrunken table",
+        "result bars",
+        "protocol line",
+        "table citation"
+      ],
+      "animation_sequence": [
+        "table scales up and away",
+        "bars grow from zero",
+        "values appear"
+      ],
+      "on_screen_text": [
+        "Real-world Push-T, UR5 arm",
+        "Success rate, best variant of each method"
+      ],
+      "data_labels": [
+        "Diffusion Policy 95%",
+        "LSTM-GMM 20%",
+        "IBC 0%",
+        "Reported result, Table V"
+      ],
+      "claim_ids": [
+        "c6"
+      ],
+      "viewer_question": "Does this matter on a real robot?",
+      "viewer_understanding": "On the same real task and metric, the diffusion policy succeeded far more often than the baselines."
+    },
+    {
+      "id": "implication",
+      "start": 24.8,
+      "end": 29,
+      "narration": "The intelligence isn't in knowing one answer. It's in learning a distribution of answers.",
+      "caption_cues": [
+        "The intelligence isn't in knowing one answer.",
+        "It's in learning a distribution of answers."
+      ],
+      "honesty": "illustration",
+      "visual_description": "Hundreds of sampled sequences bloom from the start into two braided gold bundles, a distribution drawn in fine line, then thin back to the two paths: the opening frame, now read as the modes a policy keeps.",
+      "visual_elements": [
+        "table",
+        "run 1 path",
+        "run 2 path",
+        "faded average",
+        "two pushers"
+      ],
+      "animation_sequence": [
+        "filigree of sampled sequences blooms",
+        "bundles thin to the two paths; the opening frame returns (loop)"
+      ],
+      "on_screen_text": [],
+      "claim_ids": [
+        "c5",
+        "c8"
+      ],
+      "viewer_question": "So what changed?",
+      "viewer_understanding": "Representing several good behaviours, instead of one average, is what made the difference."
+    }
+  ],
+  "key_result": {
+    "value": 0.95,
+    "unit": "success rate",
+    "metric": "Success (end-state IoU above the demonstrations' minimum)",
+    "baseline": "LSTM-GMM 0.20 (best baseline), IBC 0.00",
+    "evaluation_context": "Real-world Push-T on a UR5, author-reported, best variant of each method (Table V).",
+    "claim_id": "c6"
+  },
+  "material_limitation": "Sampling takes many denoising iterations per action chunk, so inference is slower than a single forward pass; the real-world setup needed DDIM to reach about 0.1 s per inference on an RTX 3080 (c7).",
+  "simplifications": [
+    "The table, block, paths, streamlines and samples are drawn to explain multimodality; they are not data from the paper. The scene borrows Push-T's layout (go left or right around a T-block, Fig. 4) but is not a reproduction of it.",
+    "The streamlines follow the exact score of the two demonstrated paths smoothed at a falling noise level, drawn in the table's two dimensions. The real policy's field lives over whole 16-step action sequences and is learned by a network.",
+    "The refinement uses the exact denoiser for a two-path mixture, not a trained network, and the whole path is one sequence. The real policy predicts 16 steps, executes 8 and replans.",
+    "The camera inset is drawn as a copy of the table to show conditioning; the real policy encodes camera images with a ResNet-18.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart); the music and sound design are generated in code."
+  ],
+  "final_takeaway": "The intelligence isn't in knowing one answer. It's in learning a distribution of answers.",
+  "source_urls": [
+    "https://arxiv.org/abs/2303.04137",
+    "https://arxiv.org/pdf/2303.04137v1",
+    "https://arxiv.org/abs/2206.11251"
+  ],
+  "tags": [
+    "imitation-learning",
+    "multimodality",
+    "diffusion",
+    "manipulation"
+  ],
+  "music": {
+    "transpose": 0,
+    "bpm": 84,
+    "seed": 7,
+    "mood": "warm, curious, resolving to the tonic when both paths are kept",
+    "chords": {
+      "hook": [
+        "Dmaj9"
+      ],
+      "problem": [
+        "Bm9"
+      ],
+      "core": [
+        "Gmaj9",
+        "A6sus"
+      ],
+      "evidence": [
+        "D/F#"
+      ],
+      "implication": [
+        "Gmaj9",
+        "Dmaj9"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Real-world Push-T, UR5 arm",
+    "sub": "Success rate, best variant of each method",
+    "rows": [
+      {
+        "label": "Diffusion Policy",
+        "value": 0.95,
+        "display": "95%",
+        "highlight": true
+      },
+      {
+        "label": "LSTM-GMM",
+        "value": 0.2,
+        "display": "20%",
+        "highlight": false
+      },
+      {
+        "label": "IBC",
+        "value": 0.0,
+        "display": "0%",
+        "highlight": false
+      }
+    ]
+  }
+}

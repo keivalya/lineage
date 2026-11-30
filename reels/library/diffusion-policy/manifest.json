@@ -1,0 +1,252 @@
+{
+  "reel_id": "diffusion-policy",
+  "lineage_id": "diffusion-policy",
+  "title": "Two good paths, one bad average",
+  "archetype": "mechanism-discovery",
+  "paper": {
+    "source_id": "chi2023diffusionpolicy",
+    "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    "authors": [
+      "Cheng Chi",
+      "Siyuan Feng",
+      "Yilun Du",
+      "Zhenjia Xu",
+      "Eric Cousineau",
+      "Benjamin Burchfiel",
+      "Shuran Song"
+    ],
+    "venue": "RSS",
+    "year": 2023,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2303.04137",
+      "https://diffusion-policy.cs.columbia.edu",
+      "https://github.com/real-stanford/diffusion_policy"
+    ]
+  },
+  "central_thesis": "When demonstrations show several valid ways to act, regression averages them into a motion nobody demonstrated; Diffusion Policy instead refines noise into a whole action sequence, so it can represent both ways and commit to one per run.",
+  "one_sentence": "The intelligence isn't in knowing one answer. It's in learning a distribution of answers.",
+  "key_finding": {
+    "text": "On real-world Push-T, Diffusion Policy reached 95% success; the best LSTM-GMM variant reached 20% and IBC 0%.",
+    "evaluation_context": "Real-world Push-T on a UR5, author-reported, best variant of each method (Table V).",
+    "claim_id": "c6"
+  },
+  "material_limitation": "Sampling takes many denoising iterations per action chunk, so inference is slower than a single forward pass; the real-world setup needed DDIM to reach about 0.1 s per inference on an RTX 3080 (c7).",
+  "duration_seconds": 28.93,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "diffusion",
+    "imitation-learning",
+    "manipulation",
+    "mechanism-discovery",
+    "multimodality"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 10587031,
+      "sha256": "078ab2ac5f84766c4ab4c54716ac4f2aae419d01d2220c31980c57e89ecd095f",
+      "site": null,
+      "release": "diffusion-policy--master-078ab2ac.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 2048389,
+      "sha256": "6336cfa7243e0ade5344207688899b7c1796b66db00446f36d48014c6ef9f6c9",
+      "site": "/reels/diffusion-policy/web-6336cfa7.mp4",
+      "release": "diffusion-policy--web-6336cfa7.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 96900,
+      "sha256": "ad1957aa42f849b3543b91a60b4360bb1c20993995b0b9e4ef1e80fb3c39aeed",
+      "site": "/reels/diffusion-policy/poster-ad1957aa.jpg",
+      "release": "diffusion-policy--poster-ad1957aa.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 805,
+      "sha256": "1fdf284e7a069299711817bd5086c4abebec71c6fe9751aed9177ac6b9a746de",
+      "site": "/reels/diffusion-policy/captions-1fdf284e.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 797,
+      "sha256": "2625d16a7b4680fa2262e93564dc0516522ff6cda4e10816762e30322ce4cd86",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reels"
+  },
+  "transcript": "Two demos, two good paths. What should the robot learn? Regression averages them, straight into the block. Diffusion Policy starts from noise and follows a learned field, refining a whole action sequence, guided by what it sees. Each run commits to one path. On a real robot: 95% success. Best baseline: 20%. The intelligence isn't in knowing one answer. It's in learning a distribution of answers.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T03:54:51+00:00",
+    "storyboard_sha256": "001708ebc76f3430c08085fb9d7b11a06ced3742ebeb415f2d50f25ac6e41e51",
+    "video_sha256": "078ab2ac5f84766c4ab4c54716ac4f2aae419d01d2220c31980c57e89ecd095f"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 89,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "28.93s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 28.93s, plan 28.93s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 28.93s, video 28.93s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.0 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.3 dB vs music -30.7 dB before ducking (9.3 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 12 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.82% over 116 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.995; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 13 (re-rendered), 20 (re-rendered), 24 (re-rendered), 254 (re-rendered), 509 (re-rendered), 803 (re-rendered)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "3.04% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/diffusion-policy/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/diffusion-policy/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "12 cues, last ends 28.38s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "12 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/diffusion-policy/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/diffusion-policy/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 28.95s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "2.05 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "97 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/diffusion-policy/out/contact_sheet.png"
+      }
+    ]
+  }
+}

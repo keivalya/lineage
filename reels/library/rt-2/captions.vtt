@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:01.940
+Move the can near the 3.
+
+2
+00:00:02.000 --> 00:00:04.120
+Its robot data never showed one.
+
+3
+00:00:04.470 --> 00:00:05.400
+The web did.
+
+4
+00:00:05.460 --> 00:00:08.190
+But web models answer in words, not motion.
+
+5
+00:00:08.540 --> 00:00:10.730
+So RT-2 writes motion as text:
+
+6
+00:00:10.790 --> 00:00:14.130
+eight numbers, each a word it already knows.
+
+7
+00:00:14.190 --> 00:00:16.340
+Trained on robot and web data together,
+
+8
+00:00:16.400 --> 00:00:17.850
+one model does both.
+
+9
+00:00:18.200 --> 00:00:19.910
+Real-robot symbol tests:
+
+10
+00:00:19.970 --> 00:00:24.300
+RT-2, 82%. RT-1, 16%.
+
+11
+00:00:24.650 --> 00:00:26.290
+Its motions came from robot data.
+
+12
+00:00:26.350 --> 00:00:28.990
+Where to point them came from the web.

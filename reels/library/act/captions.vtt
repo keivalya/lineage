@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:02.630
+Should a robot decide every single step?
+
+2
+00:00:02.980 --> 00:00:05.060
+Each decision adds a small error.
+
+3
+00:00:05.120 --> 00:00:07.760
+Over hundreds of steps, the errors compound.
+
+4
+00:00:08.110 --> 00:00:10.850
+ACT decides a hundred steps at once:
+
+5
+00:00:10.910 --> 00:00:13.830
+a hundred times fewer decisions, far less drift.
+
+6
+00:00:13.890 --> 00:00:16.260
+It still re-plans every step,
+
+7
+00:00:16.320 --> 00:00:18.240
+blending the overlapping chunks.
+
+8
+00:00:18.590 --> 00:00:19.740
+In simulation,
+
+9
+00:00:19.800 --> 00:00:23.870
+chunking alone took success from 1% to 44%.
+
+10
+00:00:24.220 --> 00:00:25.820
+So yes, decide every step.
+
+11
+00:00:25.880 --> 00:00:28.130
+Just never one step at a time.

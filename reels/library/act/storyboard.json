@@ -1,0 +1,395 @@
+{
+  "reel_id": "act",
+  "lineage_id": "act",
+  "paper_id": "zhao2023learning",
+  "paper_version": "arXiv v1",
+  "title": "Never one step at a time",
+  "duration_seconds": 28.68,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that a robot imitating fine manipulation gets far better when it commits to a hundred future actions per decision, deciding a hundred times less often, than when it re-decides every step; and it can then re-plan every step anyway by averaging the overlapping plans.",
+  "instead_of": "Instead of predicting one action per observation, the researchers predict the next 100 actions as one chunk and, at every step, average all the chunks' predictions for that step, which shortens the effective horizon a hundredfold and curbs compounding error, under evaluation on two simulated and six real bimanual tasks trained from about 50 demonstrations each.",
+  "central_thesis": "Imitation policies that decide one step at a time let small errors compound over hundreds of steps; ACT predicts chunks of 100 future actions, so there are far fewer decisions to go wrong, and averages the overlapping chunks it predicts at every step.",
+  "learning_objective": "A viewer can explain why predicting many future actions at once reduces compounding error, and how ACT still re-plans every step by averaging overlapping chunks.",
+  "narrative_archetype": "mechanism-discovery",
+  "hook_candidates": [
+    {
+      "text": "Should a robot decide every single step?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. Invites the obvious prediction (yes, more feedback is safer), which the drift then challenges; the last line answers it and gives the opening a new meaning on the loop."
+    },
+    {
+      "text": "Tiny errors. Hundreds of steps. Where does the robot end up?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Strong and true, but it names the problem instead of letting the viewer predict; it also leaves the ending nothing to reframe."
+    },
+    {
+      "text": "Deciding more often made this robot worse.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": true,
+      "note": "Overclaims: the evidence is one simulated ablation without the temporal ensemble, and 'this robot' would present the drawing as an experiment."
+    },
+    {
+      "text": "From 1% to 44% by changing one number.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "The number belongs to the evidence beat; out of context it hides that it is simulated and averaged over four settings."
+    },
+    {
+      "text": "A robot that plans a hundred steps ahead, every step.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Gives the answer away; kept as the ending's idea instead."
+    },
+    {
+      "text": "Cheap arms, millimetre tasks. How?",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 2,
+        "relevance": 3,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": false,
+      "note": "About the hardware half of the paper, which this reel does not cover."
+    }
+  ],
+  "selected_hook": "Should a robot decide every single step?",
+  "narration": "Should a robot decide every single step? Each decision adds a small error. Over hundreds of steps, the errors compound. ACT decides a hundred steps at once: a hundred times fewer decisions, far less drift. It still re-plans every step, blending the overlapping chunks. In simulation, chunking alone took success from 1% to 44%. So yes, decide every step. Just never one step at a time.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 2.68,
+      "narration": "Should a robot decide every single step?",
+      "caption_cues": [
+        "Should a robot decide every single step?"
+      ],
+      "honesty": "illustration",
+      "visual_description": "Frame 0 is also the last frame. On a near-black stage with a faint floor grid, a luminous arch of about seventy fine sky-blue demonstration paths runs from a peg, held in a small two-finger gripper, to a hole in a coral-edged block. A counter reads Decisions 0. The peg starts to move one step at a time; every step leaves a white stitch, so its trail becomes a stitched line, and the counter races upward with k = 1 beneath it.",
+      "visual_elements": [
+        "floor grid",
+        "demonstration corridor (fine sky-blue lines)",
+        "peg in a two-finger gripper",
+        "block with a hole (coral edges)",
+        "stitched single-step trail",
+        "decision counter"
+      ],
+      "animation_sequence": [
+        "frame 0 holds the full scene",
+        "the peg advances step by step inside the corridor",
+        "white stitches trail the peg; the counter climbs; k = 1 appears",
+        "label: Demonstrations",
+        "slow camera push toward the reach"
+      ],
+      "on_screen_text": [
+        "Decisions",
+        "k = 1",
+        "Demonstrations"
+      ],
+      "claim_ids": [],
+      "viewer_question": "Is deciding at every step the safest way to be precise?",
+      "viewer_understanding": "The robot copies demonstrations one decision at a time, and decisions pile up quickly."
+    },
+    {
+      "id": "problem",
+      "start": 2.68,
+      "end": 7.81,
+      "narration": "Each decision adds a small error. Over hundreds of steps, the errors compound.",
+      "caption_cues": [
+        "Each decision adds a small error.",
+        "Over hundreds of steps, the errors compound."
+      ],
+      "honesty": "illustration",
+      "visual_description": "A spray of 64 faint ember rollouts unfurls behind the peg, each the same toy policy with its own small per-step errors: they travel together while the errors are small, then peel away and accelerate once they leave the demonstrations. The followed trail turns from white to ember as it leaves the corridor, misses the hole and lands on the block's top; the block's edges flash and an ember ring marks the miss. The counter reaches 400.",
+      "visual_elements": [
+        "stitched trail turning ember off the corridor",
+        "spray of single-step rollouts (ember)",
+        "demonstration corridor",
+        "miss ring",
+        "decision counter"
+      ],
+      "animation_sequence": [
+        "the ember spray appears as the rollouts begin to diverge",
+        "the trail leaves the corridor (label: Off the demonstrations)",
+        "the deviation accelerates; the peg lands beside the hole",
+        "collision flash; counter 400"
+      ],
+      "on_screen_text": [
+        "Off the demonstrations"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2"
+      ],
+      "viewer_question": "Why would small errors matter so much?",
+      "viewer_understanding": "Each step starts from where the last one went wrong, so errors build on each other until the robot is somewhere the demos never went."
+    },
+    {
+      "id": "core",
+      "start": 7.81,
+      "end": 18.29,
+      "narration": "ACT decides a hundred steps at once: a hundred times fewer decisions, far less drift. It still re-plans every step, blending the overlapping chunks.",
+      "caption_cues": [
+        "ACT decides a hundred steps at once:",
+        "a hundred times fewer decisions, far less drift.",
+        "It still re-plans every step,",
+        "blending the overlapping chunks."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The failure dims to a ghost and the peg rewinds to the start. One decision fires: a ring pulses and a mint chunk of beads (one bead per four actions) shoots 100 steps ahead along the demonstrations. The peg glides through it; three more decisions launch three more chunks, each leaving a small decision mark, and the peg drops into the hole with the counter at 4, while a faint bundle of chunked rollouts stays far tighter than the ghost spray. The peg rewinds again, and now a new chunk sprouts from every step: a fan of fine mint chunks runs ahead of the peg, overlapping, and behind it only one calm line remains; the counter climbs back to 400 with k = 100. A lens inside the arch magnifies the current step: each overlapping chunk's prediction for this step is a dot sized by its weight, the oldest largest, drawn by fine spokes into their weighted average at the centre.",
+      "visual_elements": [
+        "ghost of the failed spray and trail",
+        "decision rings and marks",
+        "action chunks with beads (mint)",
+        "bundle of chunked rollouts",
+        "decision counter",
+        "overlapping chunks running ahead of the peg",
+        "calm executed path",
+        "lens: this step's predictions and their weighted average"
+      ],
+      "animation_sequence": [
+        "the failure fades to a ghost; the peg rewinds; counter 0",
+        "decision 1: a ring pulses and a chunk of beads launches ahead",
+        "the peg follows; decisions 2 to 4 launch the next chunks",
+        "the peg seats in the hole; counter 4",
+        "rewind; a new chunk sprouts at every step and runs ahead of the peg",
+        "lens: every chunk's prediction for the current step and their weighted mean",
+        "the peg seats again on the calm path; counter 400"
+      ],
+      "on_screen_text": [
+        "k = 100",
+        "One decision, 100 actions",
+        "A new chunk every step",
+        "Overlapping chunks, averaged",
+        "This step, magnified"
+      ],
+      "claim_ids": [
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "viewer_question": "How can predicting further ahead make a robot more precise?",
+      "viewer_understanding": "With a hundred actions per decision, there are a hundredfold fewer points where an error can enter and compound; re-planning every step and averaging the overlapping chunks keeps the motion reactive and smooth."
+    },
+    {
+      "id": "evidence",
+      "start": 18.29,
+      "end": 23.92,
+      "narration": "In simulation, chunking alone took success from 1% to 44%.",
+      "caption_cues": [
+        "In simulation,",
+        "chunking alone took success from 1% to 44%."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing leaves completely before the chart appears. Five columns on a full 0-100% scale, one per chunk size (1, 10, 100, 200, 400) in the figure's order, under the protocol: two simulated bimanual tasks, mean success over 4 settings, temporal ensembling off. The columns grow left to right with their values above them; the k = 100 column is mint and pulses as 44% is spoken. The axis ends read Closed loop and Open loop.",
+      "visual_elements": [
+        "column chart",
+        "protocol lines",
+        "100% hairline",
+        "axis end labels",
+        "highlighted k = 100 column"
+      ],
+      "animation_sequence": [
+        "the drawing fades out completely",
+        "protocol, scale and axis appear",
+        "columns grow from zero, left to right",
+        "the 44% column pulses as it is spoken"
+      ],
+      "on_screen_text": [
+        "Chunk size k: actions per decision",
+        "Closed loop",
+        "Open loop"
+      ],
+      "data_labels": [
+        "Two simulated bimanual tasks",
+        "Mean success over 4 settings, temporal ensembling off",
+        "100%",
+        "1%",
+        "21%",
+        "44%",
+        "42%",
+        "41%",
+        "1",
+        "10",
+        "100",
+        "200",
+        "400",
+        "Closed loop",
+        "Open loop",
+        "Chunk size k: actions per decision",
+        "Reported result, Fig. 8a"
+      ],
+      "claim_ids": [
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c17"
+      ],
+      "viewer_question": "Does chunking actually matter, or is it a story?",
+      "viewer_understanding": "In the paper's simulated tasks, the same model went from almost never succeeding to succeeding 44% of the time as chunks grew to 100, and fully open-loop chunks were slightly worse."
+    },
+    {
+      "id": "implication",
+      "start": 23.92,
+      "end": 28.68,
+      "narration": "So yes, decide every step. Just never one step at a time.",
+      "caption_cues": [
+        "So yes, decide every step.",
+        "Just never one step at a time."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The table returns with the peg in the hole on the calm path, and the camera eases in as every chunk of the run blooms at once: a sheath of fine mint string art around the path, with a bead where each chunk was decided, like the opening's stitches but each one now reaching a hundred steps ahead. On the last line the peg rewinds along the path; the chunks retract into it and the counter counts down to 0. Near the start one chunk of beads remains ahead of the peg, then folds back into it, leaving exactly the opening frame.",
+      "visual_elements": [
+        "calm executed path",
+        "string art of every chunk",
+        "decision beads",
+        "one chunk ahead of the peg",
+        "decision counter"
+      ],
+      "animation_sequence": [
+        "the chart fades; the table returns",
+        "every chunk blooms along the path; the camera eases in",
+        "the peg rewinds; the chunks retract; the counter counts down",
+        "one chunk remains ahead of the peg and folds back: the opening frame"
+      ],
+      "on_screen_text": [],
+      "claim_ids": [
+        "c3",
+        "c6"
+      ],
+      "viewer_question": "So which is it: decide often, or plan ahead?",
+      "viewer_understanding": "Both: ACT re-plans at every step, but every plan is a chunk of the future, and the executed action is their consensus."
+    }
+  ],
+  "key_result": {
+    "value": 0.44,
+    "unit": "success rate",
+    "metric": "Task success, averaged over 4 simulated settings",
+    "baseline": "The same model without chunking (k = 1): 0.01",
+    "evaluation_context": "Simulated Cube Transfer and Bimanual Insertion, each trained on scripted and on human demonstrations; ACT with temporal ensembling disabled and a separate policy per chunk size (§VI-A, Fig. 8a). Author-reported.",
+    "claim_id": "c9"
+  },
+  "material_limitation": "The chunk-size result comes from two simulated tasks, averaged over scripted and human demonstrations (c9) (c17). On real hardware ACT is trained from scratch for every task (c15) from 50 demonstrations, or 100 for Thread Velcro (c16), and on that hardest task its success fell from 92% at the first stage to 20% final success (c14).",
+  "simplifications": [
+    "The table, block, hole, peg and gripper are drawn to explain. The insertion borrows Slot Battery's task (one gripper inserts while the other steadies, Fig. 6), but only the inserting gripper is drawn, and it is not a reproduction of any task in the paper.",
+    "The three rollouts are designed toys, not simulations of the paper's tasks. Single step: every decision adds a small error (a slight bias plus slow wander), and once the path is off the demonstrations the error grows with the deviation. Chunked: each decision adds one error that grows along its chunk, so four errors instead of 400. Ensemble: a chunk is predicted from the executed state at every step and the executed step is the weighted average of every chunk's prediction for it.",
+    "A chunk's error is drawn larger than a single step's, so the hand-over kinks and the overlap stay visible; the chunked bundle is tighter than the single-step spray, not drift-free, and some of its rollouts still miss.",
+    "The 400-step episode and the decision counter are illustrative; real demonstrations last 400 to 700 steps at 50 Hz (§V-B). The chunk size of 100 is ACT's own setting (Table III).",
+    "Chunks are drawn as paths of the peg tip in space, with one bead per four actions. ACT actually predicts target joint positions for both arms, a k × 14 array (§IV-C).",
+    "Overlapping chunks are drawn for every second step during the run and for every step in the closing bloom. The lens shows the predictions of every second chunk for one step, magnified, with weights exp(-m i) that favour the oldest (Algorithm 2); the value of m is illustrative.",
+    "The reel leaves out the conditional VAE objective, which the paper finds crucial when learning from human data (Fig. 8c), and the ALOHA teleoperation hardware, which is half the paper's contribution.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart) and the music is generated in code."
+  ],
+  "final_takeaway": "Re-plan every step, but make every plan a chunk of the future: fewer chances for small errors to compound.",
+  "source_urls": [
+    "https://arxiv.org/abs/2304.13705",
+    "https://arxiv.org/pdf/2304.13705v1",
+    "https://tonyzhaozh.github.io/aloha"
+  ],
+  "tags": [
+    "imitation-learning",
+    "action-chunking",
+    "compounding-error",
+    "temporal-ensembling",
+    "bimanual-manipulation"
+  ],
+  "music": {
+    "transpose": -2,
+    "bpm": 96,
+    "seed": 2304,
+    "chords": {
+      "hook": [
+        "Am9"
+      ],
+      "problem": [
+        "Fmaj9",
+        "Em9"
+      ],
+      "core": [
+        "Cmaj9",
+        "Gmaj9"
+      ],
+      "evidence": [
+        "Asus2"
+      ],
+      "implication": [
+        "Fmaj9",
+        "Cmaj9"
+      ]
+    },
+    "mood": "A ticking pulse in minor that slips downward while errors compound, opens into the relative major when the chunks appear, holds an open suspended chord for the number, and resolves plagally on the last line."
+  },
+  "chart": {
+    "head": "Two simulated bimanual tasks",
+    "sub": "Mean success over 4 settings, temporal ensembling off",
+    "rows": [
+      {
+        "label": "1",
+        "value": 0.01,
+        "display": "1%",
+        "highlight": false
+      },
+      {
+        "label": "10",
+        "value": 0.21,
+        "display": "21%",
+        "highlight": false
+      },
+      {
+        "label": "100",
+        "value": 0.44,
+        "display": "44%",
+        "highlight": true
+      },
+      {
+        "label": "200",
+        "value": 0.42,
+        "display": "42%",
+        "highlight": false
+      },
+      {
+        "label": "400",
+        "value": 0.41,
+        "display": "41%",
+        "highlight": false
+      }
+    ]
+  }
+}

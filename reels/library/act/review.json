@@ -1,0 +1,61 @@
+{
+  "reel_id": "act",
+  "reviewed_render": "7a7f56e32408469fb767abbb379693ec1992fd7794ec95b8555e9298a00a7711",
+  "reviewer": "Production pass: every frame scanned for corruption, caption-cue frames, contact sheet, poster, measured audio and validation report checked; audio not listened to by ear",
+  "scores": {
+    "scientific_accuracy": 22,
+    "conceptual_clarity": 22,
+    "visual_storytelling": 14,
+    "hook": 8,
+    "retention": 9,
+    "design": 9,
+    "narration_sync": 4
+  },
+  "hard_gates": {
+    "unsupported_claim": false,
+    "misrepresented_result": false,
+    "fiction_as_evidence": false,
+    "material_caveat_omitted": false,
+    "hook_unresolved": false,
+    "mechanism_unintelligible": false,
+    "unreadable_or_clipped": false,
+    "wrong_attribution": false,
+    "render_or_sync_failure": false
+  },
+  "critiques": {
+    "researcher": [
+      "Fig. 8a shown with its protocol (two simulated bimanual tasks, four settings, temporal ensembling off).",
+      "The 21%, 42% and 41% bars come from the figure's own data labels; the text states only 1% and 44%.",
+      "The drift is a designed toy; the chunked rollouts still miss sometimes, consistent with 44% success."
+    ],
+    "student": [
+      "The decision counter (400 vs 4) makes the compounding-error argument tangible.",
+      "The magnified-step lens shows temporal ensembling as overlapping guesses blended to one."
+    ],
+    "mobile_viewer": [
+      "Large numerals and two-line captions read well at phone size."
+    ],
+    "motion_designer": [
+      "Demonstrations as a fibrous arch, drift as ember spray, chunks as mint beads: a clear colour grammar.",
+      "Loop SSIM 0.996; the last frame is the opening one."
+    ]
+  },
+  "weakest_dimension": "scientific_accuracy",
+  "revisions": [
+    {
+      "round": 1,
+      "problem": "Hook cited a two-gripper claim the frame does not show",
+      "change": "Hook citation removed"
+    },
+    {
+      "round": 6,
+      "problem": "Headless GPU rendering corrupted scattered frames (tiled mosaics)",
+      "change": "Every frame scanned; corrupted frames re-rendered as stills on the GPU and spliced in"
+    }
+  ],
+  "open_questions": [
+    "Listen to narration, music and sound design: voice (af_heart), pace and levels were checked by measurement only.",
+    "Confirm 'ACT' is spoken as letters."
+  ],
+  "approved_by": null
+}

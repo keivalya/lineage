@@ -1,0 +1,62 @@
+{
+  "reel_id": "bet",
+  "reviewed_render": "5583f8483db3077ee14b12386f50d9adeefa688213e18a1bef667fbce1f14a3c",
+  "reviewer": "Production pass: every frame scanned for corruption, caption-cue frames, contact sheet, poster, measured audio and validation report checked; audio not listened to by ear",
+  "scores": {
+    "scientific_accuracy": 22,
+    "conceptual_clarity": 21,
+    "visual_storytelling": 14,
+    "hook": 7,
+    "retention": 8,
+    "design": 9,
+    "narration_sync": 4
+  },
+  "hard_gates": {
+    "unsupported_claim": false,
+    "misrepresented_result": false,
+    "fiction_as_evidence": false,
+    "material_caveat_omitted": false,
+    "hook_unresolved": false,
+    "mechanism_unintelligible": false,
+    "unreadable_or_clipped": false,
+    "wrong_attribution": false,
+    "render_or_sync_failure": false
+  },
+  "critiques": {
+    "researcher": [
+      "Distinct from the Diffusion Policy reel: the k-means vocabulary plus offsets is BeT's own idea, drawn with real Lloyd steps.",
+      "Simplifications are listed: k = 9 drawn (the paper uses 24, 32 or 64), a 2D move space, ideal per-stone probabilities.",
+      "Table 1 Block push P2 with all 7 rows on one protocol; mode-frequency mismatch (Table 2) is in the limitation, not on screen."
+    ],
+    "student": [
+      "'A vocabulary of moves' replaces the earlier 'next words' analogy; the stone-plus-offset close-up makes the decomposition concrete.",
+      "The core beat carries several ideas in about 10 s (clusters, stones, probabilities, offsets); a second viewing helps."
+    ],
+    "mobile_viewer": [
+      "Small tags ('stone', 'offset', 'robot') are 29 px; the 'robot' tag touches the puck in the opening frame."
+    ],
+    "motion_designer": [
+      "Particle clusters, hairline Voronoi filigree and light shafts give BeT its own personality within the Lineage palette.",
+      "Loop SSIM 0.986."
+    ]
+  },
+  "weakest_dimension": "hook",
+  "revisions": [
+    {
+      "round": 1,
+      "problem": "Old engine and header overlap of credit and tag",
+      "change": "Rebuilt in Remotion; header stacks credit and tag"
+    },
+    {
+      "round": 6,
+      "problem": "Headless GPU rendering corrupted scattered frames (tiled mosaics)",
+      "change": "Every frame scanned; corrupted frames re-rendered as stills on the GPU and spliced in"
+    }
+  ],
+  "open_questions": [
+    "Listen to narration, music and sound design: voice (af_heart), pace and levels were checked by measurement only.",
+    "Should Table 2's mode-frequency mismatch appear on screen?",
+    "data/models/bet.ts lists the backbone as GPT-2; the paper says minGPT (catalog fix pending)."
+  ],
+  "approved_by": null
+}

@@ -1,0 +1,20 @@
+{
+  "source_id": "zhao2023learning",
+  "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+  "short_title": "ACT",
+  "authors": ["Tony Z. Zhao", "Vikash Kumar", "Sergey Levine", "Chelsea Finn"],
+  "attribution": "Zhao et al., arXiv 2023",
+  "venue": "arXiv",
+  "year": 2023,
+  "arxiv": "2304.13705",
+  "version_used": "arXiv v1 (2023-04-23)",
+  "versions_checked": [
+    { "version": "arXiv v1", "url": "https://arxiv.org/pdf/2304.13705v1", "accessed": "2026-11-29", "note": "The only version listed in the arXiv submission history on 2026-11-29. Every locator in evidence.json refers to it; page numbers are PDF pages (18 in total, appendix from p. 14)." }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2304.13705",
+    "project": "https://tonyzhaozh.github.io/aloha",
+    "code": "https://github.com/tonyzhaozh/act"
+  },
+  "related_sources": []
+}

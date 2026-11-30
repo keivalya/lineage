@@ -1,0 +1,25 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event).",
+  "events": [
+    { "name": "step", "at": "hook.start+0.35", "until": "problem.1.end-0.45", "sfx": "shimmer", "gain": 0.35 },
+    { "name": "drift", "at": "problem.1-0.1", "dur": 0.6, "sfx": "slide", "gain": 0.45 },
+    { "name": "miss", "at": "problem.1.end-0.45", "dur": 0.4, "sfx": "collide", "gain": 0.9 },
+    { "name": "rewind1", "at": "core.start+0.05", "dur": 0.6, "sfx": "whoosh", "gain": 0.45 },
+    { "name": "c1", "at": "core.0+0.8", "dur": 0.32, "sfx": "pop", "gain": 0.7 },
+    { "name": "c2", "at": "core.1-0.25", "dur": 0.32, "sfx": "pop", "gain": 0.6 },
+    { "name": "c3", "at": "core.1+0.7", "dur": 0.32, "sfx": "pop", "gain": 0.6 },
+    { "name": "c4", "at": "core.1+1.65", "dur": 0.32, "sfx": "pop", "gain": 0.6 },
+    { "name": "seat1", "at": "core.1+2.55", "dur": 0.4, "sfx": "settle", "gain": 0.7 },
+    { "name": "rewind2", "at": "core.2-0.02", "dur": 0.45, "sfx": "whoosh", "gain": 0.35 },
+    { "name": "ens", "at": "core.2+0.5", "until": "core.3.end-0.3", "sfx": "shimmer", "gain": 0.45 },
+    { "name": "blend", "at": "core.3+0.05", "dur": 0.5, "sfx": "reveal", "gain": 0.6 },
+    { "name": "seat2", "at": "core.3.end-0.3", "dur": 0.4, "sfx": "settle", "gain": 0.6 },
+    { "name": "chart", "at": "evidence.start", "until": "evidence.end" },
+    { "name": "bars", "at": "evidence.1+0.35", "dur": 1.9, "sfx": "tick", "gain": 0.5 },
+    { "name": "peak", "at": "evidence.1+2.75", "dur": 0.5, "sfx": "pop", "gain": 0.5 },
+    { "name": "back", "at": "implication.start", "dur": 0.45 },
+    { "name": "bloom", "at": "implication.0-0.15", "until": "implication.0.end", "sfx": "rise", "gain": 0.6 },
+    { "name": "loop", "at": "implication.1+0.1", "until": "implication.end-0.5", "sfx": "whoosh", "gain": 0.35 },
+    { "name": "home", "at": "implication.end-0.5", "dur": 0.3, "sfx": "settle", "gain": 0.35 }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "lib": [
+      "DOM",
+      "ES2022"
+    ],
+    "types": [],
+    "paths": {
+      "@lineage/*": [
+        "./src/lineage/*"
+      ],
+      "react": [
+        "./node_modules/@types/react"
+      ],
+      "three": [
+        "./node_modules/@types/three"
+      ],
+      "remotion": [
+        "./node_modules/remotion"
+      ],
+      "@react-three/fiber": [
+        "./node_modules/@react-three/fiber"
+      ],
+      "@react-three/postprocessing": [
+        "./node_modules/@react-three/postprocessing"
+      ],
+      "@remotion/three": [
+        "./node_modules/@remotion/three"
+      ],
+      "@remotion/layout-utils": [
+        "./node_modules/@remotion/layout-utils"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*",
+    "remotion.config.ts",
+    "../library/*/studio/**/*",
+    "types.d.ts"
+  ]
+}

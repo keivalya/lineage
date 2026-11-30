@@ -1,0 +1,250 @@
+{
+  "reel_id": "bet",
+  "lineage_id": "bet",
+  "title": "Round the move, keep every mode",
+  "archetype": "mechanism-discovery",
+  "paper": {
+    "source_id": "shafiullah2022bet",
+    "title": "Behavior Transformers: Cloning k modes with one stone",
+    "authors": [
+      "Nur Muhammad Shafiullah",
+      "Zichen Jeff Cui",
+      "Ariuntuya Altanzaya",
+      "Lerrel Pinto"
+    ],
+    "venue": "NeurIPS",
+    "year": 2022,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2206.11251",
+      "https://mahis.life/bet",
+      "https://github.com/notmahi/bet"
+    ]
+  },
+  "central_thesis": "BeT rounds every continuous action to its nearest k-means centre plus an offset; a transformer scores the centres like a vocabulary, so probability can sit on several modes at once, and the offset of the sampled centre restores the exact action.",
+  "one_sentence": "Rounding actions into a vocabulary lets one policy keep several modes; an offset per word keeps it precise.",
+  "key_finding": {
+    "text": "In simulated Block push, BeT pushed both blocks into squares in 71% of rollouts; all six baselines (MSE regression, nearest neighbour, LWR, VAE, normalizing flow, implicit BC) scored 0.",
+    "evaluation_context": "Simulated multi-modal Block push (XArm in PyBullet), trained on 1,000 scripted demonstrations, 1,000 unconditional rollouts; author-reported (Table 1).",
+    "claim_id": "c10"
+  },
+  "material_limitation": "Every result is in simulation, and the Block push demonstrations come from a scripted controller; like the baselines, BeT fails once observations leave the training distribution, and its mode frequencies do not always match the demonstrations (CARLA left 0.34, right 0.64 against 0.50 each, Table 2) (c15).",
+  "duration_seconds": 29.91,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "action-tokenization",
+    "behavior-cloning",
+    "imitation-learning",
+    "mechanism-discovery",
+    "multimodality",
+    "transformers"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 10671188,
+      "sha256": "5583f8483db3077ee14b12386f50d9adeefa688213e18a1bef667fbce1f14a3c",
+      "site": null,
+      "release": "bet--master-5583f848.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 1887690,
+      "sha256": "90d8edf5b77ebe8c5187ec98dc9c08fffe1e65484adc35e53c97dabbbaeb45ad",
+      "site": "/reels/bet/web-90d8edf5.mp4",
+      "release": "bet--web-90d8edf5.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 48910,
+      "sha256": "ae0620944119be77048d87f9fbfd62a30da469757c81e5d623ca3850cefaff5f",
+      "site": "/reels/bet/poster-ae062094.jpg",
+      "release": "bet--poster-ae062094.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 875,
+      "sha256": "11b21c643271021abd7b82b02ea322482ad33a2566317b9f9bc5f5508ceeabe6",
+      "site": "/reels/bet/captions-11b21c64.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 867,
+      "sha256": "625f17d6f87a4087a3ccc6059f604fa49fb617c79561e07111cd0d85bc262a7d",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reels"
+  },
+  "transcript": "To copy smooth motion, BeT first rounds it off. Regression averages two good moves, into one nobody made. k-means drops k stones, a vocabulary of moves. Each move is a stone plus an offset. A transformer scores every stone, samples one, and adds its offset. Simulated block pushing: both blocks in squares, 71% of runs. Every baseline: zero. Rounding gave it choices. The offset gave back the motion.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T03:55:24+00:00",
+    "storyboard_sha256": "d84a9e832a8cf2a771ca9073527f0762f845a85aa499551c4ce7cc356ca9b24b",
+    "video_sha256": "5583f8483db3077ee14b12386f50d9adeefa688213e18a1bef667fbce1f14a3c"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 85,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.90s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.90s, plan 29.91s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.89s, video 29.90s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.0 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.2 dB vs music -31.2 dB before ducking (10.0 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 14 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 1.19% over 120 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.987; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 234 (re-rendered)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "6.35% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/bet/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/bet/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "14 cues, last ends 29.36s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "14 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/bet/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/bet/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.90s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "1.89 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "49 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/bet/out/contact_sheet.png"
+      }
+    ]
+  }
+}

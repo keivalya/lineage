@@ -1,0 +1,55 @@
+1
+00:00:00,250 --> 00:00:01,700
+To copy smooth motion,
+
+2
+00:00:01,760 --> 00:00:03,160
+BeT first rounds it off.
+
+3
+00:00:03,510 --> 00:00:05,740
+Regression averages two good moves,
+
+4
+00:00:05,800 --> 00:00:07,380
+into one nobody made.
+
+5
+00:00:07,730 --> 00:00:09,420
+k-means drops k stones,
+
+6
+00:00:09,480 --> 00:00:11,280
+a vocabulary of moves.
+
+7
+00:00:11,340 --> 00:00:13,860
+Each move is a stone plus an offset.
+
+8
+00:00:13,920 --> 00:00:15,930
+A transformer scores every stone,
+
+9
+00:00:15,990 --> 00:00:18,180
+samples one, and adds its offset.
+
+10
+00:00:18,530 --> 00:00:20,250
+Simulated block pushing:
+
+11
+00:00:20,310 --> 00:00:23,450
+both blocks in squares, 71% of runs.
+
+12
+00:00:23,510 --> 00:00:25,300
+Every baseline: zero.
+
+13
+00:00:25,650 --> 00:00:27,310
+Rounding gave it choices.
+
+14
+00:00:27,370 --> 00:00:29,360
+The offset gave back the motion.

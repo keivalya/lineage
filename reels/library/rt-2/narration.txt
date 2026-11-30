@@ -1,0 +1,1 @@
+Move the can near the 3. Its robot data never showed one. The web did. But web models answer in words, not motion. So RT-2 writes motion as text: eight numbers, each a word it already knows. Trained on robot and web data together, one model does both. Real-robot symbol tests: RT-2, 82%. RT-1, 16%. Its motions came from robot data. Where to point them came from the web.

@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lineage.keivalya.com/reels/schemas/manifest.schema.json",
+  "title": "Reel manifest",
+  "description": "Written by the pipeline. The site reads it at build time to show a reel.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reel_id",
+    "lineage_id",
+    "paper",
+    "central_thesis",
+    "one_sentence",
+    "key_finding",
+    "material_limitation",
+    "duration_seconds",
+    "resolution",
+    "tags",
+    "assets",
+    "transcript",
+    "generation",
+    "status",
+    "editorial_review",
+    "storage",
+    "archetype",
+    "title"
+  ],
+  "properties": {
+    "reel_id": {
+      "type": "string"
+    },
+    "lineage_id": {
+      "type": "string"
+    },
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "title",
+        "authors",
+        "venue",
+        "year",
+        "version",
+        "links"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "venue": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "version": {
+          "type": "string"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    },
+    "central_thesis": {
+      "type": "string"
+    },
+    "one_sentence": {
+      "type": "string"
+    },
+    "key_finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "evaluation_context",
+        "claim_id"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "evaluation_context": {
+          "type": "string"
+        },
+        "claim_id": {
+          "type": "string"
+        }
+      }
+    },
+    "material_limitation": {
+      "type": "string"
+    },
+    "duration_seconds": {
+      "type": "number"
+    },
+    "resolution": {
+      "type": "string",
+      "pattern": "^[0-9]+x[0-9]+$"
+    },
+    "frame_rate": {
+      "type": "number"
+    },
+    "has_audio": {
+      "type": "boolean"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "master",
+        "web",
+        "poster",
+        "captions_vtt",
+        "captions_srt"
+      ],
+      "properties": {
+        "master": {
+          "$ref": "#/$defs/asset"
+        },
+        "web": {
+          "$ref": "#/$defs/asset"
+        },
+        "poster": {
+          "$ref": "#/$defs/asset"
+        },
+        "captions_vtt": {
+          "$ref": "#/$defs/asset"
+        },
+        "captions_srt": {
+          "$ref": "#/$defs/asset"
+        }
+      }
+    },
+    "transcript": {
+      "type": "string"
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prompt_version",
+        "renderer",
+        "python",
+        "ffmpeg",
+        "rendered_at",
+        "storyboard_sha256"
+      ],
+      "properties": {
+        "prompt_version": {
+          "type": "string"
+        },
+        "renderer": {
+          "type": "string"
+        },
+        "python": {
+          "type": "string"
+        },
+        "ffmpeg": {
+          "type": "string"
+        },
+        "rendered_at": {
+          "type": "string"
+        },
+        "storyboard_sha256": {
+          "type": "string"
+        },
+        "video_sha256": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "render_failed",
+        "needs_review",
+        "validated",
+        "published"
+      ]
+    },
+    "editorial_review": {
+      "enum": [
+        "pending",
+        "changes_requested",
+        "approved"
+      ]
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passed",
+        "checks"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "visual_inspection": {
+          "enum": [
+            "unverified",
+            "inspected"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "ok",
+              "detail"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "ok": {
+                "type": "boolean"
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "repo",
+        "tag"
+      ],
+      "description": "Where binary assets live. Video never goes into git history.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "github-release"
+          ]
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^[\\w.-]+/[\\w.-]+$"
+        },
+        "tag": {
+          "type": "string"
+        }
+      }
+    },
+    "archetype": {
+      "type": "string"
+    },
+    "review_score": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "bytes",
+        "sha256",
+        "site",
+        "release"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "Path inside the reel folder (out/ files are not in git)."
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "site": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Served path under the site root, content-hashed; null when not served."
+        },
+        "release": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Asset name in the storage release; null when the file lives in git."
+        }
+      }
+    }
+  }
+}

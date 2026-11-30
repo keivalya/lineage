@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reels"
+  },
+  "totals": {
+    "reels": 5,
+    "shown": 5,
+    "web_bytes": 11496630,
+    "poster_bytes": 385149,
+    "master_bytes": 82543208
+  },
+  "reels": [
+    {
+      "reel_id": "act",
+      "lineage_id": "act",
+      "source_id": "zhao2023learning",
+      "title": "Never one step at a time",
+      "paper_title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+      "year": 2023,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 28.68,
+      "archetype": "mechanism-discovery",
+      "tags": [
+        "action-chunking",
+        "bimanual-manipulation",
+        "compounding-error",
+        "imitation-learning",
+        "mechanism-discovery",
+        "temporal-ensembling"
+      ],
+      "one_sentence": "Re-plan every step, but make every plan a chunk of the future: fewer chances for small errors to compound.",
+      "key_finding": "In simulation, ACT's success rose from 1% with no chunking (k = 1) to 44% with chunks of 100, averaged over four settings, then tapered slightly at larger k.",
+      "evaluation_context": "Simulated Cube Transfer and Bimanual Insertion, each trained on scripted and on human demonstrations; ACT with temporal ensembling disabled and a separate policy per chunk size (§VI-A, Fig. 8a). Author-reported.",
+      "limitation": "The chunk-size result comes from two simulated tasks, averaged over scripted and human demonstrations (c9) (c17). On real hardware ACT is trained from scratch for every task (c15) from 50 demonstrations, or 100 for Thread Velcro (c16), and on that hardest task its success fell from 92% at the first stage to 20% final success (c14).",
+      "transcript": "Should a robot decide every single step? Each decision adds a small error. Over hundreds of steps, the errors compound. ACT decides a hundred steps at once: a hundred times fewer decisions, far less drift. It still re-plans every step, blending the overlapping chunks. In simulation, chunking alone took success from 1% to 44%. So yes, decide every step. Just never one step at a time.",
+      "has_audio": true,
+      "review_score": 88,
+      "rendered_at": "2026-11-30T03:55:59+00:00",
+      "assets": {
+        "master": {
+          "sha256": "7a7f56e32408469fb767abbb379693ec1992fd7794ec95b8555e9298a00a7711",
+          "bytes": 13895554,
+          "site": null,
+          "release": "act--master-7a7f56e3.mp4"
+        },
+        "web": {
+          "sha256": "e253e13202b69327d9d3a5a7a0ff806d99136420a7d37504dd5f9b76a73eafab",
+          "bytes": 1956047,
+          "site": "/reels/act/web-e253e132.mp4",
+          "release": "act--web-e253e132.mp4"
+        },
+        "poster": {
+          "sha256": "38eb4341f9bddf51594e1b611e2bf2bf1f2da0f2b02f8838083c9022c25f8b7e",
+          "bytes": 60828,
+          "site": "/reels/act/poster-38eb4341.jpg",
+          "release": "act--poster-38eb4341.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "c2879ce03f03972ab8bae57923c80eca8cc2d24d38e097c20f0aea5b5b762996",
+          "bytes": 758,
+          "site": "/reels/act/captions-c2879ce0.vtt",
+          "release": null,
+          "git": "reels/library/act/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "bet",
+      "lineage_id": "bet",
+      "source_id": "shafiullah2022bet",
+      "title": "Round the move, keep every mode",
+      "paper_title": "Behavior Transformers: Cloning k modes with one stone",
+      "year": 2022,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.91,
+      "archetype": "mechanism-discovery",
+      "tags": [
+        "action-tokenization",
+        "behavior-cloning",
+        "imitation-learning",
+        "mechanism-discovery",
+        "multimodality",
+        "transformers"
+      ],
+      "one_sentence": "Rounding actions into a vocabulary lets one policy keep several modes; an offset per word keeps it precise.",
+      "key_finding": "In simulated Block push, BeT pushed both blocks into squares in 71% of rollouts; all six baselines (MSE regression, nearest neighbour, LWR, VAE, normalizing flow, implicit BC) scored 0.",
+      "evaluation_context": "Simulated multi-modal Block push (XArm in PyBullet), trained on 1,000 scripted demonstrations, 1,000 unconditional rollouts; author-reported (Table 1).",
+      "limitation": "Every result is in simulation, and the Block push demonstrations come from a scripted controller; like the baselines, BeT fails once observations leave the training distribution, and its mode frequencies do not always match the demonstrations (CARLA left 0.34, right 0.64 against 0.50 each, Table 2) (c15).",
+      "transcript": "To copy smooth motion, BeT first rounds it off. Regression averages two good moves, into one nobody made. k-means drops k stones, a vocabulary of moves. Each move is a stone plus an offset. A transformer scores every stone, samples one, and adds its offset. Simulated block pushing: both blocks in squares, 71% of runs. Every baseline: zero. Rounding gave it choices. The offset gave back the motion.",
+      "has_audio": true,
+      "review_score": 85,
+      "rendered_at": "2026-11-30T03:55:24+00:00",
+      "assets": {
+        "master": {
+          "sha256": "5583f8483db3077ee14b12386f50d9adeefa688213e18a1bef667fbce1f14a3c",
+          "bytes": 10671188,
+          "site": null,
+          "release": "bet--master-5583f848.mp4"
+        },
+        "web": {
+          "sha256": "90d8edf5b77ebe8c5187ec98dc9c08fffe1e65484adc35e53c97dabbbaeb45ad",
+          "bytes": 1887690,
+          "site": "/reels/bet/web-90d8edf5.mp4",
+          "release": "bet--web-90d8edf5.mp4"
+        },
+        "poster": {
+          "sha256": "ae0620944119be77048d87f9fbfd62a30da469757c81e5d623ca3850cefaff5f",
+          "bytes": 48910,
+          "site": "/reels/bet/poster-ae062094.jpg",
+          "release": "bet--poster-ae062094.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "11b21c643271021abd7b82b02ea322482ad33a2566317b9f9bc5f5508ceeabe6",
+          "bytes": 875,
+          "site": "/reels/bet/captions-11b21c64.vtt",
+          "release": null,
+          "git": "reels/library/bet/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "diffusion-policy",
+      "lineage_id": "diffusion-policy",
+      "source_id": "chi2023diffusionpolicy",
+      "title": "Two good paths, one bad average",
+      "paper_title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+      "year": 2023,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 28.93,
+      "archetype": "mechanism-discovery",
+      "tags": [
+        "diffusion",
+        "imitation-learning",
+        "manipulation",
+        "mechanism-discovery",
+        "multimodality"
+      ],
+      "one_sentence": "The intelligence isn't in knowing one answer. It's in learning a distribution of answers.",
+      "key_finding": "On real-world Push-T, Diffusion Policy reached 95% success; the best LSTM-GMM variant reached 20% and IBC 0%.",
+      "evaluation_context": "Real-world Push-T on a UR5, author-reported, best variant of each method (Table V).",
+      "limitation": "Sampling takes many denoising iterations per action chunk, so inference is slower than a single forward pass; the real-world setup needed DDIM to reach about 0.1 s per inference on an RTX 3080 (c7).",
+      "transcript": "Two demos, two good paths. What should the robot learn? Regression averages them, straight into the block. Diffusion Policy starts from noise and follows a learned field, refining a whole action sequence, guided by what it sees. Each run commits to one path. On a real robot: 95% success. Best baseline: 20%. The intelligence isn't in knowing one answer. It's in learning a distribution of answers.",
+      "has_audio": true,
+      "review_score": 89,
+      "rendered_at": "2026-11-30T03:54:51+00:00",
+      "assets": {
+        "master": {
+          "sha256": "078ab2ac5f84766c4ab4c54716ac4f2aae419d01d2220c31980c57e89ecd095f",
+          "bytes": 10587031,
+          "site": null,
+          "release": "diffusion-policy--master-078ab2ac.mp4"
+        },
+        "web": {
+          "sha256": "6336cfa7243e0ade5344207688899b7c1796b66db00446f36d48014c6ef9f6c9",
+          "bytes": 2048389,
+          "site": "/reels/diffusion-policy/web-6336cfa7.mp4",
+          "release": "diffusion-policy--web-6336cfa7.mp4"
+        },
+        "poster": {
+          "sha256": "ad1957aa42f849b3543b91a60b4360bb1c20993995b0b9e4ef1e80fb3c39aeed",
+          "bytes": 96900,
+          "site": "/reels/diffusion-policy/poster-ad1957aa.jpg",
+          "release": "diffusion-policy--poster-ad1957aa.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "1fdf284e7a069299711817bd5086c4abebec71c6fe9751aed9177ac6b9a746de",
+          "bytes": 805,
+          "site": "/reels/diffusion-policy/captions-1fdf284e.vtt",
+          "release": null,
+          "git": "reels/library/diffusion-policy/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "rt-1",
+      "lineage_id": "rt-1",
+      "source_id": "brohan2022rt1",
+      "title": "Breadth beats bulk",
+      "paper_title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+      "year": 2022,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.36,
+      "archetype": "counterintuitive-result",
+      "tags": [
+        "counterintuitive-result",
+        "data-diversity",
+        "generalization",
+        "imitation-learning",
+        "manipulation",
+        "real-world",
+        "transformer"
+      ],
+      "one_sentence": "For generalization, the breadth of tasks a robot is shown matters more than the bulk of demonstrations: new tasks are found between the ones it has seen.",
+      "key_finding": "On real robots, RT-1's generalization success (all tests) was 73% with the full dataset, 50% with 51% of the data and every task, and 54% with 97% of the data and 75% of the tasks.",
+      "evaluation_context": "RT-1 trained on 97% of the demos but only 75% of the tasks (the tasks with the least data removed), evaluated in real-world trials; author-reported, same model and protocol for every row (Table 7, §6.5).",
+      "limitation": "One ablation of one model on one dataset, with no trial counts or error bars per cell, so 54% versus 50% is 'equivalent' only in the paper's words. The near tie holds for Table 7's composite 'All' column, not test by test: dropping the rarest quarter cost unseen tasks 9 points (76% to 67%) where capping cost 24 (to 52%), most of the narrow set's loss is in distractors (83% to 42%), and on trained tasks the narrow set did better (86% versus 71%). The evidence beat shows every one of these values under the chart, and the core's unseen cell dims only to 67/76 (c13). RT-1 generalizes only to new combinations of skills and objects it has seen, not to new motions (c12).",
+      "transcript": "Cut half a robot's demos, or just three percent. Which hurts more? Half: cap every task at 200 demos. Every task survives. New tasks are crossings: a skill seen here, an object there. Three percent: drop the rarest quarter of tasks. Crossings thin. Generalization fell from 73% to 50%, and to 54%. Nearly equal. Breadth beats bulk. New tasks live between the old ones.",
+      "has_audio": true,
+      "review_score": 90,
+      "rendered_at": "2026-11-30T03:56:39+00:00",
+      "assets": {
+        "master": {
+          "sha256": "299c8c4dad26376612c8fc7d45fe007dfd3c61f347181dcb23512e02972bfdf1",
+          "bytes": 17836177,
+          "site": null,
+          "release": "rt-1--master-299c8c4d.mp4"
+        },
+        "web": {
+          "sha256": "63229f71166c196d111e31dc88582e0bea656428bdc066e1285bd6e7810ab630",
+          "bytes": 2875193,
+          "site": "/reels/rt-1/web-63229f71.mp4",
+          "release": "rt-1--web-63229f71.mp4"
+        },
+        "poster": {
+          "sha256": "233d24da161e04891e50921f9791ceafdf63b9d5cb3c216fb0ffa6360134efb2",
+          "bytes": 79825,
+          "site": "/reels/rt-1/poster-233d24da.jpg",
+          "release": "rt-1--poster-233d24da.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "3c2f34cd9bbf878604756777958bbb4e34471cc11a38b06e36c703acf6b22869",
+          "bytes": 843,
+          "site": "/reels/rt-1/captions-3c2f34cd.vtt",
+          "release": null,
+          "git": "reels/library/rt-1/captions.vtt"
+        }
+      }
+    },
+    {
+      "reel_id": "rt-2",
+      "lineage_id": "rt-2",
+      "source_id": "brohan2023rt2",
+      "title": "Motion, written as words",
+      "paper_title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+      "year": 2023,
+      "status": "validated",
+      "editorial_review": "pending",
+      "shown": true,
+      "duration_seconds": 29.54,
+      "archetype": "new-capability",
+      "tags": [
+        "action-tokens",
+        "generalization",
+        "manipulation",
+        "new-capability",
+        "vision-language-action",
+        "web-knowledge"
+      ],
+      "one_sentence": "Writing actions as words lets a robot borrow what a web-trained model knows, to aim the motions it already has.",
+      "key_finding": "On real-robot symbol-understanding instructions, RT-2-PaLI-X-55B averaged 82% success, RT-2-PaLM-E-12B 36%, RT-1 16% and VC-1 11%.",
+      "evaluation_context": "Real-world emergent evaluation on a 7-DoF mobile manipulator, RT-2-PaLI-X-55B, A/B tested against baselines in the same conditions, 10 instructions run 5 times each; author-reported (Table 5).",
+      "limitation": "Web knowledge adds no new motions: the robot's physical skills stay within those in its robot data, and it learns only to use them in new ways (c16). The 55B model is also expensive, running at 1-3 Hz from a multi-TPU cloud service (c18).",
+      "transcript": "Move the can near the 3. Its robot data never showed one. The web did. But web models answer in words, not motion. So RT-2 writes motion as text: eight numbers, each a word it already knows. Trained on robot and web data together, one model does both. Real-robot symbol tests: RT-2, 82%. RT-1, 16%. Its motions came from robot data. Where to point them came from the web.",
+      "has_audio": true,
+      "review_score": 91,
+      "rendered_at": "2026-11-30T03:57:25+00:00",
+      "assets": {
+        "master": {
+          "sha256": "e68c82d98375428ebed2483257b27dd1d949cbb667dcde12bcf32675f563141a",
+          "bytes": 29553258,
+          "site": null,
+          "release": "rt-2--master-e68c82d9.mp4"
+        },
+        "web": {
+          "sha256": "e8cf1f38f3c82c7d4501e28a13d895c0fc462b25098bcb170bce30b622076ba5",
+          "bytes": 2729311,
+          "site": "/reels/rt-2/web-e8cf1f38.mp4",
+          "release": "rt-2--web-e8cf1f38.mp4"
+        },
+        "poster": {
+          "sha256": "6a85f41de7e83c8cfb174ab9e7341779a76aabf0fd05879222f61a1733c1a16d",
+          "bytes": 98686,
+          "site": "/reels/rt-2/poster-6a85f41d.jpg",
+          "release": "rt-2--poster-6a85f41d.jpg"
+        },
+        "captions_vtt": {
+          "sha256": "511ddb9cfc9e4b039c51a656f88af169a3e35af7025e936c98f029b166743853",
+          "bytes": 778,
+          "site": "/reels/rt-2/captions-511ddb9c.vtt",
+          "release": null,
+          "git": "reels/library/rt-2/captions.vtt"
+        }
+      }
+    }
+  ]
+}

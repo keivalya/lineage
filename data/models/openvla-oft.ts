@@ -13,14 +13,14 @@ export default defineModel({
   tier: 'C',
   facets: {
     class: { primary: 'vla', also: [] },
-    actionRep: reported({ primary: 'continuous-regression', also: [] }, P('§3')),
-    backbone: reported({ family: 'vlm', name: 'Prismatic-7B', ref: 'prismatic-7b' }, P('§3')),
+    actionRep: reported({ primary: 'continuous-regression', also: [] }, P('§IV-B', 'trained to minimize the mean L1 difference between predicted and ground-truth actions')),
+    backbone: reported({ family: 'vlm', name: 'Prismatic-7B', ref: 'prismatic-7b' }, P('§III', 'a 7B-parameter manipulation policy created by fine-tuning the Prismatic VLM')),
   },
-  summary: 'Optimized fine-tuning recipe on OpenVLA adding parallel decoding, action chunking, proprioception, and L1 continuous regression.',
+  summary: 'Optimized fine-tuning recipe on OpenVLA combining parallel decoding with action chunking, continuous actions, and an L1 regression objective.',
   delta: 'Replaces autoregressive discrete token decoding in OpenVLA with parallel continuous action-chunk regression.',
   lineage: [
-    { parent: 'openvla', relation: 'built-on', delta: 'Replaces autoregressive action bins with parallel decoding and continuous L1 action chunks.', sources: [P('§3')] },
-    { parent: 'lora', relation: 'built-on', delta: 'Fine-tunes the Prismatic-7B VLA backbone using LoRA adapters.', sources: [P('§3'), src('hu2021lora', '§4')] },
+    { parent: 'openvla', relation: 'built-on', delta: 'Replaces autoregressive action bins with parallel decoding and continuous L1 action chunks.', sources: [P('§IV-B', 'replace the causal attention mask with bidirectional attention'), P('§V-E', 'combines three key components')] },
+    { parent: 'lora', relation: 'built-on', delta: 'Fine-tunes the Prismatic-7B VLA backbone using LoRA adapters.', sources: [P('§IV-A', 'adapting it via LoRA fine-tuning'), src('hu2021lora', '§4')] },
   ],
   architecture: {
     components: [],

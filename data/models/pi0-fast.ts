@@ -288,9 +288,13 @@ export default defineModel({
       reportedBy: 'authors',
       variant: 'π0-FAST trained on the π0 mixture; laundry folding after task fine-tuning',
       claim:
-        'π0-FAST matches diffusion π0 on bussing, shirt folding, grocery bagging, toast and laundry folding, while training with 5x fewer GPU hours.',
-      sources: [F('Fig. 11', 'matches the performance of diffusion'), F('§VI-F', 'required 5x fewer GPU hours for training than the')],
-      note: 'Mean and 95% CI shown only as bars.',
+        'Averaged over bussing, shirt folding, grocery bagging, toast and laundry folding, π0-FAST matches diffusion π0, while training with 5x fewer GPU hours.',
+      sources: [
+        F('Fig. 11', 'matches the performance of diffusion'),
+        F('§VI-F', 'Overall, we find that the autoregressive π0-FAST model matches the performance'),
+        F('§VI-F', 'required 5x fewer GPU hours for training than the'),
+      ],
+      note: 'Mean and 95% CI shown only as bars. The match is overall: per task the means differ, and on toast π0-FAST is clearly lower, with overlapping intervals.',
     },
     {
       benchmark: 'real-world',

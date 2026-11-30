@@ -44,7 +44,7 @@ export default defineModel({
     }),
   },
   summary:
-    'World action model that fine-tunes the 14B Wan2.1 image-to-video diffusion transformer to jointly denoise future video latents and action chunks, running closed-loop at about 7 Hz.',
+    'World action model fine-tuning the 14B Wan2.1 image-to-video diffusion transformer to jointly denoise future video latents and action chunks; its Flash variant runs at about 7 Hz on two GB200s.',
   architecture: {
     components: [
       {
@@ -200,7 +200,7 @@ export default defineModel({
   inference: {
     controlHz: reported(30, P('§3.2.2', 'we deploy policies at an action horizon of 48 steps at 30Hz control frequency'), {
       asReported: '30Hz',
-      note: 'AgiBot G1. DROID actions run at 15 Hz (App. C). New action chunks arrive at about 7 Hz (Abstract).',
+      note: 'AgiBot G1. DROID actions run at 15 Hz (App. C). New action chunks arrive at about 7 Hz with DreamZero-Flash on two GB200s (Abstract, Table 1, §6).',
     }),
     chunk: reported(48, P('§3.2.2', 'we deploy policies at an action horizon of 48 steps at 30Hz control frequency'), {
       note: 'DROID: 24 (App. C; DreamZero-DROID config.json action_horizon 24).',
@@ -464,7 +464,7 @@ export default defineModel({
       trials: 80,
       claim: 'DreamZero reaches 39.5% average task progress on ten AgiBot G1 tasks absent from its training data, such as untying shoelaces and ironing.',
       sources: [P('§5.1 Q2', 'while DreamZero reaches 39.5% on average')],
-      note: 'Pretrained VLA baselines: 16.3%; from-scratch VLAs: under 1%.',
+      note: 'Best pretrained VLA baseline, π0.5: 16.3% (GR00T N1.6 pretrained: 5%, Fig. 9); from-scratch VLAs: under 1%.',
     },
     {
       benchmark: 'real-world',

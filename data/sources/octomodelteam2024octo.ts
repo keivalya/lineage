@@ -14,6 +14,7 @@ export default defineSource({
     'Sudeep Dasari',
     'Joey Hejna',
     'Tobias Kreiman',
+    'Ria Doshi',
     'Charles Xu',
     'Jianlan Luo',
     'You Liang Tan',
@@ -29,5 +30,5 @@ export default defineSource({
   venue: 'arXiv',
   url: 'https://arxiv.org/abs/2405.12213',
   arxiv: '2405.12213',
-  accessed: '2026-11-28',
+  accessed: '2026-11-30',
 })

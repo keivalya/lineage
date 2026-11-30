@@ -1,0 +1,35 @@
+{
+  "source_id": "reed2022gato",
+  "title": "A Generalist Agent",
+  "short_title": "Gato",
+  "authors": ["Scott Reed", "Konrad Żołna", "Emilio Parisotto", "Sergio Gómez Colmenarejo", "Alexander Novikov", "Gabriel Barth-Maron", "Mai Giménez", "Yury Sulsky", "Jackie Kay", "Jost Tobias Springenberg", "Tom Eccles", "Jake Bruce", "Ali Razavi", "Ashley Edwards", "Nicolas Heess", "Yutian Chen", "Raia Hadsell", "Oriol Vinyals", "Mahyar Bordbar", "Nando de Freitas"],
+  "attribution": "Reed et al., TMLR 2022",
+  "venue": "TMLR",
+  "year": 2022,
+  "arxiv": "2205.06175",
+  "version_used": "arXiv v1 (2022-05-12)",
+  "versions_checked": [
+    {
+      "version": "arXiv v1",
+      "url": "https://arxiv.org/pdf/2205.06175v1",
+      "accessed": "2026-11-30",
+      "note": "40 pages, submitted 2022-05-12 (the PDF header prints 2022-5-13): the version the Lineage records date (data/models/gato.ts, data/sources/reed2022gato.ts). Every locator in evidence.json (section, page, figure, table) refers to this version unless a claim says arXiv v3. Authors as printed: 20 names, all affiliated with DeepMind."
+    },
+    {
+      "version": "arXiv v2",
+      "url": "https://arxiv.org/pdf/2205.06175v2",
+      "accessed": "2026-11-30",
+      "note": "40 pages, submitted 2022-05-19. Checked by a sentence-level diff (reels/studio/out/gato/compare.py): it fixes the loss-mask index in Eq. 2, adds one sentence to Section 2.4 (the prompt is by default the first 1024 tokens of the demonstration), and adds related work (Furuta et al.; Pix2Seq; multi-task Atari and DM Lab agents). No number changes."
+    },
+    {
+      "version": "arXiv v3",
+      "url": "https://arxiv.org/pdf/2205.06175v3",
+      "accessed": "2026-11-30",
+      "note": "42 pages, submitted 2022-11-11, the TMLR camera-ready. No number used by the reel changes (Section 4.1 counts, Tables 2 and 3, Section 5.1, Section 5.5, Appendix G are identical; checked by compare.py and check_quotes.py). It adds: the mu-law formula with mu = 100 and M = 256 and the statement that actions already in [-1, 1] are not companded (App. B); Sections 5.6 and 5.7 (attention maps, task embeddings); Section 8, Limitations (RL data collection; the 1024-token context fits only a short chunk of a demonstration); Table 8, normalized per-domain scores for 12 domains (App. L). Claims that use these additions say arXiv v3 and give v3 locators; the reel's chart and narration use only v1 content."
+    }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2205.06175"
+  },
+  "related_sources": []
+}

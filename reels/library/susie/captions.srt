@@ -1,0 +1,51 @@
+1
+00:00:00,250 --> 00:00:01,640
+Put the pepper in the bowl.
+
+2
+00:00:01,700 --> 00:00:03,600
+This picture hasn't happened yet.
+
+3
+00:00:03,950 --> 00:00:05,220
+Shown the finished scene,
+
+4
+00:00:05,280 --> 00:00:07,440
+a policy still fumbles the grasp.
+
+5
+00:00:07,790 --> 00:00:10,770
+SuSIE fine-tunes a web-pretrained image editor,
+
+6
+00:00:10,830 --> 00:00:12,760
+on robot and human videos,
+
+7
+00:00:12,820 --> 00:00:14,860
+to imagine a few steps ahead.
+
+8
+00:00:14,920 --> 00:00:18,270
+A policy that never reads words reaches that picture.
+
+9
+00:00:18,330 --> 00:00:20,440
+Then, it imagines again.
+
+10
+00:00:20,790 --> 00:00:22,790
+Real robot, pepper tasks:
+
+11
+00:00:22,850 --> 00:00:24,660
+finished photo, one in twenty.
+
+12
+00:00:24,720 --> 00:00:26,420
+Imagined pictures, ten.
+
+13
+00:00:26,770 --> 00:00:29,040
+Its only plan is the next picture.

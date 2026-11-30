@@ -1,0 +1,149 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event).",
+  "events": [
+    {
+      "name": "ghost",
+      "at": "hook.1",
+      "until": "hook.1.end",
+      "sfx": "shimmer",
+      "gain": 0.4
+    },
+    {
+      "name": "far",
+      "at": "problem.start+0.05",
+      "until": "problem.0+0.9",
+      "sfx": "whoosh",
+      "gain": 0.4
+    },
+    {
+      "name": "reach",
+      "at": "problem.0+0.7",
+      "until": "problem.1+0.75",
+      "sfx": "slide",
+      "gain": 0.3
+    },
+    {
+      "name": "fumble",
+      "at": "problem.1+0.75",
+      "dur": 0.55,
+      "sfx": "collide",
+      "gain": 0.35
+    },
+    {
+      "name": "editor",
+      "at": "core.start",
+      "until": "core.0+1.3",
+      "sfx": "rise",
+      "gain": 0.4
+    },
+    {
+      "name": "videos",
+      "at": "core.1-0.15",
+      "until": "core.1.end",
+      "sfx": "whoosh",
+      "gain": 0.35
+    },
+    {
+      "name": "edit1",
+      "at": "core.2-0.2",
+      "until": "core.2.end",
+      "sfx": "shimmer",
+      "gain": 0.5
+    },
+    {
+      "name": "reach1",
+      "at": "core.3+0.1",
+      "until": "core.3+2.0",
+      "sfx": "slide",
+      "gain": 0.3
+    },
+    {
+      "name": "arrive1",
+      "at": "core.3+2.0",
+      "dur": 0.35,
+      "sfx": "settle",
+      "gain": 0.5
+    },
+    {
+      "name": "edit2",
+      "at": "core.4-0.3",
+      "dur": 0.35,
+      "sfx": "pop",
+      "gain": 0.35
+    },
+    {
+      "name": "reach2",
+      "at": "core.4+0.05",
+      "dur": 0.45
+    },
+    {
+      "name": "arrive2",
+      "at": "core.4+0.5",
+      "dur": 0.15,
+      "sfx": "tick",
+      "gain": 0.4
+    },
+    {
+      "name": "edit3",
+      "at": "core.4+0.65",
+      "dur": 0.28,
+      "sfx": "pop",
+      "gain": 0.3
+    },
+    {
+      "name": "reach3",
+      "at": "core.4+0.93",
+      "dur": 0.42
+    },
+    {
+      "name": "arrive3",
+      "at": "core.4+1.35",
+      "dur": 0.18,
+      "sfx": "settle",
+      "gain": 0.45
+    },
+    {
+      "name": "chart",
+      "at": "evidence.start",
+      "until": "evidence.end"
+    },
+    {
+      "name": "barP",
+      "at": "evidence.1",
+      "dur": 0.9,
+      "sfx": "tick",
+      "gain": 0.45
+    },
+    {
+      "name": "barS",
+      "at": "evidence.2-0.2",
+      "dur": 1.0,
+      "sfx": "tick",
+      "gain": 0.55
+    },
+    {
+      "name": "others",
+      "at": "evidence.2+0.35",
+      "dur": 0.5
+    },
+    {
+      "name": "back",
+      "at": "implication.start",
+      "until": "implication.start+0.4"
+    },
+    {
+      "name": "edit0",
+      "at": "implication.0+0.05",
+      "until": "implication.0.end",
+      "sfx": "shimmer",
+      "gain": 0.45
+    },
+    {
+      "name": "loop",
+      "at": "implication.0.end",
+      "until": "implication.end-0.05",
+      "sfx": "settle",
+      "gain": 0.3
+    }
+  ]
+}

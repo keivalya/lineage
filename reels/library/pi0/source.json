@@ -1,0 +1,57 @@
+{
+  "source_id": "black2024pi0",
+  "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+  "short_title": "π0",
+  "authors": ["Kevin Black", "Noah Brown", "Danny Driess", "Adnan Esmail", "Michael Equi", "Chelsea Finn", "Niccolo Fusai", "Lachy Groom", "Karol Hausman", "Brian Ichter", "Szymon Jakubczak", "Tim Jones", "Liyiming Ke", "Sergey Levine", "Adrian Li-Bell", "Mohith Mothukuri", "Suraj Nair", "Karl Pertsch", "Lucy Xiaoyang Shi", "James Tanner", "Quan Vuong", "Anna Walling", "Haohuan Wang", "Ury Zhilinsky"],
+  "attribution": "Black et al., RSS 2025",
+  "venue": "RSS",
+  "year": 2025,
+  "arxiv": "2410.24164",
+  "version_used": "arXiv v4 (2026-01-08)",
+  "versions_checked": [
+    {
+      "version": "arXiv v4",
+      "url": "https://arxiv.org/pdf/2410.24164v4",
+      "accessed": "2026-11-30",
+      "note": "17 pages. Every locator in evidence.json (section, page, figure, table) refers to this version's PDF. Pinned because the Lineage record (data/models/pi0.ts) takes its section, figure and appendix numbers from the v4 HTML, and because v4 corrects the flow-matching target in §IV to u = A_t − ϵ (v1 to v3 print ϵ − A_t, which points from the action toward the noise). The reel's flow runs from noise to action, as in v4."
+    },
+    {
+      "version": "arXiv v3",
+      "url": "https://arxiv.org/pdf/2410.24164v3",
+      "accessed": "2026-11-30",
+      "note": "2024-11-13. Renames the base-model evaluation from 'zero-shot' to 'out-of-box' with 'direct prompting' (§VI, Fig. 6, Fig. 7, Fig. 13). Apart from that rename and the vector-field sign, a whitespace-insensitive diff against v4 finds layout changes only; every number in the body text is identical."
+    },
+    {
+      "version": "arXiv v2",
+      "url": "https://arxiv.org/pdf/2410.24164v2",
+      "accessed": "2026-11-30",
+      "note": "2024-11-02. Same numbers as v4; still calls the base-model evaluation 'zero-shot'. Figures 7, 9, 11 and 13 are vector graphics from this version on."
+    },
+    {
+      "version": "arXiv v1",
+      "url": "https://arxiv.org/pdf/2410.24164v1",
+      "accessed": "2026-11-30",
+      "note": "2024-10-31, the date the Lineage record uses. Same numbers in the body text; calls the base-model evaluation 'zero-shot'. The reel follows the final framing: the base model is prompted directly on tasks that are present in its pre-training data, which the authors stopped calling zero-shot."
+    }
+  ],
+  "related_versions": [
+    {
+      "what": "Blog post 'π0: Our First Generalist Policy' (pi2024pi0blog), Wayback snapshot 20260106112504",
+      "url": "https://web.archive.org/web/20260106112504/https://www.pi.website/blog/pi0",
+      "accessed": "2026-11-30",
+      "note": "The live page sits behind a browser check, so the archived copy was read. Its chart 'Performance Comparison Across Tasks' carries the exact Fig. 7 values in its tooltips (π0, π0-small, OpenVLA, OpenVLA UR5e-only, Octo; no compute-parity row). The bar heights in the paper's vector Fig. 7 (v4, p. 8) decode to the same values, so the two report one experiment."
+    },
+    {
+      "what": "RSS 2025 proceedings index",
+      "url": "https://www.roboticsproceedings.org/rss21/index.html",
+      "accessed": "2026-11-30",
+      "note": "Confirms the venue in the Lineage source record. The proceedings entry lists 25 authors, adding Laura Smith (thanked in the arXiv acknowledgements) and printing 'Michael Robert Equi'. The author list above follows the arXiv versions and the Lineage record; 'Black et al.' holds either way."
+    }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2410.24164",
+    "project": "https://www.pi.website/blog/pi0",
+    "code": "https://github.com/Physical-Intelligence/openpi"
+  },
+  "related_sources": ["pi2024pi0blog"]
+}

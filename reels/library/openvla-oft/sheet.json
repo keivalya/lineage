@@ -1,0 +1,177 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event). Spoken phrases inside cues (measured pauses, voice/*.wav): problem.0 'takes 56 passes' at +1.35; core.1 'that see one another' at +1.36, 'fill in one pass' at +3.15; core.2 'graded by distance' at +1.57; evidence.1 'from 77 to 95%' at +0.81; implication.1 'in one pass' at about +0.8.",
+  "events": [
+    {
+      "name": "drain",
+      "at": "hook.start+0.35",
+      "until": "hook.0+0.85",
+      "sfx": "slide",
+      "gain": 0.3
+    },
+    {
+      "name": "spell",
+      "at": "hook.0+0.9",
+      "until": "hook.0+3.42"
+    },
+    {
+      "name": "tick0",
+      "at": "hook.0+1.26",
+      "dur": 0.1,
+      "sfx": "tick",
+      "gain": 0.42
+    },
+    {
+      "name": "tick1",
+      "at": "hook.0+1.62",
+      "dur": 0.1,
+      "sfx": "tick",
+      "gain": 0.42
+    },
+    {
+      "name": "tick2",
+      "at": "hook.0+1.98",
+      "dur": 0.1,
+      "sfx": "tick",
+      "gain": 0.42
+    },
+    {
+      "name": "tick3",
+      "at": "hook.0+2.34",
+      "dur": 0.1,
+      "sfx": "tick",
+      "gain": 0.42
+    },
+    {
+      "name": "tick4",
+      "at": "hook.0+2.70",
+      "dur": 0.1,
+      "sfx": "tick",
+      "gain": 0.42
+    },
+    {
+      "name": "tick5",
+      "at": "hook.0+3.06",
+      "dur": 0.1,
+      "sfx": "tick",
+      "gain": 0.42
+    },
+    {
+      "name": "tick6",
+      "at": "hook.0+3.42",
+      "dur": 0.1,
+      "sfx": "tick",
+      "gain": 0.42
+    },
+    {
+      "name": "turn",
+      "at": "problem.start",
+      "until": "problem.0+1.45",
+      "sfx": "whoosh",
+      "gain": 0.4
+    },
+    {
+      "name": "run",
+      "at": "problem.0+0.15",
+      "until": "problem.1+0.45",
+      "sfx": "rise",
+      "gain": 0.4
+    },
+    {
+      "name": "far",
+      "at": "problem.0+1.45",
+      "until": "problem.end"
+    },
+    {
+      "name": "fold",
+      "at": "core.start+0.05",
+      "until": "core.0.end-0.15",
+      "sfx": "whoosh",
+      "gain": 0.45
+    },
+    {
+      "name": "slots",
+      "at": "core.1-0.1",
+      "dur": 0.6,
+      "sfx": "pop",
+      "gain": 0.4
+    },
+    {
+      "name": "attend",
+      "at": "core.1+1.25",
+      "until": "core.1+3.1",
+      "sfx": "shimmer",
+      "gain": 0.5
+    },
+    {
+      "name": "pass",
+      "at": "core.1+3.25",
+      "until": "core.1+4.05"
+    },
+    {
+      "name": "fill",
+      "at": "core.1+3.7",
+      "dur": 0.35,
+      "sfx": "reveal",
+      "gain": 0.75
+    },
+    {
+      "name": "grade",
+      "at": "core.2+1.45",
+      "until": "core.2+2.6",
+      "sfx": "settle",
+      "gain": 0.45
+    },
+    {
+      "name": "go",
+      "at": "core.2+2.2",
+      "until": "core.end-0.42",
+      "sfx": "slide",
+      "gain": 0.3
+    },
+    {
+      "name": "chart",
+      "at": "evidence.start",
+      "until": "evidence.end"
+    },
+    {
+      "name": "speed",
+      "at": "evidence.0+1.15",
+      "dur": 1.0,
+      "sfx": "tick",
+      "gain": 0.5
+    },
+    {
+      "name": "bars",
+      "at": "evidence.1+0.2",
+      "dur": 1.4,
+      "sfx": "tick",
+      "gain": 0.5
+    },
+    {
+      "name": "back",
+      "at": "implication.start",
+      "until": "implication.start+0.45"
+    },
+    {
+      "name": "face",
+      "at": "implication.0+0.15",
+      "until": "implication.1+1.2",
+      "sfx": "slide",
+      "gain": 0.3
+    },
+    {
+      "name": "echo",
+      "at": "implication.1+0.55",
+      "until": "implication.1+1.15",
+      "sfx": "shimmer",
+      "gain": 0.3
+    },
+    {
+      "name": "loop",
+      "at": "implication.1+1.2",
+      "until": "implication.end-0.05",
+      "sfx": "settle",
+      "gain": 0.3
+    }
+  ]
+}

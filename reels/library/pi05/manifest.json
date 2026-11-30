@@ -1,0 +1,283 @@
+{
+  "reel_id": "pi05",
+  "lineage_id": "pi05",
+  "title": "Borrowed knowledge",
+  "archetype": "new-capability",
+  "paper": {
+    "source_id": "pi2025pi05",
+    "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+    "authors": [
+      "Physical Intelligence",
+      "Kevin Black",
+      "Noah Brown",
+      "James Darpinian",
+      "Karan Dhabalia",
+      "Danny Driess",
+      "Adnan Esmail",
+      "Michael Equi",
+      "Chelsea Finn",
+      "Niccolo Fusai",
+      "Manuel Y. Galliker",
+      "Dibya Ghosh",
+      "Lachy Groom",
+      "Karol Hausman",
+      "Brian Ichter",
+      "Szymon Jakubczak",
+      "Tim Jones",
+      "Liyiming Ke",
+      "Devin LeBlanc",
+      "Sergey Levine",
+      "Adrian Li-Bell",
+      "Mohith Mothukuri",
+      "Suraj Nair",
+      "Karl Pertsch",
+      "Allen Z. Ren",
+      "Lucy Xiaoyang Shi",
+      "Laura Smith",
+      "Jost Tobias Springenberg",
+      "Kyle Stachowicz",
+      "James Tanner",
+      "Quan Vuong",
+      "Homer Walke",
+      "Anna Walling",
+      "Haohuan Wang",
+      "Lili Yu",
+      "Ury Zhilinsky"
+    ],
+    "venue": "arXiv",
+    "year": 2025,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2504.16054",
+      "https://www.pi.website/blog/pi05"
+    ]
+  },
+  "central_thesis": "No robot can practise in every home, so π0.5 learns mostly elsewhere: other robots teach the low level (how to move), the web, subtask labels and verbal coaching teach the high level (what things are, what comes next), and one model writes the next step and then acts on it. In unseen mock homes, a model trained in 104 other homes matched one trained with the test homes; without the other robots' data both fell far behind.",
+  "one_sentence": "The kitchen is new; its knowledge is borrowed: other robots, other homes, the web and people's labelled steps taught it, and one model turns that into the next written step and the next motion.",
+  "key_finding": {
+    "text": "In unseen mock homes, the model trained on 104 other locations reached about the same average task progress as a control trained with data from the test homes: about 86% against about 83% (read from Fig. 8).",
+    "evaluation_context": "Location-scaling study (§V-B, Fig. 8): models pre-trained on robot action data without mobile manipulation data, then post-trained for 40k steps on mobile manipulation data from 104 locations (each model sees the same number of samples), evaluated in mock homes not seen in training, on tasks that were in the training data; 10 evaluations per task by default (App. B). A study recipe, not the full π0.5 run. Author-reported.",
+    "claim_id": "c20"
+  },
+  "material_limitation": "The evidence is one study with a reduced recipe (pre-training on robot action data without mobile manipulation data, then 40k post-training steps; c17, c18), on four tasks that were themselves in the training data, evaluated in mock homes; the values are read from a plotted figure whose intervals the paper does not define (c20, c21) (c23). The full model's own ablations point the same way: removing both sources of other-robot data lowers task progress from about 79% to about 40% (Fig. 10; c27). In three real homes the full model reached 65% to 94% task progress per task over 10 trials each (Fig. 7b; c34), and the authors note it still makes mistakes: unfamiliar handles, occluded spills and a high-level policy that can be distracted (c32). Evaluated tasks lasted about 2 to 5 minutes (c33); prompts are simple and the context is short.",
+  "duration_seconds": 29.675,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "co-training",
+    "cross-embodiment",
+    "hierarchical-inference",
+    "mobile-manipulation",
+    "new-capability",
+    "open-world-generalization",
+    "real-robot",
+    "vision-language-action"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 19180364,
+      "sha256": "a233e41b733388134c9f801256d0dceee9e55ef59803c78af8f63e9ef7caccc5",
+      "site": null,
+      "release": "pi05--master-a233e41b.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 2336461,
+      "sha256": "dfdfd937d96a79d96b672b539ab13558ee7e31479dc4cc2bfbb1208e66b079c2",
+      "site": "/reels/pi05/web-dfdfd937.mp4",
+      "release": "pi05--web-dfdfd937.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 86569,
+      "sha256": "91829809b692f7ce81acbeb7e101e094d99f55c3a0f30d908007dfb8d35bf5a4",
+      "site": "/reels/pi05/poster-91829809.jpg",
+      "release": "pi05--poster-91829809.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 795,
+      "sha256": "de6fa7c36fa9bb666f1693720912782e6b2ad99341565eaa0bf4638399d89adf",
+      "site": "/reels/pi05/captions-de6fa7c3.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 787,
+      "sha256": "1d420d0a25cc49710db70f77b7d29786d4a71abcb14383c1ea500118d0dfcff4",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "This robot has never seen this kitchen. Practising in every home is impossible. π0.5 learns mostly elsewhere. Other robots teach it movement. Web data, what objects are. Annotated subtasks and coaching, what comes next. One model writes each step, then acts. In unseen mock homes, training elsewhere matched training there. Without other robots' data, both scored far lower. The kitchen is new. Its knowledge is borrowed.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T18:12:53+00:00",
+    "storyboard_sha256": "2b9ea54ceb485b1b490735262ed1a2725fa1cb24d6ffde20ed370d368b8e17fd",
+    "video_sha256": "a233e41b733388134c9f801256d0dceee9e55ef59803c78af8f63e9ef7caccc5"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 89,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.67s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.67s, plan 29.68s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.65s, video 29.67s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.2 dB vs music -28.5 dB before ducking (7.4 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 11 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.69% over 119 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.992; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 179 (re-rendered)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "7.70% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi05/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi05/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "11 cues, last ends 29.12s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "11 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi05/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi05/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.67s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "2.34 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "87 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi05/out/contact_sheet.png"
+      }
+    ]
+  }
+}

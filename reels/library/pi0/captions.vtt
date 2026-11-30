@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:02.460
+How does a language model fold a shirt?
+
+2
+00:00:02.810 --> 00:00:04.770
+Words come, one at a time.
+
+3
+00:00:04.830 --> 00:00:07.610
+Two arms need fifty actions, every second.
+
+4
+00:00:07.960 --> 00:00:11.970
+π0 adds an action expert, beside the language model.
+
+5
+00:00:12.030 --> 00:00:14.100
+Fifty actions start as noise.
+
+6
+00:00:14.160 --> 00:00:17.440
+In ten flow steps, they become one second of motion.
+
+7
+00:00:18.160 --> 00:00:21.890
+Shirt folding: π0 succeeded in all ten trials.
+
+8
+00:00:21.950 --> 00:00:24.320
+OpenVLA and Octo, in none.
+
+9
+00:00:24.670 --> 00:00:27.180
+The language model never spells out motion.
+
+10
+00:00:27.240 --> 00:00:29.250
+Instead, it steers the flow.

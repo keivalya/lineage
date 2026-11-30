@@ -1,0 +1,254 @@
+{
+  "reel_id": "susie",
+  "lineage_id": "susie",
+  "title": "One picture ahead",
+  "archetype": "mechanism-discovery",
+  "paper": {
+    "source_id": "black2023susie",
+    "title": "Zero-Shot Robotic Manipulation with Pretrained Image-Editing Diffusion Models",
+    "authors": [
+      "Kevin Black",
+      "Mitsuhiko Nakamoto",
+      "Pranav Atreya",
+      "Homer Walke",
+      "Chelsea Finn",
+      "Aviral Kumar",
+      "Sergey Levine"
+    ],
+    "venue": "arXiv",
+    "year": 2023,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2310.10639",
+      "https://rail-berkeley.github.io/susie"
+    ]
+  },
+  "central_thesis": "SuSIE splits a task between two models that meet in a picture: an Internet-pretrained image editor, tuned on robot and human videos, imagines the scene a few steps ahead, and a goal-reaching policy that never reads the words drives the robot to that picture; then it imagines again. A near imagined picture guided the grasp better than the real finished one.",
+  "one_sentence": "SuSIE never plans a path: an Internet-pretrained image editor imagines the next picture, a word-blind policy reaches it, and the loop repeats.",
+  "key_finding": {
+    "text": "Real robot, Scene B (the two bell-pepper tasks): Oracle GCBC succeeded 0.1 (pot) and 0.0 (bowl), average 0.05; SuSIE 0.5 and 0.5, average 0.50.",
+    "evaluation_context": "Real robot (WidowX250), Scene B: a seen tabletop with a novel background and distractors; the ceramic bowl is unseen in BridgeData V2. 10 trials per task with the same object positions for both methods. Table 3, arXiv v1. Scenes A and C, same protocol: 0.83 vs 0.87 and 0.78 vs 0.88.",
+    "claim_id": "c25"
+  },
+  "material_limitation": "The headline comparison is small: two real-robot tasks of 10 trials each, 1 of 20 against 10 of 20 successes (c25, c28). In the other two real scenes the gap is 4 and 10 points (c26, c27), and on 3 of Table 3's 13 task rows the oracle is ahead (c29). The oracle is the authors' privileged baseline, trained for final goals, not an identical policy (c22). The editor and the policy are trained separately, so the editor can imagine a picture the policy cannot reach, and the authors found the low-level policy often limits performance (c33). Real-world evidence covers 9 tasks in 3 scenes on one arm.",
+  "duration_seconds": 29.59,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "diffusion",
+    "goal-conditioned-policy",
+    "hierarchical-control",
+    "image-editing",
+    "mechanism-discovery",
+    "real-world",
+    "subgoal-generation",
+    "zero-shot"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 13586454,
+      "sha256": "8e4c28613b65091c5af29e5e035e6ca35f3c5291b2d491f993966aa277488c1f",
+      "site": null,
+      "release": "susie--master-8e4c2861.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 2179729,
+      "sha256": "842db1ab69cb31f4dd9a2dc793c7a7c707855e4b53b914a89443a8ab0e8cba7b",
+      "site": "/reels/susie/web-842db1ab.mp4",
+      "release": "susie--web-842db1ab.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 66585,
+      "sha256": "8b9d6e8632182b77bd32afc14fab5e25802240b05011584871ff81624d0fb758",
+      "site": "/reels/susie/poster-8b9d6e86.jpg",
+      "release": "susie--poster-8b9d6e86.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 862,
+      "sha256": "9999ee2a40649d2beb614f4ace1d592efce2450ee29fc1d3c10eef0d252f50a5",
+      "site": "/reels/susie/captions-9999ee2a.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 854,
+      "sha256": "9c6c14a1b7808fd622c8b981e1b809de0cd4e476628e47fe975b8ce689585771",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "Put the pepper in the bowl. This picture hasn't happened yet. Shown the finished scene, a policy still fumbles the grasp. SuSIE fine-tunes a web-pretrained image editor, on robot and human videos, to imagine a few steps ahead. A policy that never reads words reaches that picture. Then, it imagines again. Real robot, pepper tasks: finished photo, one in twenty. Imagined pictures, ten. Its only plan is the next picture.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T12:30:02+00:00",
+    "storyboard_sha256": "2df75dfebbc50b8c8795cd744bd8d547c4f93d7bdf462cdcc59e42deec14973d",
+    "video_sha256": "8e4c28613b65091c5af29e5e035e6ca35f3c5291b2d491f993966aa277488c1f"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 90,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.59s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.59s, plan 29.59s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.59s, video 29.59s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.0 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.2 dB vs music -29.5 dB before ducking (8.4 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 13 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.58% over 118 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.991; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "6.35% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/susie/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/susie/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "13 cues, last ends 29.04s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "13 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/susie/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/susie/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.61s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "2.18 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "67 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/susie/out/contact_sheet.png"
+      }
+    ]
+  }
+}

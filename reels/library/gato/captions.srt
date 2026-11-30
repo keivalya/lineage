@@ -1,0 +1,35 @@
+1
+00:00:00,250 --> 00:00:04,450
+One set of weights: Atari, captions, chat, a real robot arm.
+
+2
+00:00:04,800 --> 00:00:07,390
+Usually, each task gets its own weights.
+
+3
+00:00:07,770 --> 00:00:12,240
+Gato writes pixels, words and torques into one stream of tokens.
+
+4
+00:00:12,300 --> 00:00:15,020
+One rule: predict the next token.
+
+5
+00:00:15,080 --> 00:00:18,230
+The context decides whether it's a word or a torque.
+
+6
+00:00:18,580 --> 00:00:22,720
+Bigger scored higher: on average, about 65% of expert.
+
+7
+00:00:22,780 --> 00:00:25,160
+On Atari, specialists did better.
+
+8
+00:00:25,510 --> 00:00:26,550
+Why not bigger?
+
+9
+00:00:26,610 --> 00:00:29,150
+A real arm needs twenty actions a second.

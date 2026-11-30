@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:01.960
+Eight tries. Two succeed.
+
+2
+00:00:02.020 --> 00:00:03.120
+What should it learn?
+
+3
+00:00:03.470 --> 00:00:05.260
+Copying one demo per task,
+
+4
+00:00:05.320 --> 00:00:07.340
+it mostly fails long tasks.
+
+5
+00:00:07.690 --> 00:00:11.700
+SimpleVLA-RL lets it practice in simulation.
+
+6
+00:00:11.760 --> 00:00:13.310
+Each try scores a one or a zero.
+
+7
+00:00:13.370 --> 00:00:17.660
+Tries that beat their group's average become more likely.
+
+8
+00:00:18.940 --> 00:00:22.050
+One demo plus practice: 92%.
+
+9
+00:00:22.110 --> 00:00:24.920
+Fifty demos, copied: 87%.
+
+10
+00:00:25.270 --> 00:00:27.210
+Told only whether, never how,
+
+11
+00:00:27.270 --> 00:00:29.160
+it found a way nobody showed it.

@@ -1,0 +1,272 @@
+{
+  "reel_id": "pi0",
+  "lineage_id": "pi0",
+  "title": "It steers the flow",
+  "archetype": "mechanism-discovery",
+  "paper": {
+    "source_id": "black2024pi0",
+    "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+    "authors": [
+      "Kevin Black",
+      "Noah Brown",
+      "Danny Driess",
+      "Adnan Esmail",
+      "Michael Equi",
+      "Chelsea Finn",
+      "Niccolo Fusai",
+      "Lachy Groom",
+      "Karol Hausman",
+      "Brian Ichter",
+      "Szymon Jakubczak",
+      "Tim Jones",
+      "Liyiming Ke",
+      "Sergey Levine",
+      "Adrian Li-Bell",
+      "Mohith Mothukuri",
+      "Suraj Nair",
+      "Karl Pertsch",
+      "Lucy Xiaoyang Shi",
+      "James Tanner",
+      "Quan Vuong",
+      "Anna Walling",
+      "Haohuan Wang",
+      "Ury Zhilinsky"
+    ],
+    "venue": "RSS",
+    "year": 2025,
+    "version": "arXiv v4",
+    "links": [
+      "https://arxiv.org/abs/2410.24164",
+      "https://www.pi.website/blog/pi0",
+      "https://github.com/Physical-Intelligence/openpi"
+    ]
+  },
+  "central_thesis": "π0 keeps a pre-trained vision-language model for seeing and reading and adds a smaller action expert beside it that turns noise into a whole one-second chunk of continuous actions by flow matching; the language model never outputs the motion, it steers the flow.",
+  "one_sentence": "π0 adds a smaller action expert to a pre-trained vision-language model; it turns noise into a one-second chunk of continuous actions in ten flow-matching steps while the language model, which never outputs an action, steers the flow.",
+  "key_finding": {
+    "text": "In the shirt-folding base-model evaluation, π0 scored 1.0 (10 of 10 episodes), π0-small 0.5 (5 of 10), and OpenVLA and Octo 0 (none of 10).",
+    "evaluation_context": "Real bimanual ARX robot (two 6-DoF arms, 50 Hz), out-of-box evaluation of the 700k-step base model on a task present in its pre-training data, 10 episodes per model (2 runs on each of 5 t-shirts), success or failure per episode. Exact values from the authors' blog chart; the paper's vector Fig. 7 bars decode to the same values. A 160k-step parity π0 also beat every baseline (text). Author-reported.",
+    "claim_id": "c20"
+  },
+  "material_limitation": "The comparison is one task with 10 trials, on a task that is in π0's pre-training data of over 10,000 hours (c24) (c26), between models that differ in size, design and training steps: OpenVLA trained for 160k steps and Octo for 320k against π0's 700k, although a 160k-step π0 still beat both (c20) (c22) (c23). Harder, longer tasks such as laundry from a bin need post-training on 5 to more than 100 hours of curated data, after which π0 exceeds half the maximum score on each task evaluated (c27). Chunks run open-loop between replans every half second (c14), and one inference takes 73 ms with three cameras on an RTX 4090 (c29). The authors note that not all tasks work reliably and that how to compose the pre-training data remains open (c28).",
+  "duration_seconds": 29.8,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "action-chunking",
+    "action-expert",
+    "cross-embodiment",
+    "dexterous-manipulation",
+    "flow-matching",
+    "mechanism-discovery",
+    "real-robot",
+    "vision-language-action"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 19845119,
+      "sha256": "7a269975853c310a3bea3138fad99d26970d82ac2d893646d1e025a600a30519",
+      "site": null,
+      "release": "pi0--master-7a269975.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 2190173,
+      "sha256": "ca3df17f5436d19848a641ed8563644cc1c505407d3b586b31f6008dc0d823c8",
+      "site": "/reels/pi0/web-ca3df17f.mp4",
+      "release": "pi0--web-ca3df17f.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 145722,
+      "sha256": "39bdd122573f6cde67c55685a5bfe19ec929a61b05c4a97aa9b14f5cf8269893",
+      "site": "/reels/pi0/poster-39bdd122.jpg",
+      "release": "pi0--poster-39bdd122.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 733,
+      "sha256": "3bce9502e3f72fcaca45a315187d3e56fcc4e70a3eeded378a67f00f1e4461ba",
+      "site": "/reels/pi0/captions-3bce9502.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 725,
+      "sha256": "c60e212005c3eeb941f9170b5fc5bb81d9ad73a71d6bcecac7fbc5a5e42ba36c",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "How does a language model fold a shirt? Words come, one at a time. Two arms need fifty actions, every second. π0 adds an action expert, beside the language model. Fifty actions start as noise. In ten flow steps, they become one second of motion. Shirt folding: π0 succeeded in all ten trials. OpenVLA and Octo, in none. The language model never spells out motion. Instead, it steers the flow.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T18:07:12+00:00",
+    "storyboard_sha256": "1ec394f3a64ee2c6b05e6376483843229f8fd8284b0441937d5358463b253162",
+    "video_sha256": "7a269975853c310a3bea3138fad99d26970d82ac2d893646d1e025a600a30519"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 90,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.80s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.80s, plan 29.80s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.80s, video 29.80s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.0 LUFS integrated, -1.4 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.4 dB vs music -29.6 dB before ducking (8.2 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 10 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.35% over 119 samples; dark samples at [np.float64(17.75)]s"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.990; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain; repaired in the render: frames 157 (held), 166 (held), 177 (held), 179 (held), 181-182 (held), 187 (held), 520 (held), 780 (held)"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "5.33% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi0/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi0/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "10 cues, last ends 29.25s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "10 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi0/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi0/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.80s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "2.19 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "146 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/pi0/out/contact_sheet.png"
+      }
+    ]
+  }
+}

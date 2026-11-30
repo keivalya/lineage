@@ -1,0 +1,405 @@
+{
+  "reel_id": "pi0",
+  "lineage_id": "pi0",
+  "paper_id": "black2024pi0",
+  "paper_version": "arXiv v4",
+  "title": "It steers the flow",
+  "duration_seconds": 30.0,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that the language model inside π0 never outputs a single action: a smaller action expert beside it turns random noise into a whole second of continuous motion in ten flow steps, and the language model's reading of the images and words only steers that flow through shared attention.",
+  "instead_of": "Instead of having a vision-language model spell out actions as discrete tokens one at a time, the researchers route the robot's state and fifty noisy actions to a second, smaller set of transformer weights that attends to the cached vision-language tokens and is trained by flow matching to carry noise to a 50-step action chunk in ten Euler steps, which lets one pre-trained model run dexterous tasks at up to 50 Hz on real robots; prompted directly on shirt folding, a task in its pre-training data, it succeeded in all 10 trials where OpenVLA and Octo, trained on the same data for fewer steps, succeeded in none.",
+  "central_thesis": "π0 keeps a pre-trained vision-language model for seeing and reading and adds a smaller action expert beside it that turns noise into a whole one-second chunk of continuous actions by flow matching; the language model never outputs the motion, it steers the flow.",
+  "learning_objective": "A viewer can explain why a model that outputs tokens one at a time struggles to drive 50 actions a second, and how π0's action expert, attending to the language model, turns fifty noisy actions into one chunk of motion in ten steps.",
+  "narrative_archetype": "mechanism-discovery",
+  "hook_candidates": [
+    {
+      "text": "How does a language model fold a shirt?",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. π0 is built on a 3B vision-language model (c1) and folds shirts in the base-model evaluation (c2). The question sets the prediction (it would write actions as words), the problem beat breaks it, and the closing line answers it: the language model never spells out the motion, it steers the flow."
+    },
+    {
+      "text": "This robot's next second of motion starts as noise.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "True (c10, c11, c14) and the reel's opening picture, but said first it gives the mechanism away before the viewer has a prediction to lose. Kept as the image the loop returns to."
+    },
+    {
+      "text": "Fifty actions a second, from a model built to write words.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 4,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "The language model does not write the actions in π0 (c25); the line needs that correction to stay true."
+    },
+    {
+      "text": "Language models talk in tokens. Shirts don't fold in tokens.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 3,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": false,
+      "note": "Overclaims: token-based VLAs do control robots; the paper's claim is that high-frequency chunks and dexterous tasks are a major challenge for them (c5)."
+    },
+    {
+      "text": "Same robot data. One model folds the shirt ten times in ten; two never do.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Evidence first and unreadable muted; also hides that the baselines trained for fewer steps (c22)."
+    },
+    {
+      "text": "Ten small steps turn static into a second of motion.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Accurate (c11) but abstract without the robot; folded into the core."
+    }
+  ],
+  "selected_hook": "How does a language model fold a shirt?",
+  "narration": "How does a language model fold a shirt? Words come, one at a time. Two arms need fifty actions, every second. π0 adds an action expert, beside the language model. Fifty actions start as noise. In ten flow steps, they become one second of motion. Shirt folding: π0 succeeded in all ten trials. OpenVLA and Octo, in none. The language model never spells out motion. Instead, it steers the flow.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.0,
+      "narration": "How does a language model fold a shirt?",
+      "caption_cues": [
+        "How does a language model fold a shirt?"
+      ],
+      "honesty": "illustration",
+      "visual_description": "Frame 0 is the closing frame. Near-black stage. At the top, two stacks of fine luminous plates: a wide one in white hairline, the vision-language model, eighteen layers, and a narrower one in flow orange beside it, the action expert, both dim. Across the middle runs the chunk: fourteen lanes over one second, filled with a fog of lavender noise points. Below, two line-drawn robot arms wait over a flat coral t-shirt on a hairline table. The expert pulses, the noise condenses in ten quick steps into fourteen orange curves, a playhead runs the first 25 actions and both arms reach down toward the sleeves; the curves are the arms' joint angles.",
+      "visual_elements": [
+        "vision-language model stack (18 plates)",
+        "action expert stack, half as wide",
+        "chunk band: 14 lanes x 50 slots",
+        "lavender noise fog",
+        "fourteen motion curves",
+        "playhead",
+        "two line-drawn arms",
+        "flat t-shirt"
+      ],
+      "animation_sequence": [
+        "frame 0 equals the last frame: noise in the band, stacks dim, arms waiting",
+        "ten quick pulses condense the noise into fourteen curves",
+        "a playhead runs 25 actions; both arms reach toward the sleeves"
+      ],
+      "on_screen_text": [
+        "One second of motion"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c7"
+      ],
+      "viewer_question": "Where did that motion come from, and what does a language model have to do with it?",
+      "viewer_understanding": "A robot is folding a shirt with two arms, driven by fourteen streams of numbers that appeared out of noise."
+    },
+    {
+      "id": "problem",
+      "start": 3.0,
+      "end": 8.2,
+      "narration": "Words come, one at a time. Two arms need fifty actions, every second.",
+      "caption_cues": [
+        "Words come, one at a time.",
+        "Two arms need fifty actions, every second."
+      ],
+      "honesty": "illustration",
+      "visual_description": "Rewind: the curves clear, the expert stack fades away and the arms return to waiting. A faint mark appears at every one of the chunk's 700 slots. The vision-language model alone answers the way a language model does: one token at a time leaves it and drops into the band as a blue square snapped to a coarse ladder of bins, filling the chunk one dimension and one step at a time. The playhead, the robot's clock at fifty actions a second, sweeps the whole second again and again through slots that are still empty; the arms hold still.",
+      "visual_elements": [
+        "curves clear (rewind)",
+        "expert stack fades",
+        "700 empty slots",
+        "tokens dropping one at a time",
+        "bin ladder",
+        "playhead sweeping at 50 per second",
+        "arms waiting"
+      ],
+      "animation_sequence": [
+        "curves dissolve, expert fades, arms back to waiting",
+        "tokens leave the model one at a time and snap to bins in the band",
+        "the playhead runs ahead of the token front into empty slots"
+      ],
+      "on_screen_text": [
+        "One token at a time",
+        "The robot's clock: 50 per second"
+      ],
+      "claim_ids": [
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c14"
+      ],
+      "viewer_question": "If the model speaks one token at a time, how can it keep up with fifty actions a second?",
+      "viewer_understanding": "Writing actions as discrete tokens, one at a time, is a poor fit for continuous control at fifty actions a second; the paper calls high-frequency chunks a major challenge for autoregressive VLAs."
+    },
+    {
+      "id": "core",
+      "start": 8.2,
+      "end": 21.8,
+      "narration": "π0 adds an action expert, beside the language model. Fifty actions start as noise. In ten flow steps, they become one second of motion.",
+      "caption_cues": [
+        "π0 adds an action expert, beside the language model.",
+        "Fifty actions start as noise.",
+        "In ten flow steps, they become one second of motion."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The camera rises to the stacks, the empty slots still waiting below. Beside the language model a second, narrower stack assembles plate by plate, the action expert, half the width, and fine attention threads arc from the language model's tokens into the expert's at every layer, never the other way. A single pass of light climbs the language model and its plates stay lit: seen once, then cached. Fifty action tokens light at the expert's base and a fan of lines carries noise down into every slot. Then ten pulses, one every quarter second: each climbs the expert's eighteen plates while its threads read the cached language model, travels down the fan, and moves every value one step along a straight thread. The camera turns to the side as the steps accumulate, so flow time recedes as depth behind the band: lavender noise at the back, straight threads through ten cross-sections, and at the front fourteen orange curves, one second of motion. A playhead starts along the finished chunk.",
+      "visual_elements": [
+        "camera rise to the stacks",
+        "empty slots waiting",
+        "action expert assembling beside the model",
+        "one-way attention threads",
+        "language model lit once (cached)",
+        "fifty action tokens and the fan",
+        "noise in every slot",
+        "ten flow pulses",
+        "camera turns: flow time as depth",
+        "straight threads through ten cross-sections",
+        "fourteen resolved curves",
+        "playhead"
+      ],
+      "animation_sequence": [
+        "camera rises; the expert stack assembles beside the language model; threads appear",
+        "a single pass lights the language model; it stays lit",
+        "fifty action tokens send noise down the fan into the band",
+        "ten pulses: the expert climbs, reads the cache, every value steps along its straight thread",
+        "the camera turns to the side; earlier steps recede as depth",
+        "the chunk resolves; a playhead starts along it"
+      ],
+      "on_screen_text": [
+        "Action expert, 300M, beside a 3B model",
+        "Seen once, then cached",
+        "Flow step 10 of 10",
+        "50 actions: one second"
+      ],
+      "claim_ids": [
+        "c8",
+        "c9",
+        "c13",
+        "c12",
+        "c16",
+        "c10",
+        "c11",
+        "c25",
+        "c14",
+        "c4",
+        "c7",
+        "c15"
+      ],
+      "viewer_question": "How do fifty actions come out of noise, and what is the language model doing while they do?",
+      "viewer_understanding": "A smaller set of weights handles the robot's actions; it starts all fifty actions as noise and, in ten steps, moves them along a learned flow into a one-second chunk, reading the language model's cached view of the images and words at every step."
+    },
+    {
+      "id": "evidence",
+      "start": 21.8,
+      "end": 27.0,
+      "narration": "Shirt folding: π0 succeeded in all ten trials. OpenVLA and Octo, in none.",
+      "caption_cues": [
+        "Shirt folding: π0 succeeded in all ten trials.",
+        "OpenVLA and Octo, in none."
+      ],
+      "honesty": "reported",
+      "visual_description": "The drawing leaves completely before the tag changes. One task on one scale: shirt folding on the two-arm ARX robot, every model prompted right after pre-training, ten trials each, a tick per trial on every track. π0's bar grows to ten of ten in flow orange; π0-small, without vision-language pre-training, to five of ten in slate; OpenVLA and Octo stay at a hairline, none of ten. A two-line footnote: the task is in the pre-training data; the baselines trained for fewer steps, yet a π0 trained as briefly still beat them.",
+      "visual_elements": [
+        "protocol head and sub-head",
+        "four rows on one scale",
+        "trial counts on every row",
+        "footnote with the two caveats"
+      ],
+      "animation_sequence": [
+        "drawing fades out",
+        "head, scale and row labels in",
+        "π0 bar grows to 10 of 10, then π0-small to 5 of 10",
+        "OpenVLA and Octo hold at zero",
+        "footnote in"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "Shirt folding, two-arm ARX robot",
+        "Prompted right after pre-training; 10 trials each",
+        "π0, 3.3B: VLM + flow action expert",
+        "π0-small, 470M: no VLM pre-training",
+        "OpenVLA, 7B: actions as discrete tokens",
+        "Octo, 93M: diffusion",
+        "10 of 10",
+        "5 of 10",
+        "0 of 10",
+        "Task seen in pre-training. Baselines trained fewer steps;",
+        "a π0 trained as briefly still beat them.",
+        "Reported result, Fig. 7"
+      ],
+      "claim_ids": [
+        "c21",
+        "c20",
+        "c17",
+        "c18",
+        "c19",
+        "c22",
+        "c23",
+        "c24",
+        "c6"
+      ],
+      "viewer_question": "Does the design actually work on a real two-arm robot?",
+      "viewer_understanding": "Prompted directly on shirt folding, a task in its pre-training data, π0 succeeded in all ten trials; π0-small without VLM pre-training in five; OpenVLA and Octo, trained on the same data but for fewer steps, in none. Different models, one task, ten trials."
+    },
+    {
+      "id": "implication",
+      "start": 27.0,
+      "end": 30.0,
+      "narration": "The language model never spells out motion. Instead, it steers the flow.",
+      "caption_cues": [
+        "The language model never spells out motion.",
+        "Instead, it steers the flow."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The drawing returns at the opening angle: the shirt flat again, the arms waiting, the last chunk's curves in the band. On 'never spells out' a pass of light climbs the language model and nothing leaves it. On 'Instead, it steers the flow' the threads from the language model into the expert light, a pulse climbs the expert and runs down the fan, and the curves give way to a fog of fresh lavender noise, the next chunk: every half second, a new one. The stacks dim: the opening frame, now read as a flow about to be steered.",
+      "visual_elements": [
+        "stage returns at the opening angle",
+        "language model glows, emits nothing",
+        "threads and fan light",
+        "curves give way to fresh noise",
+        "stacks dim to the opening frame"
+      ],
+      "animation_sequence": [
+        "drawing fades in at the opening camera",
+        "a pass of light climbs the language model; no token leaves it",
+        "threads light; a pulse runs down the fan; the curves give way to new noise",
+        "the frame matches frame 0 (loop)"
+      ],
+      "on_screen_text": [
+        "Every half second, a new chunk"
+      ],
+      "claim_ids": [
+        "c25",
+        "c13",
+        "c14",
+        "c11"
+      ],
+      "viewer_question": "So what was the noise in the first frame?",
+      "viewer_understanding": "It was the start of the next second of motion: a chunk the action expert will carry out of noise, steered by what the language model sees and reads."
+    }
+  ],
+  "key_result": {
+    "value": 1.0,
+    "unit": "share of 10 shirt-folding trials succeeded",
+    "metric": "Shirt-folding success (sleeves folded in and one half-fold), base model prompted directly after pre-training",
+    "baseline": "π0-small (470M, no VLM pre-training) 0.5; OpenVLA (7B, trained on π0's mixture for 160k steps) 0; Octo (93M, diffusion, 320k steps) 0",
+    "evaluation_context": "Real bimanual ARX robot (two 6-DoF arms, 50 Hz), out-of-box evaluation of the 700k-step base model on a task present in its pre-training data, 10 episodes per model (2 runs on each of 5 t-shirts), success or failure per episode. Exact values from the authors' blog chart; the paper's vector Fig. 7 bars decode to the same values. A 160k-step parity π0 also beat every baseline (text). Author-reported.",
+    "claim_id": "c20"
+  },
+  "material_limitation": "The comparison is one task with 10 trials, on a task that is in π0's pre-training data of over 10,000 hours (c24) (c26), between models that differ in size, design and training steps: OpenVLA trained for 160k steps and Octo for 320k against π0's 700k, although a 160k-step π0 still beat both (c20) (c22) (c23). Harder, longer tasks such as laundry from a bin need post-training on 5 to more than 100 hours of curated data, after which π0 exceeds half the maximum score on each task evaluated (c27). Chunks run open-loop between replans every half second (c14), and one inference takes 73 ms with three cameras on an RTX 4090 (c29). The authors note that not all tasks work reliably and that how to compose the pre-training data remains open (c28).",
+  "simplifications": [
+    "The arms, the shirt and the fourteen motion curves are drawings. The curves are the joint angles of the drawn arms (six joints and a gripper each, from inverse kinematics of a hand-made sleeve-folding path), not π0 outputs and not the ARX robot's kinematics. The paper does not print the command used for shirt folding, so no command is quoted.",
+    "The flow is drawn with the straight paths of flow matching's training target, from noise to action (c10, v4). The ten drawn steps are the exact flow of a toy distribution (one chunk with a small spread), integrated with forward Euler in ten steps as π0 does (c11); the learned field of the real model need not give straight paths.",
+    "Flow time is drawn as depth behind the band in the core: each earlier Euler state is a cross-section further back, so every value's path is a straight thread. This is a picture of the integration, not a structure in the model.",
+    "Both stacks are drawn with eighteen plates, the backbone's depth; the expert shares its attention layers. Plate widths are in the ratio 1024 to 2048 (c9). Image and word tokens are a few drawn points, not the real counts, and the attention threads are sampled, not weights. The proprioceptive state token is drawn as one point beside the action tokens.",
+    "The problem beat's token rate, bin ladder and token order are drawn; the paper says only that autoregressive VLAs represent actions like text tokens and that OpenVLA does not support action chunking or high-frequency control (c3, c5, c6).",
+    "The first chunk's ten flow steps are slowed down to one per beat so they can be seen; the paper's timing of a full inference is in Table I (c29), kept off the illustrated beats.",
+    "Playback runs 25 actions, as on the 50 Hz robots before the next chunk (c14); the arms only reach toward the sleeves, and no fold is drawn. In the closing beat the next chunk's noise appears while the arms wait.",
+    "Narration is synthesised (Kokoro-82M, voice af_heart) and the music and sound design are generated in code."
+  ],
+  "final_takeaway": "π0 adds a smaller action expert to a pre-trained vision-language model; it turns noise into a one-second chunk of continuous actions in ten flow-matching steps while the language model, which never outputs an action, steers the flow.",
+  "source_urls": [
+    "https://arxiv.org/abs/2410.24164",
+    "https://arxiv.org/pdf/2410.24164v4",
+    "https://arxiv.org/pdf/2410.24164v1",
+    "https://web.archive.org/web/20260106112504/https://www.pi.website/blog/pi0"
+  ],
+  "tags": [
+    "vision-language-action",
+    "flow-matching",
+    "action-chunking",
+    "action-expert",
+    "dexterous-manipulation",
+    "real-robot",
+    "cross-embodiment"
+  ],
+  "music": {
+    "transpose": -4,
+    "bpm": 100,
+    "seed": 2410,
+    "mood": "A ii chord that asks the question; a flat-seven turn when the tokens fall behind; the core climbs IV to V to I across the ten flow steps, one step per beat at 100 bpm, and lands as the curves resolve; a plain vi under the result; the close returns through IV to the opening ii so the loop asks again.",
+    "chords": {
+      "hook": [
+        "Em9"
+      ],
+      "problem": [
+        "Cmaj9"
+      ],
+      "core": [
+        "Gmaj9",
+        "A6sus",
+        "Dmaj9"
+      ],
+      "evidence": [
+        "Bm9"
+      ],
+      "implication": [
+        "Gmaj9",
+        "Em9"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Shirt folding, two-arm ARX robot",
+    "sub": "Prompted right after pre-training; 10 trials each",
+    "rows": [
+      {
+        "label": "π0, 3.3B: VLM + flow action expert",
+        "value": 1.0,
+        "display": "10 of 10",
+        "highlight": true
+      },
+      {
+        "label": "π0-small, 470M: no VLM pre-training",
+        "value": 0.5,
+        "display": "5 of 10",
+        "highlight": false
+      },
+      {
+        "label": "OpenVLA, 7B: actions as discrete tokens",
+        "value": 0.0,
+        "display": "0 of 10",
+        "highlight": false
+      },
+      {
+        "label": "Octo, 93M: diffusion",
+        "value": 0.0,
+        "display": "0 of 10",
+        "highlight": false
+      }
+    ]
+  }
+}

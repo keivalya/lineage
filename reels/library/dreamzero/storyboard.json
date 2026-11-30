@@ -1,0 +1,395 @@
+{
+  "reel_id": "dreamzero",
+  "lineage_id": "dreamzero",
+  "paper_id": "ye2026world",
+  "paper_version": "arXiv v1",
+  "title": "Acting is part of the dream",
+  "duration_seconds": 29.8,
+  "audience": "Robotics researchers, engineers, students, industry leaders and technical enthusiasts.",
+  "surprising_thing": "The surprising thing about this paper is that a robot policy can be a video model: one network denoises the next 1.6 seconds of video and the robot's actions together, from the same noise at the same noise level, so the actions come out aligned with the imagined motion, and on real robots it made progress on tasks whose motion was never in its robot data, where policies built on image-and-text models often reached and grasped.",
+  "instead_of": "Instead of mapping observations to actions with a model pretrained on still images and text, or imagining a picture first and handing it to a separate policy, the researchers fine-tune a 14B web-video diffusion model to denoise future video and action chunks jointly, replacing the predicted frames with real ones after each chunk, which lets one model reach 39.5% average task progress on ten unseen tasks, out of the box, on real AgiBot G1 robots in unseen environments, against 16.3% for the best VLA baseline.",
+  "central_thesis": "DreamZero turns a pretrained video model into a policy by making motion part of the prediction: from one noise, it denoises the next 1.6 seconds of frames and the 48 actions that go with them, together, executes, swaps the predicted frames for real ones, and predicts again. Tasks whose motion its robot data never showed become possible because the video model already predicts how things move.",
+  "learning_objective": "A viewer can explain that DreamZero predicts future video and actions jointly from one noise in one model (not a picture first and a policy after), that real frames replace the predicted ones every 1.6 seconds, and that on real robots it scored 39.5% average task progress on unseen tasks against 16.3% for the best VLA baseline.",
+  "narrative_archetype": "mechanism-discovery",
+  "hook_candidates": [
+    {
+      "text": "Untie the shoelace. Its robot data never showed this motion.",
+      "scores": {
+        "curiosity": 5,
+        "visual_clarity": 4,
+        "relevance": 5,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Selected. Untying shoelaces is one of the ten unseen tasks, absent from the robot pretraining data (c17), and the authors' own example of what VLAs cannot do (c13). Muted, the first frame is a shoe, two grippers and a predicted future rising above them; the reel explains how a model moves without having practised the motion."
+    },
+    {
+      "text": "This robot is acting out a dream.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 2,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Evocative, and the model is named for it, but vague on a muted first frame and it hides that the actions are predicted with the video, not read off it afterwards."
+    },
+    {
+      "text": "A video generator is driving this robot.",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 3,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": true,
+      "note": "Rejected: overstated. The backbone is a pretrained video diffusion model fine-tuned on robot data to predict actions with the video (c1, c2, c4), not an off-the-shelf generator."
+    },
+    {
+      "text": "39.5% on tasks it never practised; the best baseline, 16.3%.",
+      "scores": {
+        "curiosity": 3,
+        "visual_clarity": 3,
+        "relevance": 4,
+        "specificity": 5,
+        "truthfulness": 5
+      },
+      "resolved_by_reel": true,
+      "note": "Number-first hooks promise what the mechanism has to earn; better as the evidence beat, with its protocol."
+    },
+    {
+      "text": "Robots trained on pictures can't do what they've never seen. What about one trained on video?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 2,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 3
+      },
+      "resolved_by_reel": true,
+      "note": "Rejected: 'can't' overgeneralises (pretrained VLAs reach 16.3%, c20) and the VLA backbones are image-text models, not 'pictures'."
+    },
+    {
+      "text": "What if a robot had to imagine the next second and a half before every move?",
+      "scores": {
+        "curiosity": 4,
+        "visual_clarity": 3,
+        "relevance": 5,
+        "specificity": 3,
+        "truthfulness": 4
+      },
+      "resolved_by_reel": true,
+      "note": "Close, but 'before every move' implies plan then act; the point is that actions are predicted together with the frames (c4 to c6), and execution is asynchronous (c34)."
+    }
+  ],
+  "selected_hook": "Untie the shoelace. Its robot data never showed this motion.",
+  "narration": "Untie the shoelace. Its robot data never showed this motion. Policies built on still images often reach and grasp. DreamZero starts from a video model. It dreams what comes next, frames and actions sharpening together. Real frames replace the dream, and it dreams again. Real robots, unseen tasks: 39.5% progress versus 16.3. It doesn't dream, then decide. Acting is part of the dream.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 4.3,
+      "narration": "Untie the shoelace. Its robot data never showed this motion.",
+      "caption_cues": [
+        "Untie the shoelace.",
+        "Its robot data never showed this motion."
+      ],
+      "honesty": "illustration",
+      "visual_description": "Frame 0 is also the last frame. A tower of time on a near-black ground, seen from above and in front. At its foot lies the present, a square camera picture laid flat like the table it shows, in solid fine lines on dark glass: a shoe with a coral lace bow and two parallel grippers just short of the bow's loops. Above it the next 1.6 seconds stand as a block of eight predicted frames, pink sheets stacked by time, in which the grippers take the loops and start to pull; only the last frame shows the whole shoe, inside a dashed border. Two orange worldlines, one per gripper, run up through the block with 48 beads each; every sixth bead lies in a frame's plane, where that frame draws its gripper. Tags 'now' and '+1.6 s' mark the block. The instruction sits under the header in quotes. On 'never showed this motion' a twinkle runs up the beads.",
+      "visual_elements": [
+        "present picture (solid line art on dark glass, height 0)",
+        "eight predicted frames (pink sheets stacked by time)",
+        "two action worldlines with 48 beads each, every sixth in a frame's plane",
+        "time tags: now, +1.6 s",
+        "instruction label"
+      ],
+      "animation_sequence": [
+        "frame 0 is the closing frame: present, predicted block, worldlines",
+        "slow periodic drift of the camera",
+        "a twinkle runs up the beads on the second cue"
+      ],
+      "on_screen_text": [
+        "“untie the shoelace”"
+      ],
+      "claim_ids": [
+        "c13",
+        "c15",
+        "c17",
+        "c18",
+        "c26",
+        "c28"
+      ],
+      "viewer_question": "How could a robot move in a way its data never showed it?",
+      "viewer_understanding": "The robot faces a task whose motion was absent from its robot training data, and above it stands something that looks like a prediction of the next moments."
+    },
+    {
+      "id": "problem",
+      "start": 4.3,
+      "end": 8.2,
+      "narration": "Policies built on still images often reach and grasp.",
+      "caption_cues": [
+        "Policies built on still images often reach and grasp."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The predicted frames and worldlines fall back into noise and go: this kind of policy predicts actions only, so nothing stands above the present. The camera pushes in to the present, and the grippers back off to the start for a fresh attempt. A slate dashed path runs from the right gripper straight to the shoe's side; the gripper follows it, closes on the shoe and lifts it off the table, its outline left on the table. The bow stays tied.",
+      "visual_elements": [
+        "present picture, close",
+        "baseline action path (slate, dashed)",
+        "gripper grasping and lifting the shoe",
+        "tied bow",
+        "label"
+      ],
+      "animation_sequence": [
+        "the predicted block re-noises and dissolves; push in",
+        "the grippers back off to the start",
+        "a dashed slate path from the right gripper to the shoe's side",
+        "the gripper reaches, closes on the shoe and lifts it; the bow stays tied"
+      ],
+      "on_screen_text": [
+        "Pretrained VLAs: reach and grasp"
+      ],
+      "claim_ids": [
+        "c12",
+        "c14"
+      ],
+      "viewer_question": "Why does a capable policy do the wrong thing?",
+      "viewer_understanding": "Models built from still images and text know the words but repeat the motion they practised: reach and grasp."
+    },
+    {
+      "id": "core",
+      "start": 8.2,
+      "end": 18.6,
+      "narration": "DreamZero starts from a video model. It dreams what comes next, frames and actions sharpening together. Real frames replace the dream, and it dreams again.",
+      "caption_cues": [
+        "DreamZero starts from a video model.",
+        "It dreams what comes next,",
+        "frames and actions sharpening together.",
+        "Real frames replace the dream,",
+        "and it dreams again."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The lifted shoe gives way to the start of the task while the camera rises and pulls back. Out of the dark, braids of fine lavender worldlines light from the floor up behind and around the tower, each braid one thing turning, swaying or circling through time: the kind of motion a video model learns from web video. Noise fills the next 1.6 seconds above the present and the braids dim. One dial of noise level turns through 16 steps and, in step with it, two things sharpen out of the same noise: the pink frames, wobbling into line art, and the two orange worldlines, whose scattered beads settle onto smooth curves. Then the robot moves: the block descends into the present, the real grippers ride the worldlines where they cross it, and each predicted frame that reaches the present is replaced by the real picture, the present's edge lighting as it arrives. A new block of noise opens above and condenses fast into the next chunk, in which the loops are pulled through; the robot starts on it as the stage fades.",
+      "visual_elements": [
+        "braids of lavender worldlines (motion learned from video)",
+        "noise block",
+        "noise-level dial (16 steps)",
+        "predicted frames condensing (pink)",
+        "action worldlines condensing (orange, 48 beads per arm)",
+        "the block descending into the present",
+        "real pictures replacing predicted frames",
+        "second chunk"
+      ],
+      "animation_sequence": [
+        "reset to the start of the task; camera rises and pulls back; the braids light from the floor up",
+        "noise fills the slot above the present; the camera returns; the braids dim",
+        "frames and worldlines condense together as one dial turns",
+        "the block descends into the present; each arriving frame is replaced by the real picture",
+        "a second block condenses; the loops are pulled through; the stage fades"
+      ],
+      "on_screen_text": [
+        "Wan2.1 video model, 14B parameters",
+        "Frames and actions, one noise level",
+        "Real frames replace the predicted ones"
+      ],
+      "claim_ids": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c29",
+        "c31",
+        "c34",
+        "c35",
+        "c36",
+        "c37"
+      ],
+      "viewer_question": "Where do the actions come from if nobody showed the robot this motion?",
+      "viewer_understanding": "A pretrained video model predicts the next 1.6 seconds, and the same network predicts the actions with it, from the same noise at the same noise level; after moving, real frames replace the predicted ones and it predicts again."
+    },
+    {
+      "id": "evidence",
+      "start": 18.6,
+      "end": 25.4,
+      "narration": "Real robots, unseen tasks: 39.5% progress versus 16.3.",
+      "caption_cues": [
+        "Real robots, unseen tasks:",
+        "39.5% progress versus 16.3."
+      ],
+      "honesty": "reported",
+      "visual_description": "The tower fades out completely before the tag changes. Editorial bars on one 0 to 100% scale under a headline: real AgiBot G1 robots, 10 unseen tasks, average task progress, out of the box, unseen rooms and objects, no data from these tasks. The baselines grow first: pi0.5, a VLA pretrained on other robots' data, to 16.3%; pi0.5 and GR00T N1.6 started from their image-text models, under 1%. Then DreamZero, from a video model, to 39.5%. Footnotes: task progress gives partial credit and is not a success rate; 8 rollouts per task on 4 robots; every model trained on the same ~500 hours of AgiBot data (the pretrained baseline on other robots' data before that, as its row says); Untie Shoelaces, averaged over its four setups including a shoe, 28.1% for DreamZero and 9.4% for pi0.5.",
+      "visual_elements": [
+        "0-100% scale",
+        "three bars with values",
+        "protocol lines",
+        "footnotes"
+      ],
+      "animation_sequence": [
+        "drawing fades out fully",
+        "headline and scale draw in",
+        "baselines grow, then DreamZero",
+        "footnotes fade in"
+      ],
+      "on_screen_text": [],
+      "data_labels": [
+        "Real AgiBot G1 robots, 10 unseen tasks",
+        "Average task progress, out of the box",
+        "Unseen rooms and objects; no data from these tasks",
+        "DreamZero, from a video model",
+        "39.5%",
+        "π0.5 VLA, pretrained on other robots' data",
+        "16.3%",
+        "π0.5 and GR00T N1.6 from image-text models",
+        "under 1%",
+        "Task progress gives partial credit; it is not a success rate.",
+        "8 rollouts per task, on 4 robots.",
+        "Every model trained on the same ~500 h of AgiBot data.",
+        "Untie Shoelaces, averaged over four setups including a shoe: DreamZero 28.1%, π0.5 9.4%.",
+        "Reported result, Fig. 9"
+      ],
+      "claim_ids": [
+        "c20",
+        "c21",
+        "c22",
+        "c23",
+        "c24",
+        "c19",
+        "c16",
+        "c15",
+        "c25",
+        "c27"
+      ],
+      "viewer_question": "Does dreaming the motion help on a real robot?",
+      "viewer_understanding": "On real robots, in rooms and with objects it had not seen, on ten tasks whose motion was absent from its robot data, DreamZero made 39.5% average task progress against 16.3% for the best VLA baseline; it is partial credit, not success, and untying itself scored 28.1%."
+    },
+    {
+      "id": "implication",
+      "start": 25.4,
+      "end": 29.8,
+      "narration": "It doesn't dream, then decide. Acting is part of the dream.",
+      "caption_cues": [
+        "It doesn't dream, then decide.",
+        "Acting is part of the dream."
+      ],
+      "honesty": "illustration",
+      "visual_description": "The tower returns at the start of a new attempt: the present with the grippers just short of the loops, and above it a block of noise. It condenses once more, frames and worldlines together; on 'Acting is part of the dream' the worldlines brighten inside the block and settle back. The frame lands on the opening frame, now read as one prediction that holds both the future frames and the motion.",
+      "visual_elements": [
+        "present sheet",
+        "noise slab condensing",
+        "predicted frames",
+        "worldlines brightening",
+        "instruction label"
+      ],
+      "animation_sequence": [
+        "the tower returns at the start state with noise above",
+        "the block condenses from noise, frames and worldlines together",
+        "the worldlines brighten and settle; the frame matches frame 0 (loop)"
+      ],
+      "on_screen_text": [
+        "“untie the shoelace”"
+      ],
+      "claim_ids": [
+        "c4",
+        "c6",
+        "c30",
+        "c31"
+      ],
+      "viewer_question": "So what were the orange threads in the first frame?",
+      "viewer_understanding": "They were the actions, predicted inside the same dream as the frames: DreamZero does not imagine a future and then decide how to move with a separate model."
+    }
+  ],
+  "key_result": {
+    "value": 0.395,
+    "unit": "average task progress",
+    "metric": "Average task progress (partial credit) over 10 unseen tasks",
+    "baseline": "pi0.5 from its official cross-embodiment checkpoint, then trained on the same data: 0.163 (best baseline); VLAs from their image-text models only: under 0.01 (GR00T N1.6 0.007, pi0.5 0)",
+    "evaluation_context": "Real AgiBot G1 robots, 10 tasks whose motion is absent from the ~500 h robot pretraining data, unseen environments and objects, evaluated out of the box with no task data, 8 rollouts per task across 4 robots (80 per checkpoint), author-reported. Fig. 9 and §5.1 Q2, arXiv v1; reproduced from Fig. 9's per-task labels (39.49, 16.31).",
+    "claim_id": "c20"
+  },
+  "material_limitation": "39.5% is average task progress with partial credit, not success, and the paper reports no AgiBot success rate for the unseen tasks (c25); per task it ranges from 8.2% (fold map) to 85.7% (remove hat), and untying, the task drawn, scored 28.1% (c27). Most failures follow errors in the generated video, which the robot then executes faithfully (c32). The 14B model is expensive: 7 Hz control needs a one-step variant on two GB200 GPUs, and a naive single-GPU run takes about 5.7 s per action chunk (c33). Zero-shot here means unseen tasks and environments on the robot the model was trained on; a new robot needed 30 minutes of its own data.",
+  "simplifications": [
+    "The scene is original line art (a shoe with a lace bow, two generic parallel grippers seen from above, drawn a little larger than life), not the paper's footage or figures. The paper concatenates several camera views into one frame (c35); the reel draws a single top view.",
+    "Predicted frames are drawn as pictures. The model predicts them as video latents (two per 1.6 s chunk, K = 2) and the control loop discards them (c7, c11); they are decoded only for viewing. The reel draws eight frames per chunk, one per raw frame at 5 frames per second (c9), and draws the whole shoe only on each chunk's last frame so the stack stays legible.",
+    "Time is drawn as height: each frame lies flat at its moment, so the stack is a block of space and time. Actions are drawn as the grippers' paths through that block, 48 beads per arm per chunk (c8), every sixth in a frame's plane (30 Hz against 5 frames per second, c9). The real actions are relative joint positions of both arms, not gripper positions in the picture.",
+    "Denoising is drawn as lines and beads settling from noise in 16 steps under one shared dial (c5, c6), the naive schedule of §3.2.1. The real model denoises latents with flow matching and reuses cached velocities, so about 4 of the 16 steps run the network (§3.2.3).",
+    "The braids of lavender worldlines stand for what a video model learns from web-scale video (c3); they are not data.",
+    "Prediction and execution are drawn one after the other, and the second chunk condenses faster than the first; the real robot executes the latest chunk while the next one is predicted (c34). The model's context of earlier real frames (up to about 6.6 s, c37) is not drawn.",
+    "The baseline's reach and grasp illustrates a qualitative observation in the paper (c14); it is not a recorded rollout. The untying shown is not a recorded rollout either, and on this task DreamZero's measured task progress is 28.1% (c27), shown under the chart.",
+    "The quoted instruction is the paper's own short phrase (§1, c13); the evaluation prompt for this task is a longer description of the motion (Table 6, c28).",
+    "Narration is synthesised (Kokoro-82M, voice af_heart); the music and sound design are generated in code."
+  ],
+  "final_takeaway": "DreamZero does not imagine a future and then decide how to move: one video model predicts the next frames and the robot's motion together, from the same noise, and starts again from real frames every 1.6 seconds.",
+  "source_urls": [
+    "https://arxiv.org/abs/2602.15922",
+    "https://arxiv.org/pdf/2602.15922v1",
+    "https://dreamzero0.github.io"
+  ],
+  "tags": [
+    "world-action-model",
+    "video-generation",
+    "flow-matching",
+    "inverse-dynamics",
+    "zero-shot",
+    "bimanual",
+    "real-world"
+  ],
+  "music": {
+    "transpose": -2,
+    "bpm": 76,
+    "seed": 2602,
+    "mood": "A suspended dominant for the untouched task; the relative minor under the reach-and-grasp habit; the core climbs IV, V, I as the dream sharpens and the robot moves into it; the result rests on ii; the close returns through IV to the suspended opening chord, so the loop dreams again.",
+    "chords": {
+      "hook": [
+        "Asus2"
+      ],
+      "problem": [
+        "Bm9"
+      ],
+      "core": [
+        "Gmaj9",
+        "A6sus",
+        "Dmaj9"
+      ],
+      "evidence": [
+        "Em9"
+      ],
+      "implication": [
+        "Gmaj9",
+        "Asus2"
+      ]
+    }
+  },
+  "chart": {
+    "head": "Real AgiBot G1 robots, 10 unseen tasks",
+    "sub": "Average task progress, out of the box",
+    "rows": [
+      {
+        "label": "DreamZero, from a video model",
+        "value": 0.395,
+        "display": "39.5%",
+        "highlight": true
+      },
+      {
+        "label": "π0.5 VLA, pretrained on other robots' data",
+        "value": 0.163,
+        "display": "16.3%",
+        "highlight": false
+      },
+      {
+        "label": "π0.5 and GR00T N1.6 from image-text models",
+        "value": 0.007,
+        "display": "under 1%",
+        "highlight": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+Thousands of hours of hands at work. Not one motor command. Humanoid demos record actions, but they're scarce. GR00T N1 infers the rest. From two frames, a model encodes the change: one latent action, for hand or gripper. Video becomes one more body. A tenth of the demos: 42.6% pretrained, 10.2% from scratch. No command was recorded. The action was there, between the frames.

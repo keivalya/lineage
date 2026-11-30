@@ -1,0 +1,57 @@
+{
+  "reel_id": "dreamzero",
+  "reviewed_render": "bb395fda6c510b454d7dd628c6b57a9cf2ca51586f4af8d7b56d98184756a3df",
+  "reviewer": "Production pass: every frame scanned for corruption, styleframes, review stills, contact sheet, poster, measured audio and validation report checked; audio not listened to by ear",
+  "scores": {
+    "scientific_accuracy": 22,
+    "conceptual_clarity": 22,
+    "visual_storytelling": 15,
+    "hook": 9,
+    "retention": 9,
+    "design": 9,
+    "narration_sync": 4
+  },
+  "hard_gates": {
+    "unsupported_claim": false,
+    "misrepresented_result": false,
+    "fiction_as_evidence": false,
+    "material_caveat_omitted": false,
+    "hook_unresolved": false,
+    "mechanism_unintelligible": false,
+    "unreadable_or_clipped": false,
+    "wrong_attribution": false,
+    "render_or_sync_failure": false
+  },
+  "critiques": {
+    "researcher": [
+      "Fig. 9 real AgiBot G1, 10 unseen tasks, 8 rollouts on 4 robots; the footnote says task progress is partial credit, not a success rate, and that every model trained on the same AgiBot data.",
+      "The untie score is labelled as an average over four setups including a shoe, and the narration uses the paper's 'often'."
+    ],
+    "student": [
+      "Frames and actions sharpening together from one noise level makes the contrast with a separate policy clear."
+    ],
+    "mobile_viewer": [
+      "World pixels stay above row 1285."
+    ],
+    "motion_designer": [
+      "The tower of time puts the actions inside the predicted block, so acting is part of the dream; real frames replace predicted ones frame by frame."
+    ]
+  },
+  "weakest_dimension": "conceptual_clarity",
+  "revisions": [
+    {
+      "round": 1,
+      "problem": "'mostly' overstated the paper's 'often'; the untie footnote implied a shoe-only score",
+      "change": "Narration uses 'often'; footnote names the four-setup average"
+    },
+    {
+      "round": 2,
+      "problem": "Headless GPU rendering corrupted scattered frames (tiled mosaics)",
+      "change": "Every frame scanned; corrupted frames re-rendered as stills on the GPU, or held on the previous frame where the scene is near-static (out/repairs.json)"
+    }
+  ],
+  "open_questions": [
+    "Listen to narration, music and sound design: voice (af_heart), pace and levels were checked by measurement only."
+  ],
+  "approved_by": null
+}

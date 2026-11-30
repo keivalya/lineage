@@ -1,0 +1,25 @@
+{
+  "source_id": "pertsch2025fast",
+  "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+  "short_title": "FAST",
+  "authors": ["Karl Pertsch", "Kyle Stachowicz", "Brian Ichter", "Danny Driess", "Suraj Nair", "Quan Vuong", "Oier Mees", "Chelsea Finn", "Sergey Levine"],
+  "attribution": "Pertsch et al., 2025",
+  "venue": "arXiv",
+  "year": 2025,
+  "arxiv": "2501.09747",
+  "version_used": "arXiv v1 (2025-01-16)",
+  "versions_checked": [
+    {
+      "version": "arXiv v1",
+      "url": "https://arxiv.org/pdf/2501.09747v1",
+      "accessed": "2026-11-30",
+      "note": "The only version: the arXiv submission history lists v1 alone (16 Jan 2025), the date the Lineage record gives. 19-page PDF, sha256 3739b31f5fecdde371509ff5bb13619979734e894a255a9b264253f4cc53934a. Every locator in evidence.json refers to this PDF's pages, sections, figures and tables. The arXiv HTML rendering of the same version labels the appendices differently (the Lineage record cites 'App. -C'); the PDF calls them Appendix A to E."
+    }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2501.09747",
+    "project": "https://pi.website/research/fast",
+    "code": "https://github.com/Physical-Intelligence/openpi"
+  },
+  "related_sources": []
+}

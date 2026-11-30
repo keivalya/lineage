@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:02.440
+OpenVLA spells out each move,
+
+2
+00:00:02.500 --> 00:00:03.990
+one token at a time.
+
+3
+00:00:04.340 --> 00:00:06.830
+Eight steps ahead takes 56 passes,
+
+4
+00:00:06.890 --> 00:00:08.460
+each waiting on the last.
+
+5
+00:00:08.810 --> 00:00:10.490
+OFT asks for all 56 at once.
+
+6
+00:00:10.550 --> 00:00:14.970
+Empty slots that see one another fill in one pass,
+
+7
+00:00:15.030 --> 00:00:18.070
+as continuous values, graded by distance.
+
+8
+00:00:19.310 --> 00:00:22.300
+In simulation: 26 times faster,
+
+9
+00:00:22.360 --> 00:00:25.810
+and success up from 77 to 95%.
+
+10
+00:00:26.160 --> 00:00:27.110
+Not spelled out.
+
+11
+00:00:27.170 --> 00:00:28.880
+Written whole, in one pass.

@@ -1,0 +1,29 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event). Ten flow steps of 0.25 s each fill the `flow` event.",
+  "events": [
+    { "name": "hookflow", "at": "hook.start+0.35", "until": "hook.0+0.95", "sfx": "shimmer", "gain": 0.35 },
+    { "name": "hookplay", "at": "hook.0+1.05", "dur": 0.5, "sfx": "slide", "gain": 0.28 },
+    { "name": "rewind", "at": "problem.start+0.02", "until": "problem.0+0.3", "sfx": "whoosh", "gain": 0.4 },
+    { "name": "tokens", "at": "problem.0+0.2", "until": "problem.end-0.1", "sfx": "tick", "gain": 0.35 },
+    { "name": "clock", "at": "problem.1", "until": "problem.end-0.05", "sfx": "pop", "gain": 0.35 },
+    { "name": "rise", "at": "core.start", "until": "core.0+1.2", "sfx": "whoosh", "gain": 0.4 },
+    { "name": "build", "at": "core.0+0.25", "until": "core.0+2.0", "sfx": "rise", "gain": 0.42 },
+    { "name": "threads", "at": "core.0+1.5", "until": "core.0+2.5" },
+    { "name": "cache", "at": "core.0+2.55", "until": "core.0+3.5", "sfx": "shimmer", "gain": 0.4 },
+    { "name": "seed", "at": "core.1+0.05", "dur": 0.85, "sfx": "pop", "gain": 0.45 },
+    { "name": "turn", "at": "core.1+0.9", "until": "core.2+0.2" },
+    { "name": "flow", "at": "core.2+0.1", "dur": 2.5, "sfx": "shimmer", "gain": 0.5 },
+    { "name": "resolve", "at": "core.2+2.6", "dur": 0.45, "sfx": "reveal", "gain": 0.7 },
+    { "name": "play", "at": "core.2+2.7", "dur": 0.5, "sfx": "slide", "gain": 0.28 },
+    { "name": "chart", "at": "evidence.start", "until": "evidence.end" },
+    { "name": "bar1", "at": "evidence.0+0.7", "dur": 1.0, "sfx": "tick", "gain": 0.5 },
+    { "name": "bar2", "at": "evidence.0+1.9", "dur": 0.9, "sfx": "tick", "gain": 0.4 },
+    { "name": "zeros", "at": "evidence.1", "dur": 0.6, "sfx": "tick", "gain": 0.35 },
+    { "name": "note", "at": "evidence.1+0.7", "dur": 0.5 },
+    { "name": "back", "at": "implication.start", "until": "implication.start+0.45" },
+    { "name": "glow", "at": "implication.0+0.35", "until": "implication.0+2.2", "sfx": "rise", "gain": 0.32 },
+    { "name": "steer", "at": "implication.1", "until": "implication.1+0.9", "sfx": "shimmer", "gain": 0.42 },
+    { "name": "renoise", "at": "implication.1+0.45", "until": "implication.1+1.55" },
+    { "name": "loop", "at": "implication.1+1.6", "until": "implication.end-0.05", "sfx": "settle", "gain": 0.3 }
+  ]
+}

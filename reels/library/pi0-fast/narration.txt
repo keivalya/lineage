@@ -1,0 +1,1 @@
+Sample a motion more finely, and the model gets worse. Binned per step, tokens nearly repeat. Copying the last one scores well. FAST compresses first. A cosine transform rewrites each joint as a few frequencies. Round away the rest, then merge repeats. Every token carries news. At 50 Hz, two arms, one second: 700 binned tokens. FAST: 53. Tokens count the motion, not the clock.

@@ -1,0 +1,268 @@
+{
+  "reel_id": "simplevla-rl",
+  "lineage_id": "simplevla-rl",
+  "title": "One bit per try",
+  "archetype": "counterintuitive-result",
+  "paper": {
+    "source_id": "li2025simplevlarl",
+    "title": "SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning",
+    "authors": [
+      "Haozhan Li",
+      "Yuxin Zuo",
+      "Jiale Yu",
+      "Yuhao Zhang",
+      "Zhaohui Yang",
+      "Kaiyan Zhang",
+      "Xuekai Zhu",
+      "Yuchen Zhang",
+      "Tianxing Chen",
+      "Ganqu Cui",
+      "Dehui Wang",
+      "Dingxiang Luo",
+      "Yuchen Fan",
+      "Youbang Sun",
+      "Jia Zeng",
+      "Jiangmiao Pang",
+      "Shanghang Zhang",
+      "Yu Wang",
+      "Yao Mu",
+      "Bowen Zhou",
+      "Ning Ding"
+    ],
+    "venue": "arXiv",
+    "year": 2025,
+    "version": "arXiv v1",
+    "links": [
+      "https://arxiv.org/abs/2509.09674",
+      "https://github.com/PRIME-RL/SimpleVLA-RL"
+    ]
+  },
+  "central_thesis": "Imitation copies how a demonstration moved; SimpleVLA-RL rewards only whether a try worked, comparing each try with its group, so a policy that saw one demonstration per task practises its way past one that saw fifty, and can find ways no demonstration showed.",
+  "one_sentence": "A reward that says only whether a try worked, compared within a group of tries, lets a VLA practise past what its few demonstrations taught, and leaves it free to find ways nobody showed it.",
+  "key_finding": {
+    "text": "After SimpleVLA-RL on the one-demonstration model, LIBERO-Long success rose from 17.3% to 91.7%.",
+    "evaluation_context": "Simulated LIBERO-Long; the paper's OpenVLA-OFT variant (single-view image, action tokens, SFT redone from scratch rather than from the official checkpoints) fine-tuned on one demonstration per task (One-Trajectory SFT), then SimpleVLA-RL with 0/1 outcome rewards in simulation (Table 5, §5.1). Across all four LIBERO suites: 48.9% to 96.9%, versus 91.0% from full-data imitation (c19).",
+    "claim_id": "c15"
+  },
+  "material_limitation": "Practice needs a simulator that can run many tries and check success automatically, and a starting policy that already succeeds sometimes: with no task demonstrations the success rate stayed at 0% after RL, and gains were larger from stronger starting models (RoboTwin 2.0, Table 7) (c21). The headline is simulation; trained only in simulation, the real-robot average rose from 17.5% to 38.5% over four tasks (Table 6) (c26). The rows are the paper's own token-output OpenVLA-OFT, not the official checkpoint (c4). The push is a qualitative RoboTwin 2.0 observation without a reported frequency, separate from the LIBERO result (c22).",
+  "duration_seconds": 29.71,
+  "resolution": "1080x1920",
+  "frame_rate": 30,
+  "has_audio": true,
+  "tags": [
+    "counterintuitive-result",
+    "data-efficiency",
+    "grpo",
+    "outcome-reward",
+    "post-training",
+    "reinforcement-learning",
+    "simulation",
+    "vision-language-action"
+  ],
+  "assets": {
+    "master": {
+      "file": "out/reel.mp4",
+      "bytes": 10903779,
+      "sha256": "9be372c583d25eabd16c32b7c977009df20e1ec5a764ab1d6f1464ee3e2c6e36",
+      "site": null,
+      "release": "simplevla-rl--master-9be372c5.mp4"
+    },
+    "web": {
+      "file": "out/web.mp4",
+      "bytes": 1919276,
+      "sha256": "98a27addf1a9be1eb2615234df514eb1fb27bc829a4bebb945d18bdd4c7ac138",
+      "site": "/reels/simplevla-rl/web-98a27add.mp4",
+      "release": "simplevla-rl--web-98a27add.mp4"
+    },
+    "poster": {
+      "file": "out/poster.jpg",
+      "bytes": 91201,
+      "sha256": "3f8886b2a684c71e47eb84b5eea4277c01561f569ccb26cbff2c962988069fa0",
+      "site": "/reels/simplevla-rl/poster-3f8886b2.jpg",
+      "release": "simplevla-rl--poster-3f8886b2.jpg"
+    },
+    "captions_vtt": {
+      "file": "captions.vtt",
+      "bytes": 729,
+      "sha256": "fc9163e1b66e40d07d38c0084b41d9a05081f4c1e4129b39d219b385b3982057",
+      "site": "/reels/simplevla-rl/captions-fc9163e1.vtt",
+      "release": null
+    },
+    "captions_srt": {
+      "file": "captions.srt",
+      "bytes": 721,
+      "sha256": "d72c79ca9b587cf1546333cacd4faa95fc080da6fe12e88d1420d6c7c7735175",
+      "site": null,
+      "release": null
+    }
+  },
+  "storage": {
+    "kind": "github-release",
+    "repo": "keivalya/lineage",
+    "tag": "reel-assets"
+  },
+  "transcript": "Eight tries. Two succeed. What should it learn? Copying one demo per task, it mostly fails long tasks. SimpleVLA-RL lets it practice in simulation. Each try scores a one or a zero. Tries that beat their group's average become more likely. One demo plus practice: 92%. Fifty demos, copied: 87%. Told only whether, never how, it found a way nobody showed it.",
+  "generation": {
+    "prompt_version": "1",
+    "renderer": "manim 0.22.1",
+    "python": "3.13.3",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "rendered_at": "2026-11-30T18:08:30+00:00",
+    "storyboard_sha256": "a3c606c8b828890c155a852fdb2cf7640e0e1b24f8975c4011a75c6c3394a8bb",
+    "video_sha256": "9be372c583d25eabd16c32b7c977009df20e1ec5a764ab1d6f1464ee3e2c6e36"
+  },
+  "status": "validated",
+  "editorial_review": "pending",
+  "review_score": 90,
+  "validation": {
+    "passed": true,
+    "visual_inspection": "unverified",
+    "checks": [
+      {
+        "name": "video stream",
+        "ok": true,
+        "detail": "found"
+      },
+      {
+        "name": "codec",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "pixel format",
+        "ok": true,
+        "detail": "yuv420p"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "frame rate",
+        "ok": true,
+        "detail": "30.000 fps"
+      },
+      {
+        "name": "duration range",
+        "ok": true,
+        "detail": "29.70s"
+      },
+      {
+        "name": "duration matches timing",
+        "ok": true,
+        "detail": "video 29.70s, plan 29.71s"
+      },
+      {
+        "name": "audio",
+        "ok": true,
+        "detail": "1 audio stream(s); narration recorded"
+      },
+      {
+        "name": "audio sync",
+        "ok": true,
+        "detail": "audio 29.70s, video 29.70s"
+      },
+      {
+        "name": "loudness",
+        "ok": true,
+        "detail": "-16.1 LUFS integrated, -1.5 dBTP peak (target -16, <= -1)"
+      },
+      {
+        "name": "voice above music",
+        "ok": true,
+        "detail": "voice -21.3 dB vs music -31.0 dB before ducking (9.7 dB; ducking adds about 7)"
+      },
+      {
+        "name": "captions start with the voice",
+        "ok": true,
+        "detail": "all 11 cues within 0.2 s of speech onset"
+      },
+      {
+        "name": "decodes cleanly",
+        "ok": true,
+        "detail": "no decoder errors"
+      },
+      {
+        "name": "no empty stretches",
+        "ok": true,
+        "detail": "min content 0.75% over 119 samples"
+      },
+      {
+        "name": "loop (first vs last frame, informational)",
+        "ok": true,
+        "detail": "SSIM 0.992; 1.0 is a perfect loop"
+      },
+      {
+        "name": "no corrupted frames",
+        "ok": true,
+        "detail": "none remain"
+      },
+      {
+        "name": "first frame has content",
+        "ok": true,
+        "detail": "9.35% of pixels drawn"
+      },
+      {
+        "name": "captions.vtt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/simplevla-rl/captions.vtt"
+      },
+      {
+        "name": "captions.srt exists",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/simplevla-rl/captions.srt"
+      },
+      {
+        "name": "caption timestamps",
+        "ok": true,
+        "detail": "11 cues, last ends 29.16s"
+      },
+      {
+        "name": "captions match narration",
+        "ok": true,
+        "detail": "identical text"
+      },
+      {
+        "name": "layout: text inside safe area, no overlaps, at most two labels",
+        "ok": true,
+        "detail": "11 snapshots clean"
+      },
+      {
+        "name": "fonts",
+        "ok": true,
+        "detail": "Lineage Reel Text"
+      },
+      {
+        "name": "poster.png",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/simplevla-rl/out/poster.png"
+      },
+      {
+        "name": "poster.jpg",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/simplevla-rl/out/poster.jpg"
+      },
+      {
+        "name": "web rendition",
+        "ok": true,
+        "detail": "720x1280 h264, 29.70s, 1 audio stream(s)"
+      },
+      {
+        "name": "web size budget",
+        "ok": true,
+        "detail": "1.92 MB (budget 3.0 MB)"
+      },
+      {
+        "name": "poster size budget",
+        "ok": true,
+        "detail": "91 KB (budget 250 KB)"
+      },
+      {
+        "name": "contact sheet",
+        "ok": true,
+        "detail": "/Users/keivalya/Desktop/projects/lineage/reels/library/simplevla-rl/out/contact_sheet.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event). Measured speech inside cues: hook.0 pause after 'This robot' at +0.69; core.2 pause after 'Web data,' at +0.70; core.3 'what comes next' ends at +2.89; core.4 speech ends at +2.14; evidence.0 pause after 'In unseen mock homes,' at +1.39 to +1.61, speech ends at +3.27; evidence.1 pause after 'Without other robots' data,' at +1.32 to +1.49; implication.1 speech ends at +1.30.",
+  "events": [
+    {
+      "name": "rewind",
+      "at": "hook.0+0.9",
+      "until": "hook.end-0.05",
+      "sfx": "whoosh",
+      "gain": 0.35
+    },
+    {
+      "name": "rise",
+      "at": "problem.start-0.05",
+      "until": "problem.0+1.75",
+      "sfx": "whoosh",
+      "gain": 0.45
+    },
+    {
+      "name": "homes",
+      "at": "problem.0+0.65",
+      "until": "problem.0+1.55",
+      "sfx": "shimmer",
+      "gain": 0.35
+    },
+    {
+      "name": "mark",
+      "at": "problem.0+1.5",
+      "dur": 0.5,
+      "sfx": "tick",
+      "gain": 0.4
+    },
+    {
+      "name": "gather",
+      "at": "core.start+0.05",
+      "until": "core.0+1.75",
+      "sfx": "rise",
+      "gain": 0.45
+    },
+    {
+      "name": "band",
+      "at": "core.0+0.85",
+      "until": "core.0.end-0.05",
+      "sfx": "shimmer",
+      "gain": 0.4
+    },
+    {
+      "name": "robots",
+      "at": "core.1",
+      "until": "core.1.end"
+    },
+    {
+      "name": "flex",
+      "at": "core.1+0.7",
+      "dur": 0.8,
+      "sfx": "settle",
+      "gain": 0.35
+    },
+    {
+      "name": "web",
+      "at": "core.2",
+      "until": "core.2.end"
+    },
+    {
+      "name": "box",
+      "at": "core.2+0.85",
+      "dur": 0.45,
+      "sfx": "tick",
+      "gain": 0.45
+    },
+    {
+      "name": "words",
+      "at": "core.3",
+      "until": "core.3.end"
+    },
+    {
+      "name": "write1",
+      "at": "core.3+1.95",
+      "dur": 0.6,
+      "sfx": "pop",
+      "gain": 0.35
+    },
+    {
+      "name": "pick",
+      "at": "core.3+2.55",
+      "until": "core.4+0.3",
+      "sfx": "slide",
+      "gain": 0.3
+    },
+    {
+      "name": "model",
+      "at": "core.4",
+      "dur": 0.6,
+      "sfx": "reveal",
+      "gain": 0.55
+    },
+    {
+      "name": "write2",
+      "at": "core.4+0.4",
+      "dur": 0.55,
+      "sfx": "pop",
+      "gain": 0.35
+    },
+    {
+      "name": "carry",
+      "at": "core.4+1.2",
+      "until": "core.4.end-0.35",
+      "sfx": "slide",
+      "gain": 0.3
+    },
+    {
+      "name": "chart",
+      "at": "evidence.start",
+      "until": "evidence.end"
+    },
+    {
+      "name": "bars1",
+      "at": "evidence.0+1.45",
+      "dur": 1.2,
+      "sfx": "tick",
+      "gain": 0.5
+    },
+    {
+      "name": "bars2",
+      "at": "evidence.1+0.15",
+      "dur": 1.2,
+      "sfx": "tick",
+      "gain": 0.45
+    },
+    {
+      "name": "back",
+      "at": "evidence.end",
+      "until": "implication.start+0.4"
+    },
+    {
+      "name": "absorb",
+      "at": "implication.1-0.15",
+      "until": "implication.1.end-0.1",
+      "sfx": "rise",
+      "gain": 0.45
+    },
+    {
+      "name": "loop",
+      "at": "implication.1.end-0.1",
+      "until": "implication.end-0.03",
+      "sfx": "settle",
+      "gain": 0.3
+    }
+  ]
+}

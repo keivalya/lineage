@@ -1,0 +1,32 @@
+{
+  "source_id": "nvidia2025gr00t",
+  "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+  "short_title": "GR00T N1",
+  "authors": ["NVIDIA", "Johan Bjorck", "Fernando Castañeda", "Nikita Cherniadev", "Xingye Da", "Runyu Ding", "Linxi \"Jim\" Fan", "Yu Fang", "Dieter Fox", "Fengyuan Hu", "Spencer Huang", "Joel Jang", "Zhenyu Jiang", "Jan Kautz", "Kaushil Kundalia", "Lawrence Lao", "Zhiqi Li", "Zongyu Lin", "Kevin Lin", "Guilin Liu", "Edith Llontop", "Loic Magne", "Ajay Mandlekar", "Avnish Narayan", "Soroush Nasiriany", "Scott Reed", "You Liang Tan", "Guanzhi Wang", "Zu Wang", "Jing Wang", "Qi Wang", "Jiannan Xiang", "Yuqi Xie", "Yinzhen Xu", "Zhenjia Xu", "Seonghyeon Ye", "Zhiding Yu", "Ao Zhang", "Hao Zhang", "Yizhou Zhao", "Ruijie Zheng", "Yuke Zhu"],
+  "author_note": "The PDF's byline is the team, 'NVIDIA', with contributors listed in App. A. The list above is the arXiv metadata order (team first, then contributors alphabetically), which is also data/sources/nvidia2025gr00t.ts. App. A of the PDF spells one contributor 'Xinye (Dennis) Da'; arXiv metadata and the catalog say 'Xingye Da'.",
+  "attribution": "NVIDIA, 2025",
+  "venue": "arXiv",
+  "year": 2025,
+  "arxiv": "2503.14734",
+  "version_used": "arXiv v2 (2025-03-27)",
+  "versions_checked": [
+    {
+      "version": "arXiv v2",
+      "url": "https://arxiv.org/pdf/2503.14734v2",
+      "accessed": "2026-11-30",
+      "note": "Every locator in evidence.json (section, PDF page, figure, table) refers to this version. Pinned because the Lineage model record's appendix locators follow v2's lettering (App. E.2 for standardized action spaces, App. F for additional training details). PDF sha256 76e38cf6...31b9, 36 pages."
+    },
+    {
+      "version": "arXiv v1",
+      "url": "https://arxiv.org/pdf/2503.14734v1",
+      "accessed": "2026-11-30",
+      "note": "Submitted 2025-03-18, the date the Lineage record uses. A word-level diff of the extracted text against v2 finds the main text (Sections 1 to 6, Tables 1 to 3 and 5 to 7) identical. Differences: v2 adds a qualitative appendix (App. C) and reletters App. C to E as D to F, so appendix pages shift by up to 2 and appendix figures renumber (v1 Figs. 11 to 14 are v2 Figs. 14, 11, 12, 13); Fig. 9's caption changes; acknowledgments grow; one contributor moves within App. A. Fig. 9's real-robot panel differs in numbers: v1 shows Industrial at 10.0 / 14.0 / 30.0 (Diffusion Policy / GR00T-N1-2B / + IDM), v2 shows 6.67 / 31.0 / 36.67, which matches Table 5's Industrial 10% averages; the Pick & Place bars (2.0 / 36.0 / 42.0) are the same in both. The reel shows no Fig. 9 value."
+    }
+  ],
+  "links": {
+    "paper": "https://arxiv.org/abs/2503.14734",
+    "project": "https://research.nvidia.com/publication/2025-03_nvidia-isaac-gr00t-n1-open-foundation-model-humanoid-robots",
+    "code": "https://github.com/NVIDIA/Isaac-GR00T"
+  },
+  "related_sources": []
+}

@@ -1,0 +1,128 @@
+{
+  "description": "Named events anchored to caption cues. Anchors: <scene>.start, <scene>.end, <scene>.<cue>, <scene>.<cue>.end, plus or minus seconds. `sfx` places a sound on the event start (shimmer, rise, whoosh and slide last the event).",
+  "events": [
+    {
+      "name": "shimmer",
+      "at": "hook.1",
+      "until": "hook.1.end",
+      "sfx": "shimmer",
+      "gain": 0.4
+    },
+    {
+      "name": "dissolve",
+      "at": "problem.start",
+      "until": "problem.0+0.6",
+      "sfx": "whoosh",
+      "gain": 0.35
+    },
+    {
+      "name": "reach",
+      "at": "problem.0+0.5",
+      "until": "problem.0+2.15",
+      "sfx": "slide",
+      "gain": 0.3
+    },
+    {
+      "name": "grasp",
+      "at": "problem.0+2.15",
+      "dur": 0.45,
+      "sfx": "collide",
+      "gain": 0.35
+    },
+    {
+      "name": "reset",
+      "at": "core.start",
+      "until": "core.start+0.7"
+    },
+    {
+      "name": "forest",
+      "at": "core.start+0.1",
+      "until": "core.0.end",
+      "sfx": "rise",
+      "gain": 0.4
+    },
+    {
+      "name": "noise",
+      "at": "core.1-0.1",
+      "until": "core.1+0.6",
+      "sfx": "whoosh",
+      "gain": 0.4
+    },
+    {
+      "name": "dream1",
+      "at": "core.1+0.4",
+      "until": "core.2.end-0.25",
+      "sfx": "shimmer",
+      "gain": 0.5
+    },
+    {
+      "name": "clean1",
+      "at": "core.2.end-0.25",
+      "dur": 0.3,
+      "sfx": "reveal",
+      "gain": 0.7
+    },
+    {
+      "name": "move1",
+      "at": "core.3",
+      "until": "core.4-0.1",
+      "sfx": "slide",
+      "gain": 0.3
+    },
+    {
+      "name": "dream2",
+      "at": "core.4-0.05",
+      "until": "core.4+0.6",
+      "sfx": "pop",
+      "gain": 0.35
+    },
+    {
+      "name": "chart",
+      "at": "evidence.start",
+      "until": "evidence.end"
+    },
+    {
+      "name": "base",
+      "at": "evidence.0+0.9",
+      "dur": 0.9,
+      "sfx": "tick",
+      "gain": 0.45
+    },
+    {
+      "name": "ours",
+      "at": "evidence.1",
+      "dur": 1.0,
+      "sfx": "tick",
+      "gain": 0.55
+    },
+    {
+      "name": "notes",
+      "at": "evidence.1+1.3",
+      "dur": 0.6
+    },
+    {
+      "name": "back",
+      "at": "implication.start",
+      "until": "implication.start+0.45"
+    },
+    {
+      "name": "redream",
+      "at": "implication.0",
+      "until": "implication.1+0.3",
+      "sfx": "shimmer",
+      "gain": 0.45
+    },
+    {
+      "name": "lit",
+      "at": "implication.1",
+      "until": "implication.1.end",
+      "sfx": "settle",
+      "gain": 0.45
+    },
+    {
+      "name": "loop",
+      "at": "implication.1.end",
+      "until": "implication.end-0.05"
+    }
+  ]
+}

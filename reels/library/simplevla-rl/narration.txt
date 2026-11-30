@@ -1,0 +1,1 @@
+Eight tries. Two succeed. What should it learn? Copying one demo per task, it mostly fails long tasks. SimpleVLA-RL lets it practice in simulation. Each try scores a one or a zero. Tries that beat their group's average become more likely. One demo plus practice: 92%. Fifty demos, copied: 87%. Told only whether, never how, it found a way nobody showed it.

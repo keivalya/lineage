@@ -27,12 +27,13 @@ src/schema/  zod schemas (source of truth), inferred types, define helpers
 src/lib/     derive, diff, validation rules, format, search, layout
 src/components/ chrome/ search/ figures/ explainers/ primitives/
 scripts/     validate, gen (layouts, search index, per-model JSON, OG), review, fonts
+reels/       explainer videos: lineage_reels/ (Manim pipeline), <id>/ (storyboard, ledger, scene), CONTRACT.md
 tests/ e2e/ research-logs/ generated/ (gitignored)
 ```
 
 ## Commands
 
-`pnpm validate` (add `--only id,id` to filter), `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm dev`, `pnpm diff <from> <to>`. `pnpm review [--top N] [--write]` lists the least-confident facts (REVIEW.md with --write). Planned: `pnpm gen`, `pnpm e2e`, `pnpm shots`.
+`pnpm validate` (add `--only id,id` to filter), `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm dev`, `pnpm diff <from> <to>`. Reels: `pnpm reels check|render|final|validate|manifest|register <id>` and `cd reels && uv run pytest` (standard in `reels/CONTRACT.md`). `pnpm review [--top N] [--write]` lists the least-confident facts (REVIEW.md with --write). Planned: `pnpm gen`, `pnpm e2e`, `pnpm shots`.
 pnpm 12 refuses unreviewed build scripts (`allowBuilds` in pnpm-workspace.yaml) and releases younger than its minimum age; pin versions that are a few days old.
 Keep `validate` and `test` green at every commit.
 

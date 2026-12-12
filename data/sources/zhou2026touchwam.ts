@@ -1,0 +1,30 @@
+import { defineSource } from '@/schema/define'
+
+export default defineSource({
+  id: "zhou2026touchwam",
+  kind: 'paper',
+  title: "TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models",
+  authors: [
+    "Jianyi Zhou",
+    "Yunhao Li",
+    "Jiangbo Pei",
+    "Feiyang Hong",
+    "Maosheng Sun",
+    "Kai Tang",
+    "Junyu Qu",
+    "Daoxuan Zhang",
+    "Yujie Wei",
+    "Yongjue Cen",
+    "Xushi Wang",
+    "Weisheng Dai",
+    "Ziteng Gao",
+    "Kaiyu Hu",
+    "Weili Guan",
+    "Shuo Yang",
+  ],
+  date: "2026-12-06",
+  venue: "arXiv",
+  url: "https://arxiv.org/abs/2612.09653",
+  arxiv: "2612.09653",
+  accessed: '2026-12-12',
+})

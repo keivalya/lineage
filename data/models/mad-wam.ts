@@ -1,0 +1,120 @@
+import { defineModel, reported, src } from '@/schema/define'
+
+const P = (locator: string, quote?: string) => src('yu2026madwam', locator, quote)
+
+export default defineModel({
+  id: 'mad-wam',
+  name: 'MaD-WAM',
+  aliases: ['Unified Masked Discrete World-Action Model'],
+  org: ['stanford'],
+  date: reported('2026-12-04', P('arXiv v1')),
+  tier: 'C',
+  facets: {
+    class: { primary: 'wam', also: [] },
+    wamPattern: reported(
+      [{ pattern: 'joint-generation', actionEncoding: 'in-video-space', planSpace: 'latents' }],
+      P('§1', 'reconstructed by one Transformer with a shared categorical predictor'),
+    ),
+    actionRep: reported(
+      { primary: 'discrete-diffusion', also: ['joint-video-action'] },
+      P('§3.2', 'follows masked generative modeling, with connections to absorbing-state discrete diffusion'),
+    ),
+    backbone: reported(
+      { family: 'unified-multimodal', name: 'Lumos-1 + Cosmos Tokenizer' },
+      P('§4.1', 'uses a frozen Cosmos visual tokenizer and a predictor initialized from Lumos-1'),
+    ),
+  },
+  summary: 'Unified masked discrete world-action model completing shared video-action token sequences for co-generation, forward/inverse dynamics, and training-free asynchronous prefix completion.',
+  delta: 'Unifies joint video-action generation, dynamics prediction, and RTC-style prefix completion inside one masked discrete Transformer.',
+  inference: {
+    controlHz: reported(20, P('§4.6', 'At 20 Hz, the controller replans every 16 control steps with a 32-step action horizon')),
+    chunk: reported(32, P('§4.6', 'replans every 16 control steps with a 32-step action horizon')),
+    executeSteps: reported(16, P('§4.6', 'replans every 16 control steps with a 32-step action horizon')),
+    denoiseSteps: reported(8, P('§4.7', 'CoGen performance peaks at eight steps on LIBERO-Long and four on randomized-goal Push-T'), {
+      confidence: 'medium',
+      note: 'LIBERO-Long peak is 8 decoding steps; Push-T peaks at 4 steps (Table 7).',
+    }),
+    async: reported(true, P('§3.4', 'implements prefix completion by incorporating committed actions as conditions during generation')),
+  },
+  lineage: [
+    {
+      parent: 'mmada-vla',
+      relation: 'inspired-by',
+      delta: 'Replaces causal cross-modal blocks with bidirectional masked completion supporting CoGen, forward, inverse, and prefix RTC.',
+      sources: [P('§1', 'MMaDA-VLA and SUAVE bring visual and action generation into a shared discrete sequence')],
+    },
+    {
+      parent: 'lingbot-va',
+      relation: 'inspired-by',
+      delta: 'Shows video-first masked completion improves delayed asynchronous control without RTC-specific retraining.',
+      sources: [P('§4.6', 'consistent with forward-dynamics grounding in LingBot-VA')],
+    },
+  ],
+  evals: [
+    {
+      benchmark: 'libero',
+      protocol: 'libero/spatial',
+      metric: 'success-rate',
+      value: 97.8,
+      setting: 'fine-tuned',
+      reportedBy: 'authors',
+      conditions: { training: 'not-stated' },
+      sources: [P('§4.2, Table 1')],
+    },
+    {
+      benchmark: 'libero',
+      protocol: 'libero/object',
+      metric: 'success-rate',
+      value: 99.2,
+      setting: 'fine-tuned',
+      reportedBy: 'authors',
+      conditions: { training: 'not-stated' },
+      sources: [P('§4.2, Table 1')],
+    },
+    {
+      benchmark: 'libero',
+      protocol: 'libero/goal',
+      metric: 'success-rate',
+      value: 98.2,
+      setting: 'fine-tuned',
+      reportedBy: 'authors',
+      conditions: { training: 'not-stated' },
+      sources: [P('§4.2, Table 1')],
+    },
+    {
+      benchmark: 'libero',
+      protocol: 'libero/long',
+      metric: 'success-rate',
+      value: 97,
+      setting: 'fine-tuned',
+      reportedBy: 'authors',
+      conditions: { training: 'not-stated' },
+      sources: [P('§4.2, Table 1')],
+    },
+    {
+      benchmark: 'libero',
+      protocol: 'libero/avg-4-suites',
+      metric: 'success-rate',
+      value: 98.1,
+      setting: 'fine-tuned',
+      reportedBy: 'authors',
+      conditions: { training: 'not-stated' },
+      sources: [P('§4.2, Table 1')],
+    },
+    {
+      benchmark: 'real-world',
+      protocol: 'real-world/author-reported',
+      metric: 'reported',
+      value: 93.3,
+      trials: 30,
+      setting: 'fine-tuned',
+      reportedBy: 'authors',
+      claim: 'Dual-Franka Research 3 reaches 93.3% on Cube-in-Cup and 83.3% on Pen-on-Plate using prefix-completion RTC.',
+      sources: [P('§4.5, Table 6')],
+    },
+  ],
+  links: {
+    paper: 'https://arxiv.org/abs/2612.07090',
+  },
+  lastVerified: '2026-12-12',
+})

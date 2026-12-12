@@ -1,0 +1,33 @@
+import { defineSource } from '@/schema/define'
+
+export default defineSource({
+  id: "han2026lingbottouch",
+  kind: 'paper',
+  title: "Learning Heterogeneous Tactile Representation for General Dexterous Manipulation",
+  authors: [
+    "Bing Han",
+    "Yichuan Peng",
+    "Haoyu Dong",
+    "Yuanmeng Hu",
+    "Yongyi Jia",
+    "Fangjing Wang",
+    "Kecheng Zheng",
+    "Yiming Zhang",
+    "Yanhong Zeng",
+    "Xiaoqing Zhang",
+    "Chen Song",
+    "Rundong Zou",
+    "Anqi Dong",
+    "Yuan Guan",
+    "Ka Leong Cheng",
+    "Xing Zhu",
+    "Yujun Shen",
+    "Nan Xue",
+    "Wei Ning",
+  ],
+  date: "2026-11-09",
+  venue: "arXiv",
+  url: "https://arxiv.org/abs/2611.12806",
+  arxiv: "2611.12806",
+  accessed: '2026-12-12',
+})
